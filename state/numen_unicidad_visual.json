@@ -294,5 +294,15 @@
     "phash": "e37af03c19129ca6",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El amor que nace sin aviso"
+  },
+  "ent-845dc730d8536d14": {
+    "seed": 8651150504975339706,
+    "indice": 0,
+    "pose_id": 0,
+    "pose": "original_hd_01",
+    "sha256": "07c9516ed783dc228e056b200a813cd3501021c8ca41674fc82b3c4192ef97c5",
+    "phash": "7e42d8f4623e9690",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "La cadena luminosa de una sonrisa"
   }
 }
