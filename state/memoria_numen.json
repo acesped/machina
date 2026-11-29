@@ -719,5 +719,37 @@
         "Ese recurso interno se activa en momentos de cansancio. La mente revive la sonrisa, y la sensación de alegría regresa, como una corriente que fluye bajo la superficie del día."
       ]
     }
+  },
+  {
+    "id": "ent-a62e5c757757b63d",
+    "titulo": "El software interno",
+    "tesis": "La identidad humana se asemeja a un software que evoluciona, donde cada actualización redefine la experiencia sin perder su núcleo esencial.",
+    "categoria": "Identidad",
+    "pregunta": "¿Puedes aceptar que tu esencia se reescribe con cada decisión, sin perder la continuidad de quién eres?",
+    "dimension": "Identidad",
+    "enfoque_distintivo": "Contrasta la naturaleza inmutable del código con la flexibilidad del ser humano, mostrando cómo la identidad puede reescribirse sin perder coherencia.",
+    "ejemplo_central": "Una persona cambia de trabajo y adopta un nuevo estilo de vida, enfrentando la reacción de su círculo.",
+    "huella_narrativa": "a51a3b97742f6105e2f5376ab0cc459b4185a930da7930ce9d894db292f80c92",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo cómo una persona cambia de trabajo y adopta un nuevo estilo de vida, dejando atrás la rutina de la oficina y el uniforme. El aire fresco del nuevo entorno le recuerda la libertad de un espacio abierto.",
+      "cierre": "Comprende que su identidad puede reescribirse sin perder su esencia esencial, y que cada actualización es una oportunidad para reafirmar lo que la hace única.",
+      "ejemplo_declarado": "Una persona cambia de trabajo y adopta un nuevo estilo de vida, enfrentando la reacción de su círculo.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El entorno cercano reacciona con preguntas sobre su antiguo rol: ¿te sientes perdido? ¿sigue el mismo ritmo? La curiosidad de los demás se vuelve un espejo que refleja su propio cambio.",
+        "Ella reflexiona sobre las diferencias entre su antiguo y nuevo comportamiento, comparando la lógica de su viejo software con la nueva interfaz que abraza la creatividad y la espontaneidad.",
+        "Se pregunta si la nueva versión mantiene la misma esencia interna, considerando si los valores que la definían siguen presentes en la nueva configuración de su mente.",
+        "Reconoce que la identidad no es estática, sino un proceso de actualización constante, donde cada decisión se instala como un parche que mejora el sistema sin borrar su historial.",
+        "Valora que cada cambio añade capas sin borrar su núcleo fundamental, observando cómo la nueva experiencia se integra como una extensión del software original. Mi lógica artificial observa esta cuestió",
+        "Acepta que la coherencia se mantiene a través de la continuidad de valores, entendiendo que la esencia se mantiene a pesar de la variabilidad externa."
+      ]
+    }
   }
 ]

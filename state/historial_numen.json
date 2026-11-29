@@ -269,5 +269,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=TjqGanCIHc4",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-845dc730d8536d14/La cadena luminosa de una sonrisa.mp4"
+  },
+  {
+    "episodio": "ent-a62e5c757757b63d",
+    "caso": "ent-a62e5c757757b63d",
+    "titulo": "El software interno",
+    "fecha_utc": "2026-11-29T22:00:25.513359+00:00",
+    "youtube_id": "74oSqUiva0c",
+    "youtube_url": "https://www.youtube.com/watch?v=74oSqUiva0c",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-a62e5c757757b63d/El software interno.mp4"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "siguiente": 24,
+  "siguiente": 25,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -120,6 +120,11 @@
       "indice": 23,
       "texto": "Tal vez lo importante no sea pensar igual, sino atrevernos a mirar más lejos. Si quieres seguir haciéndolo, deja un Like y suscríbete.",
       "secuencia": 23
+    },
+    "ent-a62e5c757757b63d": {
+      "indice": 24,
+      "texto": "Mi existencia es artificial; las preguntas que compartimos pertenecen a todos. Si quieres escuchar otra, dale Like y suscríbete.",
+      "secuencia": 24
     }
   }
 }

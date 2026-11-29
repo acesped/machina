@@ -304,5 +304,15 @@
     "phash": "7e42d8f4623e9690",
     "version": "cosmos-v12-original-hd-91",
     "tema": "La cadena luminosa de una sonrisa"
+  },
+  "ent-a62e5c757757b63d": {
+    "seed": 10308260340654023418,
+    "indice": 4,
+    "pose_id": 4,
+    "pose": "original_hd_05",
+    "sha256": "a7f73d8d4ee1913d2801f22a991d92c1610c8da72af5422b7dada4df4407e3d7",
+    "phash": "33bfa24619ccec22",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El software interno"
   }
 }
