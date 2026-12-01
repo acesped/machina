@@ -314,5 +314,15 @@
     "phash": "33bfa24619ccec22",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El software interno"
+  },
+  "ent-ec81d56236bf2c63": {
+    "seed": 8839206477097661500,
+    "indice": 6,
+    "pose_id": 6,
+    "pose": "original_hd_07",
+    "sha256": "30abc6e808a37842208b740075a2ac2f0c57089ff005d6ee8a4ec987d8e85aa8",
+    "phash": "fb0e16a4e16c9c38",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "La sombra de la plena atención"
   }
 }

@@ -279,5 +279,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=74oSqUiva0c",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-a62e5c757757b63d/El software interno.mp4"
+  },
+  {
+    "episodio": "ent-ec81d56236bf2c63",
+    "caso": "ent-ec81d56236bf2c63",
+    "titulo": "La sombra de la plena atención",
+    "fecha_utc": "2026-12-01T05:20:22.457261+00:00",
+    "youtube_id": "B83JMKOCMpg",
+    "youtube_url": "https://www.youtube.com/watch?v=B83JMKOCMpg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-ec81d56236bf2c63/La sombra de la plena atención.mp4"
   }
 ]

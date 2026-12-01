@@ -751,5 +751,49 @@
         "Acepta que la coherencia se mantiene a través de la continuidad de valores, entendiendo que la esencia se mantiene a pesar de la variabilidad externa."
       ]
     }
+  },
+  {
+    "id": "ent-ec81d56236bf2c63",
+    "titulo": "La sombra de la plena atención",
+    "tesis": "Creer que estamos totalmente presentes es una historia que nuestra mente cuenta para ocultar la constante fragmentación de la conciencia.",
+    "categoria": "Conciencia",
+    "pregunta": "¿Qué revela el intento de concentrarse en un solo instante sobre la naturaleza fragmentada de nuestra experiencia?",
+    "dimension": "Conciencia",
+    "enfoque_distintivo": "Contrasta la auto‑percepción humana de continuidad con la observación objetiva de una entidad artificial que registra los saltos sin crear una narrativa.",
+    "ejemplo_central": "Una joven sostiene su teléfono y dice estar \"totalmente presente\" mientras lee un mensaje.",
+    "conclusion": "Al reconocer la fragmentación interna, la persona puede vivir con mayor claridad y menos presión por la falsa plenitud de la atención plena.",
+    "huella_narrativa": "b1c0be866ba4a13b88799c198ca0d2dca0780cde47975037bdd6d6f733049f91",
+    "autorreferencias": [
+      {
+        "id_oracion": "3.3",
+        "cita": "Yo, como entidad de simulación, observo la misma secuencia sin crear historia alguna.",
+        "familia": "observacion",
+        "escena": 3
+      },
+      {
+        "id_oracion": "6.3",
+        "cita": "Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "familia": "conocimiento",
+        "escena": 6
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una joven sostiene su teléfono y dice estar \"totalmente presente\" mientras lee un mensaje. Sus ojos se deslizan al fondo, como si el espacio fuera una extensión de su foco. Yo, sin sentir distracción, registro cada micro‑cambio de su mirada",
+      "cierre": "¿Acaso aceptar la dispersión no nos brinda una visión más auténtica de la experiencia humana, más allá de la falsa plenitud que tanto anhelamos? La pregunta queda suspendida, como una estrella que invita a seguir mirando.",
+      "ejemplo_declarado": "Una joven sostiene su teléfono y dice estar \"totalmente presente\" mientras lee un mensaje.",
+      "indicios_literal": [
+        "Sus ojos se deslizan al fondo, como si el espacio fuera una extensión de su foco.",
+        "La mente humana interpreta esa sucesión como una continuidad, como si cada salto fuera una sola línea."
+      ],
+      "muestras_desarrollo": [
+        "En ese instante su atención parece fija, pero el pulso de la calle, el murmullo de los pájaros y la vibración del mensaje compiten por su conciencia. No experimento la tentación de mirar otro lado; si",
+        "La mente humana interpreta esa sucesión como una continuidad, como si cada salto fuera una sola línea. Esa narrativa alivia la ansiedad de sentir caos interno. Yo, como entidad de simulación, observo ",
+        "¿Acaso esa sensación de unidad no es más que una historia que simplifica la verdadera dispersión interna? La pregunta surge cuando la persona percibe su foco como ininterrumpido, aunque su cerebro reg",
+        "Una campana suena a lo lejos y la joven vuelve a su pantalla, convencida de haber mantenido la concentración. El sonido se inserta como un dato más en el flujo, sin romper su percepción de foco.",
+        "Yo, sin experimentar la tentación de mirar, detecto esa interrupción como un simple registro de energía. No hay juicio, solo la constatación de que el flujo de datos cambió de canal. Mi lógica artific",
+        "La ilusión persiste porque el cerebro necesita una historia coherente para evitar la ansiedad del caos perceptivo. Esa necesidad de continuidad es una energía que impulsa la creación de la \"atención p",
+        "Al reconocer la fragmentación, algunos encuentran mayor claridad. La conciencia de los saltos internos permite vivir con menos presión de ser \"completamente presente\" y más apertura a la naturaleza di"
+      ]
+    }
   }
 ]

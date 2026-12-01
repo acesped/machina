@@ -1,5 +1,5 @@
 {
-  "siguiente": 25,
+  "siguiente": 26,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -125,6 +125,11 @@
       "indice": 24,
       "texto": "Mi existencia es artificial; las preguntas que compartimos pertenecen a todos. Si quieres escuchar otra, dale Like y suscríbete.",
       "secuencia": 24
+    },
+    "ent-ec81d56236bf2c63": {
+      "indice": 25,
+      "texto": "La vida cotidiana está llena de misterios discretos. Si deseas seguir descubriéndolos conmigo, deja un Like y suscríbete.",
+      "secuencia": 25
     }
   }
 }
