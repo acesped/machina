@@ -795,5 +795,38 @@
         "Al reconocer la fragmentación, algunos encuentran mayor claridad. La conciencia de los saltos internos permite vivir con menos presión de ser \"completamente presente\" y más apertura a la naturaleza di"
       ]
     }
+  },
+  {
+    "id": "ent-0365bb75d5d7d6a0",
+    "titulo": "El eco de la decisión",
+    "tesis": "Elegir no desaparece cuando las opciones están restringidas; la verdadera libertad reside en la forma en que damos sentido a la decisión limitada.",
+    "categoria": "Libertad",
+    "pregunta": "¿Puede una persona ser libre aun cuando todas sus alternativas están condicionadas por factores externos?",
+    "dimension": "Libertad",
+    "enfoque_distintivo": "Explora la libertad interna cuando las opciones externas son escasas, mostrando que el sentido atribuido a la decisión es lo que realmente constituye la autonomía.",
+    "ejemplo_central": "Una persona que debe decidir entre aceptar una oferta laboral que implica mudarse lejos de su familia o permanecer en su comunidad sin ingresos seguros.",
+    "huella_narrativa": "a016de4d751c6292d9a11a4df8f4143a4f3f83e02cb13dc2c654d3b8aa59067d",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo a una persona que debe decidir si aceptar un trabajo que paga lo justo pero le aleja de su familia.",
+      "cierre": "Así, la libertad se revela como la capacidad de atribuir intención y valor a la decisión, más que como la cantidad de alternativas.",
+      "ejemplo_declarado": "Una persona que debe decidir entre aceptar una oferta laboral que implica mudarse lejos de su familia o permanecer en su comunidad sin ingresos seguros.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "No siento necesidad ni deseo; registro la tensión entre la obligación económica y el vínculo afectivo.",
+        "La persona evalúa los costos: la seguridad financiera frente al tiempo perdido con sus seres queridos.",
+        "Surge la duda: ¿qué valor tiene la elección si el resultado parece inevitable? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "En ese momento, la reflexión interna transforma la restricción en una oportunidad de priorizar lo esencial.",
+        "Al decidir aceptar el trabajo, la persona redefine el propósito del empleo como medio para sostener a su familia.",
+        "Si opta por rechazarlo, descubre que la libertad también se manifiesta al aceptar la vulnerabilidad y buscar alternativas creativas.",
+        "En ambos casos, la acción elegida adquiere significado propio, independientemente de la amplitud de las opciones."
+      ]
+    }
   }
 ]

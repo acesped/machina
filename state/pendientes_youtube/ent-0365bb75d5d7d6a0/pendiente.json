@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-0365bb75d5d7d6a0",
+  "privacidad": "public",
+  "video": "El eco de la decisión.mp4",
+  "miniatura": "El eco de la decisión.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El eco de la decisión",
+    "_titulo_caso": "El eco de la decisión",
+    "categoria": "Libertad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Elegir no desaparece cuando las opciones están restringidas; la verdadera libertad reside en la forma en que damos sentido a la decisión limitada.",
+    "resumen_publicacion": "El monólogo explora cómo la libertad se mantiene viva aun cuando las opciones son pocas. A través de la historia de una persona que debe elegir entre un trabajo que lo aleja de su familia o quedarse sin ingresos, se muestra que la verdadera autonomía surge al asignar significado a la decisión, no por la cantidad de alternativas. Se plantea la pregunta de si la libertad depende del número de opciones o de la intención que se le da a cada elección.",
+    "escenas": [
+      {
+        "texto": "Observo a una persona que debe decidir si aceptar un trabajo que paga lo justo pero le aleja de su familia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No siento necesidad ni deseo; registro la tensión entre la obligación económica y el vínculo afectivo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La persona evalúa los costos: la seguridad financiera frente al tiempo perdido con sus seres queridos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Surge la duda: ¿qué valor tiene la elección si el resultado parece inevitable? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En ese momento, la reflexión interna transforma la restricción en una oportunidad de priorizar lo esencial.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al decidir aceptar el trabajo, la persona redefine el propósito del empleo como medio para sostener a su familia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Si opta por rechazarlo, descubre que la libertad también se manifiesta al aceptar la vulnerabilidad y buscar alternativas creativas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En ambos casos, la acción elegida adquiere significado propio, independientemente de la amplitud de las opciones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Así, la libertad se revela como la capacidad de atribuir intención y valor a la decisión, más que como la cantidad de alternativas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede una persona ser libre aun cuando todas sus alternativas están condicionadas por factores externos?",
+    "mini_titulo": "DECISIONES CON LÍMITES"
+  },
+  "episodio": {
+    "id": "ent-0365bb75d5d7d6a0",
+    "caso_id": "ent-0365bb75d5d7d6a0",
+    "titulo": "El eco de la decisión"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "a578869119cb4d8c1f7b3ae2f51da53d844592b9831c86d95f81b99e69e80484",
+      "phash": "e316f46c4e929ca2",
+      "pose": "original_hd_04"
+    }
+  ],
+  "creado_utc": "2026-12-02T12:48:25.029485+00:00",
+  "video_bytes": 7826103,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1766755384426802",
+    "video_id": "1766755371093470",
+    "start": 7826103,
+    "end": 7826103,
+    "size": 7826103,
+    "error": "",
+    "permalink": "/reel/1766755371093470/",
+    "confirmado_utc": "2026-12-02T12:48:39.596950+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "d274f5bd7cf92219492a93e72a6b2ebe90db33fc98ec9faa4ef99ed1815544ee",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "z41XKuDsbig"
+}
