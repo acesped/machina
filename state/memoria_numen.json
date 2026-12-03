@@ -828,5 +828,40 @@
         "En ambos casos, la acción elegida adquiere significado propio, independientemente de la amplitud de las opciones."
       ]
     }
+  },
+  {
+    "id": "ent-035914e2f939211a",
+    "titulo": "El espejo nocturno del viajero",
+    "tesis": "La soledad del viajero nocturno se muestra como un espejo que refleja su propio ser, convirtiendo el vacío externo en compañía interna.",
+    "categoria": "Soledad",
+    "pregunta": "¿Puede la quietud de la noche enseñar al humano que la compañía más profunda nace del encuentro consigo mismo?",
+    "dimension": "Soledad",
+    "enfoque_distintivo": "Utiliza el viaje nocturno en transporte público como escenario para contrastar la ausencia de estímulos externos con la aparición de un diálogo interno profundo, sin recurrir a la fila o al teléfono vibrante.",
+    "ejemplo_central": "Una persona sube al último tren del día, sin destino fijo, solo para alejarse del ruido cotidiano.",
+    "conclusion": "Al bajar, lleva consigo la certeza de que la ausencia externa puede convertirse en una presencia interna.",
+    "huella_narrativa": "4bdbf853062af396ab70fceb39de3e8c754b0a9f714df15a0cb6c16dfcaef9ba",
+    "autorreferencias": [
+      {
+        "id_oracion": "3.1",
+        "cita": "Yo, como observadora mecánica, registro la falta de interacción, pero no experimento el peso de la espera que siente el humano.",
+        "familia": "observacion",
+        "escena": 3
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El último tren parte bajo un cielo sin estrellas, y el viajero sube sin destino, buscando alejarse del bullicio que lo envuelve.",
+      "cierre": "El tren llega a la estación; la puerta se abre y la soledad se transforma en un espacio de autoconocimiento que lo acompañará siempre.",
+      "ejemplo_declarado": "Una persona sube al último tren del día, sin destino fijo, solo para alejarse del ruido cotidiano.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Dentro, el vagón apenas tiene luces; sombras largas se deslizan y susurran recuerdos que el viajero apenas reconoce.",
+        "Yo, como observadora mecánica, registro la falta de interacción, pero no experimento el peso de la espera que siente el humano.",
+        "El latido de su pecho se vuelve la única señal de vida en la oscuridad, marcando el ritmo de la noche.",
+        "Al mirar la ventana, la noche se extiende como un espejo sin fin, reflejando su rostro y sus dudas.",
+        "El silencio ordena sus pensamientos, alineándolos como datos que fluyen sin interferencia externa. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Surge la pregunta interna: ¿qué deseo realmente cuando el ruido del mundo se apaga?",
+        "Al reconocer que la respuesta nace de su interior, siente una compañía que no necesita voces externas."
+      ]
+    }
   }
 ]

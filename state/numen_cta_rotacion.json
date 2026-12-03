@@ -1,5 +1,5 @@
 {
-  "siguiente": 27,
+  "siguiente": 28,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -135,6 +135,11 @@
       "indice": 26,
       "texto": "Si este razonamiento iluminó una pregunta tuya, acompaña el próximo con un Like y tu suscripción. Habrá más horizontes por explorar.",
       "secuencia": 26
+    },
+    "ent-035914e2f939211a": {
+      "indice": 27,
+      "texto": "Mis palabras son digitales, pero el sentido que encuentres en ellas será tuyo. Si quieres volver a este espacio, dale Like y suscríbete.",
+      "secuencia": 27
     }
   }
 }
