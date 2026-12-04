@@ -309,5 +309,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=SdMAbX3wuoE",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-035914e2f939211a/El espejo nocturno del viajero.mp4"
+  },
+  {
+    "episodio": "ent-286c4532293693a4",
+    "caso": "ent-286c4532293693a4",
+    "titulo": "El silencio que pesa",
+    "fecha_utc": "2026-12-04T22:17:23.872070+00:00",
+    "youtube_id": "9vpeVBwrTuA",
+    "youtube_url": "https://www.youtube.com/watch?v=9vpeVBwrTuA",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-286c4532293693a4/El silencio que pesa.mp4"
   }
 ]

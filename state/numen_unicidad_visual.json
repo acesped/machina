@@ -344,5 +344,15 @@
     "phash": "78424ef4e63ab492",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El espejo nocturno del viajero"
+  },
+  "ent-286c4532293693a4": {
+    "seed": 2952084798097149053,
+    "indice": 5,
+    "pose_id": 5,
+    "pose": "original_hd_06",
+    "sha256": "95377c35efcd598add18124e71fd4ad1b0c0c1084877ac00bd9f547c691c8ca4",
+    "phash": "34725584f1f6e2b0",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El silencio que pesa"
   }
 }

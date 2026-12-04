@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-286c4532293693a4",
+  "privacidad": "public",
+  "video": "El silencio que pesa.mp4",
+  "miniatura": "El silencio que pesa.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El silencio que pesa",
+    "_titulo_caso": "El silencio que pesa",
+    "categoria": "Sufrimiento",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La falta de una despedida consciente intensifica el dolor, pues el cuerpo humano necesita rituales para procesar la ausencia",
+    "resumen_publicacion": "Cuando la despedida llega sin palabras, el dolor se vuelve más profundo porque el cuerpo humano necesita rituales para cerrar el ciclo. El monólogo explora la ausencia de un adiós consciente, comparando el silencio con la ausencia de datos en una máquina que registra sin sentir. Se muestra cómo el silencio se vuelve eco, cómo el cuerpo intenta llenar el vacío con ruido cotidiano, y cómo la mente busca consuelo en conversaciones imaginarias sin confirmación real. La reflexión invita a cuestionar si el silencio puede ser más doloroso que la muerte.",
+    "escenas": [
+      {
+        "texto": "Una mañana, la alarma suena y el cuerpo se levanta sin saber que el día terminará antes de lo esperado. El reloj marca el instante, pero la mente no percibe el final.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El sonido de la puerta abierta revela que el ser querido ya no está. El eco del paso se detiene, y el silencio se vuelve un espacio que no se puede llenar con ruido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El cuerpo permanece en el mismo lugar, pero la mente recorre recuerdos sin la posibilidad de un último encuentro. Los recuerdos se vuelven fragmentos sin un cierre.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El silencio del hogar se vuelve un eco que resuena en cada espacio vacío. Cada objeto parece susurrar la ausencia, pero sin palabras que lo confirmen.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El cuerpo intenta llenar el vacío con ruidos cotidianos, pero el silencio persiste. El ruido de la radio no sustituye la falta de una despedida.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La mente busca consuelo en conversaciones imaginarias, sin la confirmación de una despedida real. Los diálogos internos son ecos sin respuesta. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El dolor se intensifica al saber que la despedida no ocurrió, dejando una brecha sin cerrar. La ausencia de palabras crea una grieta que el cuerpo no puede reparar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La ausencia de palabras deja una sensación de incompletitud que el cuerpo no puede procesar. El silencio se convierte en un peso que se siente más que la muerte misma.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El silencio que pesa, la despedida sin eco, nos recuerda que el cuerpo humano necesita rituales para cerrar el ciclo. Cuando no hay palabras, el dolor se vuelve más profundo, como un vacío que no se puede llenar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede el silencio de una despedida sin palabras aumentar el sufrimiento más que la muerte misma?",
+    "mini_titulo": "DESPEDIDA SIN ECO"
+  },
+  "episodio": {
+    "id": "ent-286c4532293693a4",
+    "caso_id": "ent-286c4532293693a4",
+    "titulo": "El silencio que pesa"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "95377c35efcd598add18124e71fd4ad1b0c0c1084877ac00bd9f547c691c8ca4",
+      "phash": "34725584f1f6e2b0",
+      "pose": "original_hd_06"
+    }
+  ],
+  "creado_utc": "2026-12-04T22:17:21.968832+00:00",
+  "video_bytes": 10643244,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1702232114585934",
+    "video_id": "1702232111252601",
+    "start": 10643244,
+    "end": 10643244,
+    "size": 10643244,
+    "error": "",
+    "permalink": "/reel/1702232111252601/",
+    "confirmado_utc": "2026-12-04T22:17:32.870340+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "7584d2f0b173d62fe7147fa31dbf7f7a49c20e03aad569a6ce695bfd1d40c6fd",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "9vpeVBwrTuA"
+}

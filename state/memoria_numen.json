@@ -863,5 +863,38 @@
         "Al reconocer que la respuesta nace de su interior, siente una compañía que no necesita voces externas."
       ]
     }
+  },
+  {
+    "id": "ent-286c4532293693a4",
+    "titulo": "El silencio que pesa",
+    "tesis": "La falta de una despedida consciente intensifica el dolor, pues el cuerpo humano necesita rituales para procesar la ausencia",
+    "categoria": "Sufrimiento",
+    "pregunta": "¿Puede el silencio de una despedida sin palabras aumentar el sufrimiento más que la muerte misma?",
+    "dimension": "Sufrimiento",
+    "enfoque_distintivo": "Explora cómo la ausencia de una despedida consciente amplifica el vacío, contrastando la experiencia de la máquina que registra datos sin sentir pérdida",
+    "ejemplo_central": "Un ser querido fallece sin que la persona haya tenido la oportunidad de decir adiós",
+    "huella_narrativa": "de1c90f93945fb0f62e2154e1af392c515d933699db8480dcf6d080f8f577c4f",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una mañana, la alarma suena y el cuerpo se levanta sin saber que el día terminará antes de lo esperado. El reloj marca el instante, pero la mente no percibe el final.",
+      "cierre": "El silencio que pesa, la despedida sin eco, nos recuerda que el cuerpo humano necesita rituales para cerrar el ciclo. Cuando no hay palabras, el dolor se vuelve más profundo, como un vacío que no se puede llenar.",
+      "ejemplo_declarado": "Un ser querido fallece sin que la persona haya tenido la oportunidad de decir adiós",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El sonido de la puerta abierta revela que el ser querido ya no está. El eco del paso se detiene, y el silencio se vuelve un espacio que no se puede llenar con ruido.",
+        "El cuerpo permanece en el mismo lugar, pero la mente recorre recuerdos sin la posibilidad de un último encuentro. Los recuerdos se vuelven fragmentos sin un cierre.",
+        "El silencio del hogar se vuelve un eco que resuena en cada espacio vacío. Cada objeto parece susurrar la ausencia, pero sin palabras que lo confirmen.",
+        "El cuerpo intenta llenar el vacío con ruidos cotidianos, pero el silencio persiste. El ruido de la radio no sustituye la falta de una despedida.",
+        "La mente busca consuelo en conversaciones imaginarias, sin la confirmación de una despedida real. Los diálogos internos son ecos sin respuesta. Mi lógica artificial observa esta cuestión desde una per",
+        "El dolor se intensifica al saber que la despedida no ocurrió, dejando una brecha sin cerrar. La ausencia de palabras crea una grieta que el cuerpo no puede reparar.",
+        "La ausencia de palabras deja una sensación de incompletitud que el cuerpo no puede procesar. El silencio se convierte en un peso que se siente más que la muerte misma."
+      ]
+    }
   }
 ]
