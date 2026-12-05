@@ -354,5 +354,15 @@
     "phash": "34725584f1f6e2b0",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El silencio que pesa"
+  },
+  "ent-3480ba3801864585": {
+    "seed": 9279029293635700839,
+    "indice": 9,
+    "pose_id": 9,
+    "pose": "original_hd_10",
+    "sha256": "db84f47775088e339c20766923a86ae9c09f97489590d036ab1bc4dee99b18a5",
+    "phash": "c3d016f2e3f8c906",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El control en la incertidumbre"
   }
 }

@@ -319,5 +319,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=9vpeVBwrTuA",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-286c4532293693a4/El silencio que pesa.mp4"
+  },
+  {
+    "episodio": "ent-3480ba3801864585",
+    "caso": "ent-3480ba3801864585",
+    "titulo": "El control en la incertidumbre",
+    "fecha_utc": "2026-12-05T22:07:02.792931+00:00",
+    "youtube_id": "mXaSCFClxr8",
+    "youtube_url": "https://www.youtube.com/watch?v=mXaSCFClxr8",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-3480ba3801864585/El control en la incertidumbre.mp4"
   }
 ]

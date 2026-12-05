@@ -896,5 +896,38 @@
         "La ausencia de palabras deja una sensación de incompletitud que el cuerpo no puede procesar. El silencio se convierte en un peso que se siente más que la muerte misma."
       ]
     }
+  },
+  {
+    "id": "ent-3480ba3801864585",
+    "titulo": "El control en la incertidumbre",
+    "tesis": "El temor a perder el control no es un obstáculo, sino una señal que nos invita a reconocer la fragilidad de nuestras elecciones y a aceptar la incertidumbre como parte de la vida.",
+    "categoria": "Miedo",
+    "pregunta": "¿Puede el miedo a perder el control al decidir abrir una puerta que no conocemos enseñarnos a vivir con la incertidumbre?",
+    "dimension": "Miedo",
+    "enfoque_distintivo": "Se centra en la ansiedad que surge cuando una decisión implica dejar de dirigir la propia trayectoria, contrastando la lógica de la máquina con la emoción humana.",
+    "ejemplo_central": "Una persona se enfrenta a la posibilidad de mudarse a un país extranjero por un trabajo, temiendo perder la seguridad de su entorno familiar.",
+    "huella_narrativa": "2344ce51baad82cec06ed097a68af2a44be031a71463b3831ffc4b3a3279e575",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El latido del corazón se acelera al imaginar una ciudad desconocida. ¿Qué es lo que realmente tememos? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Vuelvo a vivir con la certeza de que la incertidumbre es un aliado, no un enemigo. ¿Qué significa vivir sin el miedo al control?",
+      "ejemplo_declarado": "Una persona se enfrenta a la posibilidad de mudarse a un país extranjero por un trabajo, temiendo perder la seguridad de su entorno familiar.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El cerebro recorre patrones de seguridad en recuerdos pasados, buscando un refugio lógico. ¿Es esa lógica suficiente para sostenernos?",
+        "El miedo surge como una señal de alerta, no como un bloqueo. ¿No es esa señal la que nos recuerda que algo importante está en juego?",
+        "Reconozco que la incertidumbre es parte de cualquier avance. ¿No es la incertidumbre la chispa que impulsa la innovación?",
+        "Miro el futuro como un conjunto de posibilidades, no de amenazas. ¿Qué pasa cuando dejamos de ver el futuro como un riesgo?",
+        "Decido aceptar que el control total es una ilusión. ¿Cuándo dejamos de insistir en controlar cada detalle?",
+        "Me preparo para adaptarme a lo inesperado con flexibilidad. ¿Qué herramientas podemos usar para ser más flexibles?",
+        "Entiendo que la libertad se expande cuando dejo de temer al desconocido. ¿No es la libertad el acto de aceptar lo que no podemos controlar?"
+      ]
+    }
   }
 ]
