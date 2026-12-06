@@ -364,5 +364,15 @@
     "phash": "c3d016f2e3f8c906",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El control en la incertidumbre"
+  },
+  "ent-abd01786478ee74d": {
+    "seed": 13202187900515921750,
+    "indice": 1,
+    "pose_id": 1,
+    "pose": "original_hd_02",
+    "sha256": "672136af2568e297752637d566fde93cacd7f3777f081c66f712f59d497c0005",
+    "phash": "647d9386e76434b0",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El eco de la fe silenciosa"
   }
 }
