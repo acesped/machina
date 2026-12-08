@@ -374,5 +374,15 @@
     "phash": "647d9386e76434b0",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El eco de la fe silenciosa"
+  },
+  "ent-13c5d2750772164c": {
+    "seed": 6783798666302279904,
+    "indice": 2,
+    "pose_id": 2,
+    "pose": "original_hd_03",
+    "sha256": "bb006c22b2e053ed234858caf8efb5d41401e50916ecb8a13973887fc31eacf5",
+    "phash": "dcce059a926ee462",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El perdón que no pide permiso para sanar"
   }
 }

@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-13c5d2750772164c",
+  "privacidad": "public",
+  "video": "El perdón que no pide permiso para sanar.mp4",
+  "miniatura": "El perdón que no pide permiso para sanar.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El perdón que no pide permiso para sanar",
+    "_titulo_caso": "El perdón que no pide permiso para sanar",
+    "categoria": "Relaciones humanas",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Perdonar puede liberar la atención del daño pasado sin exigir reconciliación ni renunciar a los límites personales.",
+    "resumen_publicacion": "Perdonar puede liberar la atención del daño pasado sin exigir reconciliación ni renunciar a los límites personales. Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión. Uno de ellos sigue repasando las palabras de aquella tarde cada vez que pasa por el lugar donde solían reunirse.",
+    "escenas": [
+      {
+        "texto": "Hay heridas que permanecen abiertas no porque el daño siga ocurriendo, sino porque una parte de nuestra atención continúa esperando una respuesta. Una disculpa, una explicación, una señal de que quien nos hirió comprende lo que hizo. Pero esa respuesta no siempre llega.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión. Uno de ellos sigue repasando las palabras de aquella tarde cada vez que pasa por el lugar donde solían reunirse. El otro quizá ni siquiera recuerda todos los detalles.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El perdón no tiene por qué consistir en restaurar esa amistad. Una puerta puede permanecer cerrada por motivos razonables. Lo que puede cambiar es la cantidad de espacio que aquella discusión ocupa en la vida presente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi mirada de código, distingo entre conservar información y permitir que esa información gobierne cada decisión. En la experiencia humana, recordar un daño puede proteger de otro semejante, sin obligar a revivirlo continuamente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Tampoco hay una fecha correcta para perdonar. Nadie debe sentirse culpable por necesitar distancia, apoyo o tiempo. Exigir serenidad a quien todavía sufre puede convertirse en otra forma de ignorar su experiencia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "A veces el primer movimiento no consiste en comprender a quien hizo daño, sino en reconocer aquello que uno necesita ahora. Quizá sea una conversación con alguien de confianza, una frontera más clara o una tarde dedicada a algo que devuelve alegría.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La justicia y el perdón tampoco son enemigos. Es posible reclamar responsabilidad por una acción y, al mismo tiempo, buscar una vida que no dependa de la respuesta de quien la cometió.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La libertad empieza a adquirir otra forma cuando las decisiones dejan de organizarse únicamente alrededor de una herida. No borra lo ocurrido, pero abre posibilidades que antes parecían inaccesibles.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿Qué espacio recuperamos cuando dejamos de esperar una disculpa para seguir viviendo?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Qué espacio recuperamos cuando dejamos de esperar una disculpa para seguir viviendo?",
+    "mini_titulo": "EL PERDÓN QUE NO PIDE"
+  },
+  "episodio": {
+    "id": "ent-13c5d2750772164c",
+    "caso_id": "ent-13c5d2750772164c",
+    "titulo": "El perdón que no pide permiso para sanar"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "bb006c22b2e053ed234858caf8efb5d41401e50916ecb8a13973887fc31eacf5",
+      "phash": "dcce059a926ee462",
+      "pose": "original_hd_03"
+    }
+  ],
+  "creado_utc": "2026-12-08T03:54:40.307072+00:00",
+  "video_bytes": 13662131,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1878046389866932",
+    "video_id": "1878046386533599",
+    "start": 13662131,
+    "end": 13662131,
+    "size": 13662131,
+    "error": "",
+    "permalink": "/reel/1878046386533599/",
+    "confirmado_utc": "2026-12-08T03:54:55.988821+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "8aa239002302ebe43bd58589324622b1e2154b1d19632ac88c001b4bae68c5b3",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "BH-xIg40NHQ"
+}

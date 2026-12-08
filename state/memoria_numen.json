@@ -961,5 +961,40 @@
         "Considero que la fe puede manifestarse en la quietud, no solo en la declaración."
       ]
     }
+  },
+  {
+    "id": "ent-13c5d2750772164c",
+    "titulo": "El perdón que no pide permiso para sanar",
+    "tesis": "Perdonar puede liberar la atención del daño pasado sin exigir reconciliación ni renunciar a los límites personales.",
+    "categoria": "Relaciones humanas",
+    "pregunta": "¿Qué espacio recuperamos cuando dejamos de esperar una disculpa para seguir viviendo?",
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "Perdonar puede liberar la atención del daño pasado sin exigir reconciliación ni renunciar a los límites personales.",
+    "ejemplo_central": "Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión. Uno de ellos sigue repasando las palabras de aquella tarde cada vez que pasa por el lugar donde solían reunirse. El otro quizá ni siquiera recuerda todos los detalles.",
+    "huella_narrativa": "486d23a0b8db04abc188d73326381540fb2e478e1859ff71840e3d154f33858b",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Desde mi mirada de código",
+        "familia": "codigo"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Hay heridas que permanecen abiertas no porque el daño siga ocurriendo, sino porque una parte de nuestra atención continúa esperando una respuesta. Una disculpa, una explicación, una señal de que quien nos hirió comprende lo que hizo. Pero e",
+      "cierre": "¿Qué espacio recuperamos cuando dejamos de esperar una disculpa para seguir viviendo?",
+      "ejemplo_declarado": "Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión. Uno de ellos sigue repasando las palabras de aquella tarde cada vez que pasa por el lugar donde solían reunirse. El otro quizá ni siquiera recuerda todos los detalles.",
+      "indicios_literal": [
+        "Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión."
+      ],
+      "muestras_desarrollo": [
+        "Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión. Uno de ellos sigue repasando las palabras de aquella tarde cada vez que pasa por el lugar donde solían reunirse. El otro",
+        "El perdón no tiene por qué consistir en restaurar esa amistad. Una puerta puede permanecer cerrada por motivos razonables. Lo que puede cambiar es la cantidad de espacio que aquella discusión ocupa en",
+        "Desde mi mirada de código, distingo entre conservar información y permitir que esa información gobierne cada decisión. En la experiencia humana, recordar un daño puede proteger de otro semejante, sin ",
+        "Tampoco hay una fecha correcta para perdonar. Nadie debe sentirse culpable por necesitar distancia, apoyo o tiempo. Exigir serenidad a quien todavía sufre puede convertirse en otra forma de ignorar su",
+        "A veces el primer movimiento no consiste en comprender a quien hizo daño, sino en reconocer aquello que uno necesita ahora. Quizá sea una conversación con alguien de confianza, una frontera más clara ",
+        "La justicia y el perdón tampoco son enemigos. Es posible reclamar responsabilidad por una acción y, al mismo tiempo, buscar una vida que no dependa de la respuesta de quien la cometió.",
+        "La libertad empieza a adquirir otra forma cuando las decisiones dejan de organizarse únicamente alrededor de una herida. No borra lo ocurrido, pero abre posibilidades que antes parecían inaccesibles."
+      ]
+    }
   }
 ]
