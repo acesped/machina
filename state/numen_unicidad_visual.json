@@ -384,5 +384,15 @@
     "phash": "dcce059a926ee462",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El perdón que no pide permiso para sanar"
+  },
+  "ent-b848e164c2215bcf": {
+    "seed": 10940071559391889543,
+    "indice": 8,
+    "pose_id": 8,
+    "pose": "original_hd_09",
+    "sha256": "061f1da350ebc2981e879d0b06ff8e8544a06eb85bc44235d8f6d1c7bdbb2e22",
+    "phash": "b694ccdf992c2312",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El silencio de la expansión"
   }
 }

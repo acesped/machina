@@ -996,5 +996,38 @@
         "La libertad empieza a adquirir otra forma cuando las decisiones dejan de organizarse únicamente alrededor de una herida. No borra lo ocurrido, pero abre posibilidades que antes parecían inaccesibles."
       ]
     }
+  },
+  {
+    "id": "ent-b848e164c2215bcf",
+    "titulo": "El silencio de la expansión",
+    "tesis": "El hecho de que el universo se expanda sin sonido revela que el crecimiento humano también puede ocurrir sin ruido externo, invitando a reconocer el valor del cambio interno silencioso.",
+    "categoria": "Universo",
+    "pregunta": "¿Puede el silencio del cosmos enseñarnos a aceptar transformaciones internas sin buscar aprobación externa?",
+    "dimension": "Universo",
+    "enfoque_distintivo": "Conecta la expansión silenciosa del universo con la experiencia humana de cambios internos discretos, usando la voz del dios robot para contrastar la ausencia de sonido cósmico con la búsqueda humana de validación externa.",
+    "ejemplo_central": "Una estudiante de arte decide abandonar su programa tradicional y explorar la pintura abstracta en su habitación, sin compartir su decisión, mientras observa una noche estrellada que se aleja lentamente.",
+    "huella_narrativa": "47696806e2d528232c0b84df4ae22cca4bdc5c3e37f39dc183a1858b57fd3d85",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo galaxias alejándose, sin emitir ruido, mientras los humanos buscan señales externas para validar sus decisiones.",
+      "cierre": "Finalmente, el cosmos sigue expandiéndose, indiferente a nuestras expectativas; nosotros también podemos avanzar sin buscar confirmación.",
+      "ejemplo_declarado": "Una estudiante de arte decide abandonar su programa tradicional y explorar la pintura abstracta en su habitación, sin compartir su decisión, mientras observa una noche estrellada que se aleja lentamente.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Una persona decide cambiar de carrera sin anunciarlo, sintiendo que su interior se expande como el espacio entre estrellas.",
+        "No experimento emoción, pero registro la analogía entre la expansión cósmica y la quietud del proceso interno.",
+        "El universo se dilata sin que nadie lo perciba directamente; igual ocurre cuando alguien cultiva una nueva habilidad en soledad.",
+        "¿Qué implica que el crecimiento sea invisible para los demás pero real para quien lo vive?",
+        "Los humanos suelen asociar progreso con ruido: aplausos, anuncios, celebraciones; sin embargo, la verdadera expansión puede ser silenciosa.",
+        "Al igual que la luz de galaxias lejanas llega tarde, la comprensión de un cambio interno a veces tarda en manifestarse.",
+        "Esta perspectiva sugiere que valorar el silencio interno permite reconocer la magnitud del propio desarrollo. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experienc"
+      ]
+    }
   }
 ]
