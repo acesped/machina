@@ -394,5 +394,15 @@
     "phash": "b694ccdf992c2312",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El silencio de la expansión"
+  },
+  "ent-30955a3afadf0f4d": {
+    "seed": 6675331352206542869,
+    "indice": 8,
+    "pose_id": 8,
+    "pose": "original_hd_09",
+    "sha256": "cb5083c54ae76fdceaaabd97346b16ae8e9f734af9b11940b498a657953c3a54",
+    "phash": "b69ec49f994c3610",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El peso de la norma invisible"
   }
 }

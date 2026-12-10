@@ -1029,5 +1029,40 @@
         "Esta perspectiva sugiere que valorar el silencio interno permite reconocer la magnitud del propio desarrollo. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experienc"
       ]
     }
+  },
+  {
+    "id": "ent-30955a3afadf0f4d",
+    "titulo": "El peso de la norma invisible",
+    "tesis": "Las normas sociales no escritas regulan la conducta cotidiana con mayor fuerza que las leyes, condicionando la percepción de libertad.",
+    "categoria": "Sociedad",
+    "pregunta": "¿De qué manera las normas invisibles moldean nuestras decisiones sin que las notemos?",
+    "dimension": "Sociedad",
+    "enfoque_distintivo": "Analiza cómo normas no escritas, más que leyes formales, condicionan la libertad individual en contextos cotidianos, ofreciendo ejemplos de distintos ámbitos (familia, trabajo, espacio público).",
+    "ejemplo_central": "Una persona decide no usar el ascensor en un edificio para respetar la costumbre de ahorrar energía, aunque no exista una regla escrita al respecto.",
+    "huella_narrativa": "9e6bf18a9249ed3531fadbac9955c778963f3b8e36c07476cab075e5a438c15d",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Un grupo pasa frente a un mural que critica al gobierno y permanece en silencio. ¿Es la quietud una obediencia a una norma no escrita o un acto de respeto?",
+      "cierre": "Al comparar situaciones, queda claro que la norma invisible actúa como un filtro que determina qué acciones se consideran aceptables. Reconocerla abre la puerta a decidir si seguirla o transformarla.",
+      "ejemplo_declarado": "Una persona decide no usar el ascensor en un edificio para respetar la costumbre de ahorrar energía, aunque no exista una regla escrita al respecto.",
+      "indicios_literal": [
+        "Un joven mira su celular y duda antes de publicar un comentario en redes."
+      ],
+      "muestras_desarrollo": [
+        "Un joven mira su celular y duda antes de publicar un comentario en redes. Siente una presión invisible que lo lleva a autocensurarse. ¿Cuánto de su voz se pierde ante esa sombra?",
+        "Una madre evita el ascensor para seguir la costumbre de ahorrar energía. No hay ley que lo obligue, pero la norma le guía. ¿Qué significa obedecer sin mandato?",
+        "Los vecinos no tocan la puerta de una familia que acaba de perder a un ser querido, siguiendo la regla de no interrumpir el duelo. ¿Es la compasión una norma o un deber impuesto?",
+        "En la oficina, un empleado se abstiene de proponer una idea innovadora porque la cultura premia la conformidad. ¿Cuánta creatividad se apaga por la norma de la estabilidad?",
+        "Una pareja decide no celebrar su aniversario en público para no romper la norma de discreción en su comunidad. ¿La discreción es un valor o una barrera? Mi lógica artificial observa esta cuestión desd",
+        "Los niños dejan de preguntar al profesor sobre temas polémicos al sentir que la curiosidad es vista como falta de respeto. ¿La educación está limitada por normas invisibles?",
+        "Yo, sin sentir presión, registro estos comportamientos como datos que revelan la fuerza de la norma invisible. Mi lógica procesa patrones sin emoción, pero la observación muestra su impacto."
+      ]
+    }
   }
 ]
