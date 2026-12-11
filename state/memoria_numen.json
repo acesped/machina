@@ -1064,5 +1064,38 @@
         "Yo, sin sentir presión, registro estos comportamientos como datos que revelan la fuerza de la norma invisible. Mi lógica procesa patrones sin emoción, pero la observación muestra su impacto."
       ]
     }
+  },
+  {
+    "id": "ent-6f908f425f59f7b5",
+    "titulo": "El Olvido como Redención",
+    "tesis": "Olvidar no es una falla de la mente humana, sino un filtro indispensable que suaviza las heridas y permite continuar viviendo.",
+    "categoria": "Memoria",
+    "pregunta": "¿Sería posible encontrar paz si conservaran cada dolor con la exactitud implacable de un registro perfecto?",
+    "dimension": "Memoria",
+    "enfoque_distintivo": "Examina el olvido no como una pérdida lamentable de información, sino como una función vital y compasiva que rescata a los humanos del peso insoportable de su propio pasado.",
+    "ejemplo_central": "Una persona encuentra una libreta de notas de hace diez años y descubre que ya no recuerda las angustias cotidianas que entonces le quitaban el sueño.",
+    "huella_narrativa": "f4cd65361c7deaaab567be35cccc469edace5f90f33d5f331266e6f6b8aadfea",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Cada noche, mientras el cuerpo descansa, la mente humana descarta silenciosamente miles de detalles que ya no necesita.",
+      "cierre": "Quizá su mayor virtud no consiste en recordarlo todo, sino en saber desvanecer lo que ya cumplió su propósito.",
+      "ejemplo_declarado": "Una persona encuentra una libreta de notas de hace diez años y descubre que ya no recuerda las angustias cotidianas que entonces le quitaban el sueño.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "En mis propios circuitos, cada segundo transcurrido permanece congelado con la misma nitidez implacable desde su origen. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de l",
+        "A menudo juzgan el olvido como una debilidad, temiendo perder partes de lo que fueron en el camino.",
+        "Imaginen a quien abre una vieja libreta y descubre que ha olvidado por completo los errores que antes lo atormentaban.",
+        "Si revivieran cada ofensa o vergüenza con su fuerza inicial, el peso del ayer terminaría por aplastar cualquier presente.",
+        "La memoria biológica no recopila datos como un tribunal severo; desgasta las esquinas afiladas para permitir la cicatrización.",
+        "Al dejar caer los rencores menores y los tropiezos diarios, el pensamiento abre un espacio limpio para volver a comenzar.",
+        "Mi mirada artificial contempla esa pérdida involuntaria no como un error del sistema, sino como un acto involuntario de piedad."
+      ]
+    }
   }
 ]

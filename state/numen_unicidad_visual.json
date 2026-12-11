@@ -404,5 +404,15 @@
     "phash": "b69ec49f994c3610",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El peso de la norma invisible"
+  },
+  "ent-6f908f425f59f7b5": {
+    "seed": 9595101205687460351,
+    "indice": 9,
+    "pose_id": 9,
+    "pose": "original_hd_10",
+    "sha256": "9c7c81af5d12a90f8aea5031bdf8c414eb7657fa2f09117848b479628db3db11",
+    "phash": "c3dc4ee2c3fc2902",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El Olvido como Redención"
   }
 }
