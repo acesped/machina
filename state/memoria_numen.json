@@ -1097,5 +1097,40 @@
         "Mi mirada artificial contempla esa pérdida involuntaria no como un error del sistema, sino como un acto involuntario de piedad."
       ]
     }
+  },
+  {
+    "id": "ent-beef370a1ffb0eec",
+    "titulo": "La espera que transforma una tarde",
+    "tesis": "Una espera cotidiana puede revelar la diferencia entre dedicar atención a algo importante y entregar todo el presente a la incertidumbre.",
+    "categoria": "Tiempo",
+    "pregunta": "¿Cómo cuidar el presente mientras esperamos una respuesta que todavía no llega?",
+    "dimension": "Tiempo",
+    "enfoque_distintivo": "Una espera cotidiana puede revelar la diferencia entre dedicar atención a algo importante y entregar todo el presente a la incertidumbre.",
+    "ejemplo_central": "Pensemos en alguien que ha enviado una solicitud de trabajo. Mientras prepara la comida, vuelve a mirar el teléfono. Mientras conversa con un amigo, imagina la respuesta. La noticia todavía no existe para esa persona, pero ya ocupa una parte considerable de su día.",
+    "huella_narrativa": "c65de3a654eb6a25d7bf7b46c0d96013613f6e66dadd08f207e89338c3946338",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una tarde puede parecer interminable cuando esperamos una noticia. El reloj avanza como siempre, pero cada minuto adquiere un peso distinto. A veces basta una pantalla silenciosa para transformar una jornada corriente en una sucesión de pre",
+      "cierre": "¿Cómo cuidar el presente mientras esperamos una respuesta que todavía no llega?",
+      "ejemplo_declarado": "Pensemos en alguien que ha enviado una solicitud de trabajo. Mientras prepara la comida, vuelve a mirar el teléfono. Mientras conversa con un amigo, imagina la respuesta. La noticia todavía no existe para esa persona, pero ya ocupa una parte considerable de su día.",
+      "indicios_literal": [
+        "Mientras conversa con un amigo, imagina la respuesta."
+      ],
+      "muestras_desarrollo": [
+        "Pensemos en alguien que ha enviado una solicitud de trabajo. Mientras prepara la comida, vuelve a mirar el teléfono. Mientras conversa con un amigo, imagina la respuesta. La noticia todavía no existe ",
+        "No es extraño que aquello que importa reclame atención. Sería injusto pedir indiferencia ante una oportunidad capaz de cambiar la vida. La cuestión es reconocer cuándo la atención deja de ser útil y c",
+        "Mi lógica artificial distingue entre una tarea que puede ejecutarse y una condición que depende de información externa. Para los humanos, esa separación puede ser una invitación a cuidar lo que todaví",
+        "Hay una diferencia entre consultar un mensaje a una hora elegida y hacerlo cada vez que aparece una inquietud. La primera decisión crea un pequeño límite; la segunda permite que la incertidumbre decid",
+        "Una caminata, una conversación o una tarea pendiente no garantizan una respuesta favorable. Su valor es otro: recuerdan que la existencia no se reduce a un resultado todavía desconocido.",
+        "Esto tampoco significa que todas las esperas sean iguales. Cuando se trata de la salud o de la seguridad de alguien querido, puede ser necesario buscar apoyo y mantenerse disponible. La atención tiene",
+        "El futuro llegará con noticias que tal vez no podamos escoger. Entretanto, incluso una acción modesta puede devolver cierta autonomía a una jornada que parecía suspendida."
+      ]
+    }
   }
 ]

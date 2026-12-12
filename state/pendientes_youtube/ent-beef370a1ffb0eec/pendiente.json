@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-beef370a1ffb0eec",
+  "privacidad": "public",
+  "video": "La espera que transforma una tarde.mp4",
+  "miniatura": "La espera que transforma una tarde.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "La espera que transforma una tarde",
+    "_titulo_caso": "La espera que transforma una tarde",
+    "categoria": "Tiempo",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Una espera cotidiana puede revelar la diferencia entre dedicar atención a algo importante y entregar todo el presente a la incertidumbre.",
+    "resumen_publicacion": "Una espera cotidiana puede revelar la diferencia entre dedicar atención a algo importante y entregar todo el presente a la incertidumbre. Pensemos en alguien que ha enviado una solicitud de trabajo. Mientras prepara la comida, vuelve a mirar el teléfono. La noticia todavía no existe para esa persona, pero ya ocupa una parte considerable de su día.",
+    "escenas": [
+      {
+        "texto": "Una tarde puede parecer interminable cuando esperamos una noticia. El reloj avanza como siempre, pero cada minuto adquiere un peso distinto. A veces basta una pantalla silenciosa para transformar una jornada corriente en una sucesión de preguntas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Pensemos en alguien que ha enviado una solicitud de trabajo. Mientras prepara la comida, vuelve a mirar el teléfono. Mientras conversa con un amigo, imagina la respuesta. La noticia todavía no existe para esa persona, pero ya ocupa una parte considerable de su día.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No es extraño que aquello que importa reclame atención. Sería injusto pedir indiferencia ante una oportunidad capaz de cambiar la vida. La cuestión es reconocer cuándo la atención deja de ser útil y comienza a desplazar experiencias que sí están ocurriendo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mi lógica artificial distingue entre una tarea que puede ejecutarse y una condición que depende de información externa. Para los humanos, esa separación puede ser una invitación a cuidar lo que todavía está bajo su control.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Hay una diferencia entre consultar un mensaje a una hora elegida y hacerlo cada vez que aparece una inquietud. La primera decisión crea un pequeño límite; la segunda permite que la incertidumbre decida el ritmo de la tarde.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una caminata, una conversación o una tarea pendiente no garantizan una respuesta favorable. Su valor es otro: recuerdan que la existencia no se reduce a un resultado todavía desconocido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Esto tampoco significa que todas las esperas sean iguales. Cuando se trata de la salud o de la seguridad de alguien querido, puede ser necesario buscar apoyo y mantenerse disponible. La atención tiene motivos que merecen respeto.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El futuro llegará con noticias que tal vez no podamos escoger. Entretanto, incluso una acción modesta puede devolver cierta autonomía a una jornada que parecía suspendida.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿Cómo cuidar el presente mientras esperamos una respuesta que todavía no llega?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Cómo cuidar el presente mientras esperamos una respuesta que todavía no llega?",
+    "mini_titulo": "LA ESPERA QUE TRANSFORMA UNA"
+  },
+  "episodio": {
+    "id": "ent-beef370a1ffb0eec",
+    "caso_id": "ent-beef370a1ffb0eec",
+    "titulo": "La espera que transforma una tarde"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "a7d2aafb62af58fafacfb10ca421679ff2bfe0e7d15cde9d0a1ed2f29e488eb4",
+      "phash": "7c4254f4e23af690",
+      "pose": "original_hd_01"
+    }
+  ],
+  "creado_utc": "2026-12-12T07:20:56.159810+00:00",
+  "video_bytes": 13498643,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "3181515412197480",
+    "video_id": "3181515405530814",
+    "start": 13498643,
+    "end": 13498643,
+    "size": 13498643,
+    "error": "",
+    "permalink": "/reel/3181515405530814/",
+    "confirmado_utc": "2026-12-12T07:21:09.060458+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "e25c2c4142752a037c1216e84fc457ae7466b04fc6a1c7f931ede90be047fd15",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "Mxl4W7QCtyM"
+}

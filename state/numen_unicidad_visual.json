@@ -414,5 +414,15 @@
     "phash": "c3dc4ee2c3fc2902",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El Olvido como Redención"
+  },
+  "ent-beef370a1ffb0eec": {
+    "seed": 17333977307997744940,
+    "indice": 0,
+    "pose_id": 0,
+    "pose": "original_hd_01",
+    "sha256": "a7d2aafb62af58fafacfb10ca421679ff2bfe0e7d15cde9d0a1ed2f29e488eb4",
+    "phash": "7c4254f4e23af690",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "La espera que transforma una tarde"
   }
 }
