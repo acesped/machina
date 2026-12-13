@@ -424,5 +424,15 @@
     "phash": "7c4254f4e23af690",
     "version": "cosmos-v12-original-hd-91",
     "tema": "La espera que transforma una tarde"
+  },
+  "ent-b25b356a60a474a9": {
+    "seed": 4341894020077086134,
+    "indice": 3,
+    "pose_id": 3,
+    "pose": "original_hd_04",
+    "sha256": "abddb520d398701bf8199dfd4285ded5c5e264648f3592f6eab34348a0a14a82",
+    "phash": "4716f06c1f929ca6",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "La verdad que duele al ser dicha"
   }
 }

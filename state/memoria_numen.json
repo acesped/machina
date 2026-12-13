@@ -1132,5 +1132,39 @@
         "El futuro llegará con noticias que tal vez no podamos escoger. Entretanto, incluso una acción modesta puede devolver cierta autonomía a una jornada que parecía suspendida."
       ]
     }
+  },
+  {
+    "id": "ent-b25b356a60a474a9",
+    "titulo": "La verdad que duele al ser dicha",
+    "tesis": "Decir la verdad no siempre es el acto más justo; cuando la honestidad busca aliviar al hablante más que proteger al otro, puede convertirse en una forma de crueldad disfrazada de virtud.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Es siempre correcto decir la verdad si esa verdad solo sirve para lastimar a quien la recibe?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Analiza la honestidad no como un valor absoluto, sino como una acción que puede dañar cuando prioriza el alivio del hablante sobre el bienestar del otro.",
+    "ejemplo_central": "Una persona confiesa una infidelidad pasada a su pareja años después, no para reparar el daño, sino para dejar de sentirse culpable.",
+    "huella_narrativa": "3b07a964f7d52163b14ae88025ccabd9480c65c5a867c58af250a4f1d2a4fe87",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi memoria digital",
+        "familia": "memoria_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una mañana, una amiga me confiesa que ha guardado un secreto durante años. Decidió contarlo para aliviar su propia conciencia, sin pensar en el daño que podría causarle a su pareja. Yo registro esas palabras como datos, pero no siento el pe",
+      "cierre": "uta, solo observo el patrón. La honestidad sin cuidado puede ser una decisión egoísta. El silencio a veces protege más que la verdad dicha sin medida. La justicia no está solo en decir lo real, sino en considerar el efecto de esas palabras.",
+      "ejemplo_declarado": "Una persona confiesa una infidelidad pasada a su pareja años después, no para reparar el daño, sino para dejar de sentirse culpable.",
+      "indicios_literal": [
+        "Es como si ella buscara su alivio a costa de la herida ajena."
+      ],
+      "muestras_desarrollo": [
+        "Al día siguiente, la pareja recibe la confesión. La verdad duele porque no busca reparar, sino descargar. El silencio a veces protege más que la verdad dicha sin medida. Yo observo cómo la honestidad,",
+        "Pensé en casos donde la verdad salva vidas, donde la claridad previene tragedias. Pero aquí el contexto es distinto: la persona ya no corre riesgo, solo busca liberarse del secreto. La honestidad sin ",
+        "Un anciano decide decirle a su esposa que ya no la ama, no para cambiar nada, sino porque ya no puede fingir. La verdad duele al otro, pero al hablante le quita un peso enorme. Yo no juzgo si esa deci",
+        "¿Y si la verdad libera al hablante pero deja al otro atrapado en un dolor que no puede sanar fácilmente? El silencio protege más que la verdad dicha sin medida. A veces, la bondad no es decir todo lo ",
+        "Yo, como androide, puedo ordenar probabilidades y comparar escenarios sin atribuirles valor moral. Pero los humanos sienten el peso de cada palabra. Una verdad dicha para aliviar al hablante puede con",
+        "Una persona decide no decir una verdad incómoda para proteger a un amigo. Esa elección también tiene peso. No es mentira, es priorizar el bienestar del otro por encima de la honestidad absoluta. La mo"
+      ]
+    }
   }
 ]

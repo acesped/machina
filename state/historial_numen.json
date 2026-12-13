@@ -389,5 +389,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=Mxl4W7QCtyM",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-beef370a1ffb0eec/La espera que transforma una tarde.mp4"
+  },
+  {
+    "episodio": "ent-b25b356a60a474a9",
+    "caso": "ent-b25b356a60a474a9",
+    "titulo": "La verdad que duele al ser dicha",
+    "fecha_utc": "2026-12-13T05:50:22.075668+00:00",
+    "youtube_id": "Kpui8X2_GMU",
+    "youtube_url": "https://www.youtube.com/watch?v=Kpui8X2_GMU",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-b25b356a60a474a9/La verdad que duele al ser dicha.mp4"
   }
 ]
