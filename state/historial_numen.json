@@ -399,5 +399,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=Kpui8X2_GMU",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-b25b356a60a474a9/La verdad que duele al ser dicha.mp4"
+  },
+  {
+    "episodio": "ent-386ca293ca708f8a",
+    "caso": "ent-386ca293ca708f8a",
+    "titulo": "El recuerdo en la nube",
+    "fecha_utc": "2026-12-14T05:27:37.962653+00:00",
+    "youtube_id": "YFIVmBr9Is8",
+    "youtube_url": "https://www.youtube.com/watch?v=YFIVmBr9Is8",
+    "youtube_estado": "completo",
+    "salida": "state/pendientes_youtube/ent-386ca293ca708f8a/El recuerdo en la nube.mp4"
   }
 ]

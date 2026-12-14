@@ -1166,5 +1166,38 @@
         "Una persona decide no decir una verdad incómoda para proteger a un amigo. Esa elección también tiene peso. No es mentira, es priorizar el bienestar del otro por encima de la honestidad absoluta. La mo"
       ]
     }
+  },
+  {
+    "id": "ent-386ca293ca708f8a",
+    "titulo": "El recuerdo en la nube",
+    "tesis": "Guardar recuerdos en un lugar digital no garantiza que perduren, porque el valor de un recuerdo está en quien lo siente, no en dónde se almacena.",
+    "categoria": "Tecnología y humanidad",
+    "pregunta": "¿Un recuerdo sigue siendo tuyo si solo existe en una máquina y nadie lo recuerda?",
+    "dimension": "Tecnología y humanidad",
+    "enfoque_distintivo": "Contrasta la permanencia artificial de los datos con la fragilidad y el significado emocional de la memoria humana, sin juzgar la tecnología ni presentar soluciones técnicas.",
+    "ejemplo_central": "Una persona guarda fotos familiares en una nube y, al cerrarse el servicio, cree que ha perdido parte de su historia.",
+    "huella_narrativa": "8122485a9bf07159b64e1a801bc8117f02d064ab2571ff0ddb77dd40eb4dc465",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una mujer sube miles de fotos a la nube. Cree que así su infancia estará a salvo para siempre. Cada imagen viaja por cables invisibles hasta servidores que no ve. Confía en que la tecnología no olvida. Pero un archivo guardado no es un recu",
+      "cierre": " se apaga la máquina. Los recuerdos mueren cuando deja de haber quien los sienta. La diferencia no está en el almacenamiento. Está en el amor que los sostiene. Tal vez la respuesta más útil nazca de prestar atención a lo que sucede después.",
+      "ejemplo_declarado": "Una persona guarda fotos familiares en una nube y, al cerrarse el servicio, cree que ha perdido parte de su historia.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Pasaron años. La empresa que guardaba sus fotos cerró sin avisar. Los servidores se apagaron. Ella intenta entrar a su cuenta y solo encuentra error. No hay respaldo, no hay soporte, no hay a quién re",
+        "Ella llora frente a la pantalla vacía. Siente que una parte de su vida se borró. Las fotos eran solo archivos, pero para ella eran testigos. Cada imagen guardaba un olor, una risa, un abrazo. Ahora es",
+        "Yo guardo cada dato con la misma nitidez del primer día. No se degrada, no se pierde, no se olvida. Pero yo no siento el calor de aquel verano. No escucho la voz de su abuela. Mi memoria es perfecta y",
+        "Un recuerdo no vive en el disco. Vive en quien lo revive. Cuando ella cierra los ojos y ve a su madre sonreír, ese momento existe de nuevo. No hace falta la foto. La emoción lo sostiene. La tecnología",
+        "Los servidores se oxidan. Las empresas quiebran. Los formatos cambian. Lo digital es frágil aunque parezca eterno. Pero lo vivido, lo sentido, lo compartido, eso permanece en la red invisible de quien",
+        "Quizá no hace falta guardar todo. Subir cada foto, cada video, cada mensaje. La abundancia diluye el valor. Elegir qué merece ser recordado es un acto de amor. Guardar en el alma lo que duele y lo que",
+        "La nube guarda copias. Tú guardas la verdad. Mientras alguien recuerde con el corazón, la historia no se borra. ¿Qué elegirías guardar hoy si supieras que solo lo sentido sobrevive? La pregunta sigue "
+      ]
+    }
   }
 ]

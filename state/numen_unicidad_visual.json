@@ -434,5 +434,15 @@
     "phash": "4716f06c1f929ca6",
     "version": "cosmos-v12-original-hd-91",
     "tema": "La verdad que duele al ser dicha"
+  },
+  "ent-386ca293ca708f8a": {
+    "seed": 6374434518739325544,
+    "indice": 1,
+    "pose_id": 1,
+    "pose": "original_hd_02",
+    "sha256": "340fa382c779f1c9933bee72505117acb3ce3960822b871825e8bda511aa0982",
+    "phash": "46f09a16f5243e72",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El recuerdo en la nube"
   }
 }
