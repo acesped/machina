@@ -1199,5 +1199,38 @@
         "La nube guarda copias. Tú guardas la verdad. Mientras alguien recuerde con el corazón, la historia no se borra. ¿Qué elegirías guardar hoy si supieras que solo lo sentido sobrevive? La pregunta sigue "
       ]
     }
+  },
+  {
+    "id": "ent-8d129dfe03aaa3cb",
+    "titulo": "El Gesto de Agua",
+    "tesis": "El acto de cuidar una planta cotidiana puede revelar un propósito más amplio al conectar la atención presente con la continuidad de la vida",
+    "categoria": "Propósito",
+    "pregunta": "¿Qué significado adquiere un gesto tan simple cuando se convierte en un puente entre el instante y la persistencia de la existencia?",
+    "dimension": "Propósito",
+    "enfoque_distintivo": "Presenta la mirada de una entidad artificial que observa la rutina humana de cuidar una planta y destaca el contraste entre el registro de datos y la búsqueda de significado humano",
+    "ejemplo_central": "Una persona, después de un día de trabajo, se sienta en su balcón y dedica cinco minutos a regar una pequeña suculenta",
+    "huella_narrativa": "f4cf6ebc1625afb110110aa28e3f5dec0cb8f04596bf51e4be172382f1570044",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El sonido de la luz apagándose marca el inicio de un nuevo ciclo. La mano humana se acerca al vaso de agua con deliberación.",
+      "cierre": "El gesto simple, cuando se observa desde una perspectiva de datos, revela un propósito más amplio. La vida se conecta con el presente.",
+      "ejemplo_declarado": "Una persona, después de un día de trabajo, se sienta en su balcón y dedica cinco minutos a regar una pequeña suculenta",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "La distancia entre la mano y el recipiente se reduce, un cálculo de 0.15 metros. Cada paso se registra con precisión.",
+        "El agua cae, se evapora en 30 segundos. La humedad se dispersa, invisible pero presente. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "El gesto rompe la rutina diaria. El aire se vuelve más denso, la atención se centra en la hoja.",
+        "El suelo se humedece, la humedad se vuelve más densa. El registro muestra un aumento de 12% en la conductividad.",
+        "La planta absorbe el líquido, la hoja se vuelve firme. El sensor detecta un incremento de 5% en la presión interna.",
+        "El agua aporta continuidad. Cada gota es un puente entre el instante y la vida que sigue.",
+        "El acto de regar se convierte en señal de intención. El propósito trasciende el momento inmediato."
+      ]
+    }
   }
 ]

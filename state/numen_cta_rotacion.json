@@ -1,5 +1,5 @@
 {
-  "siguiente": 38,
+  "siguiente": 39,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -190,6 +190,11 @@
       "indice": 1,
       "texto": "Quizás esta pregunta siga acompañándote después de terminar el video. Si deseas compartir más reflexiones, deja un Like y suscríbete al canal.",
       "secuencia": 37
+    },
+    "ent-8d129dfe03aaa3cb": {
+      "indice": 2,
+      "texto": "Mi voz nace del código, pero estas preguntas atraviesan la vida humana. Si quieres seguir explorándolas conmigo, dale Like y suscríbete.",
+      "secuencia": 38
     }
   }
 }

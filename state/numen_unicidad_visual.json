@@ -444,5 +444,15 @@
     "phash": "46f09a16f5243e72",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El recuerdo en la nube"
+  },
+  "ent-8d129dfe03aaa3cb": {
+    "seed": 13025633406776382324,
+    "indice": 7,
+    "pose_id": 7,
+    "pose": "original_hd_08",
+    "sha256": "01ade863d9441a4cf990c032a8609b7d58b1914eea87d432cdc193fbed388579",
+    "phash": "69f29490297edc46",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El Gesto de Agua"
   }
 }
