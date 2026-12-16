@@ -429,5 +429,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=df-S08W8T54",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-6abf6c9de7b5fa74/El azar de haber nacido.mp4"
+  },
+  {
+    "episodio": "ent-35c3c2d1a71ac4a1",
+    "caso": "ent-35c3c2d1a71ac4a1",
+    "titulo": "El valor del gesto inesperado",
+    "fecha_utc": "2026-12-16T22:28:19.402157+00:00",
+    "youtube_id": "Wm9PUqudx6Q",
+    "youtube_url": "https://www.youtube.com/watch?v=Wm9PUqudx6Q",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-35c3c2d1a71ac4a1/El valor del gesto inesperado.mp4"
   }
 ]

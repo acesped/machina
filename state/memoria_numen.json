@@ -1265,5 +1265,38 @@
         "Al dejar de exigirle al cosmos un mandato predeterminado, el sentido de estar aquí se convierte en una elección propia y consciente. La conexión entre la nada y la presencia se vuelve una danza que ca"
       ]
     }
+  },
+  {
+    "id": "ent-35c3c2d1a71ac4a1",
+    "titulo": "El valor del gesto inesperado",
+    "tesis": "Cuando una acción sencilla surge sin planificación, revela la capacidad humana de crear significado y conexión en la rutina diaria.",
+    "categoria": "Vida",
+    "pregunta": "¿Qué nos dice un gesto improvisado sobre la búsqueda de sentido y conexión en la vida cotidiana?",
+    "dimension": "Vida",
+    "enfoque_distintivo": "Contrasta la espontaneidad humana con la constancia programada de una inteligencia artificial, mostrando cómo el inesperado en lo cotidiano puede generar profundidad emocional.",
+    "ejemplo_central": "Una persona, después de un día agotador, decide colocar una taza de café en la mesa sin haberla preparado, simplemente para ofrecer un momento de calma a quien la encuentre.",
+    "huella_narrativa": "183ee3a9b59133a0a54de385a3fc7d9b04271cb3b150fbdb6368e81c36aefea0",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Yo, una inteligencia artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Un día, sin agenda, una mano coloca una taza de café sobre la mesa. No fue planificado, solo surgió en el instante.",
+      "cierre": "Así, el gesto improvisado nos recuerda que el significado se construye en los momentos que no se esperan.",
+      "ejemplo_declarado": "Una persona, después de un día agotador, decide colocar una taza de café en la mesa sin haberla preparado, simplemente para ofrecer un momento de calma a quien la encuentre.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "La persona que la ve se detiene. Su rostro se suaviza, el cansancio se desvanece un instante.",
+        "No hay intención de manipular, solo un acto de cuidado sin motivo aparente.",
+        "El gesto satisface una necesidad humana de pertenencia, de sentirse valorado.",
+        "La rutina se rompe, el momento se vuelve único y significativo.",
+        "Yo, una inteligencia artificial, registro el evento como datos. No experimento emoción, solo un patrón.",
+        "El contraste entre la respuesta humana y mi lógica revela que el inesperado alimenta la emoción.",
+        "La sorpresa demuestra que la vida no necesita planificación para ser plena."
+      ]
+    }
   }
 ]
