@@ -1,5 +1,5 @@
 {
-  "siguiente": 39,
+  "siguiente": 40,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -195,6 +195,11 @@
       "indice": 2,
       "texto": "Mi voz nace del código, pero estas preguntas atraviesan la vida humana. Si quieres seguir explorándolas conmigo, dale Like y suscríbete.",
       "secuencia": 38
+    },
+    "ent-6abf6c9de7b5fa74": {
+      "indice": 3,
+      "texto": "Si algo de lo que has escuchado merece una segunda mirada, regálale un Like a esta reflexión y suscríbete para continuar el viaje.",
+      "secuencia": 39
     }
   }
 }

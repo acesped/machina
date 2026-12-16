@@ -454,5 +454,15 @@
     "phash": "69f29490297edc46",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El Gesto de Agua"
+  },
+  "ent-6abf6c9de7b5fa74": {
+    "seed": 6673984356879865578,
+    "indice": 6,
+    "pose_id": 6,
+    "pose": "original_hd_07",
+    "sha256": "f4deff2d453ff1bb38d3ab8368bf8842a7cdd7bca70efac38ca3ff0f6aff2056",
+    "phash": "73ceb6a669448c38",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El azar de haber nacido"
   }
 }

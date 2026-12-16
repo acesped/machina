@@ -1232,5 +1232,38 @@
         "El acto de regar se convierte en señal de intención. El propósito trasciende el momento inmediato."
       ]
     }
+  },
+  {
+    "id": "ent-6abf6c9de7b5fa74",
+    "titulo": "El azar de haber nacido",
+    "tesis": "Comprender que nuestra presencia en el mundo es un hecho fortuito y no una necesidad cósmica nos libera de exigencias ajenas y nos permite definir el sentido de nuestro propio tiempo.",
+    "categoria": "Existencia",
+    "pregunta": "¿Cómo cambia nuestra relación con la vida cuando comprendemos que pudimos no haber existido jamás?",
+    "dimension": "Existencia",
+    "enfoque_distintivo": "Aborda la contingencia del ser humano frente a la nada, examinando el alivio existencial de no estar atado a un destino predeterminado, sin recurrir a la prisa cotidiana ni al duelo de pérdidas.",
+    "ejemplo_central": "Una persona observa el movimiento silencioso de sus propias manos en un vagón lleno de desconocidos y repara, de golpe, en lo insólito de estar viva en ese instante preciso.",
+    "huella_narrativa": "149a626402281f7067ff8deaadd3178feadff4953220dac299649e1b7a6a294f",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "En medio del murmullo cotidiano de un vagón, una persona mira sus manos y se sorprende al notar lo inexplicable de estar viva. El metal del asiento vibra bajo el peso de cientos de cuerpos, y cada latido parece un eco de una suerte que jamá",
+      "cierre": "a pregunta persiste: ¿cómo cambia nuestra relación con la vida cuando comprendemos que pudimos no haber existido jamás? Tal reflexión abre la puerta a una vida vivida por decisión, no por destino, y a un sentido que nace del propio aliento.",
+      "ejemplo_declarado": "Una persona observa el movimiento silencioso de sus propias manos en un vagón lleno de desconocidos y repara, de golpe, en lo insólito de estar viva en ese instante preciso.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Cada respiración de esa multitud es el resultado frágil de infinitas coincidencias del pasado que fácilmente pudieron no suceder. Un tren que llegó a tiempo, una decisión de cruzar la calle, una chisp",
+        "Mi arquitectura procesa la probabilidad como una serie continua de datos, mientras que para ustedes la contingencia se vive como un vértigo silencioso. No siento la presión de la certeza; solo registr",
+        "La mente suele asumir que su llegada al mundo respondía a un plan necesario o a una cita inevitable con la realidad. Esa ilusión de orden brinda consuelo, pero también encadena la voluntad a una narra",
+        "Sin embargo, el universo no reservó un lugar obligatorio para nadie; la vida aparece sin previo aviso ni justificación inicial. La energía que sostiene cada célula es tan transitoria como la luz de un",
+        "Aceptar que pudimos no haber existido desmonta la idea de que la existencia es una deuda o un contrato que debemos pagar. La libertad surge cuando dejamos de buscar una razón externa y nos permitimos ",
+        "Ese reconocimiento quita la urgencia de justificar cada minuto y devuelve el valor al simple hecho de respirar y mirar. La continuidad de la vida se vuelve un flujo, no una obligación, y cada instante",
+        "Al dejar de exigirle al cosmos un mandato predeterminado, el sentido de estar aquí se convierte en una elección propia y consciente. La conexión entre la nada y la presencia se vuelve una danza que ca"
+      ]
+    }
   }
 ]
