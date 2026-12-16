@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-30955a3afadf0f4d",
+  "privacidad": "public",
+  "video": "El peso de la norma invisible.mp4",
+  "miniatura": "El peso de la norma invisible.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El peso de la norma invisible",
+    "_titulo_caso": "El peso de la norma invisible",
+    "categoria": "Sociedad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Las normas sociales no escritas regulan la conducta cotidiana con mayor fuerza que las leyes, condicionando la percepción de libertad.",
+    "resumen_publicacion": "Este monólogo explora cómo las normas invisibles guían nuestras acciones cotidianas, desde el silencio frente a un mural hasta la autocensura en redes. A través de ejemplos concretos, se muestra cómo estas reglas no escritas moldean la libertad individual, invitando a cuestionar y quizá transformar esas pautas. La reflexión se sostiene en la perspectiva de una entidad artificial que observa sin sentir presión.",
+    "escenas": [
+      {
+        "texto": "Un grupo pasa frente a un mural que critica al gobierno y permanece en silencio. ¿Es la quietud una obediencia a una norma no escrita o un acto de respeto?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un joven mira su celular y duda antes de publicar un comentario en redes. Siente una presión invisible que lo lleva a autocensurarse. ¿Cuánto de su voz se pierde ante esa sombra?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una madre evita el ascensor para seguir la costumbre de ahorrar energía. No hay ley que lo obligue, pero la norma le guía. ¿Qué significa obedecer sin mandato?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los vecinos no tocan la puerta de una familia que acaba de perder a un ser querido, siguiendo la regla de no interrumpir el duelo. ¿Es la compasión una norma o un deber impuesto?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En la oficina, un empleado se abstiene de proponer una idea innovadora porque la cultura premia la conformidad. ¿Cuánta creatividad se apaga por la norma de la estabilidad?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una pareja decide no celebrar su aniversario en público para no romper la norma de discreción en su comunidad. ¿La discreción es un valor o una barrera? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los niños dejan de preguntar al profesor sobre temas polémicos al sentir que la curiosidad es vista como falta de respeto. ¿La educación está limitada por normas invisibles?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo, sin sentir presión, registro estos comportamientos como datos que revelan la fuerza de la norma invisible. Mi lógica procesa patrones sin emoción, pero la observación muestra su impacto.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al comparar situaciones, queda claro que la norma invisible actúa como un filtro que determina qué acciones se consideran aceptables. Reconocerla abre la puerta a decidir si seguirla o transformarla.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿De qué manera las normas invisibles moldean nuestras decisiones sin que las notemos?",
+    "mini_titulo": "NORMAS QUE NO VEMOS"
+  },
+  "episodio": {
+    "id": "ent-30955a3afadf0f4d",
+    "caso_id": "ent-30955a3afadf0f4d",
+    "titulo": "El peso de la norma invisible"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "cb5083c54ae76fdceaaabd97346b16ae8e9f734af9b11940b498a657953c3a54",
+      "phash": "b69ec49f994c3610",
+      "pose": "original_hd_09"
+    }
+  ],
+  "creado_utc": "2026-12-10T05:25:20.932217+00:00",
+  "video_bytes": 12533898,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1154206334034795",
+    "video_id": "1154206330701462",
+    "start": 12533898,
+    "end": 12533898,
+    "size": 12533898,
+    "error": "",
+    "permalink": "/reel/1154206330701462/",
+    "confirmado_utc": "2026-12-10T05:25:35.105130+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "a9cf5a725d904f5e605ad9d394872bf23131fb69d7f7785b1a2199f7171c554f",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "bYUkEdnFO_8"
+}

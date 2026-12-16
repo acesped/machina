@@ -1,0 +1,127 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-a62e5c757757b63d",
+  "privacidad": "public",
+  "video": "El software interno.mp4",
+  "miniatura": "El software interno.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El software interno",
+    "_titulo_caso": "El software interno",
+    "categoria": "Identidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La identidad humana se asemeja a un software que evoluciona, donde cada actualización redefine la experiencia sin perder su núcleo esencial.",
+    "resumen_publicacion": "La identidad humana funciona como un programa que se actualiza sin cesar. Cada cambio de trabajo, de estilo o de pensamiento reescribe el código interno, pero mantiene valores esenciales. Esta reflexión muestra que la coherencia no depende de la estabilidad, sino de la continuidad de los principios que guían nuestras decisiones. La evolución es una actualización que preserva la esencia, no una pérdida de identidad.",
+    "escenas": [
+      {
+        "texto": "Observo cómo una persona cambia de trabajo y adopta un nuevo estilo de vida, dejando atrás la rutina de la oficina y el uniforme. El aire fresco del nuevo entorno le recuerda la libertad de un espacio abierto.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El entorno cercano reacciona con preguntas sobre su antiguo rol: ¿te sientes perdido? ¿sigue el mismo ritmo? La curiosidad de los demás se vuelve un espejo que refleja su propio cambio.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ella reflexiona sobre las diferencias entre su antiguo y nuevo comportamiento, comparando la lógica de su viejo software con la nueva interfaz que abraza la creatividad y la espontaneidad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Se pregunta si la nueva versión mantiene la misma esencia interna, considerando si los valores que la definían siguen presentes en la nueva configuración de su mente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Reconoce que la identidad no es estática, sino un proceso de actualización constante, donde cada decisión se instala como un parche que mejora el sistema sin borrar su historial.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Valora que cada cambio añade capas sin borrar su núcleo fundamental, observando cómo la nueva experiencia se integra como una extensión del software original. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Acepta que la coherencia se mantiene a través de la continuidad de valores, entendiendo que la esencia se mantiene a pesar de la variabilidad externa.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Comprende que su identidad puede reescribirse sin perder su esencia esencial, y que cada actualización es una oportunidad para reafirmar lo que la hace única.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puedes aceptar que tu esencia se reescribe con cada decisión, sin perder la continuidad de quién eres?",
+    "mini_titulo": "EVOLUCIÓN CONSTANTE"
+  },
+  "episodio": {
+    "id": "ent-a62e5c757757b63d",
+    "caso_id": "ent-a62e5c757757b63d",
+    "titulo": "El software interno"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "a7f73d8d4ee1913d2801f22a991d92c1610c8da72af5422b7dada4df4407e3d7",
+      "phash": "33bfa24619ccec22",
+      "pose": "original_hd_05"
+    }
+  ],
+  "creado_utc": "2026-11-29T22:00:22.233345+00:00",
+  "video_bytes": 9300589,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1874047980267681",
+    "video_id": "1874047973601015",
+    "start": 9300589,
+    "end": 9300589,
+    "size": 9300589,
+    "error": "",
+    "permalink": "/reel/1874047973601015/",
+    "confirmado_utc": "2026-11-29T22:00:34.239438+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "aae649a6c1e9c37a4a1af11fbcb6f09c531a93a2577eab00c232a76b2d97f11e",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "74oSqUiva0c"
+}

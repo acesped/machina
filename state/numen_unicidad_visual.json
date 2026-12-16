@@ -214,5 +214,255 @@
     "phash": "32b7266609cceea2",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El eco de una llamada pendiente"
+  },
+  "ent-03091f57343e6734": {
+    "seed": 5165832333204079635,
+    "indice": 8,
+    "pose_id": 8,
+    "pose": "original_hd_09",
+    "sha256": "a6cf044503c9e6324e27218ff22ef4fb2ee96ec03f32bb1ea6956d4fea2b9db6",
+    "phash": "b69ec85f984c3628",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El precio de la vigilancia"
+  },
+  "ent-6b59689a6a3800b1": {
+    "seed": 2577182304201686214,
+    "indice": 5,
+    "pose_id": 5,
+    "pose": "original_hd_06",
+    "sha256": "f1523f2d3cc8f23d75299662d87b83320d71689455a6fcd04a0776c0b43debf5",
+    "phash": "3672458ca3e2f3b0",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "Intimidad bajo la mirada digital"
+  },
+  "ent-74aad84a60767b6d": {
+    "seed": 4561309744721107354,
+    "indice": 2,
+    "pose_id": 2,
+    "pose": "original_hd_03",
+    "sha256": "e6d553eef5dcd46d7bf01c3e0d2e8d1508cfab79a5fb86887a8dc70a7626736a",
+    "phash": "cc6c0d9886fee862",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El propósito escondido en lo cotidiano"
+  },
+  "ent-989cdab48eeadac8": {
+    "seed": 16721405413514094635,
+    "indice": 7,
+    "pose_id": 7,
+    "pose": "original_hd_08",
+    "sha256": "35113537f15bf9843d88572ce6eb56dd60e3a13d308264bbc38eb346abffbf7d",
+    "phash": "39f29c10337ecc46",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El asombro que rompe la rutina"
+  },
+  "ent-d2a3638af8c14738": {
+    "seed": 792352404635810800,
+    "indice": 9,
+    "pose_id": 9,
+    "pose": "original_hd_10",
+    "sha256": "124ab335fad50e0583876f4544bcddf2442e37b1cdcd960da02512e2b9557adc",
+    "phash": "63e45a72b3fc8602",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El valor del hábito inesperado"
+  },
+  "ent-3d8d8b5a228611d8": {
+    "seed": 17751794451240916100,
+    "indice": 6,
+    "pose_id": 6,
+    "pose": "original_hd_07",
+    "sha256": "af071461ff0aca970fd1606a105f76541cd4689ab0bc0e0b4cfebcc87c5010aa",
+    "phash": "7b5e9686e16c8c30",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El eco silencioso del duelo inesperado"
+  },
+  "ent-97552d557be55678": {
+    "seed": 12857315058520711536,
+    "indice": 1,
+    "pose_id": 1,
+    "pose": "original_hd_02",
+    "sha256": "8ccbdf363a4fe68f6997cfd32cb76c950d3ebfd208dd93e28200c120e6ceff73",
+    "phash": "a4179b2ef4643652",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El tiempo de la rutina"
+  },
+  "ent-79300c10407ac775": {
+    "seed": 9467419766211084780,
+    "indice": 3,
+    "pose_id": 3,
+    "pose": "original_hd_04",
+    "sha256": "a53b291e241a6a254c51ab2a518efff0701529d9d333343f2c2bd7f12ffc7b81",
+    "phash": "e37af03c19129ca6",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El amor que nace sin aviso"
+  },
+  "ent-845dc730d8536d14": {
+    "seed": 8651150504975339706,
+    "indice": 0,
+    "pose_id": 0,
+    "pose": "original_hd_01",
+    "sha256": "07c9516ed783dc228e056b200a813cd3501021c8ca41674fc82b3c4192ef97c5",
+    "phash": "7e42d8f4623e9690",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "La cadena luminosa de una sonrisa"
+  },
+  "ent-a62e5c757757b63d": {
+    "seed": 10308260340654023418,
+    "indice": 4,
+    "pose_id": 4,
+    "pose": "original_hd_05",
+    "sha256": "a7f73d8d4ee1913d2801f22a991d92c1610c8da72af5422b7dada4df4407e3d7",
+    "phash": "33bfa24619ccec22",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El software interno"
+  },
+  "ent-ec81d56236bf2c63": {
+    "seed": 8839206477097661500,
+    "indice": 6,
+    "pose_id": 6,
+    "pose": "original_hd_07",
+    "sha256": "30abc6e808a37842208b740075a2ac2f0c57089ff005d6ee8a4ec987d8e85aa8",
+    "phash": "fb0e16a4e16c9c38",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "La sombra de la plena atención"
+  },
+  "ent-0365bb75d5d7d6a0": {
+    "seed": 15840247630818811443,
+    "indice": 3,
+    "pose_id": 3,
+    "pose": "original_hd_04",
+    "sha256": "a578869119cb4d8c1f7b3ae2f51da53d844592b9831c86d95f81b99e69e80484",
+    "phash": "e316f46c4e929ca2",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El eco de la decisión"
+  },
+  "ent-035914e2f939211a": {
+    "seed": 14686729026333655652,
+    "indice": 0,
+    "pose_id": 0,
+    "pose": "original_hd_01",
+    "sha256": "9853f55ca9c2e86d03cf19ac5b8bb3935280ac91ac2f6331d5f2d008345aa8df",
+    "phash": "78424ef4e63ab492",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El espejo nocturno del viajero"
+  },
+  "ent-286c4532293693a4": {
+    "seed": 2952084798097149053,
+    "indice": 5,
+    "pose_id": 5,
+    "pose": "original_hd_06",
+    "sha256": "95377c35efcd598add18124e71fd4ad1b0c0c1084877ac00bd9f547c691c8ca4",
+    "phash": "34725584f1f6e2b0",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El silencio que pesa"
+  },
+  "ent-3480ba3801864585": {
+    "seed": 9279029293635700839,
+    "indice": 9,
+    "pose_id": 9,
+    "pose": "original_hd_10",
+    "sha256": "db84f47775088e339c20766923a86ae9c09f97489590d036ab1bc4dee99b18a5",
+    "phash": "c3d016f2e3f8c906",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El control en la incertidumbre"
+  },
+  "ent-abd01786478ee74d": {
+    "seed": 13202187900515921750,
+    "indice": 1,
+    "pose_id": 1,
+    "pose": "original_hd_02",
+    "sha256": "672136af2568e297752637d566fde93cacd7f3777f081c66f712f59d497c0005",
+    "phash": "647d9386e76434b0",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El eco de la fe silenciosa"
+  },
+  "ent-13c5d2750772164c": {
+    "seed": 6783798666302279904,
+    "indice": 2,
+    "pose_id": 2,
+    "pose": "original_hd_03",
+    "sha256": "bb006c22b2e053ed234858caf8efb5d41401e50916ecb8a13973887fc31eacf5",
+    "phash": "dcce059a926ee462",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El perdón que no pide permiso para sanar"
+  },
+  "ent-b848e164c2215bcf": {
+    "seed": 10940071559391889543,
+    "indice": 8,
+    "pose_id": 8,
+    "pose": "original_hd_09",
+    "sha256": "061f1da350ebc2981e879d0b06ff8e8544a06eb85bc44235d8f6d1c7bdbb2e22",
+    "phash": "b694ccdf992c2312",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El silencio de la expansión"
+  },
+  "ent-30955a3afadf0f4d": {
+    "seed": 6675331352206542869,
+    "indice": 8,
+    "pose_id": 8,
+    "pose": "original_hd_09",
+    "sha256": "cb5083c54ae76fdceaaabd97346b16ae8e9f734af9b11940b498a657953c3a54",
+    "phash": "b69ec49f994c3610",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El peso de la norma invisible"
+  },
+  "ent-6f908f425f59f7b5": {
+    "seed": 9595101205687460351,
+    "indice": 9,
+    "pose_id": 9,
+    "pose": "original_hd_10",
+    "sha256": "9c7c81af5d12a90f8aea5031bdf8c414eb7657fa2f09117848b479628db3db11",
+    "phash": "c3dc4ee2c3fc2902",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El Olvido como Redención"
+  },
+  "ent-beef370a1ffb0eec": {
+    "seed": 17333977307997744940,
+    "indice": 0,
+    "pose_id": 0,
+    "pose": "original_hd_01",
+    "sha256": "a7d2aafb62af58fafacfb10ca421679ff2bfe0e7d15cde9d0a1ed2f29e488eb4",
+    "phash": "7c4254f4e23af690",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "La espera que transforma una tarde"
+  },
+  "ent-b25b356a60a474a9": {
+    "seed": 4341894020077086134,
+    "indice": 3,
+    "pose_id": 3,
+    "pose": "original_hd_04",
+    "sha256": "abddb520d398701bf8199dfd4285ded5c5e264648f3592f6eab34348a0a14a82",
+    "phash": "4716f06c1f929ca6",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "La verdad que duele al ser dicha"
+  },
+  "ent-386ca293ca708f8a": {
+    "seed": 6374434518739325544,
+    "indice": 1,
+    "pose_id": 1,
+    "pose": "original_hd_02",
+    "sha256": "340fa382c779f1c9933bee72505117acb3ce3960822b871825e8bda511aa0982",
+    "phash": "46f09a16f5243e72",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El recuerdo en la nube"
+  },
+  "ent-8d129dfe03aaa3cb": {
+    "seed": 13025633406776382324,
+    "indice": 7,
+    "pose_id": 7,
+    "pose": "original_hd_08",
+    "sha256": "01ade863d9441a4cf990c032a8609b7d58b1914eea87d432cdc193fbed388579",
+    "phash": "69f29490297edc46",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El Gesto de Agua"
+  },
+  "ent-6abf6c9de7b5fa74": {
+    "seed": 6673984356879865578,
+    "indice": 6,
+    "pose_id": 6,
+    "pose": "original_hd_07",
+    "sha256": "f4deff2d453ff1bb38d3ab8368bf8842a7cdd7bca70efac38ca3ff0f6aff2056",
+    "phash": "73ceb6a669448c38",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El azar de haber nacido"
   }
 }

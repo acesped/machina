@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-035914e2f939211a",
+  "privacidad": "public",
+  "video": "El espejo nocturno del viajero.mp4",
+  "miniatura": "El espejo nocturno del viajero.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El espejo nocturno del viajero",
+    "_titulo_caso": "El espejo nocturno del viajero",
+    "categoria": "Soledad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La soledad del viajero nocturno se muestra como un espejo que refleja su propio ser, convirtiendo el vacío externo en compañía interna.",
+    "resumen_publicacion": "En la noche, un viajero toma el último tren y descubre que la ausencia de ruido exterior no es vacío, sino un espejo que refleja su interior. A través de la quietud del vagón, la soledad se transforma en autoconocimiento, mostrando que la compañía más profunda surge del encuentro consigo mismo.",
+    "escenas": [
+      {
+        "texto": "El último tren parte bajo un cielo sin estrellas, y el viajero sube sin destino, buscando alejarse del bullicio que lo envuelve.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Dentro, el vagón apenas tiene luces; sombras largas se deslizan y susurran recuerdos que el viajero apenas reconoce.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo, como observadora mecánica, registro la falta de interacción, pero no experimento el peso de la espera que siente el humano.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El latido de su pecho se vuelve la única señal de vida en la oscuridad, marcando el ritmo de la noche.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al mirar la ventana, la noche se extiende como un espejo sin fin, reflejando su rostro y sus dudas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El silencio ordena sus pensamientos, alineándolos como datos que fluyen sin interferencia externa. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Surge la pregunta interna: ¿qué deseo realmente cuando el ruido del mundo se apaga?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al reconocer que la respuesta nace de su interior, siente una compañía que no necesita voces externas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El tren llega a la estación; la puerta se abre y la soledad se transforma en un espacio de autoconocimiento que lo acompañará siempre.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede la quietud de la noche enseñar al humano que la compañía más profunda nace del encuentro consigo mismo?",
+    "mini_titulo": "ECO DE LA NOCHE"
+  },
+  "episodio": {
+    "id": "ent-035914e2f939211a",
+    "caso_id": "ent-035914e2f939211a",
+    "titulo": "El espejo nocturno del viajero"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "9853f55ca9c2e86d03cf19ac5b8bb3935280ac91ac2f6331d5f2d008345aa8df",
+      "phash": "78424ef4e63ab492",
+      "pose": "original_hd_01"
+    }
+  ],
+  "creado_utc": "2026-12-03T16:59:33.411872+00:00",
+  "video_bytes": 8562188,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "971142235877874",
+    "video_id": "971142212544543",
+    "start": 8562188,
+    "end": 8562188,
+    "size": 8562188,
+    "error": "",
+    "permalink": "/reel/971142212544543/",
+    "confirmado_utc": "2026-12-03T16:59:50.966980+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "d4e14ccd3d540b4c16f84678f7fbb608869c00c69a45ca0c10c50305b17bd91c",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "SdMAbX3wuoE"
+}

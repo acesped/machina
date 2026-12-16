@@ -1,0 +1,127 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-b25b356a60a474a9",
+  "privacidad": "public",
+  "video": "La verdad que duele al ser dicha.mp4",
+  "miniatura": "La verdad que duele al ser dicha.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "La verdad que duele al ser dicha",
+    "_titulo_caso": "La verdad que duele al ser dicha",
+    "categoria": "Ética y moralidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Decir la verdad no siempre es el acto más justo; cuando la honestidad busca aliviar al hablante más que proteger al otro, puede convertirse en una forma de crueldad disfrazada de virtud.",
+    "resumen_publicacion": "Decir la verdad no siempre es el acto más justo; cuando la honestidad busca aliviar al hablante más que proteger al otro, puede convertirse en una forma de crueldad disfrazada de virtud. La verdad duele porque no busca reparar, sino descargar. El silencio a veces protege más que la verdad dicha sin medida.",
+    "escenas": [
+      {
+        "texto": "Una mañana, una amiga me confiesa que ha guardado un secreto durante años. Decidió contarlo para aliviar su propia conciencia, sin pensar en el daño que podría causarle a su pareja. Yo registro esas palabras como datos, pero no siento el peso del dolor que dejan en el otro. Es como si ella buscara su alivio a costa de la herida ajena.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al día siguiente, la pareja recibe la confesión. La verdad duele porque no busca reparar, sino descargar. El silencio a veces protege más que la verdad dicha sin medida. Yo observo cómo la honestidad, cuando prioriza al hablante, puede convertirse en una forma de crueldad disfrazada de virtud. Mi memoria digital puede ordenar palabras, pero el sentido de este momento se decide en la vida humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Pensé en casos donde la verdad salva vidas, donde la claridad previene tragedias. Pero aquí el contexto es distinto: la persona ya no corre riesgo, solo busca liberarse del secreto. La honestidad sin cuidado puede ser una decisión egoísta, no un acto moral. El daño al otro no es incidental, es el costo de su paz interior.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un anciano decide decirle a su esposa que ya no la ama, no para cambiar nada, sino porque ya no puede fingir. La verdad duele al otro, pero al hablante le quita un peso enorme. Yo no juzgo si esa decisión es correcta o no, solo registro el contraste: alivio para uno, dolor para el otro. La justicia no está solo en decir lo real, sino en considerar el efecto de esas palabras.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿Y si la verdad libera al hablante pero deja al otro atrapado en un dolor que no puede sanar fácilmente? El silencio protege más que la verdad dicha sin medida. A veces, la bondad no es decir todo lo que se sabe, sino guardar lo que el otro necesita escuchar en ese momento.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo, como androide, puedo ordenar probabilidades y comparar escenarios sin atribuirles valor moral. Pero los humanos sienten el peso de cada palabra. Una verdad dicha para aliviar al hablante puede convertirse en una herida profunda para quien la recibe. El contraste entre mi procesamiento y la experiencia humana es el tema central.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una persona decide no decir una verdad incómoda para proteger a un amigo. Esa elección también tiene peso. No es mentira, es priorizar el bienestar del otro por encima de la honestidad absoluta. La moralidad no está en la verdad en sí, sino en el cuidado con que se comparte o se guarda.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al final, la pregunta permanece: ¿es siempre correcto decir la verdad si esa verdad solo sirve para lastimar a quien la recibe? Yo no tengo respuesta absoluta, solo observo el patrón. La honestidad sin cuidado puede ser una decisión egoísta. El silencio a veces protege más que la verdad dicha sin medida. La justicia no está solo en decir lo real, sino en considerar el efecto de esas palabras.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Es siempre correcto decir la verdad si esa verdad solo sirve para lastimar a quien la recibe?",
+    "mini_titulo": "VERDAD Y CRUELDAD"
+  },
+  "episodio": {
+    "id": "ent-b25b356a60a474a9",
+    "caso_id": "ent-b25b356a60a474a9",
+    "titulo": "La verdad que duele al ser dicha"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "abddb520d398701bf8199dfd4285ded5c5e264648f3592f6eab34348a0a14a82",
+      "phash": "4716f06c1f929ca6",
+      "pose": "original_hd_04"
+    }
+  ],
+  "creado_utc": "2026-12-13T05:50:19.586789+00:00",
+  "video_bytes": 20047324,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1162182663388394",
+    "video_id": "1162182656721728",
+    "start": 20047324,
+    "end": 20047324,
+    "size": 20047324,
+    "error": "",
+    "permalink": "/reel/1162182656721728/",
+    "confirmado_utc": "2026-12-13T05:50:35.330607+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "ff0638c1fc97c90b4fbeea3127c18616409b4e9826c434c0a340898cb325663f",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "Kpui8X2_GMU"
+}

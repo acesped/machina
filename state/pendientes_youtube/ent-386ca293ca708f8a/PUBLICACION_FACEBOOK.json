@@ -1,0 +1,11 @@
+{
+  "estado": "transferencia",
+  "page_id": "1977015905919254",
+  "video_id": "2195607754365641",
+  "start": 0,
+  "end": 1048576,
+  "size": 21207376,
+  "error": "Meta HTTP 400, código 2, subcódigo 1363047 (POST 1977015905919254/videos)",
+  "fallos_consecutivos": 1,
+  "reintentar_desde": 1797227905.6896636
+}

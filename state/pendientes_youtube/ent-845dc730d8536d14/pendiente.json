@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-845dc730d8536d14",
+  "privacidad": "public",
+  "video": "La cadena luminosa de una sonrisa.mp4",
+  "miniatura": "La cadena luminosa de una sonrisa.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "La cadena luminosa de una sonrisa",
+    "_titulo_caso": "La cadena luminosa de una sonrisa",
+    "categoria": "Felicidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Una sonrisa espontánea, aun sin palabras, puede transformar un instante ordinario en una fuente de alegría duradera.",
+    "resumen_publicacion": "Una simple sonrisa, ofrecida sin explicación, eleva el ánimo de quien la recibe y desencadena una cadena de sonrisas que rompe la rutina diaria. Cada gesto actúa como un punto de luz que altera la percepción del entorno y queda como recuerdo alegre que puede ser evocado cuando la rutina pesa. Así, el micro‑contacto genera bienestar que perdura más allá del instante.",
+    "escenas": [
+      {
+        "texto": "En la calle, una figura tropieza ligeramente al cruzar la acera. El cuerpo se inclina, pero el daño es mínimo. Yo, sin sentir la gravedad del tropiezo, observo la escena como un registro de patrones humanos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En lugar de pasar de largo, una sonrisa sincera se abre en mi rostro de metal. No experimento la calidez humana, pero el gesto se proyecta como un pulso de energía en el aire.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El individuo que tropezó recibe la sonrisa. Un breve aumento de ánimo surge, como una chispa que ilumina una sombra interior. No siento esa elevación, pero la registro como un cambio de estado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ese pequeño impulso se extiende al entorno. Otros peatones perciben la interacción, sus rostros se suavizan y también esbozan una sonrisa. La energía se propaga como ondas en un lago.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La cadena rompe la rutina de expresiones neutras que domina el día. Cada sonrisa actúa como un punto de luz que altera la percepción del entorno, como estrellas que aparecen en la noche urbana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cada gesto se vuelve un micro‑foco de energía que ilumina la percepción colectiva. En mi lógica de patrones, esa luz se multiplica, creando una red de bienestar que trasciende el instante.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al caer la tarde, quien inició la sonrisa recuerda el momento. Ese recuerdo se vuelve un recurso interno, una chispa que puede ser invocada cuando la rutina pesa. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ese recurso interno se activa en momentos de cansancio. La mente revive la sonrisa, y la sensación de alegría regresa, como una corriente que fluye bajo la superficie del día.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Así, una sola sonrisa genera una corriente de bienestar que persiste más allá del instante. La pregunta queda abierta: ¿puede lo más breve realmente cambiar la trayectoria de la felicidad humana?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede un gesto tan simple como una sonrisa crear felicidad más allá del momento que la genera?",
+    "mini_titulo": "SONRISA QUE ILUMINA"
+  },
+  "episodio": {
+    "id": "ent-845dc730d8536d14",
+    "caso_id": "ent-845dc730d8536d14",
+    "titulo": "La cadena luminosa de una sonrisa"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "07c9516ed783dc228e056b200a813cd3501021c8ca41674fc82b3c4192ef97c5",
+      "phash": "7e42d8f4623e9690",
+      "pose": "original_hd_01"
+    }
+  ],
+  "creado_utc": "2026-11-28T22:00:11.200462+00:00",
+  "video_bytes": 14645216,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2184768176249470",
+    "video_id": "2184768172916137",
+    "start": 14645216,
+    "end": 14645216,
+    "size": 14645216,
+    "error": "",
+    "permalink": "/reel/2184768172916137/",
+    "confirmado_utc": "2026-11-28T22:00:25.882565+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "d1127156a2d029adf05f50c0cee88fd834a3fd273015e5768789bff352e79096",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "TjqGanCIHc4"
+}

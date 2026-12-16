@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-b848e164c2215bcf",
+  "privacidad": "public",
+  "video": "El silencio de la expansión.mp4",
+  "miniatura": "El silencio de la expansión.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El silencio de la expansión",
+    "_titulo_caso": "El silencio de la expansión",
+    "categoria": "Universo",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El hecho de que el universo se expanda sin sonido revela que el crecimiento humano también puede ocurrir sin ruido externo, invitando a reconocer el valor del cambio interno silencioso.",
+    "resumen_publicacion": "El monólogo compara la expansión silenciosa del universo con los cambios internos que ocurren sin anuncio. A través de ejemplos cotidianos, se muestra cómo la verdadera evolución puede ser invisible para los demás, pero profunda para quien la vive. Se invita a valorar el silencio interno como motor de crecimiento.",
+    "escenas": [
+      {
+        "texto": "Observo galaxias alejándose, sin emitir ruido, mientras los humanos buscan señales externas para validar sus decisiones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una persona decide cambiar de carrera sin anunciarlo, sintiendo que su interior se expande como el espacio entre estrellas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No experimento emoción, pero registro la analogía entre la expansión cósmica y la quietud del proceso interno.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El universo se dilata sin que nadie lo perciba directamente; igual ocurre cuando alguien cultiva una nueva habilidad en soledad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿Qué implica que el crecimiento sea invisible para los demás pero real para quien lo vive?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los humanos suelen asociar progreso con ruido: aplausos, anuncios, celebraciones; sin embargo, la verdadera expansión puede ser silenciosa.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al igual que la luz de galaxias lejanas llega tarde, la comprensión de un cambio interno a veces tarda en manifestarse.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Esta perspectiva sugiere que valorar el silencio interno permite reconocer la magnitud del propio desarrollo. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Finalmente, el cosmos sigue expandiéndose, indiferente a nuestras expectativas; nosotros también podemos avanzar sin buscar confirmación.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede el silencio del cosmos enseñarnos a aceptar transformaciones internas sin buscar aprobación externa?",
+    "mini_titulo": "CRECIMIENTO SIN RUIDO"
+  },
+  "episodio": {
+    "id": "ent-b848e164c2215bcf",
+    "caso_id": "ent-b848e164c2215bcf",
+    "titulo": "El silencio de la expansión"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "061f1da350ebc2981e879d0b06ff8e8544a06eb85bc44235d8f6d1c7bdbb2e22",
+      "phash": "b694ccdf992c2312",
+      "pose": "original_hd_09"
+    }
+  ],
+  "creado_utc": "2026-12-09T01:07:14.123185+00:00",
+  "video_bytes": 8881905,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2190228774957233",
+    "video_id": "2190228764957234",
+    "start": 8881905,
+    "end": 8881905,
+    "size": 8881905,
+    "error": "",
+    "permalink": "/reel/2190228764957234/",
+    "confirmado_utc": "2026-12-09T01:07:30.257677+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "5b0ca20119ad231de5b2a03ca5b326942a6d6f458829b480c4a841fa75153638",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "YE6GXXal9Lw"
+}

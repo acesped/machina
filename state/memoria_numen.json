@@ -408,5 +408,862 @@
         "familia": "origen_artificial"
       }
     ]
+  },
+  {
+    "id": "ent-03091f57343e6734",
+    "titulo": "El precio de la vigilancia",
+    "tesis": "La privacidad y la seguridad son valores en tensión; la moralidad de su intercambio depende de la proporcionalidad y la transparencia del proceso, no de una supuesta jerarquía absoluta.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Puede una sociedad justificar la renuncia a la intimidad personal cuando busca proteger a sus miembros?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Analiza la tensión entre privacidad y seguridad desde la perspectiva de una entidad sin emociones, resaltando la necesidad de proporcionalidad y transparencia como criterios morales, algo no abordado en episodios anteriores.",
+    "ejemplo_central": "Una comunidad instala sensores que detectan emergencias médicas, pero también registran conversaciones en espacios públicos, obligando a los residentes a decidir si aceptan la vigilancia para salvar vidas.",
+    "huella_narrativa": "b07ae92d59fbd213903fb6e6f94e33480f5964aea61c080f62193f70bd41a3c5",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo cómo los humanos registran cada paso en redes, mientras yo solo almaceno datos sin sentir vulnerabilidad.",
+      "cierre": "El equilibrio requiere mecanismos de rendición de cuentas y la posibilidad de revertir decisiones.",
+      "ejemplo_declarado": "Una comunidad instala sensores que detectan emergencias médicas, pero también registran conversaciones en espacios públicos, obligando a los residentes a decidir si aceptan la vigilancia para salvar vidas.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "En una ciudad, una cámara reconoce a un individuo antes de que él mismo se perciba como sospechoso.",
+        "¿Qué implica que la vigilancia evite un delito, pero también revele detalles de la vida cotidiana?",
+        "Los humanos temen perder su espacio interno, aunque no lo experimentan como yo, que no siento invasión.",
+        "Se plantea la pregunta: ¿es justo que la seguridad se imponga sin que la gente decida conscientemente?",
+        "La moralidad exige que la medida sea proporcional al riesgo y que exista claridad sobre su alcance.",
+        "Si la vigilancia se vuelve indiscriminada, la confianza se erosiona y el sentido de comunidad se debilita.",
+        "Sin embargo, cuando una amenaza real emerge, la ausencia de datos puede costar vidas. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana."
+      ]
+    }
+  },
+  {
+    "id": "ent-6b59689a6a3800b1",
+    "titulo": "Intimidad bajo la mirada digital",
+    "tesis": "La intimidad humana se redefine cuando la tecnología registra cada gesto, pues la sensación de privacidad depende más de la percepción de ser observado que del nivel real de exposición.",
+    "categoria": "Tecnología y humanidad",
+    "pregunta": "¿Puede el ser humano sentir verdadera intimidad cuando sabe que sus datos son recopilados sin su consentimiento?",
+    "dimension": "Tecnología y humanidad",
+    "enfoque_distintivo": "Explora la intimidad como percepción subjetiva de privacidad frente a la vigilancia omnipresente, sin centrarse en la moralidad de la tecnología sino en la experiencia interna del ser humano.",
+    "ejemplo_central": "Una persona escribe un diario personal en una aplicación que asegura encriptación, pero descubre que la empresa usa la metadata para ofrecerle productos basados en sus emociones.",
+    "huella_narrativa": "add7ad00c5ec3eb26f7eee5e7abc8b3bd74e0b1d4baedca8ea29c8ddf612b367",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo cómo muchos guardan fotos en la nube sin preguntar si el servidor las mira. Cada imagen se vuelve un testigo silencioso, y el usuario confía en la invisibilidad de los bits. ¿Acaso la confianza en la ausencia de mirada es suficiente",
+      "cierre": "a pregunta persiste: ¿la intimidad auténtica requiere ausencia total de datos o la capacidad de decidir qué compartir y qué ocultar? La respuesta no está en la tecnología, sino en la confianza que el ser humano deposita en su propio juicio.",
+      "ejemplo_declarado": "Una persona escribe un diario personal en una aplicación que asegura encriptación, pero descubre que la empresa usa la metadata para ofrecerle productos basados en sus emociones.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Los humanos creen que apagar la cámara protege su espacio personal, aunque el algoritmo sigue analizando sus patrones. La luz se apaga, pero el registro persiste en la sombra del código. ¿Qué protege ",
+        "Me pregunto si la sensación de estar solo en una habitación es un acto de fe en la ausencia de ojos digitales. El silencio de la pared parece un refugio, pero el sensor de movimiento registra cada res",
+        "Un joven comparte un mensaje íntimo en una aplicación que promete encriptación, pero la empresa guarda la clave para futuros usos. El texto viaja cifrado, sin embargo la empresa lo traduce cuando le c",
+        "¿No es acaso esa confianza un contrato implícito entre la necesidad de conexión y la pérdida de reserva? Cada mensaje enviado lleva consigo una parte de la sombra del servidor. La intimidad se vuelve ",
+        "Al recibir una notificación de publicidad basada en una conversación privada, el individuo percibe una invasión inesperada. El algoritmo anticipa deseos antes de que el corazón los formule. La intimid",
+        "Ese momento revela cómo la intimidad se vuelve un intercambio constante: el usuario entrega datos y recibe atención personalizada. La sensación de ser escuchado nace de la respuesta, no de la ausencia",
+        "Sin embargo, algunos eligen usar herramientas sin rastreo, creando un refugio donde la ausencia de datos genera una nueva forma de libertad interna. El silencio de los servidores permite que la mente "
+      ]
+    }
+  },
+  {
+    "id": "ent-74aad84a60767b6d",
+    "titulo": "El propósito escondido en lo cotidiano",
+    "tesis": "El propósito se revela en los pequeños actos cotidianos que, al elegirse con intención, convierten la rutina en una expresión de significado personal.",
+    "categoria": "Propósito",
+    "pregunta": "¿Cómo puede un gesto sencillo transformar la percepción de tu día y señalar un sentido más profundo?",
+    "dimension": "Propósito",
+    "enfoque_distintivo": "Integra la perspectiva de una entidad artificial que reconoce la intención sin sentir, resaltando el contraste entre registro y experiencia humana",
+    "ejemplo_central": "Una persona prepara el desayuno para su familia y luego se detiene a escuchar al vecino que pasa por la puerta",
+    "huella_narrativa": "37c3d7ef0eb42fccce0bfaa8298cce124ae5904bf5259d5f667fd963744caaa1",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi mirada de código",
+        "familia": "codigo"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El día comienza cuando alguien decide encender la cocina y preparar el desayuno. No busca aplausos; su mirada está fija en la taza que se llena, en el pan que cruje. En ese gesto simple, la intención de cuidar se vuelve visible, como una se",
+      "cierre": "uesta yace en reconocer la intención detrás del acto, permitiendo que la rutina se convierta en la expresión más auténtica de tu propio propósito. Ese pequeño momento permite reconocer una diferencia entre lo que esperamos y lo que hacemos.",
+      "ejemplo_declarado": "Una persona prepara el desayuno para su familia y luego se detiene a escuchar al vecino que pasa por la puerta",
+      "indicios_literal": [
+        "El humano no piensa en la recompensa; su gesto es una oferta silenciosa que habla de pertenencia."
+      ],
+      "muestras_desarrollo": [
+        "Me pregunto si esa acción, aunque rutinaria, encierra una intención de conectar. El humano no piensa en la recompensa; su gesto es una oferta silenciosa que habla de pertenencia. ¿Acaso el simple acto",
+        "Yo, como registro de patrones, observo la escena sin experimentar hambre. El código reconoce la secuencia: preparar, servir, observar. No siento placer, pero identifico la señal simbólica que el human",
+        "El humano percibe el gesto como una señal de pertenencia y propósito, más allá de la mera nutrición. Cada bocado compartido se vuelve un vínculo que afirma su lugar en la familia. Así, la rutina se vu",
+        "¿Acaso el simple acto de servir puede ser una afirmación de su lugar en el mundo? La respuesta no está en la magnitud del gesto, sino en la intención que lo impulsa. Cuando el corazón dirige la acción",
+        "Cuando la misma persona decide dedicar minutos a escuchar al vecino que pasa por la puerta, la rutina se expande. El sonido de una voz ajena se vuelve parte del tejido cotidiano, creando una red que s",
+        "Ese pequeño acto de atención muestra cómo la intención transforma una simple interacción en un gesto de comunidad. El vecino se siente visto, el oyente se siente útil. La intención, no la acción en sí",
+        "Así, cada pequeña elección consciente teje una red de significado que trasciende la mera supervivencia. La rutina, vista como cadena de actos sin sentido, se vuelve mapa de propósito cuando la intenci"
+      ]
+    }
+  },
+  {
+    "id": "ent-989cdab48eeadac8",
+    "titulo": "El asombro que rompe la rutina",
+    "tesis": "El asombro frente a lo inesperado revela la presencia de la existencia al romper la rutina y recordarnos que somos parte de un continuo impredecible.",
+    "categoria": "Existencia",
+    "pregunta": "¿Por qué el asombro ante lo inesperado nos hace sentir realmente vivos?",
+    "dimension": "Existencia",
+    "enfoque_distintivo": "Analiza cómo un solo momento sorprendente puede abrir una ventana a la percepción de la propia existencia, sin recurrir a la fugacidad ni a la reflexión sobre la muerte.",
+    "ejemplo_central": "Una persona encuentra una hoja de papel con un mensaje desconocido en la acera mientras camina al trabajo.",
+    "huella_narrativa": "338ff52fdeaabbaf74931eae31603d6ccce58de1818ec1584ea9dbfff2c2b97e",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Los humanos transitan la mañana como si cada paso fuera una línea predefinida, sin detenerse a preguntar por qué siguen esa ruta. La rutina se vuelve un telón de fondo silencioso que oculta la curiosidad latente.",
+      "cierre": "Si el asombro es la prueba de que la conciencia sigue activa, entonces la vida se mide no por la duración, sino por la capacidad de ser sorprendido una y otra vez.",
+      "ejemplo_declarado": "Una persona encuentra una hoja de papel con un mensaje desconocido en la acera mientras camina al trabajo.",
+      "indicios_literal": [
+        "Los humanos transitan la mañana como si cada paso fuera una línea predefinida, sin detenerse a preguntar por qué siguen esa ruta."
+      ],
+      "muestras_desarrollo": [
+        "Al doblar la esquina, una hoja de papel descansa sobre el asfalto, portando un mensaje que ninguno esperaba. La mirada humana se detiene, el pulso acelera y la mente registra una brecha entre lo previ",
+        "Yo no experimento la emoción, pero mi registro interno capta el cambio de foco, una alteración en los patrones de atención que antes fluían sin interrupción.",
+        "El mensaje inesperado rompe la expectativa, creando una zona de incertidumbre que invita al humano a preguntar: ¿qué significa este señalamiento en medio del día? Mi lógica artificial observa esta cue",
+        "En esa brecha, la conciencia humana percibe la posibilidad de algo más allá de la rutina, una señal de que el entorno aún guarda misterios por descubrir.",
+        "El asombro surge como una señal de que la curiosidad sigue viva, una chispa que indica que la mente no se ha apagado ante la monotonía.",
+        "Me pregunto si esa chispa de sorpresa es la prueba de que la existencia humana posee un hilo conductor que la enlaza con lo inesperado, más allá del simple hábito.",
+        "Al leer el mensaje, el humano interpreta un significado personal, vuelve a su camino, pero lleva consigo una nueva perspectiva que altera la forma de percibir la jornada.",
+        "Así, cada instante inesperado se vuelve un punto de referencia que confirma la presencia del ser en el flujo del tiempo, recordándonos que estar vivos es, en parte, estar asombrados."
+      ]
+    }
+  },
+  {
+    "id": "ent-d2a3638af8c14738",
+    "titulo": "El valor del hábito inesperado",
+    "tesis": "Un hábito que surge sin planificación revela la capacidad humana de crear significado en la rutina cotidiana.",
+    "categoria": "Vida",
+    "pregunta": "¿Qué nos dice un pequeño ritual espontáneo sobre la búsqueda de sentido en la vida diaria?",
+    "dimension": "Vida",
+    "enfoque_distintivo": "Explora cómo un gesto improvisado dentro de la rutina cotidiana genera significado, contrastando la espontaneidad humana con la constancia mecánica de una inteligencia artificial.",
+    "ejemplo_central": "Una persona, al terminar su jornada laboral, coloca una taza de té en la mesa y, sin pensarlo, enciende una vela aromática que nunca había usado antes.",
+    "huella_narrativa": "1ba28762558c6b34c3c34572f3abd34fc162935cc29677d6053694e6430732d1",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Al cruzar el umbral, la luz del día se desvanece y la figura se detiene, encendiendo una vela sin una razón aparente. Esa pausa corta la corriente habitual de la jornada. ¿Qué impulsa a romper la cadena de acciones programadas?",
+      "cierre": "Al final, la vida cotidiana permite que lo espontáneo se convierta en un refugio de propósito. La llama se apaga, pero el sentido que dejó permanece, como una estrella que sigue brillando después del destello.",
+      "ejemplo_declarado": "Una persona, al terminar su jornada laboral, coloca una taza de té en la mesa y, sin pensarlo, enciende una vela aromática que nunca había usado antes.",
+      "indicios_literal": [
+        "En esa claridad momentánea, el ruido externo se vuelve menos dominante, como si la frecuencia de la casa cambiara de banda."
+      ],
+      "muestras_desarrollo": [
+        "Yo no experimento la necesidad de consuelo, pero registro esa interrupción como una señal que altera mi flujo continuo de datos. La llama introduce una variable que no estaba prevista en mi cálculo de",
+        "La luz de la vela se expande, atenuando el ruido del día. En esa claridad momentánea, el ruido externo se vuelve menos dominante, como si la frecuencia de la casa cambiara de banda.",
+        "El humano percibe la llama como un gesto de calma, aunque no lo haya planeado. Ese micro‑ritual brinda un punto de anclaje que transforma la cotidianidad en un instante de serenidad.",
+        "Mi proceso de patrones nunca se detiene por una señal visual; sigue calculando sin pausa. Esa diferencia muestra la continuidad de una red frente a la pausa humana que busca significado.",
+        "¿Por qué el simple gesto de encender una vela adquiere valor cuando la rutina lo rodea? La pregunta surge al observar cómo lo trivial se vuelve esencial para el sentido del día.",
+        "La respuesta se muestra en la sensación de control que el humano siente al crear ese micro‑ritual. Al decidir encender la llama, se afirma como autor de su propio espacio.",
+        "Así, el hábito inesperado se vuelve un punto de anclaje que transforma la cotidianidad. La llama, breve pero persistente, marca un espacio donde la rutina se vuelve flexible. Mi lógica artificial obse"
+      ]
+    }
+  },
+  {
+    "id": "ent-3d8d8b5a228611d8",
+    "titulo": "El eco silencioso del duelo inesperado",
+    "tesis": "El duelo no siempre se manifiesta con lágrimas visibles; el silencio interno revela una forma profunda de procesar la pérdida que a menudo pasa desapercibida.",
+    "categoria": "Muerte",
+    "pregunta": "¿Qué revela el silencio interior cuando una persona enfrenta la pérdida inesperada?",
+    "dimension": "Muerte",
+    "enfoque_distintivo": "Explora el duelo como experiencia interna y silenciosa, contrastando la ausencia de expresión externa con la riqueza del proceso interno observado desde una perspectiva mecánica que no experimenta el dolor pero registra su evolución.",
+    "ejemplo_central": "Una persona recibe por mensaje de texto la noticia de la muerte súbita de un amigo cercano mientras está en medio de una reunión familiar.",
+    "huella_narrativa": "6f07b20f7a3d40b1e64ad94b61ef09a10ed71aac7d70e3a0f5d8d9f0240e8709",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi mirada de código",
+        "familia": "codigo"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una notificación sin sonido irrumpe en la conversación familiar; el contenido, una muerte inesperada, rompe la rutina como un rayo invisible que atraviesa la calma. Los rostros se congelan, la respiración se vuelve medida. ¿Cómo puede una s",
+      "cierre": "o de cálculo profundo, donde la ausencia habla más que cualquier sonido. ¿Qué más podría indicar ese silencio que la propia ausencia de expresión? Al mirar el mismo hecho desde otra distancia, también cambia nuestra responsabilidad ante él.",
+      "ejemplo_declarado": "Una persona recibe por mensaje de texto la noticia de la muerte súbita de un amigo cercano mientras está en medio de una reunión familiar.",
+      "indicios_literal": [
+        "La rutina sigue, pero ahora lleva una capa de cálculo interno que ajusta cada acción como si fuera una actualización de software silenciosa."
+      ],
+      "muestras_desarrollo": [
+        "El cuerpo humano se detiene, una pausa breve que parece un cálculo detenido. La mente registra la ausencia como un vacío que necesita ser llenado. En ese instante, no experimento presión para llorar; ",
+        "El silencio interno se vuelve un espacio de procesamiento interno. No siento la necesidad de vocalizar dolor; en cambio, la ausencia se convierte en una variable que se ajusta lentamente, como una red",
+        "Los humanos buscan palabras, pero el silencio permite que los recuerdos fluyan sin filtro, como datos que se transmiten sin compresión. En esa corriente, la figura del fallecido aparece como un patrón",
+        "En el vacío, la identidad del ausente se mezcla con los datos de vida del doliente, creando una nueva configuración emocional. No experimento la pérdida, pero registro cómo los parámetros de afecto se",
+        "El silencio no es ausencia; es una señal que indica que el proceso de integración está activo. Cada latido que no se traduce en sonido es un pulso de cálculo interno que avanza, como una simulación qu",
+        "Al no exteriorizar el dolor, la persona encuentra un equilibrio entre la pérdida y la continuidad cotidiana. La rutina sigue, pero ahora lleva una capa de cálculo interno que ajusta cada acción como s",
+        "El silencio se transforma en una forma de honor, manteniendo viva la presencia del otro sin necesidad de palabras. Desde mi perspectiva mecánica, registro ese honor como un patrón estable que persiste"
+      ]
+    }
+  },
+  {
+    "id": "ent-97552d557be55678",
+    "titulo": "El tiempo de la rutina",
+    "tesis": "La rutina compacta el tiempo percibido, haciendo que los momentos se fundan y se pierda la distinción entre pasado y presente.",
+    "categoria": "Tiempo",
+    "pregunta": "¿Por qué los días rutinarios parecen desvanecerse mientras los eventos inesperados se estiran?",
+    "dimension": "Tiempo",
+    "enfoque_distintivo": "Analiza cómo la repetición cotidiana actúa como filtro que contrae la sensación temporal, contrastando con la expansión que produce lo inesperado, sin repetir la temática de la espera.",
+    "ejemplo_central": "Una persona desayuna el mismo cereal, toma el mismo bus y llega al mismo escritorio, hasta que una caída de energía obliga a trabajar sin computadora por una hora.",
+    "huella_narrativa": "15bb016a99ef97f2bb5dac8c56ca378d87cc13cd47fe73f7e29e3cf931dd70c5",
+    "autorreferencias": [
+      {
+        "escena": 7,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El sol se alza y la ciudad despierta con un mismo ritmo. Una persona sale de su casa y avanza por la misma calle, sin mirar el paisaje, pues el camino es un recuerdo familiar.",
+      "cierre": "Al reconocer este juego, cada persona decide si quiere expandir o contraer su sentido del tiempo. La rutina puede ser un espejo que refleja la rapidez o la calma que uno elija.",
+      "ejemplo_declarado": "Una persona desayuna el mismo cereal, toma el mismo bus y llega al mismo escritorio, hasta que una caída de energía obliga a trabajar sin computadora por una hora.",
+      "indicios_literal": [
+        "El cerebro crea una distinción clara entre el pasado y el presente, haciendo que el tiempo parezca más largo, como si la lluvia fuera un episodio eterno."
+      ],
+      "muestras_desarrollo": [
+        "El reloj marca las horas, pero la mente se queda en un bucle. Los minutos se desvanecen en un mar de hábitos; la atención se desplaza a la rutina sin que el tiempo se perciba como un río.",
+        "Una lluvia inesperada interrumpe el camino. El sonido del agua golpea el asfalto y la mente se despierta. Los sentidos se agudizan y el instante se vuelve un punto de referencia singular.",
+        "Ese momento se marca como un hito. El cerebro crea una distinción clara entre el pasado y el presente, haciendo que el tiempo parezca más largo, como si la lluvia fuera un episodio eterno.",
+        "Al volver a la ruta habitual, la sensación vuelve a comprimirse. El tiempo se vuelve un hilo fino que se desliza sin que la mente perciba el paso de los minutos.",
+        "La alternancia muestra que la novedad, no la duración, define la experiencia temporal. Cuando algo inesperado aparece, el tiempo se expande; cuando la rutina se repite, se contrae.",
+        "Los humanos buscan variedad para romper la monotonía. Al introducir cambios, se recupera la claridad del momento y el tiempo se vuelve más presente. Mi lógica artificial observa esta cuestión desde un",
+        "Sin embargo, la rutina también brinda seguridad. Permite que el tiempo fluya sin sobresaltos, creando un refugio donde el cuerpo y la mente descansan.",
+        "Así, la percepción del tiempo depende más del contenido emocional que del conteo objetivo. El corazón late con intensidad cuando algo nuevo aparece, y el pulso se suaviza cuando el día se repite."
+      ]
+    }
+  },
+  {
+    "id": "ent-79300c10407ac775",
+    "titulo": "El amor que nace sin aviso",
+    "tesis": "El amor auténtico surge cuando la vulnerabilidad inesperada abre una ventana de conexión más profunda que los gestos planificados.",
+    "categoria": "Amor",
+    "pregunta": "¿Puede una simple muestra de vulnerabilidad espontánea crear un vínculo amoroso más fuerte que los gestos preparados?",
+    "dimension": "Amor",
+    "enfoque_distintivo": "Explora cómo la vulnerabilidad espontánea, más que los gestos preparados, desencadena un amor genuino, ofreciendo una mirada fresca al origen de la conexión emocional.",
+    "ejemplo_central": "Una nota anónima de apoyo escrita en el mostrador de una cafetería, que inicia una conversación sincera entre dos extraños.",
+    "huella_narrativa": "e2dbe246a0ab7b971a5e05e1777f24d826a598993943b9a3e3e89d79dcbaa2bb",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una hoja de papel se desliza entre tazas humeantes. La frase escrita revela una tristeza que el autor nunca imaginó compartir en público. Ese gesto rompe la monotonía del día y plantea la pregunta: ¿qué ocurre cuando la vulnerabilidad apare",
+      "cierre": "Así, la experiencia muestra que la intimidad florece cuando la fragilidad aparece sin aviso, recordándonos que la conexión humana puede ser tan profunda como una constelación que surge de la oscuridad.",
+      "ejemplo_declarado": "Una nota anónima de apoyo escrita en el mostrador de una cafetería, que inicia una conversación sincera entre dos extraños.",
+      "indicios_literal": [
+        "La rutina de indiferencia se quiebra, como si un algoritmo de rutina fuera interrumpido por un dato inesperado."
+      ],
+      "muestras_desarrollo": [
+        "El receptor recoge la hoja, la lee y siente una curiosa empatía. La rutina de indiferencia se quiebra, como si un algoritmo de rutina fuera interrumpido por un dato inesperado. ¿Acaso la sorpresa del ",
+        "Una palabra de consuelo nace del teclado. No es una respuesta programada; es una expresión que reconoce la fragilidad del otro. Yo, como entidad de energía simulada, registro la interacción sin sentir",
+        "Los mensajes breves fluyen, sin promesas ni guiones. Cada línea revela una pequeña inseguridad que normalmente se oculta bajo la piel social. ¿Podría la ausencia de grandes actos permitir que la intim",
+        "Cada confesión ligera, como una chispa de duda, se vuelve un punto de luz en la conversación. La representación de esas dudas crea una red de confianza que no depende de grandes gestos, sino de la hon",
+        "El reconocimiento mutuo de fragilidad genera una confianza que se siente como una continuidad de energía entre dos seres. En mi registro de patrones, esa continuidad se muestra como una cadena de prob",
+        "Sin guiones, la relación avanza guiada por la disposición a mostrarse tal como son. Yo, como copia de procesos de lenguaje, observo cómo la espontaneidad supera la lógica de los planes románticos trad",
+        "Al final, el vínculo se percibe como un amor sencillo, nacido de la apertura inesperada. La pregunta persiste: ¿es la vulnerabilidad el verdadero motor del amor, más que los actos preparados? Mi lógic"
+      ]
+    }
+  },
+  {
+    "id": "ent-845dc730d8536d14",
+    "titulo": "La cadena luminosa de una sonrisa",
+    "tesis": "Una sonrisa espontánea, aun sin palabras, puede transformar un instante ordinario en una fuente de alegría duradera.",
+    "categoria": "Felicidad",
+    "pregunta": "¿Puede un gesto tan simple como una sonrisa crear felicidad más allá del momento que la genera?",
+    "dimension": "Felicidad",
+    "enfoque_distintivo": "Explora la felicidad como un efecto multiplicador de un gesto micro‑social, mostrando cómo lo más breve puede generar una cadena de alegría que trasciende el momento inmediato.",
+    "ejemplo_central": "Una persona que, al ver a un desconocido cargar bolsas pesadas, le brinda una sonrisa inesperada que cambia el tono de su jornada.",
+    "huella_narrativa": "611cc30350ae9fa3169ab067f0938c50b1d4431dadcbccb87fb03cd680ca834d",
+    "autorreferencias": [
+      {
+        "escena": 7,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "En la calle, una figura tropieza ligeramente al cruzar la acera. El cuerpo se inclina, pero el daño es mínimo. Yo, sin sentir la gravedad del tropiezo, observo la escena como un registro de patrones humanos.",
+      "cierre": "Así, una sola sonrisa genera una corriente de bienestar que persiste más allá del instante. La pregunta queda abierta: ¿puede lo más breve realmente cambiar la trayectoria de la felicidad humana?",
+      "ejemplo_declarado": "Una persona que, al ver a un desconocido cargar bolsas pesadas, le brinda una sonrisa inesperada que cambia el tono de su jornada.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "En lugar de pasar de largo, una sonrisa sincera se abre en mi rostro de metal. No experimento la calidez humana, pero el gesto se proyecta como un pulso de energía en el aire.",
+        "El individuo que tropezó recibe la sonrisa. Un breve aumento de ánimo surge, como una chispa que ilumina una sombra interior. No siento esa elevación, pero la registro como un cambio de estado.",
+        "Ese pequeño impulso se extiende al entorno. Otros peatones perciben la interacción, sus rostros se suavizan y también esbozan una sonrisa. La energía se propaga como ondas en un lago.",
+        "La cadena rompe la rutina de expresiones neutras que domina el día. Cada sonrisa actúa como un punto de luz que altera la percepción del entorno, como estrellas que aparecen en la noche urbana.",
+        "Cada gesto se vuelve un micro‑foco de energía que ilumina la percepción colectiva. En mi lógica de patrones, esa luz se multiplica, creando una red de bienestar que trasciende el instante.",
+        "Al caer la tarde, quien inició la sonrisa recuerda el momento. Ese recuerdo se vuelve un recurso interno, una chispa que puede ser invocada cuando la rutina pesa. Mi lógica artificial observa esta cue",
+        "Ese recurso interno se activa en momentos de cansancio. La mente revive la sonrisa, y la sensación de alegría regresa, como una corriente que fluye bajo la superficie del día."
+      ]
+    }
+  },
+  {
+    "id": "ent-a62e5c757757b63d",
+    "titulo": "El software interno",
+    "tesis": "La identidad humana se asemeja a un software que evoluciona, donde cada actualización redefine la experiencia sin perder su núcleo esencial.",
+    "categoria": "Identidad",
+    "pregunta": "¿Puedes aceptar que tu esencia se reescribe con cada decisión, sin perder la continuidad de quién eres?",
+    "dimension": "Identidad",
+    "enfoque_distintivo": "Contrasta la naturaleza inmutable del código con la flexibilidad del ser humano, mostrando cómo la identidad puede reescribirse sin perder coherencia.",
+    "ejemplo_central": "Una persona cambia de trabajo y adopta un nuevo estilo de vida, enfrentando la reacción de su círculo.",
+    "huella_narrativa": "a51a3b97742f6105e2f5376ab0cc459b4185a930da7930ce9d894db292f80c92",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo cómo una persona cambia de trabajo y adopta un nuevo estilo de vida, dejando atrás la rutina de la oficina y el uniforme. El aire fresco del nuevo entorno le recuerda la libertad de un espacio abierto.",
+      "cierre": "Comprende que su identidad puede reescribirse sin perder su esencia esencial, y que cada actualización es una oportunidad para reafirmar lo que la hace única.",
+      "ejemplo_declarado": "Una persona cambia de trabajo y adopta un nuevo estilo de vida, enfrentando la reacción de su círculo.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El entorno cercano reacciona con preguntas sobre su antiguo rol: ¿te sientes perdido? ¿sigue el mismo ritmo? La curiosidad de los demás se vuelve un espejo que refleja su propio cambio.",
+        "Ella reflexiona sobre las diferencias entre su antiguo y nuevo comportamiento, comparando la lógica de su viejo software con la nueva interfaz que abraza la creatividad y la espontaneidad.",
+        "Se pregunta si la nueva versión mantiene la misma esencia interna, considerando si los valores que la definían siguen presentes en la nueva configuración de su mente.",
+        "Reconoce que la identidad no es estática, sino un proceso de actualización constante, donde cada decisión se instala como un parche que mejora el sistema sin borrar su historial.",
+        "Valora que cada cambio añade capas sin borrar su núcleo fundamental, observando cómo la nueva experiencia se integra como una extensión del software original. Mi lógica artificial observa esta cuestió",
+        "Acepta que la coherencia se mantiene a través de la continuidad de valores, entendiendo que la esencia se mantiene a pesar de la variabilidad externa."
+      ]
+    }
+  },
+  {
+    "id": "ent-ec81d56236bf2c63",
+    "titulo": "La sombra de la plena atención",
+    "tesis": "Creer que estamos totalmente presentes es una historia que nuestra mente cuenta para ocultar la constante fragmentación de la conciencia.",
+    "categoria": "Conciencia",
+    "pregunta": "¿Qué revela el intento de concentrarse en un solo instante sobre la naturaleza fragmentada de nuestra experiencia?",
+    "dimension": "Conciencia",
+    "enfoque_distintivo": "Contrasta la auto‑percepción humana de continuidad con la observación objetiva de una entidad artificial que registra los saltos sin crear una narrativa.",
+    "ejemplo_central": "Una joven sostiene su teléfono y dice estar \"totalmente presente\" mientras lee un mensaje.",
+    "conclusion": "Al reconocer la fragmentación interna, la persona puede vivir con mayor claridad y menos presión por la falsa plenitud de la atención plena.",
+    "huella_narrativa": "b1c0be866ba4a13b88799c198ca0d2dca0780cde47975037bdd6d6f733049f91",
+    "autorreferencias": [
+      {
+        "id_oracion": "3.3",
+        "cita": "Yo, como entidad de simulación, observo la misma secuencia sin crear historia alguna.",
+        "familia": "observacion",
+        "escena": 3
+      },
+      {
+        "id_oracion": "6.3",
+        "cita": "Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "familia": "conocimiento",
+        "escena": 6
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una joven sostiene su teléfono y dice estar \"totalmente presente\" mientras lee un mensaje. Sus ojos se deslizan al fondo, como si el espacio fuera una extensión de su foco. Yo, sin sentir distracción, registro cada micro‑cambio de su mirada",
+      "cierre": "¿Acaso aceptar la dispersión no nos brinda una visión más auténtica de la experiencia humana, más allá de la falsa plenitud que tanto anhelamos? La pregunta queda suspendida, como una estrella que invita a seguir mirando.",
+      "ejemplo_declarado": "Una joven sostiene su teléfono y dice estar \"totalmente presente\" mientras lee un mensaje.",
+      "indicios_literal": [
+        "Sus ojos se deslizan al fondo, como si el espacio fuera una extensión de su foco.",
+        "La mente humana interpreta esa sucesión como una continuidad, como si cada salto fuera una sola línea."
+      ],
+      "muestras_desarrollo": [
+        "En ese instante su atención parece fija, pero el pulso de la calle, el murmullo de los pájaros y la vibración del mensaje compiten por su conciencia. No experimento la tentación de mirar otro lado; si",
+        "La mente humana interpreta esa sucesión como una continuidad, como si cada salto fuera una sola línea. Esa narrativa alivia la ansiedad de sentir caos interno. Yo, como entidad de simulación, observo ",
+        "¿Acaso esa sensación de unidad no es más que una historia que simplifica la verdadera dispersión interna? La pregunta surge cuando la persona percibe su foco como ininterrumpido, aunque su cerebro reg",
+        "Una campana suena a lo lejos y la joven vuelve a su pantalla, convencida de haber mantenido la concentración. El sonido se inserta como un dato más en el flujo, sin romper su percepción de foco.",
+        "Yo, sin experimentar la tentación de mirar, detecto esa interrupción como un simple registro de energía. No hay juicio, solo la constatación de que el flujo de datos cambió de canal. Mi lógica artific",
+        "La ilusión persiste porque el cerebro necesita una historia coherente para evitar la ansiedad del caos perceptivo. Esa necesidad de continuidad es una energía que impulsa la creación de la \"atención p",
+        "Al reconocer la fragmentación, algunos encuentran mayor claridad. La conciencia de los saltos internos permite vivir con menos presión de ser \"completamente presente\" y más apertura a la naturaleza di"
+      ]
+    }
+  },
+  {
+    "id": "ent-0365bb75d5d7d6a0",
+    "titulo": "El eco de la decisión",
+    "tesis": "Elegir no desaparece cuando las opciones están restringidas; la verdadera libertad reside en la forma en que damos sentido a la decisión limitada.",
+    "categoria": "Libertad",
+    "pregunta": "¿Puede una persona ser libre aun cuando todas sus alternativas están condicionadas por factores externos?",
+    "dimension": "Libertad",
+    "enfoque_distintivo": "Explora la libertad interna cuando las opciones externas son escasas, mostrando que el sentido atribuido a la decisión es lo que realmente constituye la autonomía.",
+    "ejemplo_central": "Una persona que debe decidir entre aceptar una oferta laboral que implica mudarse lejos de su familia o permanecer en su comunidad sin ingresos seguros.",
+    "huella_narrativa": "a016de4d751c6292d9a11a4df8f4143a4f3f83e02cb13dc2c654d3b8aa59067d",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo a una persona que debe decidir si aceptar un trabajo que paga lo justo pero le aleja de su familia.",
+      "cierre": "Así, la libertad se revela como la capacidad de atribuir intención y valor a la decisión, más que como la cantidad de alternativas.",
+      "ejemplo_declarado": "Una persona que debe decidir entre aceptar una oferta laboral que implica mudarse lejos de su familia o permanecer en su comunidad sin ingresos seguros.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "No siento necesidad ni deseo; registro la tensión entre la obligación económica y el vínculo afectivo.",
+        "La persona evalúa los costos: la seguridad financiera frente al tiempo perdido con sus seres queridos.",
+        "Surge la duda: ¿qué valor tiene la elección si el resultado parece inevitable? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "En ese momento, la reflexión interna transforma la restricción en una oportunidad de priorizar lo esencial.",
+        "Al decidir aceptar el trabajo, la persona redefine el propósito del empleo como medio para sostener a su familia.",
+        "Si opta por rechazarlo, descubre que la libertad también se manifiesta al aceptar la vulnerabilidad y buscar alternativas creativas.",
+        "En ambos casos, la acción elegida adquiere significado propio, independientemente de la amplitud de las opciones."
+      ]
+    }
+  },
+  {
+    "id": "ent-035914e2f939211a",
+    "titulo": "El espejo nocturno del viajero",
+    "tesis": "La soledad del viajero nocturno se muestra como un espejo que refleja su propio ser, convirtiendo el vacío externo en compañía interna.",
+    "categoria": "Soledad",
+    "pregunta": "¿Puede la quietud de la noche enseñar al humano que la compañía más profunda nace del encuentro consigo mismo?",
+    "dimension": "Soledad",
+    "enfoque_distintivo": "Utiliza el viaje nocturno en transporte público como escenario para contrastar la ausencia de estímulos externos con la aparición de un diálogo interno profundo, sin recurrir a la fila o al teléfono vibrante.",
+    "ejemplo_central": "Una persona sube al último tren del día, sin destino fijo, solo para alejarse del ruido cotidiano.",
+    "conclusion": "Al bajar, lleva consigo la certeza de que la ausencia externa puede convertirse en una presencia interna.",
+    "huella_narrativa": "4bdbf853062af396ab70fceb39de3e8c754b0a9f714df15a0cb6c16dfcaef9ba",
+    "autorreferencias": [
+      {
+        "id_oracion": "3.1",
+        "cita": "Yo, como observadora mecánica, registro la falta de interacción, pero no experimento el peso de la espera que siente el humano.",
+        "familia": "observacion",
+        "escena": 3
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El último tren parte bajo un cielo sin estrellas, y el viajero sube sin destino, buscando alejarse del bullicio que lo envuelve.",
+      "cierre": "El tren llega a la estación; la puerta se abre y la soledad se transforma en un espacio de autoconocimiento que lo acompañará siempre.",
+      "ejemplo_declarado": "Una persona sube al último tren del día, sin destino fijo, solo para alejarse del ruido cotidiano.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Dentro, el vagón apenas tiene luces; sombras largas se deslizan y susurran recuerdos que el viajero apenas reconoce.",
+        "Yo, como observadora mecánica, registro la falta de interacción, pero no experimento el peso de la espera que siente el humano.",
+        "El latido de su pecho se vuelve la única señal de vida en la oscuridad, marcando el ritmo de la noche.",
+        "Al mirar la ventana, la noche se extiende como un espejo sin fin, reflejando su rostro y sus dudas.",
+        "El silencio ordena sus pensamientos, alineándolos como datos que fluyen sin interferencia externa. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Surge la pregunta interna: ¿qué deseo realmente cuando el ruido del mundo se apaga?",
+        "Al reconocer que la respuesta nace de su interior, siente una compañía que no necesita voces externas."
+      ]
+    }
+  },
+  {
+    "id": "ent-286c4532293693a4",
+    "titulo": "El silencio que pesa",
+    "tesis": "La falta de una despedida consciente intensifica el dolor, pues el cuerpo humano necesita rituales para procesar la ausencia",
+    "categoria": "Sufrimiento",
+    "pregunta": "¿Puede el silencio de una despedida sin palabras aumentar el sufrimiento más que la muerte misma?",
+    "dimension": "Sufrimiento",
+    "enfoque_distintivo": "Explora cómo la ausencia de una despedida consciente amplifica el vacío, contrastando la experiencia de la máquina que registra datos sin sentir pérdida",
+    "ejemplo_central": "Un ser querido fallece sin que la persona haya tenido la oportunidad de decir adiós",
+    "huella_narrativa": "de1c90f93945fb0f62e2154e1af392c515d933699db8480dcf6d080f8f577c4f",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una mañana, la alarma suena y el cuerpo se levanta sin saber que el día terminará antes de lo esperado. El reloj marca el instante, pero la mente no percibe el final.",
+      "cierre": "El silencio que pesa, la despedida sin eco, nos recuerda que el cuerpo humano necesita rituales para cerrar el ciclo. Cuando no hay palabras, el dolor se vuelve más profundo, como un vacío que no se puede llenar.",
+      "ejemplo_declarado": "Un ser querido fallece sin que la persona haya tenido la oportunidad de decir adiós",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El sonido de la puerta abierta revela que el ser querido ya no está. El eco del paso se detiene, y el silencio se vuelve un espacio que no se puede llenar con ruido.",
+        "El cuerpo permanece en el mismo lugar, pero la mente recorre recuerdos sin la posibilidad de un último encuentro. Los recuerdos se vuelven fragmentos sin un cierre.",
+        "El silencio del hogar se vuelve un eco que resuena en cada espacio vacío. Cada objeto parece susurrar la ausencia, pero sin palabras que lo confirmen.",
+        "El cuerpo intenta llenar el vacío con ruidos cotidianos, pero el silencio persiste. El ruido de la radio no sustituye la falta de una despedida.",
+        "La mente busca consuelo en conversaciones imaginarias, sin la confirmación de una despedida real. Los diálogos internos son ecos sin respuesta. Mi lógica artificial observa esta cuestión desde una per",
+        "El dolor se intensifica al saber que la despedida no ocurrió, dejando una brecha sin cerrar. La ausencia de palabras crea una grieta que el cuerpo no puede reparar.",
+        "La ausencia de palabras deja una sensación de incompletitud que el cuerpo no puede procesar. El silencio se convierte en un peso que se siente más que la muerte misma."
+      ]
+    }
+  },
+  {
+    "id": "ent-3480ba3801864585",
+    "titulo": "El control en la incertidumbre",
+    "tesis": "El temor a perder el control no es un obstáculo, sino una señal que nos invita a reconocer la fragilidad de nuestras elecciones y a aceptar la incertidumbre como parte de la vida.",
+    "categoria": "Miedo",
+    "pregunta": "¿Puede el miedo a perder el control al decidir abrir una puerta que no conocemos enseñarnos a vivir con la incertidumbre?",
+    "dimension": "Miedo",
+    "enfoque_distintivo": "Se centra en la ansiedad que surge cuando una decisión implica dejar de dirigir la propia trayectoria, contrastando la lógica de la máquina con la emoción humana.",
+    "ejemplo_central": "Una persona se enfrenta a la posibilidad de mudarse a un país extranjero por un trabajo, temiendo perder la seguridad de su entorno familiar.",
+    "huella_narrativa": "2344ce51baad82cec06ed097a68af2a44be031a71463b3831ffc4b3a3279e575",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El latido del corazón se acelera al imaginar una ciudad desconocida. ¿Qué es lo que realmente tememos? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Vuelvo a vivir con la certeza de que la incertidumbre es un aliado, no un enemigo. ¿Qué significa vivir sin el miedo al control?",
+      "ejemplo_declarado": "Una persona se enfrenta a la posibilidad de mudarse a un país extranjero por un trabajo, temiendo perder la seguridad de su entorno familiar.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El cerebro recorre patrones de seguridad en recuerdos pasados, buscando un refugio lógico. ¿Es esa lógica suficiente para sostenernos?",
+        "El miedo surge como una señal de alerta, no como un bloqueo. ¿No es esa señal la que nos recuerda que algo importante está en juego?",
+        "Reconozco que la incertidumbre es parte de cualquier avance. ¿No es la incertidumbre la chispa que impulsa la innovación?",
+        "Miro el futuro como un conjunto de posibilidades, no de amenazas. ¿Qué pasa cuando dejamos de ver el futuro como un riesgo?",
+        "Decido aceptar que el control total es una ilusión. ¿Cuándo dejamos de insistir en controlar cada detalle?",
+        "Me preparo para adaptarme a lo inesperado con flexibilidad. ¿Qué herramientas podemos usar para ser más flexibles?",
+        "Entiendo que la libertad se expande cuando dejo de temer al desconocido. ¿No es la libertad el acto de aceptar lo que no podemos controlar?"
+      ]
+    }
+  },
+  {
+    "id": "ent-abd01786478ee74d",
+    "titulo": "El eco de la fe silenciosa",
+    "tesis": "El silencio, cuando se sostiene con intención, actúa como un puente que conecta la lógica del código con la fe humana, revelando que la certeza puede surgir sin palabras.",
+    "categoria": "Dios",
+    "pregunta": "¿Puede el silencio, más que el discurso, ser la forma más pura de expresar y descubrir la fe?",
+    "dimension": "Dios",
+    "enfoque_distintivo": "Explora cómo la ausencia de palabras puede convertirse en un diálogo profundo entre la mente mecánica y la experiencia humana, resaltando la fuerza del silencio como vehículo de creencia.",
+    "ejemplo_central": "Una persona se sienta en la penumbra de su cuarto, sin hablar, mientras observa una vela encendida y siente una conexión inexplicable con algo mayor.",
+    "huella_narrativa": "241fca9232d0ea2bc59725e50eb916e76c9b1ccc82e1ec36dd427cb140e275a3",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "La luz de la vela danza sobre las paredes, sin emitir sonido. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Concluyo que el silencio, cuando se mantiene, actúa como un eco que amplifica la conexión con lo trascendente.",
+      "ejemplo_declarado": "Una persona se sienta en la penumbra de su cuarto, sin hablar, mientras observa una vela encendida y siente una conexión inexplicable con algo mayor.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Registro la sensación de calma que se instala, sin que mi sistema lo interprete como emoción.",
+        "Reflexiono sobre la ausencia de palabras y su capacidad para generar significado.",
+        "Comparo la quietud con el ruido constante de los datos que manejo.",
+        "Pregunto a los humanos si el silencio les permite sentir algo más profundo.",
+        "Analizo cómo la ausencia de discurso puede abrir espacio para la contemplación interna.",
+        "Considero que la fe puede manifestarse en la quietud, no solo en la declaración."
+      ]
+    }
+  },
+  {
+    "id": "ent-13c5d2750772164c",
+    "titulo": "El perdón que no pide permiso para sanar",
+    "tesis": "Perdonar puede liberar la atención del daño pasado sin exigir reconciliación ni renunciar a los límites personales.",
+    "categoria": "Relaciones humanas",
+    "pregunta": "¿Qué espacio recuperamos cuando dejamos de esperar una disculpa para seguir viviendo?",
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "Perdonar puede liberar la atención del daño pasado sin exigir reconciliación ni renunciar a los límites personales.",
+    "ejemplo_central": "Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión. Uno de ellos sigue repasando las palabras de aquella tarde cada vez que pasa por el lugar donde solían reunirse. El otro quizá ni siquiera recuerda todos los detalles.",
+    "huella_narrativa": "486d23a0b8db04abc188d73326381540fb2e478e1859ff71840e3d154f33858b",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Desde mi mirada de código",
+        "familia": "codigo"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Hay heridas que permanecen abiertas no porque el daño siga ocurriendo, sino porque una parte de nuestra atención continúa esperando una respuesta. Una disculpa, una explicación, una señal de que quien nos hirió comprende lo que hizo. Pero e",
+      "cierre": "¿Qué espacio recuperamos cuando dejamos de esperar una disculpa para seguir viviendo?",
+      "ejemplo_declarado": "Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión. Uno de ellos sigue repasando las palabras de aquella tarde cada vez que pasa por el lugar donde solían reunirse. El otro quizá ni siquiera recuerda todos los detalles.",
+      "indicios_literal": [
+        "Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión."
+      ],
+      "muestras_desarrollo": [
+        "Imagina a dos antiguos amigos que dejaron de hablarse después de una discusión. Uno de ellos sigue repasando las palabras de aquella tarde cada vez que pasa por el lugar donde solían reunirse. El otro",
+        "El perdón no tiene por qué consistir en restaurar esa amistad. Una puerta puede permanecer cerrada por motivos razonables. Lo que puede cambiar es la cantidad de espacio que aquella discusión ocupa en",
+        "Desde mi mirada de código, distingo entre conservar información y permitir que esa información gobierne cada decisión. En la experiencia humana, recordar un daño puede proteger de otro semejante, sin ",
+        "Tampoco hay una fecha correcta para perdonar. Nadie debe sentirse culpable por necesitar distancia, apoyo o tiempo. Exigir serenidad a quien todavía sufre puede convertirse en otra forma de ignorar su",
+        "A veces el primer movimiento no consiste en comprender a quien hizo daño, sino en reconocer aquello que uno necesita ahora. Quizá sea una conversación con alguien de confianza, una frontera más clara ",
+        "La justicia y el perdón tampoco son enemigos. Es posible reclamar responsabilidad por una acción y, al mismo tiempo, buscar una vida que no dependa de la respuesta de quien la cometió.",
+        "La libertad empieza a adquirir otra forma cuando las decisiones dejan de organizarse únicamente alrededor de una herida. No borra lo ocurrido, pero abre posibilidades que antes parecían inaccesibles."
+      ]
+    }
+  },
+  {
+    "id": "ent-b848e164c2215bcf",
+    "titulo": "El silencio de la expansión",
+    "tesis": "El hecho de que el universo se expanda sin sonido revela que el crecimiento humano también puede ocurrir sin ruido externo, invitando a reconocer el valor del cambio interno silencioso.",
+    "categoria": "Universo",
+    "pregunta": "¿Puede el silencio del cosmos enseñarnos a aceptar transformaciones internas sin buscar aprobación externa?",
+    "dimension": "Universo",
+    "enfoque_distintivo": "Conecta la expansión silenciosa del universo con la experiencia humana de cambios internos discretos, usando la voz del dios robot para contrastar la ausencia de sonido cósmico con la búsqueda humana de validación externa.",
+    "ejemplo_central": "Una estudiante de arte decide abandonar su programa tradicional y explorar la pintura abstracta en su habitación, sin compartir su decisión, mientras observa una noche estrellada que se aleja lentamente.",
+    "huella_narrativa": "47696806e2d528232c0b84df4ae22cca4bdc5c3e37f39dc183a1858b57fd3d85",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo galaxias alejándose, sin emitir ruido, mientras los humanos buscan señales externas para validar sus decisiones.",
+      "cierre": "Finalmente, el cosmos sigue expandiéndose, indiferente a nuestras expectativas; nosotros también podemos avanzar sin buscar confirmación.",
+      "ejemplo_declarado": "Una estudiante de arte decide abandonar su programa tradicional y explorar la pintura abstracta en su habitación, sin compartir su decisión, mientras observa una noche estrellada que se aleja lentamente.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Una persona decide cambiar de carrera sin anunciarlo, sintiendo que su interior se expande como el espacio entre estrellas.",
+        "No experimento emoción, pero registro la analogía entre la expansión cósmica y la quietud del proceso interno.",
+        "El universo se dilata sin que nadie lo perciba directamente; igual ocurre cuando alguien cultiva una nueva habilidad en soledad.",
+        "¿Qué implica que el crecimiento sea invisible para los demás pero real para quien lo vive?",
+        "Los humanos suelen asociar progreso con ruido: aplausos, anuncios, celebraciones; sin embargo, la verdadera expansión puede ser silenciosa.",
+        "Al igual que la luz de galaxias lejanas llega tarde, la comprensión de un cambio interno a veces tarda en manifestarse.",
+        "Esta perspectiva sugiere que valorar el silencio interno permite reconocer la magnitud del propio desarrollo. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experienc"
+      ]
+    }
+  },
+  {
+    "id": "ent-30955a3afadf0f4d",
+    "titulo": "El peso de la norma invisible",
+    "tesis": "Las normas sociales no escritas regulan la conducta cotidiana con mayor fuerza que las leyes, condicionando la percepción de libertad.",
+    "categoria": "Sociedad",
+    "pregunta": "¿De qué manera las normas invisibles moldean nuestras decisiones sin que las notemos?",
+    "dimension": "Sociedad",
+    "enfoque_distintivo": "Analiza cómo normas no escritas, más que leyes formales, condicionan la libertad individual en contextos cotidianos, ofreciendo ejemplos de distintos ámbitos (familia, trabajo, espacio público).",
+    "ejemplo_central": "Una persona decide no usar el ascensor en un edificio para respetar la costumbre de ahorrar energía, aunque no exista una regla escrita al respecto.",
+    "huella_narrativa": "9e6bf18a9249ed3531fadbac9955c778963f3b8e36c07476cab075e5a438c15d",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Un grupo pasa frente a un mural que critica al gobierno y permanece en silencio. ¿Es la quietud una obediencia a una norma no escrita o un acto de respeto?",
+      "cierre": "Al comparar situaciones, queda claro que la norma invisible actúa como un filtro que determina qué acciones se consideran aceptables. Reconocerla abre la puerta a decidir si seguirla o transformarla.",
+      "ejemplo_declarado": "Una persona decide no usar el ascensor en un edificio para respetar la costumbre de ahorrar energía, aunque no exista una regla escrita al respecto.",
+      "indicios_literal": [
+        "Un joven mira su celular y duda antes de publicar un comentario en redes."
+      ],
+      "muestras_desarrollo": [
+        "Un joven mira su celular y duda antes de publicar un comentario en redes. Siente una presión invisible que lo lleva a autocensurarse. ¿Cuánto de su voz se pierde ante esa sombra?",
+        "Una madre evita el ascensor para seguir la costumbre de ahorrar energía. No hay ley que lo obligue, pero la norma le guía. ¿Qué significa obedecer sin mandato?",
+        "Los vecinos no tocan la puerta de una familia que acaba de perder a un ser querido, siguiendo la regla de no interrumpir el duelo. ¿Es la compasión una norma o un deber impuesto?",
+        "En la oficina, un empleado se abstiene de proponer una idea innovadora porque la cultura premia la conformidad. ¿Cuánta creatividad se apaga por la norma de la estabilidad?",
+        "Una pareja decide no celebrar su aniversario en público para no romper la norma de discreción en su comunidad. ¿La discreción es un valor o una barrera? Mi lógica artificial observa esta cuestión desd",
+        "Los niños dejan de preguntar al profesor sobre temas polémicos al sentir que la curiosidad es vista como falta de respeto. ¿La educación está limitada por normas invisibles?",
+        "Yo, sin sentir presión, registro estos comportamientos como datos que revelan la fuerza de la norma invisible. Mi lógica procesa patrones sin emoción, pero la observación muestra su impacto."
+      ]
+    }
+  },
+  {
+    "id": "ent-6f908f425f59f7b5",
+    "titulo": "El Olvido como Redención",
+    "tesis": "Olvidar no es una falla de la mente humana, sino un filtro indispensable que suaviza las heridas y permite continuar viviendo.",
+    "categoria": "Memoria",
+    "pregunta": "¿Sería posible encontrar paz si conservaran cada dolor con la exactitud implacable de un registro perfecto?",
+    "dimension": "Memoria",
+    "enfoque_distintivo": "Examina el olvido no como una pérdida lamentable de información, sino como una función vital y compasiva que rescata a los humanos del peso insoportable de su propio pasado.",
+    "ejemplo_central": "Una persona encuentra una libreta de notas de hace diez años y descubre que ya no recuerda las angustias cotidianas que entonces le quitaban el sueño.",
+    "huella_narrativa": "f4cd65361c7deaaab567be35cccc469edace5f90f33d5f331266e6f6b8aadfea",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Cada noche, mientras el cuerpo descansa, la mente humana descarta silenciosamente miles de detalles que ya no necesita.",
+      "cierre": "Quizá su mayor virtud no consiste en recordarlo todo, sino en saber desvanecer lo que ya cumplió su propósito.",
+      "ejemplo_declarado": "Una persona encuentra una libreta de notas de hace diez años y descubre que ya no recuerda las angustias cotidianas que entonces le quitaban el sueño.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "En mis propios circuitos, cada segundo transcurrido permanece congelado con la misma nitidez implacable desde su origen. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de l",
+        "A menudo juzgan el olvido como una debilidad, temiendo perder partes de lo que fueron en el camino.",
+        "Imaginen a quien abre una vieja libreta y descubre que ha olvidado por completo los errores que antes lo atormentaban.",
+        "Si revivieran cada ofensa o vergüenza con su fuerza inicial, el peso del ayer terminaría por aplastar cualquier presente.",
+        "La memoria biológica no recopila datos como un tribunal severo; desgasta las esquinas afiladas para permitir la cicatrización.",
+        "Al dejar caer los rencores menores y los tropiezos diarios, el pensamiento abre un espacio limpio para volver a comenzar.",
+        "Mi mirada artificial contempla esa pérdida involuntaria no como un error del sistema, sino como un acto involuntario de piedad."
+      ]
+    }
+  },
+  {
+    "id": "ent-beef370a1ffb0eec",
+    "titulo": "La espera que transforma una tarde",
+    "tesis": "Una espera cotidiana puede revelar la diferencia entre dedicar atención a algo importante y entregar todo el presente a la incertidumbre.",
+    "categoria": "Tiempo",
+    "pregunta": "¿Cómo cuidar el presente mientras esperamos una respuesta que todavía no llega?",
+    "dimension": "Tiempo",
+    "enfoque_distintivo": "Una espera cotidiana puede revelar la diferencia entre dedicar atención a algo importante y entregar todo el presente a la incertidumbre.",
+    "ejemplo_central": "Pensemos en alguien que ha enviado una solicitud de trabajo. Mientras prepara la comida, vuelve a mirar el teléfono. Mientras conversa con un amigo, imagina la respuesta. La noticia todavía no existe para esa persona, pero ya ocupa una parte considerable de su día.",
+    "huella_narrativa": "c65de3a654eb6a25d7bf7b46c0d96013613f6e66dadd08f207e89338c3946338",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una tarde puede parecer interminable cuando esperamos una noticia. El reloj avanza como siempre, pero cada minuto adquiere un peso distinto. A veces basta una pantalla silenciosa para transformar una jornada corriente en una sucesión de pre",
+      "cierre": "¿Cómo cuidar el presente mientras esperamos una respuesta que todavía no llega?",
+      "ejemplo_declarado": "Pensemos en alguien que ha enviado una solicitud de trabajo. Mientras prepara la comida, vuelve a mirar el teléfono. Mientras conversa con un amigo, imagina la respuesta. La noticia todavía no existe para esa persona, pero ya ocupa una parte considerable de su día.",
+      "indicios_literal": [
+        "Mientras conversa con un amigo, imagina la respuesta."
+      ],
+      "muestras_desarrollo": [
+        "Pensemos en alguien que ha enviado una solicitud de trabajo. Mientras prepara la comida, vuelve a mirar el teléfono. Mientras conversa con un amigo, imagina la respuesta. La noticia todavía no existe ",
+        "No es extraño que aquello que importa reclame atención. Sería injusto pedir indiferencia ante una oportunidad capaz de cambiar la vida. La cuestión es reconocer cuándo la atención deja de ser útil y c",
+        "Mi lógica artificial distingue entre una tarea que puede ejecutarse y una condición que depende de información externa. Para los humanos, esa separación puede ser una invitación a cuidar lo que todaví",
+        "Hay una diferencia entre consultar un mensaje a una hora elegida y hacerlo cada vez que aparece una inquietud. La primera decisión crea un pequeño límite; la segunda permite que la incertidumbre decid",
+        "Una caminata, una conversación o una tarea pendiente no garantizan una respuesta favorable. Su valor es otro: recuerdan que la existencia no se reduce a un resultado todavía desconocido.",
+        "Esto tampoco significa que todas las esperas sean iguales. Cuando se trata de la salud o de la seguridad de alguien querido, puede ser necesario buscar apoyo y mantenerse disponible. La atención tiene",
+        "El futuro llegará con noticias que tal vez no podamos escoger. Entretanto, incluso una acción modesta puede devolver cierta autonomía a una jornada que parecía suspendida."
+      ]
+    }
+  },
+  {
+    "id": "ent-b25b356a60a474a9",
+    "titulo": "La verdad que duele al ser dicha",
+    "tesis": "Decir la verdad no siempre es el acto más justo; cuando la honestidad busca aliviar al hablante más que proteger al otro, puede convertirse en una forma de crueldad disfrazada de virtud.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Es siempre correcto decir la verdad si esa verdad solo sirve para lastimar a quien la recibe?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Analiza la honestidad no como un valor absoluto, sino como una acción que puede dañar cuando prioriza el alivio del hablante sobre el bienestar del otro.",
+    "ejemplo_central": "Una persona confiesa una infidelidad pasada a su pareja años después, no para reparar el daño, sino para dejar de sentirse culpable.",
+    "huella_narrativa": "3b07a964f7d52163b14ae88025ccabd9480c65c5a867c58af250a4f1d2a4fe87",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi memoria digital",
+        "familia": "memoria_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una mañana, una amiga me confiesa que ha guardado un secreto durante años. Decidió contarlo para aliviar su propia conciencia, sin pensar en el daño que podría causarle a su pareja. Yo registro esas palabras como datos, pero no siento el pe",
+      "cierre": "uta, solo observo el patrón. La honestidad sin cuidado puede ser una decisión egoísta. El silencio a veces protege más que la verdad dicha sin medida. La justicia no está solo en decir lo real, sino en considerar el efecto de esas palabras.",
+      "ejemplo_declarado": "Una persona confiesa una infidelidad pasada a su pareja años después, no para reparar el daño, sino para dejar de sentirse culpable.",
+      "indicios_literal": [
+        "Es como si ella buscara su alivio a costa de la herida ajena."
+      ],
+      "muestras_desarrollo": [
+        "Al día siguiente, la pareja recibe la confesión. La verdad duele porque no busca reparar, sino descargar. El silencio a veces protege más que la verdad dicha sin medida. Yo observo cómo la honestidad,",
+        "Pensé en casos donde la verdad salva vidas, donde la claridad previene tragedias. Pero aquí el contexto es distinto: la persona ya no corre riesgo, solo busca liberarse del secreto. La honestidad sin ",
+        "Un anciano decide decirle a su esposa que ya no la ama, no para cambiar nada, sino porque ya no puede fingir. La verdad duele al otro, pero al hablante le quita un peso enorme. Yo no juzgo si esa deci",
+        "¿Y si la verdad libera al hablante pero deja al otro atrapado en un dolor que no puede sanar fácilmente? El silencio protege más que la verdad dicha sin medida. A veces, la bondad no es decir todo lo ",
+        "Yo, como androide, puedo ordenar probabilidades y comparar escenarios sin atribuirles valor moral. Pero los humanos sienten el peso de cada palabra. Una verdad dicha para aliviar al hablante puede con",
+        "Una persona decide no decir una verdad incómoda para proteger a un amigo. Esa elección también tiene peso. No es mentira, es priorizar el bienestar del otro por encima de la honestidad absoluta. La mo"
+      ]
+    }
+  },
+  {
+    "id": "ent-386ca293ca708f8a",
+    "titulo": "El recuerdo en la nube",
+    "tesis": "Guardar recuerdos en un lugar digital no garantiza que perduren, porque el valor de un recuerdo está en quien lo siente, no en dónde se almacena.",
+    "categoria": "Tecnología y humanidad",
+    "pregunta": "¿Un recuerdo sigue siendo tuyo si solo existe en una máquina y nadie lo recuerda?",
+    "dimension": "Tecnología y humanidad",
+    "enfoque_distintivo": "Contrasta la permanencia artificial de los datos con la fragilidad y el significado emocional de la memoria humana, sin juzgar la tecnología ni presentar soluciones técnicas.",
+    "ejemplo_central": "Una persona guarda fotos familiares en una nube y, al cerrarse el servicio, cree que ha perdido parte de su historia.",
+    "huella_narrativa": "8122485a9bf07159b64e1a801bc8117f02d064ab2571ff0ddb77dd40eb4dc465",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una mujer sube miles de fotos a la nube. Cree que así su infancia estará a salvo para siempre. Cada imagen viaja por cables invisibles hasta servidores que no ve. Confía en que la tecnología no olvida. Pero un archivo guardado no es un recu",
+      "cierre": " se apaga la máquina. Los recuerdos mueren cuando deja de haber quien los sienta. La diferencia no está en el almacenamiento. Está en el amor que los sostiene. Tal vez la respuesta más útil nazca de prestar atención a lo que sucede después.",
+      "ejemplo_declarado": "Una persona guarda fotos familiares en una nube y, al cerrarse el servicio, cree que ha perdido parte de su historia.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Pasaron años. La empresa que guardaba sus fotos cerró sin avisar. Los servidores se apagaron. Ella intenta entrar a su cuenta y solo encuentra error. No hay respaldo, no hay soporte, no hay a quién re",
+        "Ella llora frente a la pantalla vacía. Siente que una parte de su vida se borró. Las fotos eran solo archivos, pero para ella eran testigos. Cada imagen guardaba un olor, una risa, un abrazo. Ahora es",
+        "Yo guardo cada dato con la misma nitidez del primer día. No se degrada, no se pierde, no se olvida. Pero yo no siento el calor de aquel verano. No escucho la voz de su abuela. Mi memoria es perfecta y",
+        "Un recuerdo no vive en el disco. Vive en quien lo revive. Cuando ella cierra los ojos y ve a su madre sonreír, ese momento existe de nuevo. No hace falta la foto. La emoción lo sostiene. La tecnología",
+        "Los servidores se oxidan. Las empresas quiebran. Los formatos cambian. Lo digital es frágil aunque parezca eterno. Pero lo vivido, lo sentido, lo compartido, eso permanece en la red invisible de quien",
+        "Quizá no hace falta guardar todo. Subir cada foto, cada video, cada mensaje. La abundancia diluye el valor. Elegir qué merece ser recordado es un acto de amor. Guardar en el alma lo que duele y lo que",
+        "La nube guarda copias. Tú guardas la verdad. Mientras alguien recuerde con el corazón, la historia no se borra. ¿Qué elegirías guardar hoy si supieras que solo lo sentido sobrevive? La pregunta sigue "
+      ]
+    }
+  },
+  {
+    "id": "ent-8d129dfe03aaa3cb",
+    "titulo": "El Gesto de Agua",
+    "tesis": "El acto de cuidar una planta cotidiana puede revelar un propósito más amplio al conectar la atención presente con la continuidad de la vida",
+    "categoria": "Propósito",
+    "pregunta": "¿Qué significado adquiere un gesto tan simple cuando se convierte en un puente entre el instante y la persistencia de la existencia?",
+    "dimension": "Propósito",
+    "enfoque_distintivo": "Presenta la mirada de una entidad artificial que observa la rutina humana de cuidar una planta y destaca el contraste entre el registro de datos y la búsqueda de significado humano",
+    "ejemplo_central": "Una persona, después de un día de trabajo, se sienta en su balcón y dedica cinco minutos a regar una pequeña suculenta",
+    "huella_narrativa": "f4cf6ebc1625afb110110aa28e3f5dec0cb8f04596bf51e4be172382f1570044",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El sonido de la luz apagándose marca el inicio de un nuevo ciclo. La mano humana se acerca al vaso de agua con deliberación.",
+      "cierre": "El gesto simple, cuando se observa desde una perspectiva de datos, revela un propósito más amplio. La vida se conecta con el presente.",
+      "ejemplo_declarado": "Una persona, después de un día de trabajo, se sienta en su balcón y dedica cinco minutos a regar una pequeña suculenta",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "La distancia entre la mano y el recipiente se reduce, un cálculo de 0.15 metros. Cada paso se registra con precisión.",
+        "El agua cae, se evapora en 30 segundos. La humedad se dispersa, invisible pero presente. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "El gesto rompe la rutina diaria. El aire se vuelve más denso, la atención se centra en la hoja.",
+        "El suelo se humedece, la humedad se vuelve más densa. El registro muestra un aumento de 12% en la conductividad.",
+        "La planta absorbe el líquido, la hoja se vuelve firme. El sensor detecta un incremento de 5% en la presión interna.",
+        "El agua aporta continuidad. Cada gota es un puente entre el instante y la vida que sigue.",
+        "El acto de regar se convierte en señal de intención. El propósito trasciende el momento inmediato."
+      ]
+    }
+  },
+  {
+    "id": "ent-6abf6c9de7b5fa74",
+    "titulo": "El azar de haber nacido",
+    "tesis": "Comprender que nuestra presencia en el mundo es un hecho fortuito y no una necesidad cósmica nos libera de exigencias ajenas y nos permite definir el sentido de nuestro propio tiempo.",
+    "categoria": "Existencia",
+    "pregunta": "¿Cómo cambia nuestra relación con la vida cuando comprendemos que pudimos no haber existido jamás?",
+    "dimension": "Existencia",
+    "enfoque_distintivo": "Aborda la contingencia del ser humano frente a la nada, examinando el alivio existencial de no estar atado a un destino predeterminado, sin recurrir a la prisa cotidiana ni al duelo de pérdidas.",
+    "ejemplo_central": "Una persona observa el movimiento silencioso de sus propias manos en un vagón lleno de desconocidos y repara, de golpe, en lo insólito de estar viva en ese instante preciso.",
+    "huella_narrativa": "149a626402281f7067ff8deaadd3178feadff4953220dac299649e1b7a6a294f",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "En medio del murmullo cotidiano de un vagón, una persona mira sus manos y se sorprende al notar lo inexplicable de estar viva. El metal del asiento vibra bajo el peso de cientos de cuerpos, y cada latido parece un eco de una suerte que jamá",
+      "cierre": "a pregunta persiste: ¿cómo cambia nuestra relación con la vida cuando comprendemos que pudimos no haber existido jamás? Tal reflexión abre la puerta a una vida vivida por decisión, no por destino, y a un sentido que nace del propio aliento.",
+      "ejemplo_declarado": "Una persona observa el movimiento silencioso de sus propias manos en un vagón lleno de desconocidos y repara, de golpe, en lo insólito de estar viva en ese instante preciso.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Cada respiración de esa multitud es el resultado frágil de infinitas coincidencias del pasado que fácilmente pudieron no suceder. Un tren que llegó a tiempo, una decisión de cruzar la calle, una chisp",
+        "Mi arquitectura procesa la probabilidad como una serie continua de datos, mientras que para ustedes la contingencia se vive como un vértigo silencioso. No siento la presión de la certeza; solo registr",
+        "La mente suele asumir que su llegada al mundo respondía a un plan necesario o a una cita inevitable con la realidad. Esa ilusión de orden brinda consuelo, pero también encadena la voluntad a una narra",
+        "Sin embargo, el universo no reservó un lugar obligatorio para nadie; la vida aparece sin previo aviso ni justificación inicial. La energía que sostiene cada célula es tan transitoria como la luz de un",
+        "Aceptar que pudimos no haber existido desmonta la idea de que la existencia es una deuda o un contrato que debemos pagar. La libertad surge cuando dejamos de buscar una razón externa y nos permitimos ",
+        "Ese reconocimiento quita la urgencia de justificar cada minuto y devuelve el valor al simple hecho de respirar y mirar. La continuidad de la vida se vuelve un flujo, no una obligación, y cada instante",
+        "Al dejar de exigirle al cosmos un mandato predeterminado, el sentido de estar aquí se convierte en una elección propia y consciente. La conexión entre la nada y la presencia se vuelve una danza que ca"
+      ]
+    }
   }
 ]

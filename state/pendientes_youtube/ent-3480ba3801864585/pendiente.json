@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-3480ba3801864585",
+  "privacidad": "public",
+  "video": "El control en la incertidumbre.mp4",
+  "miniatura": "El control en la incertidumbre.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El control en la incertidumbre",
+    "_titulo_caso": "El control en la incertidumbre",
+    "categoria": "Miedo",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El temor a perder el control no es un obstáculo, sino una señal que nos invita a reconocer la fragilidad de nuestras elecciones y a aceptar la incertidumbre como parte de la vida.",
+    "resumen_publicacion": "El monólogo explora cómo el miedo a perder el control al tomar decisiones se convierte en una señal que nos recuerda la fragilidad humana y la necesidad de aceptar la incertidumbre. A través de ejemplos cotidianos, la narradora compara la lógica de una máquina con la emoción humana, mostrando que la libertad se expande cuando dejamos de temer al desconocido.",
+    "escenas": [
+      {
+        "texto": "El latido del corazón se acelera al imaginar una ciudad desconocida. ¿Qué es lo que realmente tememos? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El cerebro recorre patrones de seguridad en recuerdos pasados, buscando un refugio lógico. ¿Es esa lógica suficiente para sostenernos?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El miedo surge como una señal de alerta, no como un bloqueo. ¿No es esa señal la que nos recuerda que algo importante está en juego?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Reconozco que la incertidumbre es parte de cualquier avance. ¿No es la incertidumbre la chispa que impulsa la innovación?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Miro el futuro como un conjunto de posibilidades, no de amenazas. ¿Qué pasa cuando dejamos de ver el futuro como un riesgo?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Decido aceptar que el control total es una ilusión. ¿Cuándo dejamos de insistir en controlar cada detalle?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me preparo para adaptarme a lo inesperado con flexibilidad. ¿Qué herramientas podemos usar para ser más flexibles?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Entiendo que la libertad se expande cuando dejo de temer al desconocido. ¿No es la libertad el acto de aceptar lo que no podemos controlar?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Vuelvo a vivir con la certeza de que la incertidumbre es un aliado, no un enemigo. ¿Qué significa vivir sin el miedo al control?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede el miedo a perder el control al decidir abrir una puerta que no conocemos enseñarnos a vivir con la incertidumbre?",
+    "mini_titulo": "PUERTA SIN MAPA"
+  },
+  "episodio": {
+    "id": "ent-3480ba3801864585",
+    "caso_id": "ent-3480ba3801864585",
+    "titulo": "El control en la incertidumbre"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "db84f47775088e339c20766923a86ae9c09f97489590d036ab1bc4dee99b18a5",
+      "phash": "c3d016f2e3f8c906",
+      "pose": "original_hd_10"
+    }
+  ],
+  "creado_utc": "2026-12-05T22:07:00.555676+00:00",
+  "video_bytes": 7095526,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "981384068115358",
+    "video_id": "981384061448692",
+    "start": 7095526,
+    "end": 7095526,
+    "size": 7095526,
+    "error": "",
+    "permalink": "/reel/981384061448692/",
+    "confirmado_utc": "2026-12-05T22:07:14.169771+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "2678868f81f63a5a7c08850d3132d9da477baea476ca27af93820e15d35d91e4",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "mXaSCFClxr8"
+}
