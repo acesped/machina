@@ -439,5 +439,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=Wm9PUqudx6Q",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-35c3c2d1a71ac4a1/El valor del gesto inesperado.mp4"
+  },
+  {
+    "episodio": "ent-da155f9e702ada20",
+    "caso": "ent-da155f9e702ada20",
+    "titulo": "El eco del último suspiro",
+    "fecha_utc": "2026-12-17T19:29:27.966384+00:00",
+    "youtube_id": "FgsQu7ste24",
+    "youtube_url": "https://www.youtube.com/watch?v=FgsQu7ste24",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-da155f9e702ada20/El eco del último suspiro.mp4"
   }
 ]

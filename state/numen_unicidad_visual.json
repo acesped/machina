@@ -474,5 +474,15 @@
     "phash": "a47255acb366f0b0",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El valor del gesto inesperado"
+  },
+  "ent-da155f9e702ada20": {
+    "seed": 716621624344474651,
+    "indice": 5,
+    "pose_id": 5,
+    "pose": "original_hd_06",
+    "sha256": "c04513ab52a6c90c29a75f6786fc0e5ea6e78bddeae52d1f15b1b202c036a17e",
+    "phash": "ac725184b3f6a3b0",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El eco del último suspiro"
   }
 }

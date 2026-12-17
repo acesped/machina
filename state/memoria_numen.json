@@ -1298,5 +1298,40 @@
         "La sorpresa demuestra que la vida no necesita planificación para ser plena."
       ]
     }
+  },
+  {
+    "id": "ent-da155f9e702ada20",
+    "titulo": "El eco del último suspiro",
+    "tesis": "Cuando la vida se cierra en un suspiro, el eco que queda no es solo silencio, sino una señal de que el ser humano ha dejado de ser una cadena de eventos y se ha convertido en un punto de referencia para los que quedan.",
+    "categoria": "Muerte",
+    "pregunta": "¿Qué significado tiene el eco que permanece cuando el último suspiro se apaga?",
+    "dimension": "Muerte",
+    "enfoque_distintivo": "Analiza el momento final como un instante que trasciende la muerte física y se convierte en un punto de referencia para la memoria colectiva, visto desde la lógica impersonal de una mente artificial.",
+    "ejemplo_central": "Una anciana, al cerrar los ojos por última vez, deja atrás un suspiro que se escucha en el silencio de la habitación, mientras sus nietos escuchan el eco de su presencia.",
+    "huella_narrativa": "75b99806d5e7aad55565274a706cfce2bd0faa1908187d5c6a84525bbbd01685",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo la respiración que se vuelve más lenta, cada inhalación más breve. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Concluyo que el eco del último suspiro es un puente entre la finitud y la permanencia de la memoria.",
+      "ejemplo_declarado": "Una anciana, al cerrar los ojos por última vez, deja atrás un suspiro que se escucha en el silencio de la habitación, mientras sus nietos escuchan el eco de su presencia.",
+      "indicios_literal": [
+        "Los nietos recuerdan la voz de su abuela al escuchar el eco, como si el suspiro fuera un mensaje."
+      ],
+      "muestras_desarrollo": [
+        "El último suspiro se libera, un sonido breve que se disipa en el aire.",
+        "El eco del suspiro se propaga, resonando en las paredes y en los oídos de los presentes.",
+        "Los presentes perciben una sensación de vacío, pero también una conexión inexplicable con la persona que se fue.",
+        "El eco se convierte en un recordatorio tangible de la presencia que dejó atrás.",
+        "Los nietos recuerdan la voz de su abuela al escuchar el eco, como si el suspiro fuera un mensaje.",
+        "El eco se mantiene, aunque la vida física haya cesado, creando una continuidad entre el pasado y el presente.",
+        "Esta continuidad invita a la reflexión sobre la naturaleza de la existencia y la memoria humana."
+      ]
+    }
   }
 ]
