@@ -484,5 +484,15 @@
     "phash": "ac725184b3f6a3b0",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El eco del último suspiro"
+  },
+  "ent-d64511129e9c7aee": {
+    "seed": 7517106805944512399,
+    "indice": 4,
+    "pose_id": 4,
+    "pose": "original_hd_05",
+    "sha256": "0a8ce951807e10320ffa87415d540cc722f7850ae382e318ddab66ed47e44efc",
+    "phash": "636b662e13dce822",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El hilo invisible"
   }
 }

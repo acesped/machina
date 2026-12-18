@@ -449,5 +449,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=FgsQu7ste24",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-da155f9e702ada20/El eco del último suspiro.mp4"
+  },
+  {
+    "episodio": "ent-d64511129e9c7aee",
+    "caso": "ent-d64511129e9c7aee",
+    "titulo": "El hilo invisible",
+    "fecha_utc": "2026-12-18T19:24:35.645441+00:00",
+    "youtube_id": "lwpF9qRJhcM",
+    "youtube_url": "https://www.youtube.com/watch?v=lwpF9qRJhcM",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-d64511129e9c7aee/El hilo invisible.mp4"
   }
 ]

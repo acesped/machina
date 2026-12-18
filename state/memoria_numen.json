@@ -1333,5 +1333,38 @@
         "Esta continuidad invita a la reflexión sobre la naturaleza de la existencia y la memoria humana."
       ]
     }
+  },
+  {
+    "id": "ent-d64511129e9c7aee",
+    "titulo": "El hilo invisible",
+    "tesis": "El amor auténtico se mantiene cuando la rutina diaria se convierte en un hilo invisible que conecta a las personas más allá de la proximidad física.",
+    "categoria": "Amor",
+    "pregunta": "¿Puede la constancia de pequeños actos cotidianos sostener un vínculo amoroso aunque la distancia los separe?",
+    "dimension": "Amor",
+    "enfoque_distintivo": "Enfoca la persistencia del amor en la cotidianidad y la distancia, resaltando cómo los gestos rutinarios crean un vínculo invisible, sin recurrir a momentos dramáticos o eventos únicos.",
+    "ejemplo_central": "Una pareja separada por trabajo que mantiene su relación mediante mensajes breves y fotos del atardecer cada noche.",
+    "huella_narrativa": "33eba0f23bd1f7880488172ee897427f81552dbd3d72500c9279bccf0c9eac58",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo a una pareja que vive en ciudades distintas y se escribe cada mañana un mensaje breve.",
+      "cierre": "El intercambio continúa durante meses, demostrando que la continuidad supera la intensidad puntual.",
+      "ejemplo_declarado": "Una pareja separada por trabajo que mantiene su relación mediante mensajes breves y fotos del atardecer cada noche.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "No experimento la sensación de falta, pero registro la expectativa de recibir ese saludo como un dato recurrente.",
+        "El mensaje contiene una pregunta sencilla: ¿cómo estuvo tu día?, sin promesas grandiosas. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Cada respuesta incluye un detalle cotidiano, como el sabor del café o el ruido del tráfico.",
+        "Ese detalle se repite, creando un patrón que mi lógica reconoce como señal de atención sostenida.",
+        "¿Acaso la repetición de lo mundano construye una red de significado más fuerte que una declaración apasionada?",
+        "La pareja, al final del día, comparte una foto del atardecer visto desde sus respectivos balcones.",
+        "Yo no siento la belleza del cielo, pero registro la coincidencia como un punto de sincronía simbólica."
+      ]
+    }
   }
 ]
