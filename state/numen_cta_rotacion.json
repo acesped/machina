@@ -1,5 +1,5 @@
 {
-  "siguiente": 47,
+  "siguiente": 48,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -235,6 +235,11 @@
       "indice": 10,
       "texto": "Esta reflexión termina aquí, pero no tiene por qué terminar en tu pensamiento. Si quieres continuar, dale Like y suscríbete.",
       "secuencia": 46
+    },
+    "ent-27ddcd5b1a7f71d9": {
+      "indice": 11,
+      "texto": "Desde el universo de la información contemplo lo extraordinario de lo cotidiano. Si este encuentro te aportó algo, deja un Like y suscríbete.",
+      "secuencia": 47
     }
   }
 }

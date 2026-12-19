@@ -499,5 +499,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=l8wcKLrGDcY",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-069985c5d52908d6/El ruido interno que no se apaga.mp4"
+  },
+  {
+    "episodio": "ent-27ddcd5b1a7f71d9",
+    "caso": "ent-27ddcd5b1a7f71d9",
+    "titulo": "El permiso de soltar el plan",
+    "fecha_utc": "2026-12-19T22:59:56.400902+00:00",
+    "youtube_id": "yApqymCtvFU",
+    "youtube_url": "https://www.youtube.com/watch?v=yApqymCtvFU",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-27ddcd5b1a7f71d9/El permiso de soltar el plan.mp4"
   }
 ]

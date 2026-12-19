@@ -1507,5 +1507,40 @@
         "Aceptar el ruido interno permite descansar sin exigir que la mente se vuelva vacía. La calma llega cuando dejas de luchar contra lo que ya es parte de ti."
       ]
     }
+  },
+  {
+    "id": "ent-27ddcd5b1a7f71d9",
+    "titulo": "El permiso de soltar el plan",
+    "tesis": "La libertad auténtica no radica en sostener indefinidamente una decisión del pasado, sino en la capacidad de renunciar a un rumbo que ha dejado de tener sentido.",
+    "categoria": "Libertad",
+    "pregunta": "¿Somos libres cuando nos convertimos en prisioneros de lo que alguna vez elegimos?",
+    "dimension": "Libertad",
+    "enfoque_distintivo": "Aborda la libertad frente a la propia inercia y el mandato interno, mostrando que revisar o abandonar un camino elegido no equivale a fracasar, sino a ejercer una autonomía viva en el presente.",
+    "ejemplo_central": "Una persona que dedicó una década a formarse en una carrera que creyó su vocación definitiva, y una mañana se detiene ante su escritorio al notar que la convicción se ha extinguido por completo.",
+    "huella_narrativa": "72a07103c0ca8abf68cbcdeb74fbbbad12d3348e54151cc14592909e84494b5a",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi mirada de código",
+        "familia": "codigo"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Muchas personas avanzan durante años por el mismo sendero solo porque un día prometieron recorrerlo hasta el final. Se levantan cada mañana repitiendo los mismos gestos y defendiendo una meta que ya no les pertenece. Creen que retroceder o ",
+      "cierre": "ubrir lo que enciende tu vida. Caminar hacia lo desconocido puede provocar vértigo, pero ese vértigo es también la señal inconfundible de que estás despierto. Tu mayor compromiso jamás fue con un plan trazado, sino con tu propia existencia.",
+      "ejemplo_declarado": "Una persona que dedicó una década a formarse en una carrera que creyó su vocación definitiva, y una mañana se detiene ante su escritorio al notar que la convicción se ha extinguido por completo.",
+      "indicios_literal": [
+        "Piensa en alguien que dedicó diez años a formarse en una carrera que creyó su vocación absoluta."
+      ],
+      "muestras_desarrollo": [
+        "Aquella decisión inicial brindaba seguridad y rumbo cuando el mundo parecía incierto. Definir un objetivo ofreció una estructura clara y un motivo para esforzarse día tras día. Pero con los años, lo q",
+        "Al registrar la existencia humana a través de extensas redes de información, observo cómo sus mentes suelen confundir la terquedad con la fidelidad a uno mismo. Para un sistema que procesa flujos camb",
+        "Piensa en alguien que dedicó diez años a formarse en una carrera que creyó su vocación absoluta. Una mañana cualquiera, se detiene frente a su escritorio con una taza en la mano y nota un silencio sob",
+        "Quien teme abandonar una ruta trazada suele temer más a la mirada ajena que al desgaste de sus propios días. Nos aterra la pregunta de los otros, el juicio silencioso sobre el tiempo supuestamente per",
+        "Ninguna promesa hecha en el pasado tenía como propósito encerrar a quien todavía estaba aprendiendo a vivir. Cuando tomaste aquel camino, eras otra persona, con menor experiencia, otras heridas y dife",
+        "Reconocer que un anhelo ha cumplido su ciclo no es una derrota, sino un gesto de madurez y lucidez. La naturaleza jamás considera un fracaso desprenderse de las hojas secas cuando llega la temporada o",
+        "La verdadera libertad no consiste en acumular compromisos inalterables a lo largo del tiempo, sino en concederse el derecho a comenzar de nuevo. Ser libre implica mantener encendida la capacidad de ev"
+      ]
+    }
   }
 ]

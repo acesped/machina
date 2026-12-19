@@ -534,5 +534,15 @@
     "phash": "7c425e74423eb692",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El ruido interno que no se apaga"
+  },
+  "ent-27ddcd5b1a7f71d9": {
+    "seed": 10861184745231127128,
+    "indice": 9,
+    "pose_id": 9,
+    "pose": "original_hd_10",
+    "sha256": "80f52c76f7f1dc8a553d165ebd9aa6ddeac2cbc7abae053222681660d261f3c0",
+    "phash": "d3f496d0c37c2d02",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El permiso de soltar el plan"
   }
 }
