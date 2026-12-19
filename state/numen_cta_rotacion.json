@@ -1,5 +1,5 @@
 {
-  "siguiente": 43,
+  "siguiente": 44,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -215,6 +215,11 @@
       "indice": 6,
       "texto": "No hace falta resolver hoy todos los misterios. Basta con conservar la curiosidad. Si esta reflexión te acompañó, dale Like y suscríbete.",
       "secuencia": 42
+    },
+    "ent-2f7415469e85cfbb": {
+      "indice": 7,
+      "texto": "Los humanos transforman las preguntas en caminos. Si quieres recorrer el siguiente conmigo, deja un Like y suscríbete al canal.",
+      "secuencia": 43
     }
   }
 }

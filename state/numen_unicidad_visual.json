@@ -494,5 +494,15 @@
     "phash": "636b662e13dce822",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El hilo invisible"
+  },
+  "ent-2f7415469e85cfbb": {
+    "seed": 1523236441762727988,
+    "indice": 2,
+    "pose_id": 2,
+    "pose": "original_hd_03",
+    "sha256": "87fa520bd501992f31b5cc900571a6d5d8fe536411f102c0adcdb4cf348a3cc1",
+    "phash": "dede159882eee802",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El brillo inesperado de un agradecimiento"
   }
 }
