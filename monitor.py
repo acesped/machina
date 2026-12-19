@@ -1766,6 +1766,9 @@ def yt_upload(movie,title,description,token,kind):
     log('YOUTUBE: iniciando subida',kind,size,'bytes')
     headers={'Authorization':'Bearer '+token}
     metadata={'snippet':{'title':clean(title)[:100],'description':(description+'\n\n'+('#Shorts' if kind=='short' else '#Sismonauta'))[:5000],'categoryId':'27','defaultLanguage':'es','tags':['Sismonauta','Sismos','Sismología','Geología','Ciencia']},'status':{'privacyStatus':yt_privacy(),'selfDeclaredMadeForKids':False}}
+    # AI use: No (solo para contenido que no requiere declaracion segun YouTube).
+    metadata['status']['containsSyntheticMedia']=False
+    log('YOUTUBE AI USE: No (containsSyntheticMedia=False)')
     # En el inicio todavía no se transmite el MP4. Si falla, no hay video cargado.
     try:
         r=requests.post(YOUTUBE_UPLOAD,params={'uploadType':'resumable','part':'snippet,status'},headers={**headers,'X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(size)},json=metadata,timeout=45,allow_redirects=False)
