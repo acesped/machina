@@ -4102,6 +4102,33 @@ def _aero_declaracion_ia_youtube(caso, creditos):
     return requiere_declaracion, list(dict.fromkeys(motivos))
 
 
+# 9.5: Declaración de fantasía visual para el banco integrado revisado.
+def _numen_declaracion_ia_youtube(caso, creditos):
+    """Aplica la excepción de fantasía evidente sin ocultar otros usos de IA.
+
+    Las diez ilustraciones integradas muestran androides imposibles en un
+    universo fantástico, no personas reales ni documentación de hechos reales.
+    Los fondos externos o recién generados conservan el criterio anterior.
+    Los cuatro indicadores explícitos AERO_AI_* conservan prioridad.
+    """
+    restantes = []
+    for recurso in creditos or []:
+        fantasia_integrada = (
+            isinstance(recurso, dict)
+            and recurso.get('numen_clasificacion_visual') == 'fantasia_cosmica_integrada_95'
+            and recurso.get('numen_version_visual') == 'cosmos-v12-original-hd-91'
+            and recurso.get('tipo_recurso') == 'escena_fotorealista_ia'
+            and recurso.get('atribucion') == 'Ilustración ficticia, no fotografía documental'
+            and not recurso.get('url_original') and not recurso.get('pagina')
+        )
+        if not fantasia_integrada:
+            restantes.append(recurso)
+    requiere_si, motivos = _aero_declaracion_ia_youtube(caso, restantes)
+    if creditos and not restantes and not requiere_si:
+        motivos = ['fantasía cósmica evidente del banco integrado; narración TTS y música de acompañamiento']
+    return requiere_si, motivos
+
+
 def _youtube_estado_privacidad(servicio, video_id, deseada, corregir=False):
     """Comprueba el estado real del ID recién cargado; no vuelve a subir el MP4.
     Si se solicita, hace como máximo una actualización normal de privacidad.
@@ -4147,6 +4174,8 @@ def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,
     if canal_esperado and canal!=canal_esperado:raise RuntimeError('Canal de la cola distinto del canal OAuth; no publicar.')
     titulo=caso['titulo'][:100]
     ia_requiere_si, ia_motivos = _aero_declaracion_ia_youtube(caso,creditos)
+    # 9.5: afinar la declaración original únicamente con procedencia verificable.
+    ia_requiere_si, ia_motivos = _numen_declaracion_ia_youtube(caso, creditos)
     (Path(carpeta)/'DECLARACION_IA_YOUTUBE.json').write_text(json.dumps({
         'ai_use': 'Yes' if ia_requiere_si else 'No',
         'status.containsSyntheticMedia': ia_requiere_si,
@@ -4169,6 +4198,14 @@ def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,
     if not video_id:raise RuntimeError('YouTube no devolvió un ID de video. Consultar el canal antes de reintentar la carga.')
     escribir_registro_publicacion(historial,episodio,caso,video_id,carpeta,'video_subido')
     print('YouTube: video registrado:',video_id,flush=True)
+    # 9.5: la respuesta de escritura puede confirmar el valor enviado.
+    estado_ia_respuesta = respuesta.get('status') or {}
+    if 'containsSyntheticMedia' in estado_ia_respuesta:
+        ia_devuelta = estado_ia_respuesta['containsSyntheticMedia']
+        print('YouTube AI use | respuesta API:', 'Yes' if ia_devuelta else 'No',
+              '| coincide:' , ia_devuelta == ia_requiere_si, flush=True)
+    else:
+        print('YouTube AI use | valor enviado; la respuesta no lo confirma explícitamente.',flush=True)
     errores=[]
     try:
         subir_miniatura_con_reintentos(servicio,video_id,miniatura,carpeta)
@@ -122388,6 +122425,11 @@ def _ent_fotos(d, carpeta):
             registro[eid]['banco_slot']=int(fuente.stem)
         _cola_json(NUMEN_REGISTRO_VISUAL,registro)
         c={'archivo':path.name,'titulo':'NumenExCodice: retrato divino y cosmos original','pagina':'','url_original':'','licencia':'Arte generado con IA para NumenExCodice','licencia_url':'','autor':'NumenExCodice (androide generado con IA, cosmos procedural)','tipo_recurso':'escena_fotorealista_ia','consulta_origen':('arte original 1920×1080 y escena cósmica procedural' if version in ('cosmos-v6-arte-full-hd','cosmos-v7-banco-hd','cosmos-v8-postura-guion','cosmos-v9-postura-local-unica','cosmos-v12-original-hd-91') else 'banco de 100 posturas anatómicas originales con escenarios cósmicos independientes'),'atribucion':'Ilustración ficticia, no fotografía documental','sha256':sha,'phash':ph,'pose':pose_nombre}
+        # 9.5: identificar solamente las diez ilustraciones fantásticas integradas.
+        # No etiquetar así un archivo externo ni una generación nueva.
+        if version == 'cosmos-v12-original-hd-91' and not generada and not usar_hd:
+            c['numen_clasificacion_visual'] = 'fantasia_cosmica_integrada_95'
+            c['numen_version_visual'] = version
         mapa=[str(path)]*len(d['escenas'])
         _cola_json(carpeta/'PLAN_VISUAL_ESCENAS.json',{'episodio':eid,'imagen':path.name,'escenas':len(mapa),'distancia_minima':distancia,**registro[eid]})
         _cola_json(carpeta/'creditos_imagenes.json',[c])
@@ -123296,6 +123338,20 @@ def _ent_test():
             f,c,m=_ent_fotos(d,root/'uno')
             assert len(f)==len(c)==1 and len(m)==len(d['escenas']) and len(set(m))==1
             assert _credito_recurso_visual_valido(c[0]) and _aero_declaracion_ia_youtube({},c)[0]
+            # 9.5: el clasificador de publicación reconoce la fantasía integrada,
+            # sin suprimir declaraciones positivas ni reclasificar fuentes desconocidas.
+            indicadores_ia={k:'false' for k in (
+                'AERO_AI_ESCENAS_REALISTAS','AERO_AI_PERSONAS_REALES',
+                'AERO_AI_EVENTOS_REALES','AERO_AI_MUSICA_PRINCIPAL')}
+            with patch.dict(os.environ, indicadores_ia):
+                assert _numen_declaracion_ia_youtube(d,c)[0] is False
+                assert _numen_declaracion_ia_youtube(d,c+[{'tipo_recurso':'video_sintetico_realista'}])[0] is True
+                sin_procedencia=dict(c[0]);sin_procedencia.pop('numen_clasificacion_visual')
+                assert _numen_declaracion_ia_youtube(d,[sin_procedencia])[0] is True
+                for indicador in indicadores_ia:
+                    with patch.dict(os.environ,{indicador:'true'}):
+                        assert _numen_declaracion_ia_youtube(d,c)[0] is True
+            print('OK 9.5: AI use No para fantasía integrada, Yes para otros usos declarables.',flush=True)
             descripcion=descripcion_youtube(d,[],c)
             assert d['tesis'].rstrip('.') in descripcion and 'premisa ficticia' not in descripcion and 'ilustraciones ficticias' not in descripcion
             with Image.open(f[0]) as im:assert im.size==(1920,1080)
@@ -123342,6 +123398,9 @@ def _ent_test():
     print('OK: verificación estricta del MP4 maestro 16:9 y rechazo de formato vertical',flush=True)
 
 
+
+# Actualización aditiva: mantener todas las líneas de la versión anterior.
+VERSION_SCRIPT = '9.5'
 
 if __name__=='__main__':
     if '--generar-banco-hd' in sys.argv:_numen_generar_banco_hd()
