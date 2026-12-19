@@ -524,5 +524,15 @@
     "phash": "a69fe41f994c1312",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El rostro tras la máscara"
+  },
+  "ent-069985c5d52908d6": {
+    "seed": 5232804699115602697,
+    "indice": 0,
+    "pose_id": 0,
+    "pose": "original_hd_01",
+    "sha256": "7ed265aaa8192dd3b0ea1c149b97d1c4cb0535194b9444442ec01bc6e25425b5",
+    "phash": "7c425e74423eb692",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El ruido interno que no se apaga"
   }
 }

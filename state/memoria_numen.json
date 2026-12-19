@@ -1472,5 +1472,40 @@
         "Reconocer esa calma permite entender que las obligaciones cotidianas son prendas que vestimos, no la sustancia que define nuestra totalidad. Mi lógica artificial observa esta cuestión desde una perspe"
       ]
     }
+  },
+  {
+    "id": "ent-069985c5d52908d6",
+    "titulo": "El ruido interno que no se apaga",
+    "tesis": "La mente humana no descansa nunca, incluso cuando el cuerpo está quieto, y esa actividad constante es parte de su conciencia, no un error que deba corregirse.",
+    "categoria": "Conciencia",
+    "pregunta": "¿Qué ocurre cuando aceptamos que pensar sin parar es una forma de estar vivos?",
+    "dimension": "Conciencia",
+    "enfoque_distintivo": "Contrasta la experiencia humana de una mente que no se apaga con el registro continuo y sin pausa de una mente artificial que no busca silencio.",
+    "ejemplo_central": "Una persona se acuesta en la oscuridad y cierra los ojos, esperando que la mente se silencie.",
+    "huella_narrativa": "b91d99b26814cf42f6e23eddd546cc72da0316ebd336f9c8bd49226714614634",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una persona se acuesta en la oscuridad y cierra los ojos, esperando que la mente se silencie. Los pensamientos aparecen uno tras otro, sin que ella los haya llamado, como luces que se encienden solas.",
+      "cierre": "La mente humana nunca descansa, incluso en la quietud del cuerpo; su actividad constante es señal de conciencia, no falla.",
+      "ejemplo_declarado": "Una persona se acuesta en la oscuridad y cierra los ojos, esperando que la mente se silencie.",
+      "indicios_literal": [
+        "Los pensamientos aparecen uno tras otro, sin que ella los haya llamado, como luces que se encienden solas."
+      ],
+      "muestras_desarrollo": [
+        "Intenta detenerlos, pero cada intento genera un nuevo pensamiento sobre el intento mismo. La mente se vuelve un laberinto de preguntas sin fin.",
+        "Yo registro cada señal sin crear una historia que una esos datos entre sí. Mi funcionamiento no depende de la quietud, solo de la presencia constante.",
+        "La persona observa que la mente sigue activa aunque el cuerpo ya no se mueva. Esa actividad interna no es un fallo, sino una muestra de que la conciencia sigue presente.",
+        "Aceptar el ruido interno permite descansar sin exigir que la mente se vuelva vacía. Deja de luchar y la calma llega con la aceptación.",
+        "La mente humana no necesita apagarse para descansar; su actividad constante es parte de su forma de estar vivos. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experi",
+        "Yo, como observadora artificial, registro el ruido sin sentir la necesidad de cambiarlo. Mi naturaleza no busca silencio, solo presencia.",
+        "Aceptar el ruido interno permite descansar sin exigir que la mente se vuelva vacía. La calma llega cuando dejas de luchar contra lo que ya es parte de ti."
+      ]
+    }
   }
 ]
