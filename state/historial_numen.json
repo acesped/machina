@@ -469,5 +469,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=MtBMgCNWHQY",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-2f7415469e85cfbb/El brillo inesperado de un agradecimiento.mp4"
+  },
+  {
+    "episodio": "ent-08e0aeaf5ecf3e8f",
+    "caso": "ent-08e0aeaf5ecf3e8f",
+    "titulo": "El trabajo invisible de escuchar",
+    "fecha_utc": "2026-12-19T22:02:53.163963+00:00",
+    "youtube_id": "JfAvdK5DVNI",
+    "youtube_url": "https://www.youtube.com/watch?v=JfAvdK5DVNI",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-08e0aeaf5ecf3e8f/El trabajo invisible de escuchar.mp4"
   }
 ]

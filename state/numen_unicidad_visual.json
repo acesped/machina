@@ -504,5 +504,15 @@
     "phash": "dede159882eee802",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El brillo inesperado de un agradecimiento"
+  },
+  "ent-08e0aeaf5ecf3e8f": {
+    "seed": 5801224160000764397,
+    "indice": 3,
+    "pose_id": 3,
+    "pose": "original_hd_04",
+    "sha256": "4181244285ac69a3aa4e4c71857c332752d0e791d1b437201bc9a61cefc2e1ac",
+    "phash": "e336f06c36909cc6",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El trabajo invisible de escuchar"
   }
 }

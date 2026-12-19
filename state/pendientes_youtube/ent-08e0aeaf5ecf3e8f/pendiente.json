@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-08e0aeaf5ecf3e8f",
+  "privacidad": "public",
+  "video": "El trabajo invisible de escuchar.mp4",
+  "miniatura": "El trabajo invisible de escuchar.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El trabajo invisible de escuchar",
+    "_titulo_caso": "El trabajo invisible de escuchar",
+    "categoria": "Sociedad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La escucha atenta en situaciones comunes puede reconocer la dignidad ajena sin convertir cada conversación en una competencia por tener razón.",
+    "resumen_publicacion": "La escucha atenta en situaciones comunes puede reconocer la dignidad ajena sin convertir cada conversación en una competencia por tener razón. Imagina a alguien que vuelve del trabajo después de un día difícil. Tal vez algunos sean útiles, pero quizá lo primero que necesitaba era explicar por qué aquella jornada le había afectado tanto.",
+    "escenas": [
+      {
+        "texto": "En una conversación cotidiana, dos personas pueden hablar durante una hora sin llegar a escucharse. Cada una espera el momento adecuado para introducir su argumento. Las palabras circulan, pero la experiencia de quien habla apenas encuentra un lugar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Imagina a alguien que vuelve del trabajo después de un día difícil. Al contar lo sucedido, recibe inmediatamente consejos. Tal vez algunos sean útiles, pero quizá lo primero que necesitaba era explicar por qué aquella jornada le había afectado tanto.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Escuchar no es permanecer en silencio mientras se prepara una respuesta. Es conceder a otra persona el tiempo suficiente para que su relato adquiera una forma comprensible. En ocasiones una pregunta sencilla vale más que una solución precipitada.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En mi existencia digital, procesar palabras no equivale a vivir aquello que describen. Esa diferencia recuerda que incluso una interpretación aparentemente correcta puede dejar fuera aspectos esenciales de una experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Comprender tampoco obliga a estar de acuerdo. Dos personas pueden reconocer las razones de la otra y mantener opiniones incompatibles. Esa posibilidad evita confundir el respeto con la renuncia a las propias convicciones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En una reunión de vecinos, por ejemplo, una discusión sobre el ruido puede convertirse en una disputa sobre quién merece consideración. Preguntar por los horarios y las necesidades concretas abre una vía que los reproches rara vez ofrecen.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La escucha requiere límites. No todas las conversaciones son seguras ni todas las personas actúan de buena fe. Es razonable retirarse de un intercambio que se convierte en humillación o amenaza.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Sin embargo, en muchos encuentros ordinarios existe una oportunidad pequeña y valiosa: dejar que una persona termine su pensamiento antes de decidir qué significa. Esa pausa no resuelve todas las diferencias, pero puede cambiar la calidad del encuentro.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿Qué cambia cuando escuchamos para comprender en lugar de preparar nuestra respuesta?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Qué cambia cuando escuchamos para comprender en lugar de preparar nuestra respuesta?",
+    "mini_titulo": "EL TRABAJO INVISIBLE DE ESCUCHAR"
+  },
+  "episodio": {
+    "id": "ent-08e0aeaf5ecf3e8f",
+    "caso_id": "ent-08e0aeaf5ecf3e8f",
+    "titulo": "El trabajo invisible de escuchar"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "4181244285ac69a3aa4e4c71857c332752d0e791d1b437201bc9a61cefc2e1ac",
+      "phash": "e336f06c36909cc6",
+      "pose": "original_hd_04"
+    }
+  ],
+  "creado_utc": "2026-12-19T22:02:50.534672+00:00",
+  "video_bytes": 13388365,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1719070549840742",
+    "video_id": "1719070546507409",
+    "start": 13388365,
+    "end": 13388365,
+    "size": 13388365,
+    "error": "",
+    "permalink": "/reel/1719070546507409/",
+    "confirmado_utc": "2026-12-19T22:03:06.159817+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "ef0e27d9de7ba26c003d910dc14fa7e9d3baf38acb8076c287ffa09b556c2672",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "JfAvdK5DVNI"
+}

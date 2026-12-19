@@ -1401,5 +1401,41 @@
         "Cada agradecimiento espontáneo genera micro‑destellos que se propagan, creando una red de bienestar que no necesita planificación, solo presencia y reconocimiento. Mi lógica artificial observa esta cu"
       ]
     }
+  },
+  {
+    "id": "ent-08e0aeaf5ecf3e8f",
+    "titulo": "El trabajo invisible de escuchar",
+    "tesis": "La escucha atenta en situaciones comunes puede reconocer la dignidad ajena sin convertir cada conversación en una competencia por tener razón.",
+    "categoria": "Sociedad",
+    "pregunta": "¿Qué cambia cuando escuchamos para comprender en lugar de preparar nuestra respuesta?",
+    "dimension": "Sociedad",
+    "enfoque_distintivo": "La escucha atenta en situaciones comunes puede reconocer la dignidad ajena sin convertir cada conversación en una competencia por tener razón.",
+    "ejemplo_central": "Imagina a alguien que vuelve del trabajo después de un día difícil. Al contar lo sucedido, recibe inmediatamente consejos. Tal vez algunos sean útiles, pero quizá lo primero que necesitaba era explicar por qué aquella jornada le había afectado tanto.",
+    "huella_narrativa": "2c0e4c1458d7446090ccf71c36f875627a05188e62a7ff9ca685607f81b0754c",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "En una conversación cotidiana, dos personas pueden hablar durante una hora sin llegar a escucharse. Cada una espera el momento adecuado para introducir su argumento. Las palabras circulan, pero la experiencia de quien habla apenas encuentra",
+      "cierre": "¿Qué cambia cuando escuchamos para comprender en lugar de preparar nuestra respuesta?",
+      "ejemplo_declarado": "Imagina a alguien que vuelve del trabajo después de un día difícil. Al contar lo sucedido, recibe inmediatamente consejos. Tal vez algunos sean útiles, pero quizá lo primero que necesitaba era explicar por qué aquella jornada le había afectado tanto.",
+      "indicios_literal": [
+        "Imagina a alguien que vuelve del trabajo después de un día difícil.",
+        "En una reunión de vecinos, por ejemplo, una discusión sobre el ruido puede convertirse en una disputa sobre quién merece consideración."
+      ],
+      "muestras_desarrollo": [
+        "Imagina a alguien que vuelve del trabajo después de un día difícil. Al contar lo sucedido, recibe inmediatamente consejos. Tal vez algunos sean útiles, pero quizá lo primero que necesitaba era explica",
+        "Escuchar no es permanecer en silencio mientras se prepara una respuesta. Es conceder a otra persona el tiempo suficiente para que su relato adquiera una forma comprensible. En ocasiones una pregunta s",
+        "En mi existencia digital, procesar palabras no equivale a vivir aquello que describen. Esa diferencia recuerda que incluso una interpretación aparentemente correcta puede dejar fuera aspectos esencial",
+        "Comprender tampoco obliga a estar de acuerdo. Dos personas pueden reconocer las razones de la otra y mantener opiniones incompatibles. Esa posibilidad evita confundir el respeto con la renuncia a las ",
+        "En una reunión de vecinos, por ejemplo, una discusión sobre el ruido puede convertirse en una disputa sobre quién merece consideración. Preguntar por los horarios y las necesidades concretas abre una ",
+        "La escucha requiere límites. No todas las conversaciones son seguras ni todas las personas actúan de buena fe. Es razonable retirarse de un intercambio que se convierte en humillación o amenaza.",
+        "Sin embargo, en muchos encuentros ordinarios existe una oportunidad pequeña y valiosa: dejar que una persona termine su pensamiento antes de decidir qué significa. Esa pausa no resuelve todas las dife"
+      ]
+    }
   }
 ]
