@@ -33,6 +33,7 @@ jobs:
           CHANNEL: deusdigitalis
           PLAY_DURATION: "300"
           HEADLESS: "true"
+          MAX_VIDEOS: "5"
         run: python reproduce.py
 
       - name: Subir debug si falla
