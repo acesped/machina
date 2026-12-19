@@ -514,5 +514,15 @@
     "phash": "e336f06c36909cc6",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El trabajo invisible de escuchar"
+  },
+  "ent-b89542322f974635": {
+    "seed": 9533423852586914435,
+    "indice": 8,
+    "pose_id": 8,
+    "pose": "original_hd_09",
+    "sha256": "9dbd31f85ddbca200c3b1db1bc7edbfb3e719439cdd120658540821dc0bca735",
+    "phash": "a69fe41f994c1312",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El rostro tras la máscara"
   }
 }
