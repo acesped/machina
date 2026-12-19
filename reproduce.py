@@ -2,36 +2,45 @@
 """
 Reproduce el último video del canal @deusdigitalis usando Playwright.
 
-Cadena de fallbacks (para sortear el bot-check de YouTube en GH Actions):
+Cadena de fallbacks por video (prueba hasta 5 videos del canal):
   1. Embed youtube.com
   2. Embed youtube-nocookie.com
-  3. yt-dlp con múltiples player_client (android_vr, web_creator, tv, mweb, ios, android, web_safari)
-  4. Invidious (múltiples instancias públicas)
-  5. Piped (múltiples instancias públicas)
-  6. Cobalt API
+  3. yt-dlp con múltiples player_client
+  4. InnerTube API directa (ANDROID, IOS, TVHTML5)
+  5. Invidious (múltiples instancias)
+  6. Piped (múltiples instancias)
+  7. Cobalt API (formato v10)
 """
 import asyncio
+import json
 import os
 import subprocess
 import sys
 from datetime import datetime
 from playwright.async_api import async_playwright
 
-print("[VERSION] reproduce.py v3.0-multi-fallback")
+print("[VERSION] reproduce.py v4.0-cobalt-innertube-multivideo")
 
 CHANNEL       = os.environ.get("CHANNEL", "deusdigitalis").lstrip("@")
 CHANNEL_URL   = os.environ.get("CHANNEL_URL") or f"https://www.youtube.com/@{CHANNEL}/videos"
 PLAY_DURATION = int(os.environ.get("PLAY_DURATION", "300"))
 HEADLESS      = os.environ.get("HEADLESS", "true").lower() == "true"
+MAX_VIDEOS    = int(os.environ.get("MAX_VIDEOS", "5"))
 
 INVIDIOUS_INSTANCES = [
     "https://inv.nadeko.net",
     "https://invidious.nerdvpn.de",
     "https://yewtu.be",
-    "https://invidious.privacyredirect.com",
+    "https://invidious.jing.rocks",
+    "https://invidious.perennialte.ch",
+    "https://invidious.einfachzocken.eu",
+    "https://inv.us.projectsegfau.lt",
+    "https://invidious.lunar.icu",
+    "https://iv.datura.network",
+    "https://invidious.dhusch.de",
+    "https://invidious.materialio.us",
     "https://iv.melmac.space",
     "https://invidious.f5.si",
-    "https://invidious.reallyaweso.me",
     "https://inv.tux.pizza",
 ]
 
@@ -40,16 +49,36 @@ PIPED_INSTANCES = [
     "https://pipedapi.adminforge.de",
     "https://api.piped.private.coffee",
     "https://pipedapi.reallyaweso.me",
-    "https://pipedapi.drgns.space",
+    "https://pipedapi.leptons.xyz",
+    "https://pipedapi.ducks.party",
+    "https://pipedapi.r4fo.com",
+    "https://pipedapi.orangenet.cc",
+    "https://pipedapi.phoenixthrush.com",
 ]
 
 COBALT_INSTANCES = [
-    "https://api.cobalt.tools",
-    "https://co.wuk.sh",
+    "https://cobalt-api.kwiatekmiki.com",
+    "https://cobalt-backend.canine.tools",
+    "https://cobalt.255x.ru",
+    "https://cobalt.api.timelessnesses.me",
+    "https://cobalt-api.meowing.de",
+    "https://api.cobalt.best",
+    "https://cobalt-api.ayo.tf",
+    "https://co.eepy.today",
 ]
 
 
 # ---------- Utilidades ----------
+
+def is_duration(s):
+    s = (s or "").strip()
+    if not s:
+        return False
+    parts = s.split(":")
+    if len(parts) < 2 or len(parts) > 3:
+        return False
+    return all(p.isdigit() for p in parts)
+
 
 async def accept_consent(page):
     for sel in [
@@ -94,30 +123,40 @@ async def skip_ad(page):
 
 async def get_video_title(link):
     aria = await link.get_attribute("aria-label")
-    if aria:
+    if aria and " by " in aria:
         title = aria.split(" by ")[0].strip()
-        if title and not title.replace(":", "").replace(" ", "").isdigit():
+        if title and not is_duration(title):
             return title
     title = await link.get_attribute("title")
-    if title and not title.replace(":", "").replace(" ", "").isdigit():
+    if title and not is_duration(title):
         return title.strip()
     try:
         parent = link.locator(
             "xpath=ancestor::ytd-rich-grid-media | "
             "ancestor::ytd-grid-video-renderer | "
-            "ancestor::ytd-video-renderer"
+            "ancestor::ytd-video-renderer | "
+            "ancestor::ytd-rich-item-renderer"
         ).first
-        title_el = parent.locator("#video-title").first
-        if await title_el.count() > 0:
-            t = await title_el.get_attribute("title") or await title_el.inner_text()
-            if t:
-                return t.strip()
+        if await parent.count() > 0:
+            for sel in ["#video-title", "#video-title-link", "yt-formatted-string#video-title", "h3 a"]:
+                el = parent.locator(sel).first
+                if await el.count() > 0:
+                    t = await el.get_attribute("title") or await el.inner_text()
+                    if t and not is_duration(t):
+                        return t.strip()
     except Exception:
         pass
     return "(título desconocido)"
 
 
-async def find_first_video(page):
+def extract_video_id(href):
+    if "v=" in href:
+        return href.split("v=")[1].split("&")[0]
+    return None
+
+
+async def get_video_list(page, limit=5):
+    """Devuelve lista de (video_id, título) de los primeros videos del canal."""
     for _ in range(5):
         await page.evaluate("window.scrollBy(0, 900)")
         await asyncio.sleep(1)
@@ -127,23 +166,25 @@ async def find_first_video(page):
     links = await page.locator('a[href*="/watch?v="]').all()
     print(f"[DEBUG] Enlaces /watch?v= encontrados: {len(links)}")
 
+    videos = []
+    seen = set()
     for link in links:
         href = await link.get_attribute("href")
         if not href or "/shorts/" in href:
             continue
+        vid = extract_video_id(href)
+        if not vid or vid in seen:
+            continue
         try:
             if await link.is_visible():
                 title = await get_video_title(link)
-                return link, href, title
+                seen.add(vid)
+                videos.append((vid, title))
+                if len(videos) >= limit:
+                    break
         except Exception:
             continue
-    return None, None, None
-
-
-def extract_video_id(href):
-    if "v=" in href:
-        return href.split("v=")[1].split("&")[0]
-    return None
+    return videos
 
 
 async def force_play(page):
@@ -168,7 +209,6 @@ async def force_play(page):
 
 
 async def play_direct_url(page, url, label):
-    """Carga la URL directa en un <video> propio y reproduce."""
     print(f"[INFO] Reproduciendo URL directa ({label}): {url[:80]}...")
     html = f"""<!DOCTYPE html>
     <html><body style="margin:0;background:#000">
@@ -202,6 +242,7 @@ async def try_embed(page, video_id, domain="www.youtube.com"):
         "Playback on other websites has been disabled",
         "La reproducción en otros sitios web se ha deshabilitado",
         "Sign in to confirm", "Inicia sesión para confirmar",
+        "Sign in to confirm your age", "Inicia sesión para confirmar tu edad",
         "not a bot", "no eres un robot",
     ]:
         if ind.lower() in body_text.lower():
@@ -229,7 +270,7 @@ async def try_embed(page, video_id, domain="www.youtube.com"):
     return True, None
 
 
-# ---------- Estrategia 2: yt-dlp con múltiples clientes ----------
+# ---------- Estrategia 2: yt-dlp ----------
 
 async def try_ytdlp_clients(video_id):
     clients = ["android_vr", "web_creator", "tv", "mweb", "ios", "android", "web_safari"]
@@ -252,34 +293,93 @@ async def try_ytdlp_clients(video_id):
             if url.startswith("http") and ".mpd" not in url:
                 print(f"[OK] yt-dlp {client} devolvió URL")
                 return url, f"yt-dlp/{client}"
-            else:
-                print(f"[WARN] {client}: URL no reproducible")
         else:
             err = r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "?"
             print(f"[WARN] {client}: {err[:150]}")
     return None, None
 
 
-# ---------- Estrategia 3: Invidious ----------
+# ---------- Estrategia 3: InnerTube API directa ----------
+
+async def try_innertube(page, video_id):
+    """Llama a youtubei/v1/player con clientes móviles/TV."""
+    url = "https://www.youtube.com/youtubei/v1/player?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8"
+    clients = [
+        ("ANDROID", {
+            "clientName": "ANDROID",
+            "clientVersion": "19.09.37",
+            "androidSdkVersion": 30,
+            "hl": "en", "gl": "US",
+        }),
+        ("IOS", {
+            "clientName": "IOS",
+            "clientVersion": "19.09.3",
+            "deviceModel": "iPhone14,3",
+            "hl": "en", "gl": "US",
+        }),
+        ("TVHTML5_SIMPLY_EMBEDDED_PLAYER", {
+            "clientName": "TVHTML5_SIMPLY_EMBEDDED_PLAYER",
+            "clientVersion": "2.0",
+            "hl": "en", "gl": "US",
+        }),
+    ]
+    for name, client in clients:
+        print(f"[INFO] InnerTube client: {name}")
+        try:
+            payload = {
+                "context": {"client": client},
+                "videoId": video_id,
+                "contentCheckOk": True,
+                "racyCheckOk": True,
+            }
+            r = await page.request.post(
+                url,
+                data=json.dumps(payload),
+                headers={
+                    "Content-Type": "application/json",
+                    "User-Agent": "com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip",
+                },
+                timeout=20000,
+            )
+            if r.status != 200:
+                print(f"[WARN] InnerTube {name}: HTTP {r.status}")
+                continue
+            data = await r.json()
+            playability = data.get("playabilityStatus", {})
+            if playability.get("status") != "OK":
+                print(f"[WARN] InnerTube {name}: {playability.get('reason', 'unknown')[:100]}")
+                continue
+            streaming = data.get("streamingData", {})
+            formats = streaming.get("formats", []) + streaming.get("adaptiveFormats", [])
+            for f in formats:
+                if "url" in f and "mp4" in f.get("mimeType", ""):
+                    return f["url"], f"innertube/{name}"
+            print(f"[WARN] InnerTube {name}: sin formatos mp4")
+        except Exception as e:
+            print(f"[WARN] InnerTube {name}: {str(e)[:120]}")
+            continue
+    return None, None
+
+
+# ---------- Estrategia 4: Invidious ----------
 
 async def try_invidious(page, video_id):
+    headers = {"Accept": "application/json"}
     for instance in INVIDIOUS_INSTANCES:
         try:
             print(f"[INFO] Invidious: {instance}")
             r = await page.request.get(
                 f"{instance}/api/v1/videos/{video_id}",
-                timeout=15000,
+                headers=headers, timeout=15000,
             )
             if r.status != 200:
                 print(f"[WARN] {instance}: HTTP {r.status}")
                 continue
             data = await r.json()
-
             for f in data.get("formatStreams", []):
                 url = f.get("url")
                 if url and "mp4" in f.get("type", ""):
                     return url, f"invidious/{instance}"
-
             for f in data.get("adaptiveFormats", []):
                 url = f.get("url")
                 if url and "video/mp4" in f.get("type", ""):
@@ -290,25 +390,24 @@ async def try_invidious(page, video_id):
     return None, None
 
 
-# ---------- Estrategia 4: Piped ----------
+# ---------- Estrategia 5: Piped ----------
 
 async def try_piped(page, video_id):
+    headers = {"Accept": "application/json"}
     for instance in PIPED_INSTANCES:
         try:
             print(f"[INFO] Piped: {instance}")
             r = await page.request.get(
                 f"{instance}/streams/{video_id}",
-                timeout=15000,
+                headers=headers, timeout=15000,
             )
             if r.status != 200:
                 print(f"[WARN] {instance}: HTTP {r.status}")
                 continue
             data = await r.json()
-
             for s in data.get("videoStreams", []):
                 if s.get("videoOnly") is False and "mp4" in s.get("mimeType", ""):
                     return s["url"], f"piped/{instance}"
-
             for s in data.get("videoStreams", []):
                 if "mp4" in s.get("mimeType", ""):
                     return s["url"], f"piped/{instance}"
@@ -318,15 +417,21 @@ async def try_piped(page, video_id):
     return None, None
 
 
-# ---------- Estrategia 5: Cobalt ----------
+# ---------- Estrategia 6: Cobalt (formato v10) ----------
 
 async def try_cobalt(page, video_id):
+    payload = {
+        "url": f"https://www.youtube.com/watch?v={video_id}",
+        "videoQuality": "720",
+        "downloadMode": "auto",
+        "filenameStyle": "basic",
+    }
     for instance in COBALT_INSTANCES:
         try:
             print(f"[INFO] Cobalt: {instance}")
             r = await page.request.post(
                 f"{instance}/",
-                data={"url": f"https://www.youtube.com/watch?v={video_id}"},
+                data=json.dumps(payload),
                 headers={
                     "Accept": "application/json",
                     "Content-Type": "application/json",
@@ -334,16 +439,88 @@ async def try_cobalt(page, video_id):
                 timeout=20000,
             )
             if r.status not in (200, 201, 302):
-                print(f"[WARN] {instance}: HTTP {r.status}")
+                body = ""
+                try:
+                    body = (await r.text())[:150]
+                except Exception:
+                    pass
+                print(f"[WARN] {instance}: HTTP {r.status} {body}")
                 continue
             data = await r.json()
-            url = data.get("url") or data.get("audio")
-            if url and url.startswith("http"):
-                return url, f"cobalt/{instance}"
+            status = data.get("status")
+            if status in ("tunnel", "redirect"):
+                url = data.get("url")
+                if url and url.startswith("http"):
+                    return url, f"cobalt/{instance}"
+            elif status == "picker":
+                # Múltiples items; coger el primero con url
+                for item in data.get("picker", []):
+                    url = item.get("url")
+                    if url and url.startswith("http"):
+                        return url, f"cobalt/{instance}"
+            else:
+                err = data.get("error", {})
+                print(f"[WARN] {instance}: status={status} code={err.get('code', '?')}")
         except Exception as e:
             print(f"[WARN] {instance}: {str(e)[:120]}")
             continue
     return None, None
+
+
+# ---------- Probar todas las estrategias para un video ----------
+
+async def try_all_strategies(page, video_id):
+    """Devuelve True si alguna estrategia cargó el video."""
+    # 1. Embed youtube.com
+    ok, err = await try_embed(page, video_id, "www.youtube.com")
+    if ok:
+        print("[OK] Embed (youtube.com) cargado")
+        return True
+    print(f"[WARN] Embed youtube.com falló: {err}")
+
+    # 2. Embed nocookie
+    ok, err = await try_embed(page, video_id, "www.youtube-nocookie.com")
+    if ok:
+        print("[OK] Embed (nocookie) cargado")
+        return True
+    print(f"[WARN] Embed nocookie falló: {err}")
+
+    # 3. yt-dlp
+    url, source = await try_ytdlp_clients(video_id)
+    if url:
+        await play_direct_url(page, url, source)
+        return True
+    print("[WARN] yt-dlp (todos los clientes) falló")
+
+    # 4. InnerTube
+    url, source = await try_innertube(page, video_id)
+    if url:
+        await play_direct_url(page, url, source)
+        return True
+    print("[WARN] InnerTube falló")
+
+    # 5. Invidious
+    url, source = await try_invidious(page, video_id)
+    if url:
+        await play_direct_url(page, url, source)
+        return True
+    print("[WARN] Invidious (todas las instancias) falló")
+
+    # 6. Piped
+    url, source = await try_piped(page, video_id)
+    if url:
+        await play_direct_url(page, url, source)
+        return True
+    print("[WARN] Piped (todas las instancias) falló")
+
+    # 7. Cobalt
+    url, source = await try_cobalt(page, video_id)
+    if url:
+        await play_direct_url(page, url, source)
+        return True
+    print("[WARN] Cobalt falló")
+
+    return False
 
 
 # ---------- Main ----------
@@ -403,80 +580,30 @@ async def main():
 
             await asyncio.sleep(2)
 
-            link, href, title = await find_first_video(page)
-            if not link:
+            videos = await get_video_list(page, limit=MAX_VIDEOS)
+            if not videos:
                 await page.screenshot(path="error.png", full_page=True)
                 with open("debug.html", "w", encoding="utf-8") as f:
                     f.write(await page.content())
                 print("[ERROR] No se encontró ningún video")
                 sys.exit(1)
 
-            video_id = extract_video_id(href)
-            print(f"[INFO] Video: {title}")
-            print(f"[INFO] ID: {video_id}")
+            print(f"[INFO] {len(videos)} videos a probar:")
+            for i, (vid, title) in enumerate(videos):
+                print(f"  {i+1}. {vid} — {title}")
 
-            if not video_id:
-                print("[ERROR] No se pudo extraer el video ID")
-                sys.exit(1)
-
-            # ============ CADENA DE FALLBACKS ============
+            # ============ LOOP POR VIDEOS ============
             playing = False
-
-            # 1. Embed youtube.com
-            ok, err = await try_embed(page, video_id, "www.youtube.com")
-            if ok:
-                print("[OK] Embed (youtube.com) cargado")
-                playing = True
-            else:
-                print(f"[WARN] Embed youtube.com falló: {err}")
-
-            # 2. Embed youtube-nocookie.com
-            if not playing:
-                ok, err = await try_embed(page, video_id, "www.youtube-nocookie.com")
-                if ok:
-                    print("[OK] Embed (nocookie) cargado")
-                    playing = True
-                else:
-                    print(f"[WARN] Embed nocookie falló: {err}")
-
-            # 3. yt-dlp con múltiples clientes
-            if not playing:
-                url, source = await try_ytdlp_clients(video_id)
-                if url:
-                    await play_direct_url(page, url, source)
-                    playing = True
-                else:
-                    print("[WARN] yt-dlp (todos los clientes) falló")
-
-            # 4. Invidious
-            if not playing:
-                url, source = await try_invidious(page, video_id)
-                if url:
-                    await play_direct_url(page, url, source)
-                    playing = True
-                else:
-                    print("[WARN] Invidious (todas las instancias) falló")
-
-            # 5. Piped
-            if not playing:
-                url, source = await try_piped(page, video_id)
-                if url:
-                    await play_direct_url(page, url, source)
-                    playing = True
-                else:
-                    print("[WARN] Piped (todas las instancias) falló")
-
-            # 6. Cobalt
-            if not playing:
-                url, source = await try_cobalt(page, video_id)
-                if url:
-                    await play_direct_url(page, url, source)
-                    playing = True
-                else:
-                    print("[WARN] Cobalt falló")
+            for i, (vid, title) in enumerate(videos):
+                print(f"\n[INFO] === Video {i+1}/{len(videos)}: {vid} — {title} ===")
+                playing = await try_all_strategies(page, vid)
+                if playing:
+                    print(f"[OK] Reproduciendo video {vid}")
+                    break
+                print(f"[WARN] Video {vid} falló en todas las estrategias")
 
             if not playing:
-                print("[ERROR] Todas las estrategias fallaron")
+                print("[ERROR] Todos los videos fallaron en todas las estrategias")
                 await page.screenshot(path="error.png", full_page=True)
                 with open("debug.html", "w", encoding="utf-8") as f:
                     f.write(await page.content())
