@@ -289,4 +289,93 @@ async def main():
                 "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
             ),
             locale="es-ES",
-            viewport={"width": 1280, "height": 
+            viewport={"width": 1280, "height": 720},
+        )
+        await context.add_cookies([
+            {"name": "SOCS",    "value": "CAI",    "domain": ".youtube.com", "path": "/"},
+            {"name": "CONSENT", "value": "YES+cb", "domain": ".youtube.com", "path": "/"},
+        ])
+        page = await context.new_page()
+
+        try:
+            # 1. Obtener visitorData
+            print("[INFO] Obteniendo visitorData...")
+            visitor_data = await get_visitor_data(page)
+            await accept_consent(page)
+            await asyncio.sleep(2)
+
+            # 2. Navegar al canal
+            print(f"[INFO] Navegando a {CHANNEL_URL}")
+            await page.goto(CHANNEL_URL, wait_until="domcontentloaded", timeout=60000)
+            await asyncio.sleep(3)
+            await accept_consent(page)
+            await asyncio.sleep(2)
+
+            # 3. Obtener lista de videos
+            videos = await get_video_list(page, limit=MAX_VIDEOS)
+            if not videos:
+                print("[ERROR] No se encontró ningún video")
+                sys.exit(1)
+
+            print(f"[INFO] {len(videos)} videos a probar:")
+            for i, (vid, title) in enumerate(videos):
+                print(f"  {i+1}. {vid} — {title}")
+
+            # 4. Probar cada video con cada cliente InnerTube
+            playing = False
+            for i, (vid, title) in enumerate(videos):
+                print(f"\n[INFO] === Video {i+1}/{len(videos)}: {vid} — {title} ===")
+                for (name, hdr_name, hdr_ver, cdict, ua) in CLIENTS:
+                    print(f"[INFO] Trying client: {name}")
+                    url = try_innertube_client(
+                        vid, visitor_data, name, hdr_name, hdr_ver, cdict, ua
+                    )
+                    if url:
+                        await play_direct_url(page, url, f"innertube/{name}")
+                        playing = True
+                        break
+                if playing:
+                    break
+                print(f"[WARN] Video {vid} falló con todos los clientes")
+
+            if not playing:
+                print("[ERROR] Ningún cliente InnerTube funcionó")
+                sys.exit(1)
+
+            # 5. Loop de reproducción
+            await force_play(page)
+            await asyncio.sleep(2)
+
+            elapsed = 0
+            while elapsed < PLAY_DURATION:
+                await asyncio.sleep(5)
+                elapsed += 5
+                state = await page.evaluate("""
+                    () => {
+                        const v = document.querySelector('video');
+                        return v ? {
+                            paused: v.paused,
+                            currentTime: Math.round(v.currentTime),
+                            duration: Math.round(v.duration || 0),
+                            ended: v.ended
+                        } : null;
+                    }
+                """)
+                print(f"[INFO] t={elapsed}s estado={state}")
+                if state and state["paused"] and not state["ended"]:
+                    await force_play(page)
+                if state and state["ended"]:
+                    print("[INFO] Video terminó")
+                    break
+
+            print("[OK] Reproducción completada")
+
+        except Exception as e:
+            print(f"[ERROR] {e}")
+            sys.exit(1)
+        finally:
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
