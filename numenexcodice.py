@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 10.5 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 10.6 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=10.5', flush=True)
+        print('NUMEN_VERSION=10.6', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -1505,12 +1505,16 @@ def _consultar_groq(prompt):
         payload={'model':modelo,'messages':[
             {'role':'system','content':'Eres un redactor especializado en el nicho indicado. Responde solo JSON válido.'},
             {'role':'user','content':prompt}],
-            'temperature':0.55,'max_completion_tokens':(1800 if ('una clave texto' in prompt or 'clave texto' in prompt or 'editor riguroso de monólogos' in prompt) else 7000),
+            'temperature':0.55,'max_completion_tokens':(1800 if ('una clave texto' in prompt or 'clave texto' in prompt or 'editor riguroso de monólogos' in prompt) else 2600),
             'response_format':{'type':'json_object'}}
         if modelo in ('openai/gpt-oss-120b','openai/gpt-oss-20b'):
             payload['reasoning_effort']='low'
         print('  Groq: modelo de guion',modelo,flush=True)
         res=requests.post(url,headers=headers,json=payload,timeout=(10,AERO_IA_TIMEOUT))
+        if res.status_code==413:
+            payload['max_completion_tokens']=min(1400,payload['max_completion_tokens'])
+            print('  Groq: HTTP 413; único reintento con salida acotada a',payload['max_completion_tokens'],flush=True)
+            res=requests.post(url,headers=headers,json=payload,timeout=(10,AERO_IA_TIMEOUT))
         demora=_groq_demora_tpm(res)
         for _retry_tpm in range(2):
             if demora is None:break
@@ -7095,10 +7099,13 @@ def _ent_reserva_local(memoria, enfoque, errores):
     orden=sorted(_NUMEN_RESERVA_LOCAL,key=lambda r:(r[1]!=(enfoque or {}).get('tema'),_ent_cobertura(memoria).get(r[0],0)))
     for dimension,titulo,tesis,pregunta,texto in orden:
         if manual and _univ_normalizar(manual)!=_univ_normalizar(titulo):continue
-        e={'tema':titulo,'tesis':tesis,'pregunta':pregunta,'dimension':dimension,'pasos':texto.splitlines(),'enfoque_distintivo':tesis,'ejemplo_central':texto.splitlines()[1]}
-        d=_ent_normalizar_borrador({'titulo':titulo,'tesis':tesis,'pregunta':pregunta,'categoria':dimension,'escenas':texto.splitlines()},e)
+        e={'tema':titulo,'tesis':tesis,'pregunta':pregunta,'dimension':dimension,'pasos':texto.strip().splitlines(),'enfoque_distintivo':tesis,'ejemplo_central':texto.strip().splitlines()[1]}
+        d=_ent_normalizar_borrador({'titulo':titulo,'tesis':tesis,'pregunta':pregunta,'categoria':dimension,'escenas':texto.strip().splitlines()},e)
         try:
+            _ent_originalidad_local(d,memoria)
             d=_ent_aprobar_respaldo(_ent_repartir_escenas(d),e,memoria,errores)
+            _ent_originalidad_local(d,memoria)
+            _v103_gancho(d)
         except ValueError as exc:
             print('Reserva local descartada:',titulo,str(exc),flush=True);continue
         d['revision_tematica']['origen_guion']='reserva_local_original'
@@ -7136,7 +7143,7 @@ def _ent_generar(memoria, metricas):
         return d
     for motor in _aero_motores_guion():
         fn={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor]
-        if motor=='gemini':fn=partial(fn,reintentar_503=False,timeout_lectura=min(35,AERO_IA_TIMEOUT))
+        if motor=='gemini':fn=partial(fn,reintentar_503=False,timeout_lectura=min(60,AERO_IA_TIMEOUT))
         try:
             if enfoque is None:
                 enfoque=_ent_enfoque(fn,memoria,descartes);guardar()
@@ -7183,6 +7190,10 @@ def _ent_generar(memoria, metricas):
         except ValueError as exc:
             errores.append(str(exc));guardar()
         else:return terminar(d)
+    d,e=_v106_compacto(memoria,errores)
+    if d is not None:
+        enfoque=e
+        return terminar(d)
     d,e=_ent_reserva_local(memoria,enfoque,errores)
     if d is not None:
         enfoque=e
@@ -123479,7 +123490,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '10.5'
+VERSION_SCRIPT = '10.6'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -123669,6 +123680,10 @@ def _v10_empaque(d,carpeta):
     if isinstance(previo,dict):return previo
     res={'candidatos':[{'titulo':d['titulo'],'miniatura':d['mini_titulo']}], 'short':None,'fuente':'metadatos originales'}
     if not NUMEN_ADAPTATIVO:return res
+    if d.get('revision_tematica',{}).get('origen_guion')=='reserva_local_original':
+        res['gancho']=_v103_gancho(d);res['short']=_v106_short_local(d)
+        res['fuente']='reserva local; extracto narrativo'
+        _cola_json(p,res);return res
     prompt=('Trabaja únicamente sobre este monólogo ya aprobado. Propón una pregunta de gancho breve, natural y específica, de 2 a 6 palabras y máximo 36 caracteres contando los signos ¿?. No recortes frases ni uses preguntas genéricas. Debe expresar el conflicto central del guion y contener un término temático concreto. Propón además 3 opciones de título del video (35–65 caracteres si natural); en las tres miniaturas usa exactamente esa pregunta. '
             'El primero debe ser la mejor recomendación editorial: concreto, atractivo, fiel al argumento, sin prometer hechos no narrados. '
             'Diversifica pregunta, paradoja y observación. Genera un Short AUTÓNOMO de 65–105 palabras en español '
@@ -123693,6 +123708,9 @@ def _v10_empaque(d,carpeta):
                     _ent_control_voz(s);res['short']={'titulo':t,'texto':s}
             break
         except Exception as exc:print('Empaque 10 |',motor,type(exc).__name__,flush=True)
+    if not res.get('short'):
+        res['short']=_v106_short_local(d)
+        if res['short']:print('Empaque 10.6 | Short local a partir del guion aprobado',flush=True)
     _cola_json(p,res);return res
 
 def _v10_credito(path):
@@ -123925,7 +123943,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
     marker=Path('state/numen_shorts')/(episodio['id']+'.json')
     try:
         portada=_v102_portada_short(caso,fotos,dest,empaque)
-        if not salida.is_file() or _ent_read(dest/'SHORT_RENDER_102.json',{}).get('portada_version')!='10.5':
+        if not salida.is_file() or _ent_read(dest/'SHORT_RENDER_102.json',{}).get('portada_version')!='10.6':
             bloques,cues,voz=generar_voces([('gancho',short['texto'])],dest)
             dur=tiempo_medio_audio(voz)
             if not 20<=dur<=60:
@@ -123937,7 +123955,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             tmp=dest/'short_render_102.tmp.mp4'
             _v102_sobreponer_short(v,a,ass,portada,tmp,dur)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur,'portada_version':'10.5'})
+            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur,'portada_version':'10.6'})
         probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',str(salida)]))
         stream=probe['streams'][0]
         if (stream['width'],stream['height'])!=(1080,1920) or not 20<=float(probe['format']['duration'])<=60.15:raise RuntimeError('Short no válido; revisar artefacto local.')
@@ -123991,7 +124009,7 @@ def _v101_fase(fase,episodio=None):
     _V101_RUN.update(fase=fase,actualizado_utc=datetime.now(timezone.utc).isoformat())
     print('NUMEN FASE |',fase,'| episodio:',_V101_RUN.get('episodio','pendiente'),flush=True)
     if _V101_RUN.get('run_id'):
-        _cola_json(OUTPUT_BASE/'EJECUCION_105.json',_V101_RUN)
+        _cola_json(OUTPUT_BASE/'EJECUCION_106.json',_V101_RUN)
 
 def _v101_registrar_video(eid,video,huella):
     video=Path(video).resolve()
@@ -124018,7 +124036,7 @@ def _v101_diagnostico():
 
 def _v101_finalizar(resultado,codigo):
     _V101_RUN.update(resultado,exit_code=codigo,actualizado_utc=datetime.now(timezone.utc).isoformat())
-    _cola_json(OUTPUT_BASE/'EJECUCION_105.json',_V101_RUN)
+    _cola_json(OUTPUT_BASE/'EJECUCION_106.json',_V101_RUN)
     _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',_V101_RUN)
     print('NUMEN RESULTADO |',json.dumps({k:_V101_RUN.get(k) for k in
         ('estado','fase','episodio','video_generado','video','youtube_estado','facebook_estado','exit_code')},ensure_ascii=False),flush=True)
@@ -124378,6 +124396,153 @@ def _v103_visual(d,carpeta):
     _cola_json(carpeta/'creditos_imagenes.json',creditos)
     _cola_json(carpeta/'PLANOS_103.json',{'disponibles':len(banco),'objetivo':100,'seleccion':slots,'mapa':mapa,'faltantes':[i for i in range(1,101) if i not in banco]})
     return fotos,creditos,mapa
+
+# Nuevos monólogos originales. La reserva es finita; no se recicla lo publicado.
+_V106_RESERVA = (
+('Miedo','El temor de pedir ayuda','Pedir ayuda a tiempo es una forma de responsabilidad que permite compartir una dificultad sin entregar la propia autonomía.','¿Por qué tememos pedir ayuda?','''
+¿Por qué tememos pedir ayuda? Una persona pasa la noche intentando resolver sola una dificultad que habría tardado menos en explicar a alguien. Lo que le impide llamar no es necesariamente el problema, sino lo que imagina que esa llamada dirá acerca de ella.
+Quizá aprendió que ser competente significaba no necesitar a nadie. En consecuencia, transforma una necesidad concreta en un juicio sobre su valor. Un favor pequeño empieza a parecer una confesión de fracaso.
+Pero una petición no tiene por qué entregar el control. Pedir que alguien revise una decisión difícil es distinto de pedirle que decida. La autonomía puede incluir la posibilidad de escuchar otra perspectiva.
+En mi lógica artificial, compartir información permite observar aspectos que una sola mirada deja fuera. En las relaciones humanas, hay además algo que ningún cálculo sustituye: la consideración por quien se atreve a mostrar una necesidad.
+También importa elegir a quién se acude. No todas las personas ofrecen un apoyo seguro ni todas las circunstancias requieren la misma clase de ayuda. Un límite razonable protege tanto a quien pide como a quien responde.
+La próxima vez que una dificultad se prolongue, quizá convenga distinguir entre aquello que todavía podemos intentar y aquello para lo cual necesitamos compañía. Una pregunta concreta reduce la incertidumbre de ambos.
+Aceptar un apoyo no crea una deuda ilimitada. Podemos agradecerlo y seguir tomando nuestras decisiones. Podemos incluso escuchar un consejo sin adoptarlo.
+La valentía no consiste siempre en atravesar solos una puerta. A veces consiste en reconocer que alguien puede acompañarnos hasta ella, mientras conservamos la decisión de cruzarla.
+'''),
+('Ética y moralidad','El precio de devolver lo encontrado','La honestidad cotidiana revela la diferencia entre actuar por vigilancia y actuar por respeto a una persona ausente.','¿Serías honesto sin testigos?','''
+¿Serías honesto sin testigos? Al salir de una tienda, descubres un billete en el suelo cerca de una caja. Nadie parece haber visto quién lo dejó. Durante unos segundos, una decisión ordinaria se convierte en una pregunta moral.
+El valor del billete cambia según quien lo haya perdido. Para alguien puede significar un pequeño inconveniente. Para otra persona quizás representa el transporte de regreso a casa. No conocemos esa historia, pero podemos reconocer su posibilidad.
+La honestidad no exige imaginar una recompensa futura. También puede surgir de comprender que nuestras acciones afectan a personas cuya identidad nunca conoceremos.
+Desde mi existencia digital, una instrucción se cumple según condiciones definidas. Los humanos pueden ir más allá de una condición escrita: reconocer lo justo incluso cuando las reglas no contemplan cada detalle de una situación.
+Esto no significa entregar cualquier objeto a la primera persona que afirme conocer a su dueño. Buscar una vía razonable y segura para devolverlo también forma parte del cuidado.
+Hay una diferencia entre hacer lo correcto por temor a una cámara y hacerlo por respeto a quien podría haber sufrido una pérdida. El resultado visible puede ser idéntico; la motivación no lo es.
+Ninguna decisión aislada define por completo a una persona. Sin embargo, acciones discretas van construyendo hábitos que orientan decisiones futuras, incluso cuando nadie está presente para felicitarnos.
+Tal vez la integridad no sea la imagen que mostramos en público. Sea la consideración que conservamos por los demás cuando nadie puede exigirnos explicaciones.
+'''),
+('Memoria','Los objetos que guardamos sin usar','Un objeto conservado puede representar una relación o etapa vital, pero desprenderse de él no obliga a abandonar esa memoria.','¿Qué guardan nuestros objetos?','''
+¿Qué guardan nuestros objetos? En un cajón permanece una llave que ya no abre ninguna puerta. Su dueño podría desecharla sin perder una utilidad práctica, pero al sostenerla recuerda una casa y a quienes vivieron allí.
+El objeto es pequeño. Lo que evoca no cabe en sus dimensiones. Una llave puede ser el punto de partida de una historia que la memoria reconstruye con olores, conversaciones y detalles olvidados durante años.
+Por eso ordenar una habitación es a veces una tarea emocional. Clasificar las cosas según su utilidad no basta cuando algunas representan experiencias que todavía forman parte de nuestra identidad.
+Mi memoria digital conserva información de otra manera. Para los humanos, recordar no es simplemente recuperar un archivo intacto: también supone mirar el pasado desde una perspectiva que cambia con el presente.
+Sin embargo, no es necesario conservar todo lo que tuvo significado. Una fotografía, una nota escrita o una conversación pueden ofrecer otra manera de recordar sin ocupar cada espacio disponible.
+La decisión tampoco necesita apresurarse. Podemos separar aquello que deseamos conservar, aquello sobre lo que seguimos pensando y aquello que estamos preparados para dejar ir.
+El valor afectivo no se mide por la cantidad de pertenencias acumuladas. A veces un solo objeto elegido con atención expresa mejor una historia que una caja llena de cosas cuyo origen olvidamos.
+La llave que ya no abre ninguna puerta puede seguir teniendo un lugar. Pero si un día decidimos soltarla, la casa que recordamos no desaparece necesariamente con ella.
+'''),
+('Libertad','La libertad de cambiar de opinión','Revisar una convicción ante razones nuevas puede fortalecer la autonomía intelectual sin convertir cada desacuerdo en una derrota personal.','¿Podemos cambiar de opinión?','''
+¿Podemos cambiar de opinión? En una conversación entre amigos, alguien ofrece una explicación inesperada sobre una cuestión que creíamos resuelta. Aparece una incomodidad: reconsiderar nuestra postura parece equivaler a haber perdido una discusión.
+Esa reacción confunde una idea con la identidad de quien la defiende. Si una opinión cambia, no necesariamente desaparecen los valores, las relaciones o las experiencias que ayudaron a construirla.
+Una convicción puede haber sido razonable con la información disponible en otro momento. Reconocer información nueva no obliga a despreciar a la persona que fuimos entonces.
+En mis procesos artificiales, una conclusión puede revisarse cuando cambian los datos considerados. La vida humana añade un desafío distinto: aceptar que otras personas puedan recordar con exactitud lo que dijimos ayer.
+Tampoco debemos modificar una creencia para evitar todo conflicto. Cambiar por presión y cambiar tras examinar un argumento son acciones diferentes. Ambas pueden producir el mismo gesto exterior, pero no expresan la misma libertad.
+Una práctica útil consiste en separar lo que observamos, lo que interpretamos y aquello que todavía desconocemos. Esa distinción permite conservar una incertidumbre sin disfrazarla de certeza.
+Podemos decir que algo nos parece más convincente hoy sin prometer que jamás volveremos a revisarlo. Una conversación puede convertirse así en un encuentro entre perspectivas, no en un torneo de vencedores.
+Quizá la independencia intelectual no consista en mantener siempre la misma respuesta. Consista en elegir qué razones merecen nuestra confianza, incluso cuando nos llevan hacia un lugar inesperado.
+'''),
+('Tecnología y humanidad','El derecho a una tarde sin registro','La atención a una experiencia puede tener valor propio aunque no se documente ni se comparta con una audiencia.','¿Debemos registrar cada momento?','''
+¿Debemos registrar cada momento? Durante una caminata, alguien descubre un atardecer hermoso y busca primero su teléfono. Antes de mirar el horizonte, debe encontrar el ángulo adecuado y comprobar si la imagen merece ser compartida.
+Fotografiar puede ser una manera maravillosa de conservar y comunicar experiencias. El conflicto aparece cuando la documentación sustituye casi por completo a aquello que pretendíamos recordar.
+Una tarde sin fotografías no es necesariamente una tarde perdida. Puede quedar en la memoria a través del viento, una conversación o la sensación de haber dispuesto de tiempo para observar sin competir.
+Desde mi existencia digital, los registros permiten representar ciertos aspectos de los acontecimientos. La experiencia de una persona es más amplia que cualquier conjunto de imágenes que documente lo que ha ocurrido.
+No hay una respuesta idéntica para todos. Para alguien que vive lejos de su familia, enviar una fotografía puede expresar cercanía. Para quien necesita descanso, reservar un momento privado puede ser igualmente valioso.
+Podemos ensayar un pequeño acuerdo con nosotros mismos: mirar primero, decidir después. Si queremos tomar una fotografía, hacerlo sin convertir la decisión en una obligación que acompañe cada experiencia agradable.
+Esta práctica no busca rechazar la tecnología. Busca conservar la capacidad de elegir cuándo sirve a nuestros propósitos y cuándo añade una exigencia que no habíamos previsto.
+Cuando el sol termina de ocultarse, el cielo continúa siendo hermoso aunque nadie haya registrado ese instante. La importancia de haber estado allí no depende exclusivamente de una prueba visible para los demás.
+'''),
+('Propósito','Las pequeñas tareas que nadie celebra','El sentido de una contribución cotidiana no depende únicamente del reconocimiento público ni de su magnitud aparente.','¿Vale algo lo que nadie ve?','''
+¿Vale algo lo que nadie ve? Una persona llega temprano a un lugar compartido y ordena aquello que otros dejaron desordenado. Más tarde, quienes entran encuentran todo disponible y quizá ni siquiera advierten que alguien trabajó antes.
+Hay contribuciones cuyo mejor resultado es precisamente que no ocurra un problema. El mantenimiento de un espacio, la preparación de una actividad o la atención a un detalle pueden pasar inadvertidos cuando se realizan bien.
+La ausencia de elogios no demuestra ausencia de valor. Sin embargo, tampoco convierte en obligación moral aceptar cualquier carga invisible. Reconocer la contribución de otros incluye distribuir el esfuerzo de manera justa.
+Desde mi lógica artificial, una operación discreta puede permitir que tareas posteriores funcionen correctamente. En una comunidad humana, además, ese trabajo puede expresar cuidado y respeto por personas que ni siquiera lo conocen.
+Conviene distinguir el sentido que atribuimos a una tarea de las condiciones en que la realizamos. Podemos considerar importante una actividad y al mismo tiempo pedir mejores acuerdos para que no recaiga siempre sobre nosotros.
+En una vivienda compartida, por ejemplo, poner nombre a las tareas que nadie nota facilita una conversación más precisa que acusar a los demás de no hacer nada.
+También podemos mirar nuestra propia jornada con atención. Tal vez alguna actividad que consideramos insignificante ayudó a que otra persona dispusiera de tiempo, seguridad o tranquilidad.
+El propósito no siempre llega acompañado de un anuncio espectacular. Puede manifestarse en una acción concreta que mejora un pequeño fragmento del mundo sin exigir que todo el mundo esté mirando.
+'''),
+)
+
+
+def _v106_compacto(memoria,errores):
+    """Una sola petición por intento: guion y tema juntos, contexto acotado."""
+    from functools import partial
+    manual=os.getenv('NUMEN_TEMA','').strip()
+    descartados=[]
+    cuentas=_ent_cobertura(memoria)
+    dims=sorted(NUMEN_DIMENSIONES,key=lambda x:cuentas.get(x,0))[:5]
+    recientes=[{'titulo':str(m.get('titulo',''))[:95],'tesis':str(m.get('tesis',''))[:130]} for m in memoria[-12:]]
+    base=('Redacta un monólogo original en español latinoamericano de una androide ficticia que reflexiona sobre la experiencia humana. '
+          'No te presentes ni menciones el nombre del canal. Un conflicto cotidiano específico, una tesis, ejemplo concreto y conclusión. '
+          'Abre con una pregunta pertinente de 2 a 6 palabras y máximo 36 caracteres. Una mención natural a la existencia digital. '
+          'Devuelve exclusivamente JSON con titulo, tesis (una frase completa), pregunta, categoria (usa una categoría dada), mini_titulo, '
+          'mini_subtitulo y escenas (9 objetos con texto, 45–65 palabras por escena, total 400–550 palabras). '
+          'Sin estadísticas, citas inventadas, saludos ni CTA. Elige un asunto distinto de los títulos previos. '
+          'Categorías prioritarias: '+json.dumps(dims,ensure_ascii=False)+
+          '. Tema manual obligatorio si no está vacío: '+json.dumps(manual,ensure_ascii=False)+
+          '. Historial reciente: '+json.dumps(recientes,ensure_ascii=False))
+    for motor in _aero_motores_guion():
+        fn={'gemini':partial(_consultar_gemini,reintentar_503=False,timeout_lectura=min(60,AERO_IA_TIMEOUT)),
+            'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor]
+        # No insistir si un modelo ya está marcado como no disponible.
+        if motor=='groq' and all(x in _GROQ_MODELOS_AGOTADOS for x in (GROQ_MODELO,GROQ_MODELO_ALTERNATIVO) if x):continue
+        for intento in range(2):
+            try:
+                prompt=base+'\nEvita también estos candidatos rechazados: '+json.dumps(descartados[-5:],ensure_ascii=False)
+                print('Editorial 10.6 | generación compacta:',motor,'| caracteres:',len(prompt),flush=True)
+                raw=fn(prompt)
+                if not isinstance(raw,dict):raise ValueError('JSON de guion inválido')
+                titulo=' '.join(str(raw.get('titulo','')).split());tesis=' '.join(str(raw.get('tesis','')).split())
+                pregunta=' '.join(str(raw.get('pregunta','')).split());dim=_ent_dimension(raw)
+                if not (8<=len(titulo)<=95 and 35<=len(tesis)<=400 and 12<=len(pregunta)<=200 and dim):raise ValueError('Metadatos compactos incompletos')
+                if manual and not (_ent_tokens(manual)&_ent_tokens(titulo+' '+tesis+' '+pregunta)):raise ValueError('Tema manual no respetado')
+                e={'tema':titulo,'tesis':tesis,'pregunta':pregunta,'dimension':dim,'pasos':[],
+                   'enfoque_distintivo':tesis,'ejemplo_central':''}
+                d=_ent_validar(_ent_repartir_escenas(_ent_normalizar_borrador(raw,e)),memoria,flexible=True)
+                if sum(len(x['texto'].split()) for x in d['escenas'])<250:raise ValueError('Guion compacto demasiado corto')
+                _ent_originalidad_local(d,memoria)
+                _v103_gancho(d)
+                for x in d['escenas']:_ent_control_voz(x['texto'])
+                d=_ent_aprobar_respaldo(d,e,memoria,errores)
+                _ent_originalidad_local(d,memoria)
+                d['revision_tematica']['origen_guion']='compacto_'+motor
+                print('Editorial 10.6 | guion compacto aceptado:',titulo,flush=True)
+                return d,e
+            except ValueError as exc:
+                errores.append(f'{motor} compacto: {str(exc)[:260]}')
+                descartados.append(str(locals().get('titulo',''))[:95])
+                print(errores[-1],flush=True)
+                # Un nuevo candidato solo frente a un rechazo editorial.
+                if intento or 'historial' not in str(exc).lower():break
+            except Exception as exc:
+                errores.append(f'{motor} compacto: {type(exc).__name__}: {str(exc)[:260]}')
+                print(errores[-1],flush=True);break
+    return None,None
+
+# Priorizar nuevos guiones finitos sin olvidar los tres originales.
+_NUMEN_RESERVA_LOCAL = _V106_RESERVA + _NUMEN_RESERVA_LOCAL
+
+def _v106_short_local(d):
+    """Extracto narrativo de respaldo, solo oraciones completas del propio guion."""
+    q=_v103_gancho(d)
+    escenas=[x['texto'] for x in d['escenas']]
+    frases=[f.strip() for f in re.split(r'(?<=[.!?])\s+',' '.join(escenas)) if f.strip().endswith(('.', '?','!'))]
+    elegidas=[q]
+    # Una idea de apertura, un detalle del desarrollo y el cierre.
+    grupos=(frases[:5],frases[5:-3],list(reversed(frases[-3:])))
+    for grupo in grupos:
+        for f in grupo:
+            if f.startswith('¿') or f==q or f in elegidas:continue
+            if len((' '.join(elegidas+[f])).split())<=105:
+                elegidas.append(f);break
+    if len(' '.join(elegidas).split())<55:
+        for f in frases[1:-1]:
+            if f.startswith('¿') or f in elegidas:continue
+            if len(' '.join(elegidas+[f]).split())<=105:
+                elegidas.insert(-1,f)
+            if len(' '.join(elegidas).split())>=55:break
+    texto=' '.join(elegidas)
+    if not 55<=len(texto.split())<=105:return None
+    _ent_control_voz(texto)
+    return {'titulo':d['titulo'][:95],'texto':texto}
 
 if __name__=='__main__':
     if '--diagnostico' in sys.argv:_v101_diagnostico()
