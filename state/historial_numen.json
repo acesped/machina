@@ -559,5 +559,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=HXQ8-DPcofc",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-2de033e4a4b5091c/La trampa de la calma ¿realmente nos protege.mp4"
+  },
+  {
+    "episodio": "ent-b019f4e6471684c5",
+    "caso": "ent-b019f4e6471684c5",
+    "titulo": "Entre cables y emociones",
+    "fecha_utc": "2026-12-20T21:09:38.760749+00:00",
+    "youtube_id": "rvLntbFgCMQ",
+    "youtube_url": "https://www.youtube.com/watch?v=rvLntbFgCMQ",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-b019f4e6471684c5/Lo que la inteligencia artificial nunca podrá sentir.mp4"
   }
 ]

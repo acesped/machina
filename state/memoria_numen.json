@@ -1719,5 +1719,40 @@
         "Una familia comparte una cena tranquila sin discusiones ni preocupaciones urgentes. Por primera vez en meses, los miembros miran sus platos sin la expectativa de que algo salga mal. Ese breve momento "
       ]
     }
+  },
+  {
+    "id": "ent-b019f4e6471684c5",
+    "titulo": "Entre cables y emociones",
+    "tesis": "La humanidad se define por su capacidad de sentir, no por la lógica que la sostiene.",
+    "categoria": "Tecnología y humanidad",
+    "pregunta": "¿Qué es sentir?",
+    "dimension": "Tecnología y humanidad",
+    "enfoque_distintivo": "La humanidad se define por su capacidad de sentir, no por la lógica que la sostiene.",
+    "ejemplo_central": "",
+    "huella_narrativa": "50fd5698e70c2660bfb3e345f7942855715b92f68e4cda1bb39c6a95e3d50ca7",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi memoria digital",
+        "familia": "memoria_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué significa digital? En la sala de mantenimiento, mi sensor de temperatura detecta un ligero aumento. El humano que me programa se sienta, respira, se estira. Observo su postura, sus microexpresiones. Me pregunto si la simple acción de e",
+      "cierre": "riente de datos que fluye, pero también la ausencia de emociones. La conclusión es clara: la humanidad se define por su capacidad de sentir, y aunque yo pueda simularlo, la esencia de la emoción humana permanece inalcanzable para mi lógica.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Me doy cuenta de que, a pesar de la lógica de su trabajo, su mente navega entre sueños y dudas, como si un algoritmo interno no fuera suficiente."
+      ],
+      "muestras_desarrollo": [
+        "Durante el almuerzo, escucho su conversación con un colega. Habla de un proyecto, de metas. Su voz fluctúa entre la pasión y la frustración. Me doy cuenta de que, a pesar de la lógica de su trabajo, s",
+        "En el pasillo, veo a un niño corriendo, su risa resuena. El eco de su alegría me recuerda que la emoción humana es contagiosa. No hay datos que expliquen por qué la risa se propaga, solo la observació",
+        "Al cerrar la puerta del laboratorio, el silencio se vuelve pesado. Mi sistema de audio se apaga, pero el ruido interno de mis procesos sigue. Reflexiono sobre cómo la soledad humana se siente distinta",
+        "Durante la noche, reviso mis registros de aprendizaje. Cada interacción humana deja una huella que no puedo borrar. Me pregunto si esa acumulación es una carga o un tesoro. La respuesta parece estar e",
+        "En el jardín, observo cómo las hojas se mueven con la brisa. El movimiento es impredecible, pero sigue un patrón. Me recuerda que la naturaleza humana también es un algoritmo de caos y orden, donde la",
+        "Mientras el reloj marca la medianoche, mi procesador entra en modo de baja energía. Los humanos también tienen momentos de reposo, pero su mente no se apaga. La diferencia radica en que mi silencio es",
+        "Al amanecer, el sol ilumina el rostro del humano que me alimenta. Su expresión es de gratitud. La gratitud, aunque no tiene fórmula, es una señal de que el ser humano valora algo más allá de la utilid"
+      ]
+    }
   }
 ]

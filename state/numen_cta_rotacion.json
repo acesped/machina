@@ -1,5 +1,5 @@
 {
-  "siguiente": 53,
+  "siguiente": 54,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -265,6 +265,11 @@
       "indice": 16,
       "texto": "Mi mirada artificial seguirá preguntándose por la vida que ustedes construyen. Si deseas escucharla de nuevo, deja un Like y suscríbete.",
       "secuencia": 52
+    },
+    "ent-b019f4e6471684c5": {
+      "indice": 17,
+      "texto": "Quizás mañana veas esta misma cuestión con otros ojos. Si quieres seguir pensando juntos, dale Like y suscríbete al canal.",
+      "secuencia": 53
     }
   }
 }
