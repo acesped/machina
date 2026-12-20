@@ -10,13 +10,73 @@ import sys
 from datetime import datetime
 from playwright.async_api import async_playwright
 
-print("[VERSION] reproduce.py v9.0-cookies")
+print("[VERSION] reproduce.py v9.1-cookies-sanitized")
 
 CHANNEL       = os.environ.get("CHANNEL", "deusdigitalis").lstrip("@")
 CHANNEL_URL   = os.environ.get("CHANNEL_URL") or f"https://www.youtube.com/@{CHANNEL}/videos"
 PLAY_DURATION = int(os.environ.get("PLAY_DURATION", "300"))
 HEADLESS      = os.environ.get("HEADLESS", "true").lower() == "true"
 COOKIES_B64   = os.environ.get("YOUTUBE_COOKIES", "")
+
+
+def sanitize_cookies(cookies):
+    """Fix cookie fields to match Playwright's requirements."""
+    clean = []
+    dropped = 0
+    for c in cookies:
+        # Skip cookies without name or value
+        if not c.get("name") or c.get("value") is None:
+            dropped += 1
+            continue
+
+        # Skip cookies without domain
+        domain = c.get("domain", "")
+        if not domain:
+            dropped += 1
+            continue
+
+        # expires: must be -1 or positive int (seconds), fits in int32
+        expires = c.get("expires", -1)
+        if expires is None:
+            expires = -1
+        elif isinstance(expires, (int, float)):
+            # Convert ms to seconds if needed
+            if expires > 10**11:
+                expires = int(expires // 1000)
+            else:
+                expires = int(expires)
+            # Validate: must be -1 or positive, fits in int32
+            if expires <= 0 and expires != -1:
+                expires = -1
+            if expires > 2**31 - 1:
+                expires = -1
+        else:
+            expires = -1
+
+        # sameSite: must be "Strict", "Lax", or "None"
+        same_site = c.get("sameSite", "Lax")
+        if same_site not in ("Strict", "Lax", "None"):
+            same_site = "Lax"
+
+        # secure + sameSite="None" requires secure=True
+        secure = bool(c.get("secure", False))
+        if same_site == "None" and not secure:
+            same_site = "Lax"
+
+        clean.append({
+            "name": c["name"],
+            "value": str(c["value"]),
+            "domain": domain,
+            "path": c.get("path", "/") or "/",
+            "secure": secure,
+            "httpOnly": bool(c.get("httpOnly", False)),
+            "sameSite": same_site,
+            "expires": expires,
+        })
+
+    if dropped:
+        print(f"[WARN] {dropped} cookies descartadas (sin name/value/domain)")
+    return clean
 
 
 def load_cookies():
@@ -28,7 +88,7 @@ def load_cookies():
         raw = base64.b64decode(COOKIES_B64).decode()
         cookies = json.loads(raw)
         print(f"[INFO] {len(cookies)} cookies cargadas desde secret")
-        return cookies
+        return sanitize_cookies(cookies)
     except Exception as e:
         print(f"[ERROR] No se pudieron decodificar las cookies: {e}")
         sys.exit(1)
