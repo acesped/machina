@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (10.5 verificado)
+name: Deus Digitalis - YouTube y Facebook (10.6 verificado)
 
 'on':
   workflow_dispatch:
@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 10.5 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 10.6 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -77,14 +77,14 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 10.5. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 10.6. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           python -m py_compile numenexcodice.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=10.5' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 10.5 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=10.6' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 10.6 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -148,9 +148,19 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='10.5' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='10.6' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
+          # Reserva nueva: validar que con los tres guiones antiguos utilizados
+          # aún se elige una reflexión original y se conserva un Short local.
+          assert len(m._NUMEN_RESERVA_LOCAL)==9
+          memoria=[{'titulo':t,'tesis':s,'pregunta':q,'categoria':cat}
+                   for cat,t,s,q,_ in m._NUMEN_RESERVA_LOCAL[-3:]]
+          reserva,_=m._ent_reserva_local(memoria,None,['prueba local sin red'])
+          assert reserva and reserva['revision_tematica']['origen_guion']=='reserva_local_original'
+          assert m._v106_short_local(reserva)
+          siguiente,_=m._ent_reserva_local(memoria+[reserva],None,[])
+          assert siguiente and siguiente['titulo']!=reserva['titulo']
           caso_gancho={'titulo':'La soledad acompañada','pregunta':'¿Por qué nos sentimos solos incluso cuando estamos rodeados de personas que queremos?','escenas':[{'texto':'La soledad tiene muchas formas.'}]}
           q=m._v103_inicio(caso_gancho)
           assert 2<=len(q.split())<=6 and len(q)<=36 and caso_gancho['escenas'][0]['texto'].startswith(q)
@@ -229,7 +239,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 10.5 ==='
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 10.6 ==='
           if [[ "${SOLO_VERIFICAR_FACEBOOK:-false}" == true ]]; then
             python -u numenexcodice.py --check-facebook 2>&1 | tee "$log"
           elif [[ -n "${FB_RECUPERAR_ID:-}" || "${FB_CONFIRMAR_AUSENCIA:-false}" == true ]]; then
@@ -242,10 +252,10 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 10.5 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 10.6 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
-            rm -f "$AERO_OUTPUT_DIR/EJECUCION_105.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
+            rm -f "$AERO_OUTPUT_DIR/EJECUCION_106.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
             # Capturar codigo real de Python aunque exista tee; conservar siempre el log.
             set +e
             python -u numenexcodice.py 2>&1 | tee "$log"
@@ -259,15 +269,15 @@ jobs:
           import hashlib, json, os, sys
           from pathlib import Path
           py_rc=int(sys.argv[1])
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_105.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_106.json'
           def error(msg):
               print('::error::'+msg,flush=True)
               raise SystemExit(py_rc or 1)
           if not p.is_file():
-              error('Python no genero EJECUCION_105.json; punto de entrada incorrecto, interrupcion o error inicial.')
+              error('Python no genero EJECUCION_106.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='10.5' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='10.6' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
@@ -304,12 +314,12 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_105.json" ]]; then
+          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_106.json" ]]; then
             echo 'Informe de ejecucion existente (sin valores de credenciales):'
             python - <<'PYTHON'
           import json, os
           from pathlib import Path
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_105.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_106.json'
           j=json.loads(p.read_text())
           for k in ('version','run_id','estado','fase','episodio','video_generado','video_bytes','youtube_estado','facebook_estado','facebook_miniatura','exit_code'):
               print(f'{k}: {j.get(k)}')
@@ -406,8 +416,8 @@ jobs:
       NUMEN_IMAGENES_POR_VIDEO: '16'
       NUMEN_BANCO_ESTRICTO_103: 'false'
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 10.5 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '81b5ad299d056de67680208af7f7d76c64b17806c395d62b1f338775cd218798'
+      # Huella SHA-256 del archivo 10.6 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: '388606de8e606f153e83921368bc19ad63fe98c70dbb9f7f3face9e95e3f1391'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
       AERO_MUSICA_VOLUMEN: '0.095'
