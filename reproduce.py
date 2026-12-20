@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Reproduce el último video del canal @deusdigitalis usando Playwright + cookies.
+v9.2: better diagnostics.
 """
 import asyncio
 import base64
@@ -10,7 +11,7 @@ import sys
 from datetime import datetime
 from playwright.async_api import async_playwright
 
-print("[VERSION] reproduce.py v9.1-cookies-sanitized")
+print("[VERSION] reproduce.py v9.2-cookies-diagnostics")
 
 CHANNEL       = os.environ.get("CHANNEL", "deusdigitalis").lstrip("@")
 CHANNEL_URL   = os.environ.get("CHANNEL_URL") or f"https://www.youtube.com/@{CHANNEL}/videos"
@@ -20,49 +21,36 @@ COOKIES_B64   = os.environ.get("YOUTUBE_COOKIES", "")
 
 
 def sanitize_cookies(cookies):
-    """Fix cookie fields to match Playwright's requirements."""
     clean = []
     dropped = 0
     for c in cookies:
-        # Skip cookies without name or value
         if not c.get("name") or c.get("value") is None:
             dropped += 1
             continue
-
-        # Skip cookies without domain
         domain = c.get("domain", "")
         if not domain:
             dropped += 1
             continue
-
-        # expires: must be -1 or positive int (seconds), fits in int32
         expires = c.get("expires", -1)
         if expires is None:
             expires = -1
         elif isinstance(expires, (int, float)):
-            # Convert ms to seconds if needed
             if expires > 10**11:
                 expires = int(expires // 1000)
             else:
                 expires = int(expires)
-            # Validate: must be -1 or positive, fits in int32
             if expires <= 0 and expires != -1:
                 expires = -1
             if expires > 2**31 - 1:
                 expires = -1
         else:
             expires = -1
-
-        # sameSite: must be "Strict", "Lax", or "None"
         same_site = c.get("sameSite", "Lax")
         if same_site not in ("Strict", "Lax", "None"):
             same_site = "Lax"
-
-        # secure + sameSite="None" requires secure=True
         secure = bool(c.get("secure", False))
         if same_site == "None" and not secure:
             same_site = "Lax"
-
         clean.append({
             "name": c["name"],
             "value": str(c["value"]),
@@ -73,16 +61,14 @@ def sanitize_cookies(cookies):
             "sameSite": same_site,
             "expires": expires,
         })
-
     if dropped:
-        print(f"[WARN] {dropped} cookies descartadas (sin name/value/domain)")
+        print(f"[WARN] {dropped} cookies descartadas")
     return clean
 
 
 def load_cookies():
     if not COOKIES_B64:
         print("[ERROR] YOUTUBE_COOKIES no está definido")
-        print("        Añade el secret en GitHub → Settings → Secrets → Actions")
         sys.exit(1)
     try:
         raw = base64.b64decode(COOKIES_B64).decode()
@@ -223,11 +209,49 @@ async def force_play(page):
     """)
 
 
+async def check_login_state(page):
+    try:
+        avatar = await page.locator(
+            'button#avatar-btn, img#avatar, yt-img-shadow#avatar, #end #avatar'
+        ).count()
+        if avatar > 0:
+            return "logged_in"
+        signin = await page.locator(
+            'a[href*="accounts.google.com/ServiceLogin"], '
+            'ytd-button-renderer a:has-text("Sign in"), '
+            'a:has-text("Iniciar sesión")'
+        ).count()
+        if signin > 0:
+            return "not_logged_in"
+    except Exception:
+        pass
+    return "unknown"
+
+
+async def dump_page_info(page, label):
+    try:
+        url = page.url
+        title = await page.title()
+        body_text = await page.evaluate("document.body.innerText")
+        print(f"[DEBUG] {label}: url={url}")
+        print(f"[DEBUG] {label}: title={title}")
+        print(f"[DEBUG] {label}: body_text[:500]={body_text[:500]!r}")
+    except Exception as e:
+        print(f"[DEBUG] {label}: dump error: {e}")
+
+
 async def check_bot_check(page):
     body_text = await page.evaluate("document.body.innerText")
     for ind in [
         "Sign in to confirm", "Inicia sesión para confirmar",
         "not a bot", "no eres un robot",
+        "Verify it's you", "Verifica que eres tú",
+        "Confirm your identity", "Confirma tu identidad",
+        "This video is unavailable", "Este video no está disponible",
+        "Video unavailable",
+        "not available in your country", "no está disponible en tu país",
+        "has been removed", "ha sido eliminado",
+        "only available to members", "solo disponible para miembros",
     ]:
         if ind.lower() in body_text.lower():
             return ind
@@ -250,10 +274,10 @@ async def main():
                 "--mute-audio",
             ],
         )
+        # Firefox UA (cookies vienen de Firefox)
         context = await browser.new_context(
             user_agent=(
-                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-                "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                "Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0"
             ),
             locale="es-ES",
             viewport={"width": 1280, "height": 720},
@@ -273,9 +297,14 @@ async def main():
             print(f"[DEBUG] URL final: {page.url}")
             print(f"[DEBUG] Título: {await page.title()}")
 
+            # Verificar si estamos logueados
+            login_state = await check_login_state(page)
+            print(f"[DEBUG] Login state: {login_state}")
+
             videos = await get_video_list(page, limit=3)
             if not videos:
                 print("[ERROR] No se encontró ningún video")
+                await dump_page_info(page, "no_videos")
                 sys.exit(1)
 
             print(f"[INFO] {len(videos)} videos a probar:")
@@ -291,16 +320,21 @@ async def main():
                 await asyncio.sleep(4)
                 await accept_consent(page)
 
+                # Diagnóstico: login state + bot check
+                login_state = await check_login_state(page)
+                print(f"[DEBUG] Login state en video: {login_state}")
+
                 bot = await check_bot_check(page)
                 if bot:
                     print(f"[WARN] Bot-check detectado: {bot}")
-                    print("[WARN] Las cookies pueden haber caducado")
+                    await dump_page_info(page, f"bot_check_{vid}")
                     continue
 
                 try:
                     await page.wait_for_selector("video", timeout=20000, state="attached")
                 except Exception:
                     print("[WARN] No se encontró <video>")
+                    await dump_page_info(page, f"no_video_{vid}")
                     continue
 
                 await asyncio.sleep(3)
@@ -310,7 +344,10 @@ async def main():
                         const v = document.querySelector('video');
                         return v ? {
                             src: !!v.src, currentSrc: !!v.currentSrc,
-                            readyState: v.readyState
+                            readyState: v.readyState,
+                            videoWidth: v.videoWidth,
+                            videoHeight: v.videoHeight,
+                            error: v.error ? v.error.code : null
                         } : null;
                     }
                 """)
@@ -318,6 +355,7 @@ async def main():
 
                 if not state or (not state["src"] and not state["currentSrc"]):
                     print("[WARN] El <video> no tiene fuente")
+                    await dump_page_info(page, f"no_source_{vid}")
                     continue
 
                 await force_play(page)
@@ -343,7 +381,14 @@ async def main():
 
             if not playing:
                 print("[ERROR] Ningún video se pudo reproducir")
-                print("[ERROR] Las cookies pueden haber caducado — re-exporta con extract_firefox.py")
+                await dump_page_info(page, "all_failed")
+                try:
+                    await page.screenshot(path="error.png", full_page=True)
+                    with open("debug.html", "w", encoding="utf-8") as f:
+                        f.write(await page.content())
+                    print("[INFO] Debug guardado: error.png, debug.html")
+                except Exception:
+                    pass
                 sys.exit(1)
 
             elapsed = 0
@@ -375,6 +420,13 @@ async def main():
 
         except Exception as e:
             print(f"[ERROR] {e}")
+            try:
+                await page.screenshot(path="error.png", full_page=True)
+                with open("debug.html", "w", encoding="utf-8") as f:
+                    f.write(await page.content())
+                print("[INFO] Debug guardado")
+            except Exception:
+                pass
             sys.exit(1)
         finally:
             await browser.close()
