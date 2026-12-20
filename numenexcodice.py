@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 10.3 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 10.5 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=10.3', flush=True)
+        print('NUMEN_VERSION=10.5', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -123036,27 +123036,27 @@ def _ent_main():
     resumen=_ent_resumen_publicacion(d)
     if d.get('resumen_publicacion')!=resumen:
         d['resumen_publicacion']=resumen;_cola_json(BORRADOR,d)
-    gancho=_v103_inicio(d)
-    print('Miniatura | pregunta exacta:',gancho,'| subtítulo temático:',subtitulo,flush=True)
     eid=d['id']; carpeta=OUTPUT_BASE/eid;carpeta.mkdir(parents=True,exist_ok=True)
-    _cola_json(carpeta/'REFLEXION.json',d)
     if AERO_IA_DRY_RUN:
+        gancho=_v103_inicio(d)
+        _cola_json(carpeta/'REFLEXION.json',d)
         print('GUION GUARDADO, sin publicación:',carpeta,flush=True)
         return {'estado':'solo_guion','episodio':eid,'video_generado':False,'guion':str(carpeta/'REFLEXION.json')}
-    caso={'titulo':d['titulo'],'_titulo_caso':d['titulo'],'categoria':d['categoria'],'estado':'Reflexión filosófica de personaje artificial','tesis':d['tesis'],'resumen_publicacion':d['resumen_publicacion'],'escenas':d['escenas'],'pregunta':d['pregunta'],'mini_titulo':d['mini_titulo'].upper(),'_mini_subtitulo':d['mini_subtitulo']}
-    episodio={'id':eid,'caso_id':eid,'titulo':d['titulo']}
-    plan=[('gancho' if i==0 else 'conclusion' if i==len(d['escenas'])-1 else 'desarrollo',e['texto']) for i,e in enumerate(d['escenas'])]+[('cta',_ent_cta_rotativo(eid))]
     _v101_fase('empaque_editorial',eid)
     empaque=_v10_empaque(d,carpeta)
-    _v103_inicio(d,empaque)
+    gancho=_v103_inicio(d,empaque)
     _cola_json(carpeta/'EMPAQUE_10.json',empaque)
-    if NUMEN_ADAPTATIVO:
-        caso['titulo']=empaque['candidatos'][0]['titulo'];caso['mini_titulo']=gancho
-    caso['gancho_103']=gancho
+    _cola_json(carpeta/'REFLEXION.json',d)
+    print('Miniatura | pregunta breve exacta:',gancho,'| palabras:',len(gancho.split()),'| caracteres:',len(gancho),'| subtítulo temático:',subtitulo,flush=True)
+    caso={'titulo':d['titulo'],'_titulo_caso':d['titulo'],'categoria':d['categoria'],'estado':'Reflexión filosófica de personaje artificial','tesis':d['tesis'],'resumen_publicacion':d['resumen_publicacion'],'escenas':d['escenas'],'pregunta':d['pregunta'],'mini_titulo':gancho,'_mini_subtitulo':d['mini_subtitulo'],'gancho_103':gancho}
+    episodio={'id':eid,'caso_id':eid,'titulo':d['titulo']}
+    plan=[('gancho' if i==0 else 'conclusion' if i==len(d['escenas'])-1 else 'desarrollo',e['texto']) for i,e in enumerate(d['escenas'])]+[('cta',_ent_cta_rotativo(eid))]
+    if NUMEN_ADAPTATIVO and empaque.get('candidatos'):
+        caso['titulo']=empaque['candidatos'][0]['titulo']
     _v101_fase('imagenes_rubias_y_miniaturas',eid)
     fotos,creditos,mapa=_v103_visual(d,carpeta) if NUMEN_ADAPTATIVO else _v10_visual(d,carpeta)
     caso['_mapa_visual']=mapa
-    thumb=_v10_thumb(caso,fotos,carpeta,empaque) if NUMEN_ADAPTATIVO else miniatura(caso,[Path(mapa[0])],carpeta)
+    thumb=_v10_thumb(caso,fotos,carpeta,empaque)
     caso['_portada_103']=str(thumb)
     _v101_fase('narracion_y_subtitulos',eid)
     bloques,cues,voz=generar_voces(plan,carpeta)
@@ -123479,7 +123479,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '10.3'
+VERSION_SCRIPT = '10.5'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -123669,15 +123669,17 @@ def _v10_empaque(d,carpeta):
     if isinstance(previo,dict):return previo
     res={'candidatos':[{'titulo':d['titulo'],'miniatura':d['mini_titulo']}], 'short':None,'fuente':'metadatos originales'}
     if not NUMEN_ADAPTATIVO:return res
-    prompt=('Trabaja únicamente sobre este monólogo ya aprobado. Propón 3 pares de título (35–65 caracteres si natural) y miniatura (2–4 palabras). '
+    prompt=('Trabaja únicamente sobre este monólogo ya aprobado. Propón una pregunta de gancho breve, natural y específica, de 2 a 6 palabras y máximo 36 caracteres contando los signos ¿?. No recortes frases ni uses preguntas genéricas. Debe expresar el conflicto central del guion y contener un término temático concreto. Propón además 3 opciones de título del video (35–65 caracteres si natural); en las tres miniaturas usa exactamente esa pregunta. '
             'El primero debe ser la mejor recomendación editorial: concreto, atractivo, fiel al argumento, sin prometer hechos no narrados. '
             'Diversifica pregunta, paradoja y observación. Genera un Short AUTÓNOMO de 65–105 palabras en español '
             'con gancho inmediato, desarrollo, ejemplo concreto y conclusión que se entienda sin el largo; la última frase debe conectar naturalmente con la pregunta inicial sin repetirla ni dejar inconclusa la respuesta. Voz ficticia Deus Digitalis; sin saludos ni venta. '
-            'Devuelve JSON {"candidatos":[{"titulo":"...","miniatura":"..."}],"short":{"titulo":"...","texto":"..."}}. '
-            'Pregunta obligatoria al comienzo del Short: '+_v103_gancho(d)+'. Guion: '+json.dumps({'titulo':d['titulo'],'tesis':d['tesis'],'escenas':[e['texto'] for e in d['escenas']]},ensure_ascii=False))
+            'Devuelve JSON {"gancho":"¿...?","candidatos":[{"titulo":"...","miniatura":"..."}],"short":{"titulo":"...","texto":"..."}}. '
+            'Comienza el Short con la misma pregunta breve que propongas en gancho. Pregunta editorial de origen (no copiar si es extensa): '+str(d.get('pregunta',''))+'. Guion: '+json.dumps({'titulo':d['titulo'],'tesis':d['tesis'],'escenas':[e['texto'] for e in d['escenas']]},ensure_ascii=False))
     for motor in _aero_motores_guion():
         try:
             r={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor](prompt)
+            q=_v104_pregunta_valida(r.get('gancho'),d)
+            if q:res['gancho']=q
             pares=[]
             for c in r.get('candidatos',[])[:3]:
                 if not isinstance(c,dict):continue
@@ -123766,64 +123768,90 @@ def _v102_jpg(im,path):
     raise ValueError('Portada supera 2 MB')
 
 
+# 10.5 | Portadas independientes del banco de escenas.
+# Encuadres comprobados visualmente en las tres imágenes originales de 1920x1080.
+# Las coordenadas fijas evitan que una postura de cuerpo entero o un fondo sin
+# rostro se conviertan en portada. No se usan las nuevas poses sin revisar.
+_V105_RETRATOS = {
+    7: ((275, 65, 925, 715), 'mirada al horizonte, contemplativa'),
+    8: ((675, 22, 1095, 442), 'mirada descendente, introspectiva'),
+    4: ((410, 0, 820, 410), 'mirada elevada, serena'),
+}
+
+def _v105_orden_retratos(caso):
+    # El mismo episodio conserva la misma selección horizontal y vertical.
+    clave=str(caso.get('_titulo_caso') or caso.get('titulo') or '')
+    orden=[7,8,4]
+    i=int(hashlib.sha256(clave.encode('utf-8')).hexdigest()[:8],16)%len(orden)
+    return orden[i:]+orden[:i]
+
+def _v105_retrato(indice):
+    import base64,io
+    from PIL import Image
+    caja,postura=_V105_RETRATOS[indice]
+    with Image.open(io.BytesIO(base64.b64decode(_NUMEN_ARTE[indice],validate=True))) as im:
+        if im.size!=(1920,1080):raise ValueError('Retrato original fuera de resolución')
+        original=im.convert('RGB')
+    return original,original.crop(caja),postura
+
+def _v105_fondo_retrato(indice,vertical=False):
+    from PIL import Image,ImageOps,ImageEnhance,ImageFilter,ImageDraw
+    original,retrato,postura=_v105_retrato(indice)
+    size=(1080,1920) if vertical else (1280,720)
+    bg=ImageOps.fit(original,size).filter(ImageFilter.GaussianBlur(26))
+    bg=ImageEnhance.Brightness(bg).enhance(.24).convert('RGBA')
+    # El retrato se conserva sin filtros de piel, sin alterar el rostro original.
+    # Fundido solo en el borde que no contiene el rostro; texto fuera de la cara.
+    if vertical:
+        fg=ImageOps.fit(retrato,(1080,1080),method=Image.Resampling.LANCZOS).convert('RGBA')
+        mask=Image.new('L',fg.size,255);md=ImageDraw.Draw(mask)
+        for y in range(830,1080):
+            md.line((0,y,1080,y),fill=round(255*(1080-y)/250))
+    else:
+        fg=ImageOps.fit(retrato,(720,720),method=Image.Resampling.LANCZOS).convert('RGBA')
+        mask=Image.new('L',fg.size,255);md=ImageDraw.Draw(mask)
+        for x in range(560,720):
+            md.line((x,0,x,720),fill=round(255*(720-x)/160))
+    fg.putalpha(mask);bg.alpha_composite(fg,(0,0))
+    return bg,postura
+
 def _v10_thumb(caso,fotos,carpeta,empaque):
-    from PIL import Image,ImageOps,ImageDraw
-    carpeta=Path(carpeta);salidas=[];meta=[]
-    for i,p in enumerate(empaque['candidatos'][:3]):
-        # Las poses de portada tienen el personaje a la izquierda y espacio a la derecha.
-        indice=(8,4,9)[i]
-        nuevas=[f for f in fotos if Path(f).name.startswith('plano_103_')]
-        foto=nuevas[i%len(nuevas)] if nuevas else next((f for f in fotos if Path(f).name==f'plano_rubio_{indice}.jpg'),None)
-        if foto is None:
-            import base64
-            foto=carpeta/f'plano_portada_{indice}.jpg'
-            foto.write_bytes(base64.b64decode(_NUMEN_ARTE[indice]))
-        with Image.open(foto) as source:im=ImageOps.fit(source.convert('RGB'),(1280,720))
-        im=im.convert('RGBA');layer=Image.new('RGBA',im.size);dr=ImageDraw.Draw(layer)
-        derecha=True
-        for x in range(1280):
-            f=x/1280 if derecha else 1-x/1280
-            dr.line((x,0,x,720),fill=(4,8,19,int(247*f**1.15)))
-        im=Image.alpha_composite(im,layer);dr=ImageDraw.Draw(im)
+    from PIL import ImageDraw
+    carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
+    salidas=[];meta=[]
+    orden=_v105_orden_retratos(caso)
+    candidatos=(empaque.get('candidatos') or [{}])[:3]
+    for i,p in enumerate(candidatos):
+        indice=orden[i]
+        im,postura=_v105_fondo_retrato(indice)
+        dr=ImageDraw.Draw(im)
         titulo,sub=_v102_textos_portada(caso,p)
-        x=660; align='left'
-        _v102_dibujar_bloque(dr,titulo,(x,104,570,330),150,20,4,5,('#FFFFFF','#FFE14A'),align)
-        _v102_dibujar_bloque(dr,sub,(x,465,570,112),46,20,2,3,('#FFFFFF',),align)
+        _v102_dibujar_bloque(dr,titulo,(668,104,562,330),150,26,2,5,('#FFFFFF','#FFE14A'),'left')
+        _v102_dibujar_bloque(dr,sub,(668,465,562,112),46,20,2,3,('#FFFFFF',),'left')
         out=_v102_jpg(im,carpeta/f'miniatura_10_{i+1}.jpg')
         salidas.append(out)
-        meta.append({'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1280x720'})
-    if not salidas:return miniatura(caso,fotos,carpeta)
+        meta.append({'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1280x720',
+                     'retrato_original':indice,'recorte':list(_V105_RETRATOS[indice][0]),
+                     'postura':postura,'primer_plano':True})
     _cola_json(carpeta/'PORTADAS_102.json',{'candidatos':meta,'seleccionada':salidas[0].name})
-    print('Portada horizontal 10.3 |',meta[0]['titulo'],'| subtítulo:',meta[0]['subtitulo'],flush=True)
+    print('Portada 10.5 | primer plano rubio:',meta[0]['retrato_original'],'|',meta[0]['postura'],'|',meta[0]['titulo'],flush=True)
     return salidas[0]
 
-
 def _v102_portada_short(caso,fotos,dest,empaque):
-    from PIL import Image,ImageOps,ImageDraw,ImageFilter,ImageEnhance
-    dest=Path(dest)
-    nuevas=[f for f in fotos if Path(f).name.startswith('plano_103_')]
-    foto=nuevas[0] if nuevas else next((f for f in fotos if Path(f).name=='plano_rubio_8.jpg'),fotos[0])
-    with Image.open(foto) as source: original=source.convert('RGB')
-    bg=ImageOps.fit(original,(1080,1920)).filter(ImageFilter.GaussianBlur(50))
-    bg=ImageEnhance.Brightness(bg).enhance(.35).convert('RGBA')
-    # La pose 8 permite un encuadre cuadrado que conserva el personaje entero.
-    if Path(foto).name=='plano_rubio_8.jpg':
-        fg=ImageOps.fit(original,(1080,1080),method=Image.Resampling.LANCZOS,centering=(.42,.5)).convert('RGBA')
-        mask=Image.new('L',fg.size,255);md=ImageDraw.Draw(mask)
-        for y in range(920,1080):md.line((0,y,1080,y),fill=int(255*(1080-y)/160))
-        fg.putalpha(mask);bg.alpha_composite(fg,(0,0))
-    else:
-        fg=ImageOps.contain(original,(1080,800),method=Image.Resampling.LANCZOS).convert('RGBA')
-        bg.alpha_composite(fg,((1080-fg.width)//2,310))
+    from PIL import ImageDraw
+    dest=Path(dest);dest.mkdir(parents=True,exist_ok=True)
+    indice=_v105_orden_retratos(caso)[0]
+    bg,postura=_v105_fondo_retrato(indice,vertical=True)
     draw=ImageDraw.Draw(bg)
     p=(empaque.get('candidatos') or [{}])[0]
     titulo,sub=_v102_textos_portada(caso,p)
-    _v102_dibujar_bloque(draw,titulo,(90,930,820,350),126,20,4,5,('#FFFFFF','#FFE14A'),'center')
-    _v102_dibujar_bloque(draw,sub,(90,1300,820,150),52,20,3,3,('#FFFFFF',),'center')
+    _v102_dibujar_bloque(draw,titulo,(90,1000,820,315),126,26,2,5,('#FFFFFF','#FFE14A'),'center')
+    _v102_dibujar_bloque(draw,sub,(90,1330,820,140),52,20,3,3,('#FFFFFF',),'center')
     out=_v102_jpg(bg,dest/'miniatura_short_102.jpg')
-    _cola_json(dest/'PORTADA_SHORT_102.json',{'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1080x1920','fotograma_respaldo_s':0,'portada_inicial_duracion_s':3})
+    _cola_json(dest/'PORTADA_SHORT_102.json',{'archivo':out.name,'titulo':titulo,'subtitulo':sub,
+        'formato':'1080x1920','fotograma_respaldo_s':0,'portada_inicial_duracion_s':3,
+        'retrato_original':indice,'recorte':list(_V105_RETRATOS[indice][0]),'postura':postura,'primer_plano':True})
     return out
-
 
 def _v102_sobreponer_short(video,audio,ass,portada,salida,dur):
     safe=str(Path(ass).resolve()).replace(chr(92),'/').replace(':',chr(92)+':').replace("'",chr(92)+"'")
@@ -123897,7 +123925,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
     marker=Path('state/numen_shorts')/(episodio['id']+'.json')
     try:
         portada=_v102_portada_short(caso,fotos,dest,empaque)
-        if not salida.is_file() or not (dest/'SHORT_RENDER_102.json').is_file():
+        if not salida.is_file() or _ent_read(dest/'SHORT_RENDER_102.json',{}).get('portada_version')!='10.5':
             bloques,cues,voz=generar_voces([('gancho',short['texto'])],dest)
             dur=tiempo_medio_audio(voz)
             if not 20<=dur<=60:
@@ -123909,7 +123937,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             tmp=dest/'short_render_102.tmp.mp4'
             _v102_sobreponer_short(v,a,ass,portada,tmp,dur)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur})
+            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur,'portada_version':'10.5'})
         probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',str(salida)]))
         stream=probe['streams'][0]
         if (stream['width'],stream['height'])!=(1080,1920) or not 20<=float(probe['format']['duration'])<=60.15:raise RuntimeError('Short no válido; revisar artefacto local.')
@@ -123963,7 +123991,7 @@ def _v101_fase(fase,episodio=None):
     _V101_RUN.update(fase=fase,actualizado_utc=datetime.now(timezone.utc).isoformat())
     print('NUMEN FASE |',fase,'| episodio:',_V101_RUN.get('episodio','pendiente'),flush=True)
     if _V101_RUN.get('run_id'):
-        _cola_json(OUTPUT_BASE/'EJECUCION_103.json',_V101_RUN)
+        _cola_json(OUTPUT_BASE/'EJECUCION_105.json',_V101_RUN)
 
 def _v101_registrar_video(eid,video,huella):
     video=Path(video).resolve()
@@ -123990,7 +124018,7 @@ def _v101_diagnostico():
 
 def _v101_finalizar(resultado,codigo):
     _V101_RUN.update(resultado,exit_code=codigo,actualizado_utc=datetime.now(timezone.utc).isoformat())
-    _cola_json(OUTPUT_BASE/'EJECUCION_103.json',_V101_RUN)
+    _cola_json(OUTPUT_BASE/'EJECUCION_105.json',_V101_RUN)
     _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',_V101_RUN)
     print('NUMEN RESULTADO |',json.dumps({k:_V101_RUN.get(k) for k in
         ('estado','fase','episodio','video_generado','video','youtube_estado','facebook_estado','exit_code')},ensure_ascii=False),flush=True)
@@ -124180,30 +124208,135 @@ def _v103_generar_banco():
         print('Imagen generada | slot',slot,'| verificar identidad y postura antes de integrar',flush=True)
     print('Banco disponible:',len(_v103_banco()),'/100',flush=True)
 
-def _v103_gancho(d):
-    # Pregunta editorial ya aprobada. No delegar su sustitución a otra IA.
-    q=' '.join(str(d.get('pregunta') or '').strip().split())
-    q=q.strip('¿?¡! .')
-    if not q:
-        titulo=' '.join(str(d.get('titulo') or 'Qué cambia en nuestra vida').split()).strip('¿?¡! .')
-        q='Qué podemos aprender de '+titulo
-    return '¿'+q+'?'
+# ==================== 10.4 | PREGUNTA BREVE ====================
+NUMEN_GANCHO_MAX_PALABRAS = 6
+NUMEN_GANCHO_MAX_CARACTERES = 36
+
+_V104_STOP=set(('que quien quienes como cuando cuanto donde por para de del al la el las los un una unos unas '
+    'y o en a se es ser son somos estar esta este eso algo alguien nadie nos nosotros mismos mismo '
+    'tu tus te mi mis su sus hay puede podemos pueden deber debemos porque si no mas tan tanto todo '
+    'cada vez aquello haces hacemos hace pasa pasaria significa revela cambia buscas busco sabias '
+    'realmente siempre nunca vida vivir mundo persona personas humano humana sienten sentir sientes').split())
+
+def _v104_tokens(s):
+    return {w for w in _univ_normalizar(s).split() if len(w)>=3 and w not in _V104_STOP}
+
+def _v104_similares(a,b):
+    # Coincidencia exacta o raíz simple para flexiones españolas, no identidad semántica garantizada.
+    if a==b:return True
+    return min(len(a),len(b))>=5 and a[:5]==b[:5]
+
+def _v104_pregunta_valida(valor,d,exigir_tema=True):
+    if not isinstance(valor,str):return None
+    q=' '.join(valor.split()).strip()
+    if not q or re.search(r'[#<>]|https?://',q,re.I):return None
+    if not (q.startswith('¿') and q.endswith('?')):return None
+    if q.count('¿')!=1 or q.count('?')!=1 or '!' in q:return None
+    if len(q)>NUMEN_GANCHO_MAX_CARACTERES or not 2<=len(q.split())<=NUMEN_GANCHO_MAX_PALABRAS:return None
+    if any(w in _univ_normalizar(q) for w in ('no te lo vas a creer','nadie te lo cuenta','secreto prohibido','sabias esto')):return None
+    tokens=_v104_tokens(q)
+    if not tokens:return None
+    tema=_v104_tokens(' '.join(str(d.get(k,'') or '') for k in ('titulo','pregunta','mini_titulo','tesis')))
+    if exigir_tema and not any(_v104_similares(a,b) for a in tokens for b in tema):return None
+    return q
+
+# Alternativas locales temáticas si el proveedor propone una pregunta larga o genérica.
+# Se seleccionan por términos de la pregunta/título aprobados, no al azar.
+_V104_TEMAS=(
+    (('soledad','solo','sola','acompanado','acompanada','solos'),'¿Por qué te sientes solo?'),
+    (('miedo','temor','tememos','asusta'),'¿Qué esconde tu miedo?'),
+    (('ansiedad','ansioso','ansiosa','angustia'),'¿Qué alimenta tu ansiedad?'),
+    (('pensar','pensamos','pensamientos','ruido','mente'),'¿Por qué pensamos tanto?'),
+    (('felicidad','feliz','infeliz'),'¿Qué nos hace felices?'),
+    (('identidad','identidades','identificas','quien eres','mascara','mascaras','fingir'),'¿Quién eres sin máscaras?'),
+    (('tiempo','pasado','futuro','envejecer','envejecemos','esperar'),'¿Qué hacemos con el tiempo?'),
+    (('amor','amar','amamos','enamorarnos'),'¿Por qué cuesta amar?'),
+    (('perdon','perdonar','perdonamos'),'¿Por qué cuesta perdonar?'),
+    (('control','controlar','controlamos'),'¿Por qué buscamos control?'),
+    (('culpa','culpable','culpamos'),'¿Qué revela la culpa?'),
+    (('duelo','perdida','despedida','perder'),'¿Cómo afrontamos la pérdida?'),
+    (('silencio','callar','callamos'),'¿Qué esconde el silencio?'),
+    (('libertad','libres','libre'),'¿Somos realmente libres?'),
+    (('memoria','recuerdo','recuerdos','recordar'),'¿Qué guardan los recuerdos?'),
+    (('cambio','cambiar','cambiamos'),'¿Por qué cuesta cambiar?'),
+    (('esperanza','esperanzas'),'¿Qué sostiene la esperanza?'),
+    (('verdad','mentira','mentiras'),'¿Por qué ocultamos la verdad?'),
+    (('deseo','desear','deseamos'),'¿Qué deseamos realmente?'),
+    (('dolor','sufrimiento','sufrimos'),'¿Qué enseña el dolor?'),
+    (('muerte','morir','morimos','finitud'),'¿Por qué tememos morir?'),
+    (('atencion','aprobacion','agradar'),'¿Por qué buscamos aprobación?'),
+    (('confiar','confianza','desconfianza'),'¿Por qué cuesta confiar?'),
+    (('rutina','rutinas','costumbre'),'¿Qué esconde la rutina?'),
+    (('decidir','decision','decisiones','elegir'),'¿Cómo tomamos decisiones?'),
+    (('gratitud','agradecer'),'¿Por qué cuesta agradecer?'),
+    (('paciencia','impaciencia'),'¿Por qué perdemos paciencia?'),
+    (('consciencia','conciencia'),'¿Qué es la conciencia?'),
+    (('envidia','envidiamos','compararnos'),'¿Por qué nos comparamos?'),
+    (('rechazo','rechazar','rechazados'),'¿Por qué tememos el rechazo?'),
+    (('apego','apegarnos','soltar'),'¿Por qué cuesta soltar?'),
+    (('sentido','proposito'),'¿Qué da sentido a vivir?'),
+)
+
+def _v103_gancho(d,propuesto=None):
+    # Un único gancho se usa en portada y narración, nunca se elige una frase demasiado larga.
+    for v in (d.get('gancho_104'),d.get('pregunta'),propuesto):
+        q=_v104_pregunta_valida(v,d)
+        if q:return q
+    campos=[(_univ_normalizar(d.get(k,'')),peso) for k,peso in
+            (('titulo',5),('pregunta',4),('mini_titulo',3),('tesis',1))]
+    # Comparar título y pregunta, sin dejar que una palabra secundaria de la tesis
+    # desplace el verdadero tema editorial. Solo una coincidencia temática directa.
+    opciones=[]
+    for claves,q in _V104_TEMAS:
+        puntos=0
+        for campo,peso in campos:
+            hits=sum(bool(re.search(r'(?<![a-z])'+re.escape(t)+r'(?![a-z])',campo)) for t in claves)
+            if hits:puntos+=peso+min(hits-1,2)
+        if puntos>=3 and _v104_pregunta_valida(q,d,exigir_tema=False):
+            opciones.append((puntos,q))
+    if opciones:return max(opciones,key=lambda x:x[0])[1]
+    # Primero intentar una frase nominal breve tomada literalmente de la miniatura.
+    mini=' '.join(str(d.get('mini_titulo') or '').strip('¿?¡! .').split()).lower()
+    if 1<=len(mini.split())<=3 and len(mini)<=22 and not re.search(r'[#<>!?]|https?://',mini):
+        q='¿Qué revela '+mini+'?'
+        if _v104_pregunta_valida(q,d):return q
+    # Si el tema no pertenece al repertorio, emplear un término literal de los metadatos
+    # (nunca truncar una palabra ni introducir hechos nuevos).
+    for k in ('mini_titulo','titulo','pregunta','tesis'):
+        palabras=re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+",str(d.get(k,'') or ''))
+        relevantes=[w.lower() for w in palabras if _v104_tokens(w) and len(w)<=20]
+        for w in reversed(relevantes):
+            q='¿Qué significa '+w+'?'
+            if _v104_pregunta_valida(q,d):return q
+    # Caso excepcional: no se publica una pregunta vacía o ajena a un tema aprobado.
+    raise EpisodioRecuperable('No se encontró una pregunta breve con tema reconocible; conservar el guion para revisión.')
+
+def _v104_poner_inicio(texto,q,originales):
+    txt=str(texto or '').strip()
+    primero=re.match(r'^¿[^?]+\?',txt)
+    if primero:
+        inicial=primero.group(0)
+        if _univ_normalizar(inicial)==_univ_normalizar(q):
+            return q+txt[len(inicial):]
+        if any(v and _univ_normalizar(inicial)==_univ_normalizar(v) for v in originales):
+            txt=txt[len(inicial):].lstrip()
+    return (q+' '+txt).strip()
 
 def _v103_inicio(d,empaque=None):
-    q=_v103_gancho(d)
+    propuesto=(empaque or {}).get('gancho')
+    q=_v103_gancho(d,propuesto)
+    anteriores=[d.get('pregunta'),d.get('gancho_103'),d.get('gancho_104'),propuesto]
     escenas=d['escenas']
-    texto=escenas[0]['texto'].strip()
-    # Si ya es la primera pregunta, no duplicarla.
-    if not _univ_normalizar(texto).startswith(_univ_normalizar(q)):
-        escenas[0]['texto']=q+' '+texto
-    d['gancho_103']=q
+    escenas[0]['texto']=_v104_poner_inicio(escenas[0]['texto'],q,anteriores)
+    d['gancho_103']=q;d['gancho_104']=q
     if empaque is not None:
-        for c in empaque.get('candidatos',[]):c['miniatura']=q
+        empaque['gancho']=q
+        candidatos=empaque.get('candidatos') or [{'titulo':d['titulo']}]
+        for c in candidatos:c['miniatura']=q
+        empaque['candidatos']=candidatos
         short=empaque.get('short')
         if isinstance(short,dict) and isinstance(short.get('texto'),str):
-            txt=short['texto'].strip()
-            if not _univ_normalizar(txt).startswith(_univ_normalizar(q)):txt=q+' '+txt
-            short['texto']=txt
+            short['texto']=_v104_poner_inicio(short['texto'],q,anteriores)
     return q
 
 def _v103_visual(d,carpeta):
