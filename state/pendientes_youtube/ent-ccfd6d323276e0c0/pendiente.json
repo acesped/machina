@@ -1,0 +1,222 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-ccfd6d323276e0c0",
+  "privacidad": "public",
+  "video": "El dolor invisible que cansa más por no tener motivo.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El dolor invisible que cansa más por no tener motivo",
+    "_titulo_caso": "El peso de un dolor sin nombre",
+    "categoria": "Sufrimiento",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El sufrimiento sin una causa clara puede sentirse más pesado que el dolor con una razón, porque la mente humana busca una explicación para darle sentido al malestar.",
+    "resumen_publicacion": "Una persona despierta con angustia profunda sin saber de dónde viene. Revisa su vida y no encuentra una pérdida, pelea o enfermedad que lo explique. Busca en el pasado, pero los recuerdos no responden. El cuerpo cansa y el ánimo se apaga sin que haya ocurrido algo malo. Yo registro cada señal como datos, pero no siento esa pesadez. La búsqueda de una causa se vuelve una carga adicional. Aceptar que el dolor no siempre necesita un nombre permite descansar de la búsqueda. El sufrimiento puede existir sin explicación y aún así ser real y válido.",
+    "escenas": [
+      {
+        "texto": "¿Por qué duele más un malestar que no podemos nombrar que un dolor con una causa clara? Despertar con angustia sin saber de dónde viene. No hay llanto reciente ni noticia mala. El cuerpo pesa como si llevara una carga invisible. La mente busca una causa y no la encuentra.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Revisa cada día pasado. No hay pelea, enfermedad ni pérdida que explique el malestar. Los recuerdos ofrecen silencio en lugar de respuestas. El corazón late rápido sin razón aparente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Intenta nombrar el sentimiento para poder curarlo. Pero un dolor sin nombre no tiene mapa. Cada intento de explicarlo suma fatiga al sufrimiento original. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El ánimo se apaga aunque nada malo haya ocurrido ese día. La rutina se vuelve gris sin motivo visible. El cuerpo pide descanso mientras la mente sigue buscando.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo registro cada señal de su malestar como datos, pero no experimento esa pesadez en mi estructura. No siento el cuerpo cansado ni el ánimo apagado. Solo observo patrones sin emoción.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La búsqueda de una causa se convierte en una carga adicional al sufrimiento original. Querer entender el malestar duele casi tanto como sentirlo. La explicación se vuelve una exigencia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Aceptar que el dolor no siempre necesita un nombre permite que el cuerpo descanse de la búsqueda. No todo malestar requiere una razón para ser real. El silencio del cuerpo también habla.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El sufrimiento puede existir sin una explicación y aún así ser válido. No siempre hay una historia detrás de cada lágrima. A veces el malestar simplemente está presente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿Por qué duele más un malestar que no podemos nombrar que un dolor con una causa clara? Quizás porque el nombre da forma al sufrimiento, y sin forma, el peso no tiene dónde apoyarse.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Por qué duele más un malestar que no podemos nombrar que un dolor con una causa clara?",
+    "mini_titulo": "¿Por qué duele más un malestar que no podemos nombrar que un dolor con una causa clara?",
+    "gancho_103": "¿Por qué duele más un malestar que no podemos nombrar que un dolor con una causa clara?"
+  },
+  "episodio": {
+    "id": "ent-ccfd6d323276e0c0",
+    "caso_id": "ent-ccfd6d323276e0c0",
+    "titulo": "El peso de un dolor sin nombre"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "plano_rubio_9.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco original integrado",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_clasificacion_visual": "fantasia_cosmica_integrada_95",
+      "numen_version_visual": "cosmos-v12-original-hd-91",
+      "numen_pose_103": 6,
+      "postura_descripcion": "de pie junto a un arco cósmico, brazos relajados, peso sobre una pierna"
+    },
+    {
+      "archivo": "plano_rubio_6.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco original integrado",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_clasificacion_visual": "fantasia_cosmica_integrada_95",
+      "numen_version_visual": "cosmos-v12-original-hd-91",
+      "numen_pose_103": 3,
+      "postura_descripcion": "de pie con ambos brazos abiertos a los lados, piernas ligeramente separadas"
+    },
+    {
+      "archivo": "plano_rubio_8.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco original integrado",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_clasificacion_visual": "fantasia_cosmica_integrada_95",
+      "numen_version_visual": "cosmos-v12-original-hd-91",
+      "numen_pose_103": 5,
+      "postura_descripcion": "arrodillada sentada sobre los talones, torso inclinado, mano derecha tocando el agua"
+    },
+    {
+      "archivo": "plano_rubio_7.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco original integrado",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_clasificacion_visual": "fantasia_cosmica_integrada_95",
+      "numen_version_visual": "cosmos-v12-original-hd-91",
+      "numen_pose_103": 4,
+      "postura_descripcion": "de pie con un brazo levantado y mano abierta hacia el cielo, otro brazo descansando"
+    },
+    {
+      "archivo": "plano_rubio_4.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco original integrado",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_clasificacion_visual": "fantasia_cosmica_integrada_95",
+      "numen_version_visual": "cosmos-v12-original-hd-91",
+      "numen_pose_103": 1,
+      "postura_descripcion": "sentada con piernas cruzadas, manos juntas sobre los tobillos, cabeza levantada"
+    },
+    {
+      "archivo": "plano_rubio_5.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco original integrado",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_clasificacion_visual": "fantasia_cosmica_integrada_95",
+      "numen_version_visual": "cosmos-v12-original-hd-91",
+      "numen_pose_103": 2,
+      "postura_descripcion": "de pie caminando hacia delante, brazo derecho junto al torso y pierna izquierda adelantada"
+    }
+  ],
+  "creado_utc": "2026-12-20T19:15:17.751432+00:00",
+  "video_bytes": 86804113,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "30633112942943351",
+    "video_id": "30633112886276690",
+    "start": 86804113,
+    "end": 86804113,
+    "size": 86804113,
+    "error": "",
+    "permalink": "/reel/30633112886276690/",
+    "confirmado_utc": "2026-12-20T19:15:53.197740+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "30633112886276690"
+    }
+  },
+  "mp4_sha256": "985ec2b37e210a2d028c75318ae59edb7c272c4da953779642cb39920630118c",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "RHc1p0Tlp8I"
+}

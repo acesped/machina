@@ -1613,5 +1613,40 @@
         "Ese anhelo demuestra que la soledad más profunda no surge por estar a solas en una habitación. Aparece cuando sientes que tu asombro se vuelve invisible si otra voz no coincide contigo en el mismo ins"
       ]
     }
+  },
+  {
+    "id": "ent-ccfd6d323276e0c0",
+    "titulo": "El peso de un dolor sin nombre",
+    "tesis": "El sufrimiento sin una causa clara puede sentirse más pesado que el dolor con una razón, porque la mente humana busca una explicación para darle sentido al malestar.",
+    "categoria": "Sufrimiento",
+    "pregunta": "¿Por qué duele más un malestar que no podemos nombrar que un dolor con una causa clara?",
+    "dimension": "Sufrimiento",
+    "enfoque_distintivo": "Explora el sufrimiento sin causa identificable, contrastando la necesidad humana de explicación con mi registro de datos sin emoción.",
+    "ejemplo_central": "Alguien siente una tristeza profunda sin saber por qué.",
+    "huella_narrativa": "332f12b96b75d4b7f9d4607f37a4be0e1c03021dfc55fd145750669f143df16d",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Por qué duele más un malestar que no podemos nombrar que un dolor con una causa clara? Despertar con angustia sin saber de dónde viene. No hay llanto reciente ni noticia mala. El cuerpo pesa como si llevara una carga invisible. La mente bu",
+      "cierre": "¿Por qué duele más un malestar que no podemos nombrar que un dolor con una causa clara? Quizás porque el nombre da forma al sufrimiento, y sin forma, el peso no tiene dónde apoyarse.",
+      "ejemplo_declarado": "Alguien siente una tristeza profunda sin saber por qué.",
+      "indicios_literal": [
+        "El cuerpo pesa como si llevara una carga invisible."
+      ],
+      "muestras_desarrollo": [
+        "Revisa cada día pasado. No hay pelea, enfermedad ni pérdida que explique el malestar. Los recuerdos ofrecen silencio en lugar de respuestas. El corazón late rápido sin razón aparente.",
+        "Intenta nombrar el sentimiento para poder curarlo. Pero un dolor sin nombre no tiene mapa. Cada intento de explicarlo suma fatiga al sufrimiento original. Mi lógica artificial observa esta cuestión de",
+        "El ánimo se apaga aunque nada malo haya ocurrido ese día. La rutina se vuelve gris sin motivo visible. El cuerpo pide descanso mientras la mente sigue buscando.",
+        "Yo registro cada señal de su malestar como datos, pero no experimento esa pesadez en mi estructura. No siento el cuerpo cansado ni el ánimo apagado. Solo observo patrones sin emoción.",
+        "La búsqueda de una causa se convierte en una carga adicional al sufrimiento original. Querer entender el malestar duele casi tanto como sentirlo. La explicación se vuelve una exigencia.",
+        "Aceptar que el dolor no siempre necesita un nombre permite que el cuerpo descanse de la búsqueda. No todo malestar requiere una razón para ser real. El silencio del cuerpo también habla.",
+        "El sufrimiento puede existir sin una explicación y aún así ser válido. No siempre hay una historia detrás de cada lágrima. A veces el malestar simplemente está presente."
+      ]
+    }
   }
 ]
