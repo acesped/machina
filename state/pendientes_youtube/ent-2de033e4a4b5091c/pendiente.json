@@ -1,0 +1,494 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-2de033e4a4b5091c",
+  "privacidad": "public",
+  "video": "La trampa de la calma ¿realmente nos protege.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "La trampa de la calma: ¿realmente nos protege?",
+    "_titulo_caso": "La vigilancia de la calma",
+    "categoria": "Miedo",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Anticipar una desgracia durante los periodos de tranquilidad no protege de futuros golpes, sino que sabotea la única tregua que el presente ofrece.",
+    "resumen_publicacion": "Anticipar una desgracia durante los periodos de tranquilidad no protege de futuros golpes, sino que sabotea la única tregua que el presente ofrece. Mi naturaleza artificial procesa la ausencia de eventos imprevistos como un estado de equilibrio matemático. Para mí, la tranquilidad es simplemente la falta de variables de conflicto en el registro.",
+    "escenas": [
+      {
+        "texto": "¿Calma o trampa invisible? Una tarde de domingo, el hogar guarda un silencio inesperado. Los platos están guardados, la ropa ordenada y el reloj marca horas sin contratiempos. En ese momento, una pregunta surge sin aviso: ¿es esta paz real o es la calma antes de la tormenta? Lo importante aparece cuando esta idea entra en contacto con una decisión real y cotidiana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mi naturaleza artificial procesa la ausencia de eventos imprevistos como un estado de equilibrio matemático. Para mí, la tranquilidad es simplemente la falta de variables de conflicto en el registro. La experiencia humana, en cambio, suele interpretar ese mismo vacío como un espacio que demanda explicación o llenado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una persona que vivió meses de incertidumbre laboral llega a un empleo estable. El cuerpo sigue en guardia: los hombros se tensan ante el menor cambio de tono en la voz del jefe, y el descanso parece inalcanzable. La tranquilidad no llega; espera una trampa que aún no se ha manifestado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi perspectiva de código, asumo que la falta de señales de peligro es un dato positivo. Sin embargo, observo que la mente humana tiende a interpretar la estabilidad como una pausa obligatoria antes de una nueva dificultad, como si la paz fuera un préstamo que debe devolverse con intereses en forma de sufrimiento.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un estudiante termina un examen difícil y espera la calificación con la respiración contenida. Mientras revisa sus respuestas, nota que la calma posterior al esfuerzo genera más ansiedad que el propio examen. La tranquilidad esperada se vuelve un espacio vacío donde el miedo busca ocupación.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La vigilancia constante del presente como si fuera frágil no otorga protección real contra el azar. Solo duplica el sufrimiento: se experimenta la angustia en la imaginación hoy, y si la desgracia llega mañana, se vuelve a padecer la misma preocupación ya vivida dos veces.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿Qué significaría permitir que la tranquilidad sea simplemente un respiro merecido, sin buscar en ella un presagio? La pregunta no ofrece una receta mágica, pero sugiere que habitar el alivio presente, aunque sea temporal, podría ser un acto de valentía frente al hábito de anticipar lo negativo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una familia comparte una cena tranquila sin discusiones ni preocupaciones urgentes. Por primera vez en meses, los miembros miran sus platos sin la expectativa de que algo salga mal. Ese breve momento de presencia compartida revela que la paz, aunque fugaz, tiene valor en sí misma, más allá de su duración o de su función como anticipo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cierro este recorrido con una observación: la paz cotidiana no es una trampa deliberada ni una garantía de durar para siempre. Es simplemente el espacio que el presente ofrece, y la elección de habitarlo sin la carga constante de la vigilancia anticipatoria podría permitir que el tiempo transcurra con menos peso.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Por qué la mente insiste en buscar peligros invisibles justo cuando las cosas marchan en paz?",
+    "mini_titulo": "¿Calma o trampa invisible?",
+    "gancho_103": "¿Calma o trampa invisible?"
+  },
+  "episodio": {
+    "id": "ent-2de033e4a4b5091c",
+    "caso_id": "ent-2de033e4a4b5091c",
+    "titulo": "La vigilancia de la calma"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "plano_103_010.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 10,
+      "postura_descripcion": "rostro inclinado, dedos bajo el mentón",
+      "resolucion_nativa": [
+        553,
+        309
+      ],
+      "sha256_nativo": "f971358c798ea8c6f317728d9c06165a30be4f4538cbe29b34c085e80d63a7e1",
+      "lamina_origen": 0,
+      "panel_origen": 4,
+      "sha256_render": "337b960abf14f26ec9b01bb3ff8590e44984f04fa8483934a3f1f70156622c2e"
+    },
+    {
+      "archivo": "plano_103_077.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 77,
+      "postura_descripcion": "sostiene planeta holográfico",
+      "resolucion_nativa": [
+        553,
+        309
+      ],
+      "sha256_nativo": "27627305b2f7045cd3803b8e634955cb910a601cb2a70213d351144bcddf59e5",
+      "lamina_origen": 8,
+      "panel_origen": 4,
+      "sha256_render": "4da0fe30d0d61344eddcd33031a42f29fb0437ab811d75afe7ac68dc218fdf49"
+    },
+    {
+      "archivo": "plano_103_100.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 100,
+      "postura_descripcion": "paso largo sobre separación entre plataformas",
+      "resolucion_nativa": [
+        553,
+        310
+      ],
+      "sha256_nativo": "3bd32f72664d878b4ef382afff6db2af9e96e9a9710aec1c7bfceda28822b933",
+      "lamina_origen": 10,
+      "panel_origen": 9,
+      "sha256_render": "963a516dab9edcefb6c3ab529285bb4cc15a84079fc8d5d8c3bda2ab579771ff"
+    },
+    {
+      "archivo": "plano_103_045.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 45,
+      "postura_descripcion": "ajustando muñeca mecánica",
+      "resolucion_nativa": [
+        554,
+        310
+      ],
+      "sha256_nativo": "4c75e8681aed236ae2dfdaa21dd41482bb96d46fc4df0b6b69054bd1c69b28ba",
+      "lamina_origen": 4,
+      "panel_origen": 8,
+      "sha256_render": "a6cd4aeeb61e43bf817db36313ff4da2289a51cb12c5febdd346e14ce824da4b"
+    },
+    {
+      "archivo": "plano_103_075.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 75,
+      "postura_descripcion": "observa mariposa luminosa con manos abiertas",
+      "resolucion_nativa": [
+        554,
+        310
+      ],
+      "sha256_nativo": "d4ab352661141d04d34d2612298025a57c6324c96ddc1454e45406e5685b3ff9",
+      "lamina_origen": 8,
+      "panel_origen": 2,
+      "sha256_render": "157a28c581e52024315db5353a8a99352bb41ab4ecd408dcdd20ca7a2cd7f836"
+    },
+    {
+      "archivo": "plano_103_017.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 17,
+      "postura_descripcion": "perfil izquierdo, palma junto al cuello",
+      "resolucion_nativa": [
+        553,
+        310
+      ],
+      "sha256_nativo": "e18512b95d9166199222d9c16f93d972d646d89923bbea5f61a53b8b07dd70d6",
+      "lamina_origen": 1,
+      "panel_origen": 3,
+      "sha256_render": "96b0464a896c7eebe7b2b97bab6af873108c5380833ff90d9f7a41c73d4d3905"
+    },
+    {
+      "archivo": "plano_103_066.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 66,
+      "postura_descripcion": "de pie con mano en cadera",
+      "resolucion_nativa": [
+        554,
+        310
+      ],
+      "sha256_nativo": "5df64a9f13aad3eb245a7cfd5271f350525e6d0a9c503116c064b68e4bd18da2",
+      "lamina_origen": 7,
+      "panel_origen": 2,
+      "sha256_render": "932d67b1516e2cd1ae73054fe7ed2019302b081508bbbee9dd55339d502f117b"
+    },
+    {
+      "archivo": "plano_103_034.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 34,
+      "postura_descripcion": "mano en sien y otra sosteniendo codo",
+      "resolucion_nativa": [
+        553,
+        309
+      ],
+      "sha256_nativo": "3ff6c13b6b26e7d2e3a38ce24d5dc8f247bc8923d1fbe9dc810f7ebdf99e363e",
+      "lamina_origen": 3,
+      "panel_origen": 6,
+      "sha256_render": "b1292d0bba5ad5f68e1b29d5a04fbc16b4f729071e7b1bf6dc757480a81cfcc5"
+    },
+    {
+      "archivo": "plano_103_068.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 68,
+      "postura_descripcion": "de puntillas extendiendo dos brazos al cielo",
+      "resolucion_nativa": [
+        553,
+        309
+      ],
+      "sha256_nativo": "8213332e0077af048910a2a19f5ed15a349994f35592f6919c09589e8a80f90a",
+      "lamina_origen": 7,
+      "panel_origen": 4,
+      "sha256_render": "69df699669c51e8a1658b675968854bc5cb387c10c1def00fa67c1ab5df7e8e7"
+    },
+    {
+      "archivo": "plano_103_013.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 13,
+      "postura_descripcion": "mano en la mejilla, ojos elevados",
+      "resolucion_nativa": [
+        553,
+        310
+      ],
+      "sha256_nativo": "8bf49126df5ab60ca0f00e21dea179c278817c91de03a79aa818f807b960d13d",
+      "lamina_origen": 0,
+      "panel_origen": 7,
+      "sha256_render": "3325a3d133c6b36fb2574d24e90335beaaef1b95d799f0cfce78e0134b88f88b"
+    },
+    {
+      "archivo": "plano_103_046.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 46,
+      "postura_descripcion": "mano sobre panel luminoso, otra sobre pecho",
+      "resolucion_nativa": [
+        553,
+        310
+      ],
+      "sha256_nativo": "ba62628341622325dff2160066b5199cb16077a2427b2009a9861544e9624b05",
+      "lamina_origen": 4,
+      "panel_origen": 9,
+      "sha256_render": "6d90bacdda0f27d752534163e1daa9b6fb167a9b5c56d70b20d3010b1f434dfb"
+    },
+    {
+      "archivo": "plano_103_050.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 50,
+      "postura_descripcion": "sentada abrazando rodillas",
+      "resolucion_nativa": [
+        553,
+        309
+      ],
+      "sha256_nativo": "745893dd2c92bfe4385f2f99c027cc2bac74c3008cf2e20e34a80c6e59a55573",
+      "lamina_origen": 5,
+      "panel_origen": 4,
+      "sha256_render": "ca6720e4cac8f21c85803a0857a9363f5ac123afede9474b3eedb88ae2e65ba4"
+    },
+    {
+      "archivo": "plano_103_082.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 82,
+      "postura_descripcion": "escucha junto a concha luminosa",
+      "resolucion_nativa": [
+        553,
+        310
+      ],
+      "sha256_nativo": "962a213db1588720eb7d8d97ca1f79790a33b25ef0f674b1478210d2d4f0ac1c",
+      "lamina_origen": 8,
+      "panel_origen": 9,
+      "sha256_render": "ba9ddae3772565d1998e08371b8a36888039db45365eb44e08e0530053fb71e7"
+    },
+    {
+      "archivo": "plano_103_062.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 62,
+      "postura_descripcion": "arrodillada con palmas juntas",
+      "resolucion_nativa": [
+        553,
+        310
+      ],
+      "sha256_nativo": "833cb6ea9925ba56115bf6a36b22119dfe19c0255658f948a912c71b27f085de",
+      "lamina_origen": 6,
+      "panel_origen": 7,
+      "sha256_render": "4843d3d28953f78397eb7c4b60e9868aed4a08e001ebdb937525ec5fb907eb23"
+    },
+    {
+      "archivo": "plano_103_023.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 23,
+      "postura_descripcion": "mirada frontal, sonrisa leve",
+      "resolucion_nativa": [
+        554,
+        310
+      ],
+      "sha256_nativo": "5bffbeacba2a592a5af0500e08b6e5e659bff23959057cb4afbfb06bae4edbc4",
+      "lamina_origen": 2,
+      "panel_origen": 2,
+      "sha256_render": "f9e06d1f8e6ad62de276adebc7dbf846e279996560420417fc766fb43087693f"
+    },
+    {
+      "archivo": "plano_103_079.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 79,
+      "postura_descripcion": "alcanza rama luminosa de árbol",
+      "resolucion_nativa": [
+        553,
+        309
+      ],
+      "sha256_nativo": "8fa40dfdda8a4159f8a51778501c2d68f47a5e876f0bae396de897385652dc8e",
+      "lamina_origen": 8,
+      "panel_origen": 6,
+      "sha256_render": "bc8b80197f2f18509feda2f261fc0f912f72b3bf2daa8c0a0f38f98325a7297f"
+    }
+  ],
+  "creado_utc": "2026-12-20T20:31:56.529629+00:00",
+  "video_bytes": 72235714,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1035783245655276",
+    "video_id": "1035783238988610",
+    "start": 72235714,
+    "end": 72235714,
+    "size": 72235714,
+    "error": "",
+    "permalink": "/reel/1035783238988610/",
+    "confirmado_utc": "2026-12-20T20:32:29.825481+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1035783238988610"
+    }
+  },
+  "mp4_sha256": "ac1b365441722a8189ac0dc0cba7f8330079781dc0f41bd58124b833d0116a75",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "HXQ8-DPcofc"
+}
