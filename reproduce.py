@@ -273,6 +273,7 @@ async def play_direct_url(page, url, label):
 async def main():
     print(f"[{datetime.now().isoformat()}] Canal: @{CHANNEL} | Duración: {PLAY_DURATION}s")
 
+    # 1. Test CORS proxies
     print("[INFO] Testing CORS proxies...")
     working_cors = []
     for cors in CORS_PROXIES:
@@ -282,9 +283,113 @@ async def main():
         else:
             print(f"[WARN] CORS proxy failed: {cors}")
 
+    # 2. Fetch free proxies
     print("[INFO] Fetching free proxies...")
     free_proxies = fetch_free_proxies()
     print(f"[INFO] {len(free_proxies)} free proxies downloaded")
 
     async with async_playwright() as p:
-        browser = await p.ch
+        browser = await p.chromium.launch(
+            headless=HEADLESS,
+            args=[
+                "--autoplay-policy=no-user-gesture-required",
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--mute-audio",
+            ],
+        )
+        context = await browser.new_context(
+            user_agent=(
+                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            ),
+            locale="es-ES",
+            viewport={"width": 1280, "height": 720},
+        )
+        await context.add_cookies([
+            {"name": "SOCS",    "value": "CAI",    "domain": ".youtube.com", "path": "/"},
+            {"name": "CONSENT", "value": "YES+cb", "domain": ".youtube.com", "path": "/"},
+        ])
+        page = await context.new_page()
+
+        try:
+            print(f"[INFO] Navegando a {CHANNEL_URL}")
+            await page.goto(CHANNEL_URL, wait_until="domcontentloaded", timeout=60000)
+            await asyncio.sleep(3)
+            await accept_consent(page)
+            await asyncio.sleep(2)
+
+            videos = await get_video_list(page, limit=MAX_VIDEOS)
+            if not videos:
+                print("[ERROR] No se encontró ningún video")
+                sys.exit(1)
+
+            print(f"[INFO] {len(videos)} videos a probar:")
+            for i, (vid, title) in enumerate(videos):
+                print(f"  {i+1}. {vid} — {title}")
+
+            playing = False
+            for i, (vid, title) in enumerate(videos):
+                print(f"\n[INFO] === Video {i+1}/{len(videos)}: {vid} — {title} ===")
+
+                # 1. Try CORS proxies
+                for cors in working_cors:
+                    print(f"[INFO] Trying CORS proxy: {cors[:50]}")
+                    url = try_innertube_via_cors(vid, cors)
+                    if url:
+                        await play_direct_url(page, url, f"cors/{cors[:30]}")
+                        playing = True
+                        break
+                if playing:
+                    break
+
+                # 2. Try free proxies in parallel
+                if free_proxies:
+                    url, proxy = try_innertube_with_proxies_parallel(vid, free_proxies)
+                    if url:
+                        await play_direct_url(page, url, f"proxy/{proxy[:30]}")
+                        playing = True
+                        break
+
+                print(f"[WARN] Video {vid} falló con todos los métodos")
+
+            if not playing:
+                print("[ERROR] Ningún método funcionó para ningún video")
+                sys.exit(1)
+
+            await force_play(page)
+            await asyncio.sleep(2)
+
+            elapsed = 0
+            while elapsed < PLAY_DURATION:
+                await asyncio.sleep(5)
+                elapsed += 5
+                state = await page.evaluate("""
+                    () => {
+                        const v = document.querySelector('video');
+                        return v ? {
+                            paused: v.paused,
+                            currentTime: Math.round(v.currentTime),
+                            duration: Math.round(v.duration || 0),
+                            ended: v.ended
+                        } : null;
+                    }
+                """)
+                print(f"[INFO] t={elapsed}s estado={state}")
+                if state and state["paused"] and not state["ended"]:
+                    await force_play(page)
+                if state and state["ended"]:
+                    break
+
+            print("[OK] Reproducción completada")
+
+        except Exception as e:
+            print(f"[ERROR] {e}")
+            sys.exit(1)
+        finally:
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
