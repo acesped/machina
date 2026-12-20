@@ -1,30 +1,37 @@
 #!/usr/bin/env python3
 """
-Reproduce el último video del canal @deusdigitalis.
-v6.0: free proxy rotation + InnerTube con visitorData.
+v7.0: CORS proxy + parallel free proxy testing.
 """
 import asyncio
 import json
 import os
 import random
-import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
+from urllib.parse import quote
 from playwright.async_api import async_playwright
 
-print("[VERSION] reproduce.py v6.0-freeproxy-innertube")
+print("[VERSION] reproduce.py v7.0-corsproxy-parallel")
 
-CHANNEL       = os.environ.get("CHANNEL", "deusdigitalis").lstrip("@")
-CHANNEL_URL   = os.environ.get("CHANNEL_URL") or f"https://www.youtube.com/@{CHANNEL}/videos"
-PLAY_DURATION = int(os.environ.get("PLAY_DURATION", "300"))
-HEADLESS      = os.environ.get("HEADLESS", "true").lower() == "true"
-MAX_VIDEOS    = int(os.environ.get("MAX_VIDEOS", "3"))
-MAX_PROXIES   = int(os.environ.get("MAX_PROXIES", "20"))
+CHANNEL          = os.environ.get("CHANNEL", "deusdigitalis").lstrip("@")
+CHANNEL_URL      = os.environ.get("CHANNEL_URL") or f"https://www.youtube.com/@{CHANNEL}/videos"
+PLAY_DURATION    = int(os.environ.get("PLAY_DURATION", "300"))
+HEADLESS         = os.environ.get("HEADLESS", "true").lower() == "true"
+MAX_VIDEOS       = int(os.environ.get("MAX_VIDEOS", "3"))
+MAX_PROXIES      = int(os.environ.get("MAX_PROXIES", "100"))
+PARALLEL_WORKERS = int(os.environ.get("PARALLEL_WORKERS", "20"))
 
 INNERTUBE_KEY = "AIzaSyA8eiZmM1FaDVjRy-df2KTyQ_vz_yYM39w"
 INNERTUBE_URL = f"https://www.youtube.com/youtubei/v1/player?key={INNERTUBE_KEY}"
 
-# Fuentes de proxies gratuitos (HTTP/HTTPS)
+CORS_PROXIES = [
+    "https://corsproxy.io/?url={url}",
+    "https://api.codetabs.com/v1/proxy?quest={url}",
+    "https://cors.eu.org/{url}",
+    "https://test.cors.workers.dev/?{url}",
+]
+
 PROXY_SOURCES = [
     "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=10000&country=all&ssl=yes&anonymity=all",
     "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",
@@ -43,21 +50,59 @@ def is_duration(s):
     return all(p.isdigit() for p in parts)
 
 
-def fetch_free_proxies():
-    """Descarga listas públicas de proxies HTTP."""
+def test_cors_proxy(proxy_template):
     try:
         from curl_cffi import requests as cffi_requests
     except ImportError:
-        print("[WARN] curl_cffi no instalado")
-        return []
+        return False
+    test_url = quote("https://httpbin.org/ip", safe="")
+    url = proxy_template.format(url=test_url)
+    try:
+        r = cffi_requests.get(url, impersonate="chrome124", timeout=10)
+        return r.status_code == 200
+    except Exception:
+        return False
 
+
+def try_innertube_via_cors(video_id, cors_proxy):
+    try:
+        from curl_cffi import requests as cffi_requests
+    except ImportError:
+        return None
+    payload = {
+        "context": {"client": {"clientName": "WEB", "clientVersion": "2.20241201.01.00", "hl": "en", "gl": "US"}},
+        "videoId": video_id, "contentCheckOk": True, "racyCheckOk": True,
+    }
+    encoded = quote(INNERTUBE_URL, safe="")
+    url = cors_proxy.format(url=encoded)
+    try:
+        r = cffi_requests.post(url, json=payload, headers={"Content-Type": "application/json"},
+                               impersonate="chrome124", timeout=20)
+        if r.status_code != 200:
+            return None
+        data = r.json()
+        if data.get("playabilityStatus", {}).get("status") != "OK":
+            return None
+        streaming = data.get("streamingData", {})
+        formats = streaming.get("formats", []) + streaming.get("adaptiveFormats", [])
+        for f in formats:
+            if "url" in f and "mp4" in f.get("mimeType", ""):
+                return f["url"]
+    except Exception:
+        pass
+    return None
+
+
+def fetch_free_proxies():
+    try:
+        from curl_cffi import requests as cffi_requests
+    except ImportError:
+        return []
     proxies = set()
     for src in PROXY_SOURCES:
         try:
-            print(f"[INFO] Descargando proxies de {src[:60]}...")
             r = cffi_requests.get(src, impersonate="chrome124", timeout=15)
             if r.status_code != 200:
-                print(f"[WARN] HTTP {r.status_code}")
                 continue
             for line in r.text.splitlines():
                 line = line.strip()
@@ -67,86 +112,70 @@ def fetch_free_proxies():
                     proxies.add(f"http://{line}")
                 elif line.startswith("http"):
                     proxies.add(line)
-        except Exception as e:
-            print(f"[WARN] {src[:60]}: {str(e)[:100]}")
+        except Exception:
+            continue
     result = list(proxies)
     random.shuffle(result)
-    print(f"[INFO] {len(result)} proxies descargados")
     return result[:MAX_PROXIES]
 
 
 def try_innertube_with_proxy(video_id, proxy_url):
-    """Llama a InnerTube usando un proxy."""
     try:
         from curl_cffi import requests as cffi_requests
     except ImportError:
-        return None, None
-
+        return None
     payload = {
-        "context": {
-            "client": {
-                "clientName": "WEB",
-                "clientVersion": "2.20241201.01.00",
-                "hl": "en", "gl": "US",
-            }
-        },
-        "videoId": video_id,
-        "contentCheckOk": True,
-        "racyCheckOk": True,
-    }
-    headers = {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "Origin": "https://www.youtube.com",
-        "Referer": "https://www.youtube.com/",
+        "context": {"client": {"clientName": "WEB", "clientVersion": "2.20241201.01.00", "hl": "en", "gl": "US"}},
+        "videoId": video_id, "contentCheckOk": True, "racyCheckOk": True,
     }
     try:
         r = cffi_requests.post(
-            INNERTUBE_URL,
-            json=payload,
-            headers=headers,
+            INNERTUBE_URL, json=payload,
+            headers={"Content-Type": "application/json", "Accept": "application/json",
+                     "Origin": "https://www.youtube.com", "Referer": "https://www.youtube.com/"},
             impersonate="chrome124",
             proxies={"http": proxy_url, "https": proxy_url},
-            timeout=20,
+            timeout=8,
         )
-    except Exception:
-        return None, None
-
-    if r.status_code != 200:
-        return None, None
-    try:
+        if r.status_code != 200:
+            return None
         data = r.json()
+        if data.get("playabilityStatus", {}).get("status") != "OK":
+            return None
+        streaming = data.get("streamingData", {})
+        formats = streaming.get("formats", []) + streaming.get("adaptiveFormats", [])
+        for f in formats:
+            if "url" in f and "mp4" in f.get("mimeType", ""):
+                return f["url"]
     except Exception:
-        return None, None
-
-    if data.get("playabilityStatus", {}).get("status") != "OK":
-        return None, None
-
-    streaming = data.get("streamingData", {})
-    formats = streaming.get("formats", []) + streaming.get("adaptiveFormats", [])
-    for f in formats:
-        if "url" in f and "mp4" in f.get("mimeType", ""):
-            return f["url"], proxy_url
-    return None, None
+        return None
+    return None
 
 
-def try_innertube_with_proxies(video_id, proxies):
-    """Prueba InnerTube con cada proxy hasta que uno funcione."""
-    for i, proxy in enumerate(proxies):
-        print(f"[INFO] Proxy {i+1}/{len(proxies)}: {proxy[:50]}")
-        url, used = try_innertube_with_proxy(video_id, proxy)
-        if url:
-            print(f"[OK] Proxy funcionó: {proxy[:50]}")
-            return url, f"innertube-proxy/{proxy}"
+def try_innertube_with_proxies_parallel(video_id, proxies):
+    print(f"[INFO] Testing {len(proxies)} proxies in parallel ({PARALLEL_WORKERS} workers)...")
+    with ThreadPoolExecutor(max_workers=PARALLEL_WORKERS) as ex:
+        futures = {ex.submit(try_innertube_with_proxy, video_id, p): p for p in proxies}
+        for i, fut in enumerate(as_completed(futures), 1):
+            proxy = futures[fut]
+            try:
+                url = fut.result()
+            except Exception:
+                url = None
+            if url:
+                print(f"[OK] Proxy worked ({i}/{len(proxies)}): {proxy[:50]}")
+                for f in futures:
+                    f.cancel()
+                return url, proxy
+            if i % 10 == 0:
+                print(f"[INFO] Tested {i}/{len(proxies)} proxies...")
     return None, None
 
 
 async def accept_consent(page):
     for sel in [
-        'button:has-text("Aceptar todo")',
-        'button:has-text("Accept all")',
-        'button:has-text("Rechazar todo")',
-        'button:has-text("Reject all")',
+        'button:has-text("Aceptar todo")', 'button:has-text("Accept all")',
+        'button:has-text("Rechazar todo")', 'button:has-text("Reject all")',
         '#introAgreeButton',
     ]:
         try:
@@ -244,98 +273,18 @@ async def play_direct_url(page, url, label):
 async def main():
     print(f"[{datetime.now().isoformat()}] Canal: @{CHANNEL} | Duración: {PLAY_DURATION}s")
 
-    proxies = fetch_free_proxies()
-    if not proxies:
-        print("[ERROR] No se pudieron descargar proxies")
-        sys.exit(1)
+    print("[INFO] Testing CORS proxies...")
+    working_cors = []
+    for cors in CORS_PROXIES:
+        if test_cors_proxy(cors):
+            working_cors.append(cors)
+            print(f"[OK] CORS proxy works: {cors}")
+        else:
+            print(f"[WARN] CORS proxy failed: {cors}")
+
+    print("[INFO] Fetching free proxies...")
+    free_proxies = fetch_free_proxies()
+    print(f"[INFO] {len(free_proxies)} free proxies downloaded")
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch(
-            headless=HEADLESS,
-            args=[
-                "--autoplay-policy=no-user-gesture-required",
-                "--disable-blink-features=AutomationControlled",
-                "--no-sandbox",
-                "--disable-dev-shm-usage",
-                "--mute-audio",
-            ],
-        )
-        context = await browser.new_context(
-            user_agent=(
-                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-                "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-            ),
-            locale="es-ES",
-            viewport={"width": 1280, "height": 720},
-        )
-        await context.add_cookies([
-            {"name": "SOCS",    "value": "CAI",    "domain": ".youtube.com", "path": "/"},
-            {"name": "CONSENT", "value": "YES+cb", "domain": ".youtube.com", "path": "/"},
-        ])
-        page = await context.new_page()
-
-        try:
-            print(f"[INFO] Navegando a {CHANNEL_URL}")
-            await page.goto(CHANNEL_URL, wait_until="domcontentloaded", timeout=60000)
-            await asyncio.sleep(3)
-            await accept_consent(page)
-            await asyncio.sleep(2)
-
-            videos = await get_video_list(page, limit=MAX_VIDEOS)
-            if not videos:
-                print("[ERROR] No se encontró ningún video")
-                sys.exit(1)
-
-            print(f"[INFO] {len(videos)} videos a probar:")
-            for i, (vid, title) in enumerate(videos):
-                print(f"  {i+1}. {vid} — {title}")
-
-            playing = False
-            for i, (vid, title) in enumerate(videos):
-                print(f"\n[INFO] === Video {i+1}/{len(videos)}: {vid} — {title} ===")
-                url, source = try_innertube_with_proxies(vid, proxies)
-                if url:
-                    await play_direct_url(page, url, source)
-                    playing = True
-                    break
-                print(f"[WARN] Video {vid} falló con todos los proxies")
-
-            if not playing:
-                print("[ERROR] Ningún proxy funcionó para ningún video")
-                sys.exit(1)
-
-            await force_play(page)
-            await asyncio.sleep(2)
-
-            elapsed = 0
-            while elapsed < PLAY_DURATION:
-                await asyncio.sleep(5)
-                elapsed += 5
-                state = await page.evaluate("""
-                    () => {
-                        const v = document.querySelector('video');
-                        return v ? {
-                            paused: v.paused,
-                            currentTime: Math.round(v.currentTime),
-                            duration: Math.round(v.duration || 0),
-                            ended: v.ended
-                        } : null;
-                    }
-                """)
-                print(f"[INFO] t={elapsed}s estado={state}")
-                if state and state["paused"] and not state["ended"]:
-                    await force_play(page)
-                if state and state["ended"]:
-                    break
-
-            print("[OK] Reproducción completada")
-
-        except Exception as e:
-            print(f"[ERROR] {e}")
-            sys.exit(1)
-        finally:
-            await browser.close()
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+        browser = await p.ch
