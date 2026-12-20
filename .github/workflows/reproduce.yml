@@ -33,5 +33,16 @@ jobs:
           CHANNEL: deusdigitalis
           PLAY_DURATION: "300"
           HEADLESS: "true"
-          MAX_VIDEOS: "3"
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: python reproduce.py
+
+      - name: Subir debug si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-${{ github.run_number }}
+          path: |
+            error.png
+            debug.html
+          if-no-files-found: ignore
+          retention-days: 3
