@@ -1,4 +1,4 @@
-name: Reproduce videos de @deusdigitalis
+name: Reproduce videos de @deusdigitalis (Facebook)
 
 on:
   schedule:
@@ -30,10 +30,10 @@ jobs:
 
       - name: Reproducir video
         env:
-          CHANNEL: deusdigitalis
+          FANPAGE: deusdigitalis
           PLAY_DURATION: "300"
           HEADLESS: "true"
-          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          FACEBOOK_COOKIES: ${{ secrets.FACEBOOK_COOKIES }}
         run: python reproduce.py
 
       - name: Subir debug si falla
