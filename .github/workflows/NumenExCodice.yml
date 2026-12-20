@@ -1,6 +1,6 @@
 name: Deus Digitalis - YouTube y Facebook (10.1 verificado)
 
-on:
+'on':
   workflow_dispatch:
     inputs:
       verificar_facebook:
