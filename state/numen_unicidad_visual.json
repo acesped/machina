@@ -544,5 +544,15 @@
     "phash": "d3f496d0c37c2d02",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El permiso de soltar el plan"
+  },
+  "ent-ee9a191ded673f5a": {
+    "seed": 15695650470127177337,
+    "indice": 6,
+    "pose_id": 6,
+    "pose": "original_hd_07",
+    "sha256": "216a6e269c37087b503e9bc3003140e53e0fde4aa4e39f6b4ce2f56fa07571d2",
+    "phash": "738c54a6e364bc38",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El valor de una disculpa sincera"
   }
 }

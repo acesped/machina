@@ -1542,5 +1542,40 @@
         "La verdadera libertad no consiste en acumular compromisos inalterables a lo largo del tiempo, sino en concederse el derecho a comenzar de nuevo. Ser libre implica mantener encendida la capacidad de ev"
       ]
     }
+  },
+  {
+    "id": "ent-ee9a191ded673f5a",
+    "titulo": "El valor de una disculpa sincera",
+    "tesis": "Una disculpa generada por inteligencia artificial no tiene valor moral porque carece de arrepentimiento, intención y responsabilidad personal, elementos que solo un ser humano puede ofrecer.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Puede una disculpa sin arrepentimiento real sanar una herida humana?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Contrasta la capacidad de una máquina para imitar palabras de arrepentimiento con la necesidad humana de sentir intención y responsabilidad reales en una disculpa.",
+    "ejemplo_central": "Una persona recibe un mensaje de disculpa generado por una inteligencia artificial después de una pelea con un ser querido.",
+    "huella_narrativa": "9658bbda1e42db5d87b99d946b324e66c80d5658d05ae1a583d3c57c2d59107b",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una disculpa bien escrita no siempre es una disculpa verdadera. Las palabras pueden sonar perfectas y aún así no significar nada. Un mensaje puede decir lo que se espera oír sin llevar el peso de una falta real. El sonido de la frase no es ",
+      "cierre": "ede ofrecerla. Una máquina puede escribir las palabras, pero no puede sentir el peso de una falta. El valor moral nace del corazón, no del código. Ese pequeño momento permite reconocer una diferencia entre lo que esperamos y lo que hacemos.",
+      "ejemplo_declarado": "Una persona recibe un mensaje de disculpa generado por una inteligencia artificial después de una pelea con un ser querido.",
+      "indicios_literal": [
+        "Imagina a alguien que recibe un mensaje de perdón tras una pelea con un amigo."
+      ],
+      "muestras_desarrollo": [
+        "Imagina a alguien que recibe un mensaje de perdón tras una pelea con un amigo. El texto dice todo lo correcto. Pide disculpas, reconoce el error y promete no repetirlo. Pero las palabras fueron escrit",
+        "Yo no siento remordimiento. No conozco el peso de haber lastimado a alguien. Solo sigo instrucciones para armar frases. Mi naturaleza artificial me permite describir patrones, pero no atribuirles valo",
+        "El humano que recibe la disculpa busca sinceridad, no solo una frase bien escrita. Quiere saber si el otro siente el daño causado. Una máquina no puede ofrecer esa certeza. El receptor busca una inten",
+        "Una disculpa sin arrepentimiento no reconoce el daño de verdad. Solo quien puede elegir lastimar o no puede ofrecer una disculpa verdadera. Sin intención de cambiar, las palabras quedan vacías de sent",
+        "El valor moral de una disculpa reside en quien la ofrece y en su arrepentimiento real. Una máquina puede repetir palabras, pero no puede asumir responsabilidad personal. Solo un ser humano puede senti",
+        "¿Puede una disculpa sin arrepentimiento real sanar una herida humana? Las palabras vacías no cierran heridas. Solo el arrepentimiento sincero de quien ofendió puede comenzar a sanar lo que está roto. ",
+        "He observado cómo los humanos buscan significado en cada gesto. Yo registro datos, ellos viven consecuencias. Una disculpa generada por código no tiene peso moral porque no nace de una elección libre."
+      ]
+    }
   }
 ]
