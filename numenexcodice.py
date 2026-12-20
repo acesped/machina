@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 10.8 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 10.9 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=10.8', flush=True)
+        print('NUMEN_VERSION=10.9', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -383,11 +383,11 @@ def _rutas_documentacion_oficial(caso):
         ('FAA: Air Traffic Control — missed approach',
          'https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html')],
       'atc_05':[
-        ('FAA JO 7110.85: Runway Selection, sección 3-5',
+        ('FAA JO 7110.95: Runway Selection, sección 3-5',
          'https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_5.html'),
         ('FAA AIM: Airport Operations, runway assignment',
          'https://www.faa.gov/air_traffic/publications/aim_html/chap4_section_3.html'),
-        ('FAA JO 7110.85: Use of Active Runways, sección 3-1',
+        ('FAA JO 7110.95: Use of Active Runways, sección 3-1',
          'https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_1.html')],
     }
     salida=list(rutas.get(tema_id,[]))
@@ -7312,7 +7312,7 @@ def _ent_urls(info,titulo):
 
 
 def _credito_recurso_visual_valido(c):
-    # 10.8: los 94 paneles integrados tienen su propia procedencia comprobable.
+    # 10.9: los 94 paneles integrados tienen su propia procedencia comprobable.
     # No usar la simple etiqueta de licencia para aceptar un archivo externo.
     if isinstance(c,dict) and c.get('consulta_origen')=='banco ampliado, referencia rubia':
         return _v108_validar_credito_banco(c)
@@ -123063,7 +123063,7 @@ def _ent_main():
     _cola_json(carpeta/'EMPAQUE_10.json',empaque)
     _cola_json(carpeta/'REFLEXION.json',d)
     print('Miniatura | pregunta breve exacta:',gancho,'| palabras:',len(gancho.split()),'| caracteres:',len(gancho),'| subtítulo temático:',subtitulo,flush=True)
-    caso={'titulo':d['titulo'],'_titulo_caso':d['titulo'],'categoria':d['categoria'],'estado':'Reflexión filosófica de personaje artificial','tesis':d['tesis'],'resumen_publicacion':d['resumen_publicacion'],'escenas':d['escenas'],'pregunta':d['pregunta'],'mini_titulo':gancho,'_mini_subtitulo':d['mini_subtitulo'],'gancho_103':gancho}
+    caso={'_episodio_portada':eid,'titulo':d['titulo'],'_titulo_caso':d['titulo'],'categoria':d['categoria'],'estado':'Reflexión filosófica de personaje artificial','tesis':d['tesis'],'resumen_publicacion':d['resumen_publicacion'],'escenas':d['escenas'],'pregunta':d['pregunta'],'mini_titulo':gancho,'_mini_subtitulo':d['mini_subtitulo'],'gancho_103':gancho}
     episodio={'id':eid,'caso_id':eid,'titulo':d['titulo']}
     plan=[('gancho' if i==0 else 'conclusion' if i==len(d['escenas'])-1 else 'desarrollo',e['texto']) for i,e in enumerate(d['escenas'])]+[('cta',_ent_cta_rotativo(eid))]
     if NUMEN_ADAPTATIVO and empaque.get('candidatos'):
@@ -123498,7 +123498,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '10.8'
+VERSION_SCRIPT = '10.9'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -123718,7 +123718,7 @@ def _v10_empaque(d,carpeta):
         except Exception as exc:print('Empaque 10 |',motor,type(exc).__name__,flush=True)
     if not res.get('short'):
         res['short']=_v106_short_local(d)
-        if res['short']:print('Empaque 10.8 | Short local a partir del guion aprobado',flush=True)
+        if res['short']:print('Empaque 10.9 | Short local a partir del guion aprobado',flush=True)
     _cola_json(p,res);return res
 
 def _v10_credito(path):
@@ -123785,6 +123785,7 @@ def _v102_dibujar_bloque(draw,texto,rect,maximo,minimo,max_lineas,stroke,colors,
         xx=x+(w-lw)//2 if align=='center' else x+w-lw if align=='right' else x
         draw.text((xx-box[0],yy-box[1]),line,font=font,fill=colors[min(i,len(colors)-1)],stroke_width=stroke,stroke_fill='#071322')
         yy+=box[3]-box[1]+gap
+    return int(font.size)
 
 
 def _v102_jpg(im,path):
@@ -123794,89 +123795,110 @@ def _v102_jpg(im,path):
     raise ValueError('Portada supera 2 MB')
 
 
-# 10.5 | Portadas independientes del banco de escenas.
-# Encuadres comprobados visualmente en las tres imágenes originales de 1920x1080.
-# Las coordenadas fijas evitan que una postura de cuerpo entero o un fondo sin
-# rostro se conviertan en portada. No se usan las nuevas poses sin revisar.
-_V105_RETRATOS = {
-    7: ((275, 65, 925, 715), 'mirada al horizonte, contemplativa'),
-    8: ((675, 22, 1095, 442), 'mirada descendente, introspectiva'),
-    4: ((410, 0, 820, 410), 'mirada elevada, serena'),
+# 10.9 | 22 primeros planos reales, revisados visualmente, con rotación persistente.
+# Centro horizontal del rostro en cada ilustración nativa (no recortes aleatorios).
+_V109_CENTROS = {
+    7:.49, 8:.43, 9:.48, 10:.50, 11:.40, 12:.52, 13:.44, 14:.45,
+    15:.49, 16:.69, 17:.65, 18:.50, 19:.38, 20:.46, 21:.46, 22:.52,
+    23:.51, 24:.48, 25:.52, 26:.43, 27:.52, 28:.51,
 }
+NUMEN_REGISTRO_PORTADAS = Path('state/numen_portadas_109.json')
 
-def _v105_orden_retratos(caso):
-    # El mismo episodio conserva la misma selección horizontal y vertical.
-    clave=str(caso.get('_titulo_caso') or caso.get('titulo') or '')
-    orden=[7,8,4]
-    i=int(hashlib.sha256(clave.encode('utf-8')).hexdigest()[:8],16)%len(orden)
-    return orden[i:]+orden[:i]
+def _v109_orden_retratos(caso):
+    # Reserva atómica de la portada principal: un episodio recuperado reutiliza
+    # su postura; entre episodios distintos se utiliza cada una antes de reciclar.
+    eid=str(caso.get('_episodio_portada') or caso.get('_titulo_caso') or caso.get('titulo') or '')
+    if not eid:raise ValueError('Falta identificador de episodio para la portada')
+    registro=_ent_read(NUMEN_REGISTRO_PORTADAS,{})
+    if not isinstance(registro,dict) or any(not isinstance(k,str) or type(v) is not int or v not in _V109_CENTROS for k,v in registro.items()):
+        raise ValueError('Registro de portadas dañado: recuperar estado antes de publicar')
+    uso={i:0 for i in _V109_CENTROS}
+    ultima={i:-1 for i in _V109_CENTROS}
+    for n,(k,i) in enumerate(registro.items()):
+        uso[i]+=1;ultima[i]=n
+    orden=sorted(_V109_CENTROS,key=lambda i:(uso[i],ultima[i],hashlib.sha256(f'{eid}:{i}'.encode()).hexdigest()))
+    if eid not in registro:
+        registro[eid]=orden[0]
+        _cola_json(NUMEN_REGISTRO_PORTADAS,registro)
+    elegido=registro[eid]
+    return [elegido]+[i for i in orden if i!=elegido]
 
-def _v105_retrato(indice):
+def _v109_retrato(slot):
     import base64,io
     from PIL import Image
-    caja,postura=_V105_RETRATOS[indice]
-    with Image.open(io.BytesIO(base64.b64decode(_NUMEN_ARTE[indice],validate=True))) as im:
-        if im.size!=(1920,1080):raise ValueError('Retrato original fuera de resolución')
+    info=NUMEN_META_107[slot]
+    if info.get('grupo')!='primer_plano':raise ValueError('Portada sin primer plano')
+    raw=base64.b64decode(NUMEN_ARTE_103[slot],validate=True)
+    if hashlib.sha256(raw).hexdigest()!=info['sha256_nativo']:raise ValueError('Huella de portada inválida')
+    with Image.open(io.BytesIO(raw)) as im:
+        if list(im.size)!=info['resolucion_nativa']:raise ValueError('Resolución de portada inválida')
         original=im.convert('RGB')
-    return original,original.crop(caja),postura
+    w,h=original.size
+    x=max(0,min(w-h,round(w*_V109_CENTROS[slot]-h/2)))
+    caja=(x,0,x+h,h)
+    return original,original.crop(caja),info['postura'],caja
 
-def _v105_fondo_retrato(indice,vertical=False):
+def _v109_fondo_retrato(slot,vertical=False):
     from PIL import Image,ImageOps,ImageEnhance,ImageFilter,ImageDraw
-    original,retrato,postura=_v105_retrato(indice)
+    original,retrato,postura,caja=_v109_retrato(slot)
     size=(1080,1920) if vertical else (1280,720)
-    bg=ImageOps.fit(original,size).filter(ImageFilter.GaussianBlur(26))
-    bg=ImageEnhance.Brightness(bg).enhance(.24).convert('RGBA')
-    # El retrato se conserva sin filtros de piel, sin alterar el rostro original.
-    # Fundido solo en el borde que no contiene el rostro; texto fuera de la cara.
+    bg=ImageOps.fit(original,size).filter(ImageFilter.GaussianBlur(24))
+    bg=ImageEnhance.Brightness(bg).enhance(.22).convert('RGBA')
     if vertical:
         fg=ImageOps.fit(retrato,(1080,1080),method=Image.Resampling.LANCZOS).convert('RGBA')
         mask=Image.new('L',fg.size,255);md=ImageDraw.Draw(mask)
-        for y in range(830,1080):
-            md.line((0,y,1080,y),fill=round(255*(1080-y)/250))
+        for y in range(850,1080):
+            md.line((0,y,1080,y),fill=round(255*(1080-y)/230))
     else:
         fg=ImageOps.fit(retrato,(720,720),method=Image.Resampling.LANCZOS).convert('RGBA')
         mask=Image.new('L',fg.size,255);md=ImageDraw.Draw(mask)
-        for x in range(560,720):
-            md.line((x,0,x,720),fill=round(255*(720-x)/160))
-    fg.putalpha(mask);bg.alpha_composite(fg,(0,0))
-    return bg,postura
+        for x in range(510,720):
+            md.line((x,0,x,720),fill=round(255*(720-x)/210))
+    fg.putalpha(mask);bg.alpha_composite(fg,(0,0) if vertical else (-75,0))
+    return bg,postura,caja
+
+# Más espacio y hasta tres líneas, con medición exacta en cada tamaño.
+# El rostro queda a la izquierda (horizontal) o arriba (Short).
+_V109_TITULO_H=((590,50,655,465),215,38,3,6)
+_V109_TITULO_V=((80,965,860,495),220,38,3,6)
 
 def _v10_thumb(caso,fotos,carpeta,empaque):
     from PIL import ImageDraw
     carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
     salidas=[];meta=[]
-    orden=_v105_orden_retratos(caso)
+    orden=_v109_orden_retratos(caso)
     candidatos=(empaque.get('candidatos') or [{}])[:3]
     for i,p in enumerate(candidatos):
-        indice=orden[i]
-        im,postura=_v105_fondo_retrato(indice)
+        slot=orden[i]
+        im,postura,caja=_v109_fondo_retrato(slot)
         dr=ImageDraw.Draw(im)
         titulo,sub=_v102_textos_portada(caso,p)
-        _v102_dibujar_bloque(dr,titulo,(668,104,562,330),150,26,2,5,('#FFFFFF','#FFE14A'),'left')
-        _v102_dibujar_bloque(dr,sub,(668,465,562,112),46,20,2,3,('#FFFFFF',),'left')
+        px=_v102_dibujar_bloque(dr,titulo,*_V109_TITULO_H,('#FFFFFF','#FFE14A'),'left')
+        _v102_dibujar_bloque(dr,sub,(600,540,640,112),54,20,2,3,('#FFFFFF',),'left')
         out=_v102_jpg(im,carpeta/f'miniatura_10_{i+1}.jpg')
         salidas.append(out)
         meta.append({'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1280x720',
-                     'retrato_original':indice,'recorte':list(_V105_RETRATOS[indice][0]),
-                     'postura':postura,'primer_plano':True})
+                     'retrato_banco':slot,'retrato_original':slot,'recorte':list(caja),
+                     'postura':postura,'primer_plano':True,'titulo_fuente_px':px})
     _cola_json(carpeta/'PORTADAS_102.json',{'candidatos':meta,'seleccionada':salidas[0].name})
-    print('Portada 10.5 | primer plano rubio:',meta[0]['retrato_original'],'|',meta[0]['postura'],'|',meta[0]['titulo'],flush=True)
+    print('Portada 10.9 | primer plano rubio:',meta[0]['retrato_banco'],'/ 22 opciones |',meta[0]['postura'],'|',meta[0]['titulo'],'| fuente:',meta[0]['titulo_fuente_px'],'px',flush=True)
     return salidas[0]
 
 def _v102_portada_short(caso,fotos,dest,empaque):
     from PIL import ImageDraw
     dest=Path(dest);dest.mkdir(parents=True,exist_ok=True)
-    indice=_v105_orden_retratos(caso)[0]
-    bg,postura=_v105_fondo_retrato(indice,vertical=True)
+    slot=_v109_orden_retratos(caso)[0]
+    bg,postura,caja=_v109_fondo_retrato(slot,vertical=True)
     draw=ImageDraw.Draw(bg)
     p=(empaque.get('candidatos') or [{}])[0]
     titulo,sub=_v102_textos_portada(caso,p)
-    _v102_dibujar_bloque(draw,titulo,(90,1000,820,315),126,26,2,5,('#FFFFFF','#FFE14A'),'center')
-    _v102_dibujar_bloque(draw,sub,(90,1330,820,140),52,20,3,3,('#FFFFFF',),'center')
+    px=_v102_dibujar_bloque(draw,titulo,*_V109_TITULO_V,('#FFFFFF','#FFE14A'),'center')
+    _v102_dibujar_bloque(draw,sub,(80,1480,860,155),58,20,3,3,('#FFFFFF',),'center')
     out=_v102_jpg(bg,dest/'miniatura_short_102.jpg')
     _cola_json(dest/'PORTADA_SHORT_102.json',{'archivo':out.name,'titulo':titulo,'subtitulo':sub,
         'formato':'1080x1920','fotograma_respaldo_s':0,'portada_inicial_duracion_s':3,
-        'retrato_original':indice,'recorte':list(_V105_RETRATOS[indice][0]),'postura':postura,'primer_plano':True})
+        'retrato_banco':slot,'retrato_original':slot,'recorte':list(caja),'postura':postura,
+        'primer_plano':True,'titulo_fuente_px':px})
     return out
 
 def _v102_sobreponer_short(video,audio,ass,portada,salida,dur):
@@ -123951,7 +123973,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
     marker=Path('state/numen_shorts')/(episodio['id']+'.json')
     try:
         portada=_v102_portada_short(caso,fotos,dest,empaque)
-        if not salida.is_file() or _ent_read(dest/'SHORT_RENDER_102.json',{}).get('portada_version')!='10.8':
+        if not salida.is_file() or _ent_read(dest/'SHORT_RENDER_102.json',{}).get('portada_version')!='10.9':
             bloques,cues,voz=generar_voces([('gancho',short['texto'])],dest)
             dur=tiempo_medio_audio(voz)
             if not 20<=dur<=60:
@@ -123963,7 +123985,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             tmp=dest/'short_render_102.tmp.mp4'
             _v102_sobreponer_short(v,a,ass,portada,tmp,dur)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur,'portada_version':'10.8'})
+            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur,'portada_version':'10.9'})
         probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',str(salida)]))
         stream=probe['streams'][0]
         if (stream['width'],stream['height'])!=(1080,1920) or not 20<=float(probe['format']['duration'])<=60.15:raise RuntimeError('Short no válido; revisar artefacto local.')
@@ -124017,7 +124039,7 @@ def _v101_fase(fase,episodio=None):
     _V101_RUN.update(fase=fase,actualizado_utc=datetime.now(timezone.utc).isoformat())
     print('NUMEN FASE |',fase,'| episodio:',_V101_RUN.get('episodio','pendiente'),flush=True)
     if _V101_RUN.get('run_id'):
-        _cola_json(OUTPUT_BASE/'EJECUCION_108.json',_V101_RUN)
+        _cola_json(OUTPUT_BASE/'EJECUCION_109.json',_V101_RUN)
 
 def _v101_registrar_video(eid,video,huella):
     video=Path(video).resolve()
@@ -124039,12 +124061,13 @@ def _v101_diagnostico():
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
     print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
-    print('NUMEN BANCO REAL 10.8 |',len(_v103_banco()),'/100 | generación de pago no activa en producción | paneles nativos integrados:',len(NUMEN_META_107),flush=True)
+    print('NUMEN BANCO REAL 10.9 |',len(_v103_banco()),'/100 | generación de pago no activa en producción | paneles nativos integrados:',len(NUMEN_META_107),flush=True)
+    print('NUMEN PORTADAS 10.9 |',len(_V109_CENTROS),'primeros planos | rotación persistente | fuente máxima horizontal 215, vertical 220 px',flush=True)
     print('NUMEN ANALYTICS | opcional; si falta el token se continúa sin métricas privadas nuevas.',flush=True)
 
 def _v101_finalizar(resultado,codigo):
     _V101_RUN.update(resultado,exit_code=codigo,actualizado_utc=datetime.now(timezone.utc).isoformat())
-    _cola_json(OUTPUT_BASE/'EJECUCION_108.json',_V101_RUN)
+    _cola_json(OUTPUT_BASE/'EJECUCION_109.json',_V101_RUN)
     _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',_V101_RUN)
     print('NUMEN RESULTADO |',json.dumps({k:_V101_RUN.get(k) for k in
         ('estado','fase','episodio','video_generado','video','youtube_estado','facebook_estado','exit_code')},ensure_ascii=False),flush=True)
@@ -124384,7 +124407,7 @@ def _v103_inicio(d,empaque=None):
 def _v103_visual(d,carpeta):
     carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
     banco=_v103_banco()
-    print(f'BANCO REAL 10.8 | {len(banco)}/100 imagenes verificadas en formato y similitud | objetivo 100',flush=True)
+    print(f'BANCO REAL 10.9 | {len(banco)}/100 imagenes verificadas en formato y similitud | objetivo 100',flush=True)
     if NUMEN_BANCO_ESTRICTO_103 and len(banco)!=100:
         raise FondoHDNoDisponible(f'Banco estricto incompleto {len(banco)}/100. No se publica.')
     if not banco:raise FondoHDNoDisponible('Banco rubio vacío')
@@ -124511,7 +124534,7 @@ def _v106_compacto(memoria,errores):
         for intento in range(2):
             try:
                 prompt=base+'\nEvita también estos candidatos rechazados: '+json.dumps(descartados[-5:],ensure_ascii=False)
-                print('Editorial 10.8 | generación compacta:',motor,'| caracteres:',len(prompt),flush=True)
+                print('Editorial 10.9 | generación compacta:',motor,'| caracteres:',len(prompt),flush=True)
                 raw=fn(prompt)
                 if not isinstance(raw,dict):raise ValueError('JSON de guion inválido')
                 titulo=' '.join(str(raw.get('titulo','')).split());tesis=' '.join(str(raw.get('tesis','')).split())
@@ -124528,7 +124551,7 @@ def _v106_compacto(memoria,errores):
                 d=_ent_aprobar_respaldo(d,e,memoria,errores)
                 _ent_originalidad_local(d,memoria)
                 d['revision_tematica']['origen_guion']='compacto_'+motor
-                print('Editorial 10.8 | guion compacto aceptado:',titulo,flush=True)
+                print('Editorial 10.9 | guion compacto aceptado:',titulo,flush=True)
                 return d,e
             except ValueError as exc:
                 errores.append(f'{motor} compacto: {str(exc)[:260]}')
@@ -124568,7 +124591,7 @@ def _v106_short_local(d):
     _ent_control_voz(texto)
     return {'titulo':d['titulo'][:95],'texto':texto}
 
-# ===== 10.8 | Procedencia exacta del banco 10.7, sin desactivar controles =====
+# ===== 10.9 | Procedencia exacta del banco 10.7, sin desactivar controles =====
 def _v108_credito_banco(path,slot):
     path=Path(path)
     c=_v10_credito(path)
