@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 10.7 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 10.8 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=10.7', flush=True)
+        print('NUMEN_VERSION=10.8', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -383,11 +383,11 @@ def _rutas_documentacion_oficial(caso):
         ('FAA: Air Traffic Control — missed approach',
          'https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html')],
       'atc_05':[
-        ('FAA JO 7110.75: Runway Selection, sección 3-5',
+        ('FAA JO 7110.85: Runway Selection, sección 3-5',
          'https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_5.html'),
         ('FAA AIM: Airport Operations, runway assignment',
          'https://www.faa.gov/air_traffic/publications/aim_html/chap4_section_3.html'),
-        ('FAA JO 7110.75: Use of Active Runways, sección 3-1',
+        ('FAA JO 7110.85: Use of Active Runways, sección 3-1',
          'https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_1.html')],
     }
     salida=list(rutas.get(tema_id,[]))
@@ -7312,6 +7312,10 @@ def _ent_urls(info,titulo):
 
 
 def _credito_recurso_visual_valido(c):
+    # 10.8: los 94 paneles integrados tienen su propia procedencia comprobable.
+    # No usar la simple etiqueta de licencia para aceptar un archivo externo.
+    if isinstance(c,dict) and c.get('consulta_origen')=='banco ampliado, referencia rubia':
+        return _v108_validar_credito_banco(c)
     if isinstance(c,dict) and c.get('tipo_recurso')=='escena_fotorealista_ia':
         return c.get('licencia')=='Arte generado con IA para NumenExCodice' and c.get('consulta_origen') in ('banco original integrado','banco original integrado + variación procedural por episodio','banco de 100 posturas anatómicas originales con escenarios cósmicos independientes','arte original 1920×1080 y escena cósmica procedural') and not c.get('url_original') and not c.get('pagina')
     return isinstance(c,dict) and _ent_licencia({'extmetadata': {
@@ -123069,6 +123073,10 @@ def _ent_main():
     caso['_mapa_visual']=mapa
     thumb=_v10_thumb(caso,fotos,carpeta,empaque)
     caso['_portada_103']=str(thumb)
+    _v101_fase('validacion_creditos_y_metadatos',eid)
+    # Validar la descripción completa, incluida la licencia, ANTES de generar voz.
+    descripcion_youtube(caso,[],creditos)
+    print('NUMEN CRÉDITOS |',len(creditos),'imágenes de procedencia validada | descripción OK',flush=True)
     _v101_fase('narracion_y_subtitulos',eid)
     bloques,cues,voz=generar_voces(plan,carpeta)
     inicio=next((b['inicio'] for b in bloques if b['tipo']=='cta'),None)
@@ -123490,7 +123498,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '10.7'
+VERSION_SCRIPT = '10.8'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -123710,7 +123718,7 @@ def _v10_empaque(d,carpeta):
         except Exception as exc:print('Empaque 10 |',motor,type(exc).__name__,flush=True)
     if not res.get('short'):
         res['short']=_v106_short_local(d)
-        if res['short']:print('Empaque 10.7 | Short local a partir del guion aprobado',flush=True)
+        if res['short']:print('Empaque 10.8 | Short local a partir del guion aprobado',flush=True)
     _cola_json(p,res);return res
 
 def _v10_credito(path):
@@ -123943,7 +123951,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
     marker=Path('state/numen_shorts')/(episodio['id']+'.json')
     try:
         portada=_v102_portada_short(caso,fotos,dest,empaque)
-        if not salida.is_file() or _ent_read(dest/'SHORT_RENDER_102.json',{}).get('portada_version')!='10.7':
+        if not salida.is_file() or _ent_read(dest/'SHORT_RENDER_102.json',{}).get('portada_version')!='10.8':
             bloques,cues,voz=generar_voces([('gancho',short['texto'])],dest)
             dur=tiempo_medio_audio(voz)
             if not 20<=dur<=60:
@@ -123955,7 +123963,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             tmp=dest/'short_render_102.tmp.mp4'
             _v102_sobreponer_short(v,a,ass,portada,tmp,dur)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur,'portada_version':'10.7'})
+            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur,'portada_version':'10.8'})
         probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',str(salida)]))
         stream=probe['streams'][0]
         if (stream['width'],stream['height'])!=(1080,1920) or not 20<=float(probe['format']['duration'])<=60.15:raise RuntimeError('Short no válido; revisar artefacto local.')
@@ -124009,7 +124017,7 @@ def _v101_fase(fase,episodio=None):
     _V101_RUN.update(fase=fase,actualizado_utc=datetime.now(timezone.utc).isoformat())
     print('NUMEN FASE |',fase,'| episodio:',_V101_RUN.get('episodio','pendiente'),flush=True)
     if _V101_RUN.get('run_id'):
-        _cola_json(OUTPUT_BASE/'EJECUCION_107.json',_V101_RUN)
+        _cola_json(OUTPUT_BASE/'EJECUCION_108.json',_V101_RUN)
 
 def _v101_registrar_video(eid,video,huella):
     video=Path(video).resolve()
@@ -124031,12 +124039,12 @@ def _v101_diagnostico():
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
     print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
-    print('NUMEN BANCO REAL 10.7 |',len(_v103_banco()),'/100 | generación de pago no activa en producción | paneles nativos integrados:',len(NUMEN_META_107),flush=True)
+    print('NUMEN BANCO REAL 10.8 |',len(_v103_banco()),'/100 | generación de pago no activa en producción | paneles nativos integrados:',len(NUMEN_META_107),flush=True)
     print('NUMEN ANALYTICS | opcional; si falta el token se continúa sin métricas privadas nuevas.',flush=True)
 
 def _v101_finalizar(resultado,codigo):
     _V101_RUN.update(resultado,exit_code=codigo,actualizado_utc=datetime.now(timezone.utc).isoformat())
-    _cola_json(OUTPUT_BASE/'EJECUCION_107.json',_V101_RUN)
+    _cola_json(OUTPUT_BASE/'EJECUCION_108.json',_V101_RUN)
     _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',_V101_RUN)
     print('NUMEN RESULTADO |',json.dumps({k:_V101_RUN.get(k) for k in
         ('estado','fase','episodio','video_generado','video','youtube_estado','facebook_estado','exit_code')},ensure_ascii=False),flush=True)
@@ -124376,7 +124384,7 @@ def _v103_inicio(d,empaque=None):
 def _v103_visual(d,carpeta):
     carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
     banco=_v103_banco()
-    print(f'BANCO REAL 10.7 | {len(banco)}/100 imagenes verificadas en formato y similitud | objetivo 100',flush=True)
+    print(f'BANCO REAL 10.8 | {len(banco)}/100 imagenes verificadas en formato y similitud | objetivo 100',flush=True)
     if NUMEN_BANCO_ESTRICTO_103 and len(banco)!=100:
         raise FondoHDNoDisponible(f'Banco estricto incompleto {len(banco)}/100. No se publica.')
     if not banco:raise FondoHDNoDisponible('Banco rubio vacío')
@@ -124400,9 +124408,9 @@ def _v103_visual(d,carpeta):
     for slot in slots:
         nombre=f'plano_rubio_{NUMEN_RUBIA[slot-1]}.jpg' if slot<=6 else f'plano_103_{slot:03d}.jpg'
         path=carpeta/nombre;path.write_bytes(banco[slot]);fotos.append(path)
-        c=_v10_credito(path);c['numen_pose_103']=slot;c['postura_descripcion']=NUMEN_POSES_103[slot-1]['postura']
-        if slot>6:
-            c.pop('numen_clasificacion_visual',None);c['numen_version_visual']='banco_103';c['consulta_origen']='banco ampliado, referencia rubia';c['resolucion_nativa']=NUMEN_META_107.get(slot,{}).get('resolucion_nativa',[1920,1080])
+        c=_v108_credito_banco(path,slot)
+        if not _credito_recurso_visual_valido(c):
+            raise FondoHDNoDisponible(f'Crédito visual local inválido para la postura {slot}; revisar banco integrado.')
         creditos.append(c)
     # Mantener el fondo CTA sin personaje que requiere el render original.
     seed=int(hashlib.sha256(eid.encode()).hexdigest()[:16],16)
@@ -124503,7 +124511,7 @@ def _v106_compacto(memoria,errores):
         for intento in range(2):
             try:
                 prompt=base+'\nEvita también estos candidatos rechazados: '+json.dumps(descartados[-5:],ensure_ascii=False)
-                print('Editorial 10.7 | generación compacta:',motor,'| caracteres:',len(prompt),flush=True)
+                print('Editorial 10.8 | generación compacta:',motor,'| caracteres:',len(prompt),flush=True)
                 raw=fn(prompt)
                 if not isinstance(raw,dict):raise ValueError('JSON de guion inválido')
                 titulo=' '.join(str(raw.get('titulo','')).split());tesis=' '.join(str(raw.get('tesis','')).split())
@@ -124520,7 +124528,7 @@ def _v106_compacto(memoria,errores):
                 d=_ent_aprobar_respaldo(d,e,memoria,errores)
                 _ent_originalidad_local(d,memoria)
                 d['revision_tematica']['origen_guion']='compacto_'+motor
-                print('Editorial 10.7 | guion compacto aceptado:',titulo,flush=True)
+                print('Editorial 10.8 | guion compacto aceptado:',titulo,flush=True)
                 return d,e
             except ValueError as exc:
                 errores.append(f'{motor} compacto: {str(exc)[:260]}')
@@ -124559,6 +124567,49 @@ def _v106_short_local(d):
     if not 55<=len(texto.split())<=105:return None
     _ent_control_voz(texto)
     return {'titulo':d['titulo'][:95],'texto':texto}
+
+# ===== 10.8 | Procedencia exacta del banco 10.7, sin desactivar controles =====
+def _v108_credito_banco(path,slot):
+    path=Path(path)
+    c=_v10_credito(path)
+    c['numen_pose_103']=slot
+    c['postura_descripcion']=NUMEN_POSES_103[slot-1]['postura']
+    if slot>6:
+        info=NUMEN_META_107.get(slot)
+        if not info or slot not in NUMEN_ARTE_103:
+            raise FondoHDNoDisponible(f'Postura {slot} sin procedencia integrada.')
+        c.pop('numen_clasificacion_visual',None)
+        c.update(numen_version_visual='banco_103',
+                 consulta_origen='banco ampliado, referencia rubia',
+                 resolucion_nativa=info['resolucion_nativa'],
+                 sha256_nativo=info['sha256_nativo'],
+                 lamina_origen=info['lamina'],panel_origen=info['panel'],
+                 sha256_render=hashlib.sha256(path.read_bytes()).hexdigest())
+    return c
+
+def _v108_validar_credito_banco(c):
+    """Aceptar exclusivamente los paneles de la colección integrada identificados por su huella."""
+    import base64
+    try:
+        slot=c.get('numen_pose_103')
+        if type(slot) is not int or not 7<=slot<=100:return False
+        info=NUMEN_META_107.get(slot)
+        if not isinstance(info,dict) or slot not in NUMEN_ARTE_103:return False
+        if any(c.get(k) for k in ('pagina','url_original','licencia_url')):return False
+        if c.get('tipo_recurso')!='escena_fotorealista_ia':return False
+        if c.get('licencia')!='Arte generado con IA para NumenExCodice':return False
+        if c.get('autor')!='NumenExCodice' or c.get('numen_version_visual')!='banco_103':return False
+        if c.get('consulta_origen')!='banco ampliado, referencia rubia':return False
+        if c.get('atribucion')!='Ilustración ficticia, no fotografía documental':return False
+        if c.get('archivo')!=f'plano_103_{slot:03d}.jpg':return False
+        if c.get('resolucion_nativa')!=info['resolucion_nativa']:return False
+        if c.get('postura_descripcion')!=NUMEN_POSES_103[slot-1]['postura']:return False
+        if c.get('lamina_origen')!=info['lamina'] or c.get('panel_origen')!=info['panel']:return False
+        if not re.fullmatch(r'[a-f0-9]{64}',str(c.get('sha256_render',''))):return False
+        raw=base64.b64decode(NUMEN_ARTE_103[slot],validate=True)
+        return c.get('sha256_nativo')==info['sha256_nativo']==hashlib.sha256(raw).hexdigest()
+    except (KeyError,ValueError,TypeError,IndexError):
+        return False
 
 if __name__=='__main__':
     if '--diagnostico' in sys.argv:_v101_diagnostico()
