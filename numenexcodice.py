@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 10.1 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 10.2 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=10.1', flush=True)
+        print('NUMEN_VERSION=10.2', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -122572,6 +122572,27 @@ def _fb_buscar_video(vid):
     return None,None
 
 
+def _v102_miniatura_facebook(p,d,vid):
+    f=d['facebook']
+    if (f.get('miniatura') or {}).get('estado')=='correcto':
+        return
+    ruta=p.parent/d['miniatura']
+    if not ruta.is_file():ruta=Path(d.get('carpeta_original',''))/d['miniatura']
+    info={'estado':'pendiente','archivo':ruta.name,'video_id':vid}
+    try:
+        if not ruta.is_file():raise FileNotFoundError('Miniatura Facebook no disponible')
+        with ruta.open('rb') as imagen:
+            j=_fb_peticion('POST',vid+'/thumbnails',data={'is_preferred':'true'},files={'source':(ruta.name,imagen,'image/jpeg')})
+        if j.get('success') is not True:raise RuntimeError('Meta no confirmó miniatura')
+        info['estado']='correcto'
+        print('Miniatura personalizada Facebook aceptada |',vid,flush=True)
+    except Exception as exc:
+        info.update(estado='no_confirmada',error_tipo=type(exc).__name__,http=getattr(exc,'http',None),codigo=getattr(exc,'code',None))
+        print('Miniatura Facebook no confirmada; video no se vuelve a subir |',type(exc).__name__,flush=True)
+    _fb_guardar(p,d,miniatura=info)
+    _cola_json(p.parent/'MINIATURA_FACEBOOK.json',info)
+
+
 def _fb_verificar_video(p,d):
     f=d['facebook']; vid=str(f.get('video_id') or '')
     if not vid.isdigit():raise RuntimeError('Facebook: falta ID válido para reconciliar; revisar la página')
@@ -122595,7 +122616,9 @@ def _fb_verificar_video(p,d):
     # READY significa procesado, no necesariamente publicado.
     if str(j.get('id'))==vid and j.get('published') is not False and (pub.get('status')=='complete' or j.get('published') is True):
         _fb_guardar(p,d,estado='publicado',permalink=j.get('permalink_url',''),confirmado_utc=datetime.now(timezone.utc).isoformat(),visibilidad_externa_verificada=False,error='')
-        print('Facebook: publicación confirmada',vid,flush=True);return vid
+        print('Facebook: publicación confirmada',vid,flush=True)
+        _v102_miniatura_facebook(p,d,vid)
+        return vid
     raise PublicacionAplazada('Facebook conserva ID '+vid+'; publicación/procesamiento aún sin confirmar. No se vuelve a subir.')
 
 
@@ -122846,7 +122869,7 @@ def _dual_intento(p,d,historial):
         if d.get('estado')=='publicado' and d.get('facebook',{}).get('estado','publicado')=='publicado':
             original=Path(d.get('carpeta_original',''))
             if original.resolve()!=p.parent.resolve() and all((original/d[k]).is_file() for k in ('video','miniatura','srt')):
-                for archivo in ('PUBLICACION_FACEBOOK.json','PUBLICACION_YOUTUBE.json','DECLARACION_IA_YOUTUBE.json','MINIATURA_YOUTUBE.json','PRIVACIDAD_YOUTUBE.json'):
+                for archivo in ('PUBLICACION_FACEBOOK.json','PUBLICACION_YOUTUBE.json','DECLARACION_IA_YOUTUBE.json','MINIATURA_YOUTUBE.json','MINIATURA_FACEBOOK.json','PRIVACIDAD_YOUTUBE.json'):
                     if (p.parent/archivo).is_file():shutil.copy2(p.parent/archivo,original/archivo)
                 datos=leer_historial(historial)
                 for r in datos:
@@ -123054,7 +123077,8 @@ def _ent_main():
     return {'estado':('publicado' if completo else 'publicacion_aplazada') if completo is not None else 'generado_local',
             'episodio':eid,'video_generado':True,'video':str(Path(video).resolve()),'video_bytes':Path(video).stat().st_size,
             'sha256':huella,'youtube_estado':manifiesto.get('estado') if PUBLICAR_EN_YOUTUBE else 'no solicitado',
-            'facebook_estado':fb.get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado'}
+            'facebook_estado':fb.get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado',
+            'facebook_miniatura':(fb.get('miniatura') or {}).get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado'}
 
 
 def _ent_test_recuperacion_59():
@@ -123440,7 +123464,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '10.1'
+VERSION_SCRIPT = '10.2'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -123677,34 +123701,145 @@ def _v10_visual(d,carpeta):
     _cola_json(Path(carpeta)/'PLANOS_10.json',{'referencia':8,'planos':[str(x) for x in fotos],'mapa':mapa,'nota':'Banco original rubio; imágenes recurrentes, no seis escenas inéditas.'})
     return fotos,creditos,mapa
 
+def _v102_textos_portada(caso, candidato):
+    principal=' '.join(str(candidato.get('miniatura') or caso.get('mini_titulo') or caso.get('titulo') or 'REFLEXIÓN').split()).upper()
+    sub=' '.join(str(caso.get('_mini_subtitulo') or caso.get('mini_subtitulo') or '').split())
+    if not sub or _univ_normalizar(sub)==_univ_normalizar(principal):
+        datos=dict(caso, mini_titulo=principal, mini_subtitulo='')
+        sub=_ent_subtitulo(datos)
+    if not sub or _univ_normalizar(sub)==_univ_normalizar(principal):
+        sub='UNA REFLEXIÓN SOBRE NUESTRA IDENTIDAD'
+    return principal,sub.upper()
+
+
+def _v102_ajustar_texto(draw,texto,ancho,alto,maximo,minimo,max_lineas,stroke):
+    # Medir ancho y altura reales, incluyendo tildes y contorno: no recortar palabras.
+    words=texto.split()
+    from itertools import combinations
+    for size in range(maximo,minimo-1,-2):
+        font=cargar_fuente(size,condensada=True)
+        mejor=None
+        for n in range(1,min(max_lineas,len(words))+1):
+            for cortes in combinations(range(1,len(words)),n-1):
+                pos=(0,)+cortes+(len(words),)
+                lines=[' '.join(words[pos[i]:pos[i+1]]) for i in range(n)]
+                boxes=[draw.textbbox((0,0),line,font=font,stroke_width=stroke) for line in lines]
+                widths=[q[2]-q[0] for q in boxes]; heights=[q[3]-q[1] for q in boxes]
+                gap=max(5,round(size*.15)); total=sum(heights)+(n-1)*gap
+                if max(widths)>ancho or total>alto:continue
+                score=(n,max(widths)-min(widths))
+                if mejor is None or score<mejor[0]:mejor=(score,font,lines,boxes,gap,total)
+        if mejor:return mejor[1:]
+    raise ValueError('Texto de portada no cabe: '+texto)
+
+
+def _v102_dibujar_bloque(draw,texto,rect,maximo,minimo,max_lineas,stroke,colors,align='left'):
+    x,y,w,h=rect
+    font,lines,boxes,gap,total=_v102_ajustar_texto(draw,texto,w,h,maximo,minimo,max_lineas,stroke)
+    yy=y+(h-total)//2
+    for i,(line,box) in enumerate(zip(lines,boxes)):
+        lw=box[2]-box[0]
+        xx=x+(w-lw)//2 if align=='center' else x+w-lw if align=='right' else x
+        draw.text((xx-box[0],yy-box[1]),line,font=font,fill=colors[min(i,len(colors)-1)],stroke_width=stroke,stroke_fill='#071322')
+        yy+=box[3]-box[1]+gap
+
+
+def _v102_jpg(im,path):
+    for quality in (92,85,75,65,50,35):
+        im.convert('RGB').save(path,format='JPEG',quality=quality,optimize=True)
+        if path.stat().st_size<=1850000:return path
+    raise ValueError('Portada supera 2 MB')
+
+
 def _v10_thumb(caso,fotos,carpeta,empaque):
     from PIL import Image,ImageOps,ImageDraw
-    carpeta=Path(carpeta);salidas=[]
+    carpeta=Path(carpeta);salidas=[];meta=[]
     for i,p in enumerate(empaque['candidatos'][:3]):
-        # Tres composiciones genuinamente distintas, no solo otra frase.
-        foto=fotos[(i*2)%len(fotos)]
+        # Las poses de portada tienen el personaje a la izquierda y espacio a la derecha.
+        indice=(8,4,9)[i]
+        foto=next((f for f in fotos if Path(f).name==f'plano_rubio_{indice}.jpg'),None)
+        if foto is None:
+            import base64
+            foto=carpeta/f'plano_portada_{indice}.jpg'
+            foto.write_bytes(base64.b64decode(_NUMEN_ARTE[indice]))
         with Image.open(foto) as source:im=ImageOps.fit(source.convert('RGB'),(1280,720))
         im=im.convert('RGBA');layer=Image.new('RGBA',im.size);dr=ImageDraw.Draw(layer)
-        derecha=i==1
+        derecha=True
         for x in range(1280):
             f=x/1280 if derecha else 1-x/1280
-            dr.line((x,0,x,720),fill=(4,8,19,int(235*f**2)))
+            dr.line((x,0,x,720),fill=(4,8,19,int(247*f**1.15)))
         im=Image.alpha_composite(im,layer);dr=ImageDraw.Draw(im)
-        words=p['miniatura'].split();lineas=[' '.join(words[:(len(words)+1)//2]),' '.join(words[(len(words)+1)//2:])]
-        lineas=[x for x in lineas if x]
-        for size in range(150,49,-3):
-            font=cargar_fuente(size)
-            if all(dr.textbbox((0,0),x,font=font,stroke_width=4)[2]<=630 for x in lineas):break
-        for j,linea in enumerate(lineas):
-            w=dr.textbbox((0,0),linea,font=font,stroke_width=4)[2]
-            x=1220-w if derecha else 55
-            dr.text((x,235+j*(size+12)),linea,font=font,fill='#FFFFFF' if j==0 else '#FFE14A',stroke_width=5,stroke_fill='#071322')
-        out=carpeta/f'miniatura_10_{i+1}.jpg'
-        for quality in (90,80,65,50):
-            im.convert('RGB').save(out,quality=quality,optimize=True)
-            if out.stat().st_size<1850000:break
+        titulo,sub=_v102_textos_portada(caso,p)
+        x=660; align='left'
+        _v102_dibujar_bloque(dr,titulo,(x,145,570,300),150,26,2,5,('#FFFFFF','#FFE14A'),align)
+        _v102_dibujar_bloque(dr,sub,(x,465,570,112),46,20,2,3,('#FFFFFF',),align)
+        out=_v102_jpg(im,carpeta/f'miniatura_10_{i+1}.jpg')
         salidas.append(out)
-    return salidas[0] if salidas else miniatura(caso,fotos,carpeta)
+        meta.append({'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1280x720'})
+    if not salidas:return miniatura(caso,fotos,carpeta)
+    _cola_json(carpeta/'PORTADAS_102.json',{'candidatos':meta,'seleccionada':salidas[0].name})
+    print('Portada horizontal 10.2 |',meta[0]['titulo'],'| subtítulo:',meta[0]['subtitulo'],flush=True)
+    return salidas[0]
+
+
+def _v102_portada_short(caso,fotos,dest,empaque):
+    from PIL import Image,ImageOps,ImageDraw,ImageFilter,ImageEnhance
+    dest=Path(dest)
+    foto=next((f for f in fotos if Path(f).name=='plano_rubio_8.jpg'),fotos[0])
+    with Image.open(foto) as source: original=source.convert('RGB')
+    bg=ImageOps.fit(original,(1080,1920)).filter(ImageFilter.GaussianBlur(50))
+    bg=ImageEnhance.Brightness(bg).enhance(.35).convert('RGBA')
+    # La pose 8 permite un encuadre cuadrado que conserva el personaje entero.
+    if Path(foto).name=='plano_rubio_8.jpg':
+        fg=ImageOps.fit(original,(1080,1080),method=Image.Resampling.LANCZOS,centering=(.42,.5)).convert('RGBA')
+        mask=Image.new('L',fg.size,255);md=ImageDraw.Draw(mask)
+        for y in range(920,1080):md.line((0,y,1080,y),fill=int(255*(1080-y)/160))
+        fg.putalpha(mask);bg.alpha_composite(fg,(0,0))
+    else:
+        fg=ImageOps.contain(original,(1080,800),method=Image.Resampling.LANCZOS).convert('RGBA')
+        bg.alpha_composite(fg,((1080-fg.width)//2,310))
+    draw=ImageDraw.Draw(bg)
+    p=(empaque.get('candidatos') or [{}])[0]
+    titulo,sub=_v102_textos_portada(caso,p)
+    _v102_dibujar_bloque(draw,titulo,(90,980,820,300),126,26,3,5,('#FFFFFF','#FFE14A'),'center')
+    _v102_dibujar_bloque(draw,sub,(90,1300,820,150),52,20,3,3,('#FFFFFF',),'center')
+    out=_v102_jpg(bg,dest/'miniatura_short_102.jpg')
+    _cola_json(dest/'PORTADA_SHORT_102.json',{'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1080x1920','fotograma_respaldo_s':0})
+    return out
+
+
+def _v102_sobreponer_short(video,audio,ass,portada,salida,dur):
+    safe=str(Path(ass).resolve()).replace(chr(92),'/').replace(':',chr(92)+':').replace("'",chr(92)+"'")
+    # Audio y duración intactos. La portada es visible al inicio durante 0,7 s.
+    vf=f"[0:v]ass=filename='{safe}',tpad=stop_mode=clone:stop_duration=0.3[base];[base][2:v]overlay=0:0:enable='lt(t,0.7)'[v]"
+    ffmpeg(['ffmpeg','-y','-loglevel','error','-filter_complex_threads','2','-i',str(video),'-i',str(audio),'-i',str(portada),'-filter_complex',vf,'-map','[v]','-map','1:a:0','-t',str(dur),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','19','-c:a','aac','-movflags','+faststart',str(salida)])
+
+
+def _v102_short_api(servicio,vid,portada,dest,espera=180):
+    # Shorts: la API requiere esperar que finalice el procesamiento.
+    from googleapiclient.http import MediaFileUpload
+    info={'video_id':vid,'archivo':Path(portada).name,'estado':'pendiente','fotograma_respaldo_s':0}
+    p=Path(dest)/'MINIATURA_SHORT_YOUTUBE.json'
+    _cola_json(p,info)
+    limite=time.monotonic()+espera
+    try:
+        while True:
+            datos=servicio.videos().list(part='processingDetails',id=vid).execute(num_retries=1)
+            items=datos.get('items') or []
+            estado=(items[0].get('processingDetails') or {}).get('processingStatus') if items else None
+            if estado=='succeeded':break
+            if estado in ('failed','terminated') or time.monotonic()>=limite:
+                raise RuntimeError('Procesamiento Short no confirmado: '+str(estado))
+            time.sleep(min(10,max(0,limite-time.monotonic())))
+        servicio.thumbnails().set(videoId=vid,media_body=MediaFileUpload(str(portada),mimetype='image/jpeg',resumable=False)).execute(num_retries=2)
+        info.update(estado='correcto')
+        print('Miniatura Short personalizada aceptada por YouTube |',vid,flush=True)
+    except Exception as exc:
+        info.update(estado='pendiente_o_no_disponible',error_tipo=type(exc).__name__,http=getattr(getattr(exc,'resp',None),'status',None))
+        print('Miniatura Short no confirmada por API; fotograma de respaldo en 0 s |',type(exc).__name__,flush=True)
+    _cola_json(p,info)
+    return info
+
 
 def _v10_render(bloques,fotos,caso,carpeta,vertical=False):
     """Cortes cada 3–7 s, movimiento continuo de cámara y encuadres adaptados.
@@ -123744,7 +123879,8 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
     salida=dest/'deus_digitalis_short.mp4'
     marker=Path('state/numen_shorts')/(episodio['id']+'.json')
     try:
-        if not salida.is_file():
+        portada=_v102_portada_short(caso,fotos,dest,empaque)
+        if not salida.is_file() or not (dest/'SHORT_RENDER_102.json').is_file():
             bloques,cues,voz=generar_voces([('gancho',short['texto'])],dest)
             dur=tiempo_medio_audio(voz)
             if not 20<=dur<=60:
@@ -123753,8 +123889,10 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             ass.write_text(ass.read_text().replace('PlayResX: 1920','PlayResX: 1080').replace('PlayResY: 1080','PlayResY: 1920').replace('DejaVu Sans,53','DejaVu Sans,65').replace(',105,105,92,1',',100,180,370,1'),encoding='utf-8')
             v=_v10_render(bloques,fotos,caso,dest,vertical=True)
             a=mezclar_cinematica(voz,dest)
-            safe=str(ass.resolve()).replace('\\','/').replace(':','\\:').replace("'", "\\'")
-            ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(v),'-i',str(a),'-vf',f"ass=filename='{safe}',tpad=stop_mode=clone:stop_duration=0.3",'-t',str(dur),'-c:v','libx264','-preset','veryfast','-crf','19','-c:a','aac','-movflags','+faststart',str(salida)])
+            tmp=dest/'short_render_102.tmp.mp4'
+            _v102_sobreponer_short(v,a,ass,portada,tmp,dur)
+            tmp.replace(salida)
+            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur})
         probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',str(salida)]))
         stream=probe['streams'][0]
         if (stream['width'],stream['height'])!=(1080,1920) or not 20<=float(probe['format']['duration'])<=60.15:raise RuntimeError('Short no válido; revisar artefacto local.')
@@ -123763,6 +123901,11 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         # Opt-in por separado; no se publica en Facebook ni se cambia el maestro.
         if not (NUMEN_PUBLICAR_SHORT and PUBLICAR_EN_YOUTUBE):return
         if marker.exists():
+            registro=_ent_read(marker,{})
+            if isinstance(registro,dict) and registro.get('youtube_id') and (registro.get('miniatura') or {}).get('estado')!='correcto':
+                servicio=youtube_servicio();validar_canal_youtube(servicio)
+                registro['miniatura']=_v102_short_api(servicio,registro['youtube_id'],portada,dest)
+                _cola_json(marker,registro)
             print('Short 10 | intento registrado; no repetir una subida de resultado incierto.',flush=True);return
         if YOUTUBE_PRIVACY!='private' and not PERMITIR_PUBLICACION_SIN_REVISION:return
         from googleapiclient.http import MediaFileUpload
@@ -123773,7 +123916,11 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         marker.parent.mkdir(parents=True,exist_ok=True)
         _cola_json(marker,{'estado':'intento_iniciado','episodio':episodio['id']})
         respuesta=subir_reanudable(servicio.videos().insert(part='snippet,status',body=cuerpo,media_body=MediaFileUpload(str(salida),mimetype='video/mp4',chunksize=8*1024*1024,resumable=True)),'Subida Short')
-        _cola_json(marker,{'estado':'subido' if respuesta.get('id') else 'incierto','youtube_id':respuesta.get('id'),'episodio':episodio['id']})
+        registro={'estado':'subido' if respuesta.get('id') else 'incierto','youtube_id':respuesta.get('id'),'episodio':episodio['id']}
+        _cola_json(marker,registro)
+        if respuesta.get('id'):
+            registro['miniatura']=_v102_short_api(servicio,respuesta['id'],portada,dest)
+            _cola_json(marker,registro)
     except Exception as exc:print('Short 10 | no bloquea el maestro:',type(exc).__name__,str(exc)[:180],flush=True)
 
 def _v10_control(d, bloques, empaque, carpeta):
@@ -123789,7 +123936,7 @@ def _v10_control(d, bloques, empaque, carpeta):
 
 
 
-# ================== 10.1 | CONTRATO DE EJECUCIÓN VERIFICABLE ==================
+# ================== 10.2 | CONTRATO DE EJECUCIÓN VERIFICABLE ==================
 _V101_RUN = {}
 _V101_ESTADO = None
 def _v101_fase(fase,episodio=None):
@@ -123799,7 +123946,7 @@ def _v101_fase(fase,episodio=None):
     _V101_RUN.update(fase=fase,actualizado_utc=datetime.now(timezone.utc).isoformat())
     print('NUMEN FASE |',fase,'| episodio:',_V101_RUN.get('episodio','pendiente'),flush=True)
     if _V101_RUN.get('run_id'):
-        _cola_json(OUTPUT_BASE/'EJECUCION_101.json',_V101_RUN)
+        _cola_json(OUTPUT_BASE/'EJECUCION_102.json',_V101_RUN)
 
 def _v101_registrar_video(eid,video,huella):
     video=Path(video).resolve()
@@ -123825,7 +123972,7 @@ def _v101_diagnostico():
 
 def _v101_finalizar(resultado,codigo):
     _V101_RUN.update(resultado,exit_code=codigo,actualizado_utc=datetime.now(timezone.utc).isoformat())
-    _cola_json(OUTPUT_BASE/'EJECUCION_101.json',_V101_RUN)
+    _cola_json(OUTPUT_BASE/'EJECUCION_102.json',_V101_RUN)
     _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',_V101_RUN)
     print('NUMEN RESULTADO |',json.dumps({k:_V101_RUN.get(k) for k in
         ('estado','fase','episodio','video_generado','video','youtube_estado','facebook_estado','exit_code')},ensure_ascii=False),flush=True)
