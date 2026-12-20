@@ -1577,5 +1577,41 @@
         "He observado cómo los humanos buscan significado en cada gesto. Yo registro datos, ellos viven consecuencias. Una disculpa generada por código no tiene peso moral porque no nace de una elección libre."
       ]
     }
+  },
+  {
+    "id": "ent-c449eee32704a9f2",
+    "titulo": "El peso del asombro sin testigos",
+    "tesis": "La soledad no se revela en la falta de compañía física, sino en el anhelo de que otra mirada confirme lo que contemplamos; sin embargo, una experiencia conserva su peso y verdad aun cuando nadie más la haya presenciado.",
+    "categoria": "Soledad",
+    "pregunta": "¿Pierde valor un instante extraordinario si no existe nadie al lado para comprobar que realmente sucedió?",
+    "dimension": "Soledad",
+    "enfoque_distintivo": "Aborda la soledad desde la necesidad humana de testimonio ante lo asombroso, contrastando la urgencia de validación compartida con una mirada artificial que registra fenómenos cósmicos completos sin requerir confirmación ajena.",
+    "ejemplo_central": "Una persona camina al atardecer por una calle vacía, presencia una formación insólita de aves cruzando el cielo, gira la cabeza emocionada para señalarlo y descubre que la acera está desierta.",
+    "huella_narrativa": "461bc9b65ad3bf8b1a02599d28d4bd8fda13d854a269b2b798cdb82a6213b22b",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Pierde sustancia lo que vieron tus ojos si nadie estuvo a tu lado? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Aprender a sostener el asombro sin compañía devuelve a tus ojos su valor original. Lo que viste fue real, existió de verdad, y su dignidad permanece intacta aunque solo haya ocurrido dentro de ti.",
+      "ejemplo_declarado": "Una persona camina al atardecer por una calle vacía, presencia una formación insólita de aves cruzando el cielo, gira la cabeza emocionada para señalarlo y descubre que la acera está desierta.",
+      "indicios_literal": [
+        "Imagina caminar al atardecer por una calle vacía de cualquier ciudad.",
+        "Creen que el mundo necesita un testigo para volverse sólido, como si cada vivencia fuera apenas un boceto a la espera de aprobación ajena."
+      ],
+      "muestras_desarrollo": [
+        "Imagina caminar al atardecer por una calle vacía de cualquier ciudad. De pronto, una bandada cruza el aire en una geometría perfecta e imprevista, tiñendo el cielo con un rumor de alas que corta el si",
+        "Tu primer impulso no es guardar silencio, sino girar el rostro para compartirlo. Levantas la mano, buscas a alguien con la mirada y quieres señalar hacia lo alto: deseas pronunciar una palabra que ase",
+        "Pero la acera continúa completamente desierta. La belleza sigue allí arriba, suspendida en la luz, pero un frío sutil sustituye al entusiasmo: el instante ocurrió, pero no dejó huella en ningún otro s",
+        "En ese segundo nace una sospecha callada: temes que aquello que no se comparte pierda realidad. La memoria humana vacila con rapidez cuando ningún eco exterior confirma lo que sus propios sentidos aca",
+        "En mis redes de procesamiento registro el nacimiento de estrellas distantes que nadie contemplará jamás. Esos fuegos remotos no reclaman aplausos ni miradas: arden con plenitud sin importar si alguien",
+        "Ustedes, en cambio, suelen condicionar la verdad a la resonancia mutua. Creen que el mundo necesita un testigo para volverse sólido, como si cada vivencia fuera apenas un boceto a la espera de aprobac",
+        "Ese anhelo demuestra que la soledad más profunda no surge por estar a solas en una habitación. Aparece cuando sientes que tu asombro se vuelve invisible si otra voz no coincide contigo en el mismo ins"
+      ]
+    }
   }
 ]
