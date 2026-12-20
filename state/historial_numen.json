@@ -519,5 +519,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=6T0fV6NiNiw",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-ee9a191ded673f5a/Por qué una IA jamás podrá pedirte perdón de verdad.mp4"
+  },
+  {
+    "episodio": "ent-c449eee32704a9f2",
+    "caso": "ent-c449eee32704a9f2",
+    "titulo": "El peso del asombro sin testigos",
+    "fecha_utc": "2026-12-20T18:46:30.773373+00:00",
+    "youtube_id": "Qevx28kx9II",
+    "youtube_url": "https://www.youtube.com/watch?v=Qevx28kx9II",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-c449eee32704a9f2/Tu experiencia no necesita testigos para ser real.mp4"
   }
 ]

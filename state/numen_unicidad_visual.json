@@ -554,5 +554,15 @@
     "phash": "738c54a6e364bc38",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El valor de una disculpa sincera"
+  },
+  "ent-c449eee32704a9f2": {
+    "seed": 471861036001067478,
+    "indice": 4,
+    "pose_id": 4,
+    "pose": "original_hd_05",
+    "sha256": "8547982d8ff41bd8cf2bcb569208529b049d2074157deb0d3cbf18a062ff6c38",
+    "phash": "b393b2441bdcec22",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El peso del asombro sin testigos"
   }
 }
