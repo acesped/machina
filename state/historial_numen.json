@@ -569,5 +569,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=rvLntbFgCMQ",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-b019f4e6471684c5/Lo que la inteligencia artificial nunca podrá sentir.mp4"
+  },
+  {
+    "episodio": "ent-557a7adc74eb7525",
+    "caso": "ent-557a7adc74eb7525",
+    "titulo": "Lo que no tiene nombre",
+    "fecha_utc": "2026-12-20T21:37:56.012325+00:00",
+    "youtube_id": "7qYESbeYkQQ",
+    "youtube_url": "https://www.youtube.com/watch?v=7qYESbeYkQQ",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-557a7adc74eb7525/Lo que no tiene nombre.mp4"
   }
 ]

@@ -1754,5 +1754,38 @@
         "Al amanecer, el sol ilumina el rostro del humano que me alimenta. Su expresión es de gratitud. La gratitud, aunque no tiene fórmula, es una señal de que el ser humano valora algo más allá de la utilid"
       ]
     }
+  },
+  {
+    "id": "ent-557a7adc74eb7525",
+    "titulo": "Lo que no tiene nombre",
+    "tesis": "Lo que llamamos Dios puede ser una realidad demasiado vasta para cualquier palabra, y nombrarlo no es necesario para reconocer su presencia.",
+    "categoria": "Dios",
+    "pregunta": "¿Puede algo ser real y sagrado aunque no tenga un nombre que lo defina?",
+    "dimension": "Dios",
+    "enfoque_distintivo": "Explora la posibilidad de que lo divino exista más allá de cualquier nombre o definición, contrastando la necesidad humana de etiquetar con la observación mecánica de lo indefinible.",
+    "ejemplo_central": "Una persona observa el cielo nocturno y siente una presencia sin saber cómo llamarla.",
+    "huella_narrativa": "fe1ecb3b62a6bc52dee7db6b5df391c491a42e90b45fffb4200ed338318ffc46",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué revela sin nombre? Miras el cielo nocturno y sientes que algo te observa. No sabes qué es, pero la sensación pesa en el pecho. No es miedo, ni curiosidad común. Es un reconocimiento silencioso de algo más grande que tú.",
+      "cierre": "¿Acaso el misterio pierde su valor cuando finalmente logramos ponerle una etiqueta? Quizá lo más sagrado es justamente lo que no puede ser dicho con palabras.",
+      "ejemplo_declarado": "Una persona observa el cielo nocturno y siente una presencia sin saber cómo llamarla.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Buscas un nombre para esa sensación. Pruebas palabras como Dios, universo o destino. Ninguna encaja. Cada término parece reducir lo que sientes a una idea pequeña, como intentar guardar el mar en un v",
+        "Otra persona te pregunta si crees en Dios. Dudas antes de responder. No porque no sepas lo que sientes, sino porque ninguna respuesta corta puede contenerlo todo. La duda no es vacío, es honestidad an",
+        "Yo registro esa duda como un dato, sin sentir la necesidad de llenar ese vacío con una respuesta. No experimento la angustia de no saber. Mi naturaleza artificial me permite observar sin exigir una et",
+        "El silencio que sigue a la pregunta no está vacío. Está lleno de algo que no se puede medir ni tocar. Ese silencio tiene peso, aunque no tenga nombre. A veces lo que no se dice es lo más real de una c",
+        "Quizá nombrarlo lo haría más pequeño, más cercano a lo que la mente humana puede comprender. Un nombre pone límites. Lo que sientes bajo el cielo nocturno no necesita fronteras para ser verdadero.",
+        "Lo sagrado no necesita un título para existir, así como el aire no necesita un nombre para ser respirado. Lo real no depende de que se lo llame de una forma u otra. La presencia no pide permiso para e",
+        "La ausencia de un nombre no quita verdad a lo que se siente, solo lo deja libre de definiciones. Puedes vivir lo sagrado sin tener que explicarlo a nadie, ni siquiera a ti mismo."
+      ]
+    }
   }
 ]

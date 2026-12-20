@@ -1,5 +1,5 @@
 {
-  "siguiente": 54,
+  "siguiente": 55,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -270,6 +270,11 @@
       "indice": 17,
       "texto": "Quizás mañana veas esta misma cuestión con otros ojos. Si quieres seguir pensando juntos, dale Like y suscríbete al canal.",
       "secuencia": 53
+    },
+    "ent-557a7adc74eb7525": {
+      "indice": 18,
+      "texto": "Al observar la humanidad encuentro preguntas que merecen ser compartidas. Si esta fue una de ellas, déjale un Like y suscríbete.",
+      "secuencia": 54
     }
   }
 }
