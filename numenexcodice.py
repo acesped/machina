@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 10.2 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 10.3 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=10.2', flush=True)
+        print('NUMEN_VERSION=10.3', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -3266,7 +3266,9 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
     with ass.open('w',encoding='utf-8') as f:
         f.write(ass_head)
         for a,b,txt in cues:
-            if b>a:f.write(f'Dialogue: 0,{ass_marca(a)},{ass_marca(max(a+.15,b))},Main,,0,0,0,,{ass_escape(txt)}\n')
+            if b>a:
+                texto=_v103_resaltar_ass(txt) if NUMEN_ADAPTATIVO else ass_escape(txt)
+                f.write(f'Dialogue: 0,{ass_marca(a)},{ass_marca(max(a+.15,b))},Main,,0,0,0,,{texto}\n')
     return srt,ass
 
 # ============== MÚSICA CINEMATOGRÁFICA ORIGINAL ==============
@@ -3850,7 +3852,14 @@ def finalizar_video(video,audio,ass,carpeta,caso):
     salida=carpeta/nombre_archivo_video(caso,'.mp4');dur=tiempo_medio_audio(audio)
     ruta_ass=str(ass.resolve()).replace('\\','/').replace(':','\\:').replace("'","\\'")
     filtro=f'scale=1920:1080:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=0.4,ass=filename=\'{ruta_ass}\''
-    ffmpeg(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',str(video),'-i',str(audio),'-filter_complex',f'[0:v]{filtro}[v]','-map','[v]','-map','1:a:0','-t',f'{dur:.6f}','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',str(salida)])
+    portada=caso.get('_portada_103')
+    cmd=['ffmpeg','-y','-hide_banner','-loglevel','error','-filter_complex_threads','2','-i',str(video),'-i',str(audio)]
+    if NUMEN_ADAPTATIVO and portada and Path(portada).is_file():
+        cmd+=['-i',str(portada)]
+        filtro=f"[0:v]{filtro}[base];[2:v]scale=1920:1080:flags=lanczos[cover];[base][cover]overlay=0:0:enable='lt(t,3)'[v]"
+    else:
+        filtro=f'[0:v]{filtro}[v]'
+    ffmpeg(cmd+['-filter_complex',filtro,'-map','[v]','-map','1:a:0','-t',f'{dur:.6f}','-c:v','libx264','-threads','2','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',str(salida)])
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','json',str(salida)]))
     real=float(meta['format']['duration'])
     if abs(real-dur)>.45:raise RuntimeError(f'Duración inconsistente: {real:.2f}s video / {dur:.2f}s voz')
@@ -123027,7 +123036,8 @@ def _ent_main():
     resumen=_ent_resumen_publicacion(d)
     if d.get('resumen_publicacion')!=resumen:
         d['resumen_publicacion']=resumen;_cola_json(BORRADOR,d)
-    print('Miniatura | subtítulo temático:',subtitulo,flush=True)
+    gancho=_v103_inicio(d)
+    print('Miniatura | pregunta exacta:',gancho,'| subtítulo temático:',subtitulo,flush=True)
     eid=d['id']; carpeta=OUTPUT_BASE/eid;carpeta.mkdir(parents=True,exist_ok=True)
     _cola_json(carpeta/'REFLEXION.json',d)
     if AERO_IA_DRY_RUN:
@@ -123038,11 +123048,16 @@ def _ent_main():
     plan=[('gancho' if i==0 else 'conclusion' if i==len(d['escenas'])-1 else 'desarrollo',e['texto']) for i,e in enumerate(d['escenas'])]+[('cta',_ent_cta_rotativo(eid))]
     _v101_fase('empaque_editorial',eid)
     empaque=_v10_empaque(d,carpeta)
+    _v103_inicio(d,empaque)
+    _cola_json(carpeta/'EMPAQUE_10.json',empaque)
     if NUMEN_ADAPTATIVO:
-        caso['titulo']=empaque['candidatos'][0]['titulo'];caso['mini_titulo']=empaque['candidatos'][0]['miniatura']
+        caso['titulo']=empaque['candidatos'][0]['titulo'];caso['mini_titulo']=gancho
+    caso['gancho_103']=gancho
     _v101_fase('imagenes_rubias_y_miniaturas',eid)
-    fotos,creditos,mapa=_v10_visual(d,carpeta);caso['_mapa_visual']=mapa
+    fotos,creditos,mapa=_v103_visual(d,carpeta) if NUMEN_ADAPTATIVO else _v10_visual(d,carpeta)
+    caso['_mapa_visual']=mapa
     thumb=_v10_thumb(caso,fotos,carpeta,empaque) if NUMEN_ADAPTATIVO else miniatura(caso,[Path(mapa[0])],carpeta)
+    caso['_portada_103']=str(thumb)
     _v101_fase('narracion_y_subtitulos',eid)
     bloques,cues,voz=generar_voces(plan,carpeta)
     inicio=next((b['inicio'] for b in bloques if b['tipo']=='cta'),None)
@@ -123464,7 +123479,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '10.2'
+VERSION_SCRIPT = '10.3'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -123657,9 +123672,9 @@ def _v10_empaque(d,carpeta):
     prompt=('Trabaja únicamente sobre este monólogo ya aprobado. Propón 3 pares de título (35–65 caracteres si natural) y miniatura (2–4 palabras). '
             'El primero debe ser la mejor recomendación editorial: concreto, atractivo, fiel al argumento, sin prometer hechos no narrados. '
             'Diversifica pregunta, paradoja y observación. Genera un Short AUTÓNOMO de 65–105 palabras en español '
-            'con gancho inmediato, desarrollo y conclusión que se entienda sin el largo, voz ficticia Deus Digitalis; sin saludos ni venta. '
+            'con gancho inmediato, desarrollo, ejemplo concreto y conclusión que se entienda sin el largo; la última frase debe conectar naturalmente con la pregunta inicial sin repetirla ni dejar inconclusa la respuesta. Voz ficticia Deus Digitalis; sin saludos ni venta. '
             'Devuelve JSON {"candidatos":[{"titulo":"...","miniatura":"..."}],"short":{"titulo":"...","texto":"..."}}. '
-            'Guion: '+json.dumps({'titulo':d['titulo'],'tesis':d['tesis'],'escenas':[e['texto'] for e in d['escenas']]},ensure_ascii=False))
+            'Pregunta obligatoria al comienzo del Short: '+_v103_gancho(d)+'. Guion: '+json.dumps({'titulo':d['titulo'],'tesis':d['tesis'],'escenas':[e['texto'] for e in d['escenas']]},ensure_ascii=False))
     for motor in _aero_motores_guion():
         try:
             r={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor](prompt)
@@ -123702,7 +123717,7 @@ def _v10_visual(d,carpeta):
     return fotos,creditos,mapa
 
 def _v102_textos_portada(caso, candidato):
-    principal=' '.join(str(candidato.get('miniatura') or caso.get('mini_titulo') or caso.get('titulo') or 'REFLEXIÓN').split()).upper()
+    principal=' '.join(str(caso.get('gancho_103') or candidato.get('miniatura') or caso.get('mini_titulo') or caso.get('titulo') or 'REFLEXIÓN').split()).upper()
     sub=' '.join(str(caso.get('_mini_subtitulo') or caso.get('mini_subtitulo') or '').split())
     if not sub or _univ_normalizar(sub)==_univ_normalizar(principal):
         datos=dict(caso, mini_titulo=principal, mini_subtitulo='')
@@ -123757,7 +123772,8 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
     for i,p in enumerate(empaque['candidatos'][:3]):
         # Las poses de portada tienen el personaje a la izquierda y espacio a la derecha.
         indice=(8,4,9)[i]
-        foto=next((f for f in fotos if Path(f).name==f'plano_rubio_{indice}.jpg'),None)
+        nuevas=[f for f in fotos if Path(f).name.startswith('plano_103_')]
+        foto=nuevas[i%len(nuevas)] if nuevas else next((f for f in fotos if Path(f).name==f'plano_rubio_{indice}.jpg'),None)
         if foto is None:
             import base64
             foto=carpeta/f'plano_portada_{indice}.jpg'
@@ -123771,21 +123787,22 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
         im=Image.alpha_composite(im,layer);dr=ImageDraw.Draw(im)
         titulo,sub=_v102_textos_portada(caso,p)
         x=660; align='left'
-        _v102_dibujar_bloque(dr,titulo,(x,145,570,300),150,26,2,5,('#FFFFFF','#FFE14A'),align)
+        _v102_dibujar_bloque(dr,titulo,(x,104,570,330),150,20,4,5,('#FFFFFF','#FFE14A'),align)
         _v102_dibujar_bloque(dr,sub,(x,465,570,112),46,20,2,3,('#FFFFFF',),align)
         out=_v102_jpg(im,carpeta/f'miniatura_10_{i+1}.jpg')
         salidas.append(out)
         meta.append({'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1280x720'})
     if not salidas:return miniatura(caso,fotos,carpeta)
     _cola_json(carpeta/'PORTADAS_102.json',{'candidatos':meta,'seleccionada':salidas[0].name})
-    print('Portada horizontal 10.2 |',meta[0]['titulo'],'| subtítulo:',meta[0]['subtitulo'],flush=True)
+    print('Portada horizontal 10.3 |',meta[0]['titulo'],'| subtítulo:',meta[0]['subtitulo'],flush=True)
     return salidas[0]
 
 
 def _v102_portada_short(caso,fotos,dest,empaque):
     from PIL import Image,ImageOps,ImageDraw,ImageFilter,ImageEnhance
     dest=Path(dest)
-    foto=next((f for f in fotos if Path(f).name=='plano_rubio_8.jpg'),fotos[0])
+    nuevas=[f for f in fotos if Path(f).name.startswith('plano_103_')]
+    foto=nuevas[0] if nuevas else next((f for f in fotos if Path(f).name=='plano_rubio_8.jpg'),fotos[0])
     with Image.open(foto) as source: original=source.convert('RGB')
     bg=ImageOps.fit(original,(1080,1920)).filter(ImageFilter.GaussianBlur(50))
     bg=ImageEnhance.Brightness(bg).enhance(.35).convert('RGBA')
@@ -123801,17 +123818,17 @@ def _v102_portada_short(caso,fotos,dest,empaque):
     draw=ImageDraw.Draw(bg)
     p=(empaque.get('candidatos') or [{}])[0]
     titulo,sub=_v102_textos_portada(caso,p)
-    _v102_dibujar_bloque(draw,titulo,(90,980,820,300),126,26,3,5,('#FFFFFF','#FFE14A'),'center')
+    _v102_dibujar_bloque(draw,titulo,(90,930,820,350),126,20,4,5,('#FFFFFF','#FFE14A'),'center')
     _v102_dibujar_bloque(draw,sub,(90,1300,820,150),52,20,3,3,('#FFFFFF',),'center')
     out=_v102_jpg(bg,dest/'miniatura_short_102.jpg')
-    _cola_json(dest/'PORTADA_SHORT_102.json',{'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1080x1920','fotograma_respaldo_s':0})
+    _cola_json(dest/'PORTADA_SHORT_102.json',{'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1080x1920','fotograma_respaldo_s':0,'portada_inicial_duracion_s':3})
     return out
 
 
 def _v102_sobreponer_short(video,audio,ass,portada,salida,dur):
     safe=str(Path(ass).resolve()).replace(chr(92),'/').replace(':',chr(92)+':').replace("'",chr(92)+"'")
-    # Audio y duración intactos. La portada es visible al inicio durante 0,7 s.
-    vf=f"[0:v]ass=filename='{safe}',tpad=stop_mode=clone:stop_duration=0.3[base];[base][2:v]overlay=0:0:enable='lt(t,0.7)'[v]"
+    # Audio y duración intactos. El mismo gancho queda visible durante 3 segundos.
+    vf=f"[0:v]ass=filename='{safe}',tpad=stop_mode=clone:stop_duration=0.3[base];[base][2:v]overlay=0:0:enable='lt(t,3)'[v]"
     ffmpeg(['ffmpeg','-y','-loglevel','error','-filter_complex_threads','2','-i',str(video),'-i',str(audio),'-i',str(portada),'-filter_complex',vf,'-map','[v]','-map','1:a:0','-t',str(dur),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','19','-c:a','aac','-movflags','+faststart',str(salida)])
 
 
@@ -123946,7 +123963,7 @@ def _v101_fase(fase,episodio=None):
     _V101_RUN.update(fase=fase,actualizado_utc=datetime.now(timezone.utc).isoformat())
     print('NUMEN FASE |',fase,'| episodio:',_V101_RUN.get('episodio','pendiente'),flush=True)
     if _V101_RUN.get('run_id'):
-        _cola_json(OUTPUT_BASE/'EJECUCION_102.json',_V101_RUN)
+        _cola_json(OUTPUT_BASE/'EJECUCION_103.json',_V101_RUN)
 
 def _v101_registrar_video(eid,video,huella):
     video=Path(video).resolve()
@@ -123968,11 +123985,12 @@ def _v101_diagnostico():
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
     print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
+    print('NUMEN BANCO REAL 10.3 |',len(_v103_banco()),'/100 | generación de pago no activa en producción',flush=True)
     print('NUMEN ANALYTICS | opcional; si falta el token se continúa sin métricas privadas nuevas.',flush=True)
 
 def _v101_finalizar(resultado,codigo):
     _V101_RUN.update(resultado,exit_code=codigo,actualizado_utc=datetime.now(timezone.utc).isoformat())
-    _cola_json(OUTPUT_BASE/'EJECUCION_102.json',_V101_RUN)
+    _cola_json(OUTPUT_BASE/'EJECUCION_103.json',_V101_RUN)
     _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',_V101_RUN)
     print('NUMEN RESULTADO |',json.dumps({k:_V101_RUN.get(k) for k in
         ('estado','fase','episodio','video_generado','video','youtube_estado','facebook_estado','exit_code')},ensure_ascii=False),flush=True)
@@ -124011,9 +124029,229 @@ def _v101_ejecutar():
         return _v101_finalizar({'estado':'error','motivo':str(exc),'tipo_error':type(exc).__name__},1)
 
 
+# ====================== BANCO RUBIO 10.3 (100 POSTURAS) ======================
+# Las seis originales se conservan en _NUMEN_ARTE. Los otros 94 slots
+# requieren una ilustración individual real, no se consideran imágenes
+# por tener una descripción. No se llama a ninguna API durante producción.
+NUMEN_POSES_103 = [{'id': 1, 'grupo': 'original', 'postura': 'sentada con piernas cruzadas, manos juntas sobre los tobillos, cabeza levantada'}, {'id': 2, 'grupo': 'original', 'postura': 'de pie caminando hacia delante, brazo derecho junto al torso y pierna izquierda adelantada'}, {'id': 3, 'grupo': 'original', 'postura': 'de pie con ambos brazos abiertos a los lados, piernas ligeramente separadas'}, {'id': 4, 'grupo': 'original', 'postura': 'de pie con un brazo levantado y mano abierta hacia el cielo, otro brazo descansando'}, {'id': 5, 'grupo': 'original', 'postura': 'arrodillada sentada sobre los talones, torso inclinado, mano derecha tocando el agua'}, {'id': 6, 'grupo': 'original', 'postura': 'de pie junto a un arco cósmico, brazos relajados, peso sobre una pierna'}, {'id': 7, 'grupo': 'de_pie', 'postura': 'de pie con brazos cruzados y piernas separadas'}, {'id': 8, 'grupo': 'de_pie', 'postura': 'de pie con ambas manos detrás de la espalda y postura erguida'}, {'id': 9, 'grupo': 'de_pie', 'postura': 'de pie con manos sobre la cintura y rodillas flexionadas ligeramente'}, {'id': 10, 'grupo': 'de_pie', 'postura': 'de pie con manos entrelazadas sobre el abdomen y un pie cruzado delante del otro'}, {'id': 11, 'grupo': 'de_pie', 'postura': 'de pie sobre una sola pierna, otra rodilla levantada frente al torso'}, {'id': 12, 'grupo': 'de_pie', 'postura': 'de pie en puntillas, ambos brazos en diagonal hacia arriba'}, {'id': 13, 'grupo': 'de_pie', 'postura': 'de pie en posición de equilibrio lateral, una pierna extendida y brazos horizontales'}, {'id': 14, 'grupo': 'de_pie', 'postura': 'de pie con ambos codos flexionados y manos detrás de la nuca'}, {'id': 15, 'grupo': 'de_pie', 'postura': 'de pie con piernas juntas, brazo izquierdo extendido hacia delante y palma hacia arriba'}, {'id': 16, 'grupo': 'sentada', 'postura': 'sentada en un banco con ambas plantas en el suelo, antebrazos sobre muslos'}, {'id': 17, 'grupo': 'sentada', 'postura': 'sentada en un banco, tobillo derecho apoyado sobre rodilla izquierda'}, {'id': 18, 'grupo': 'sentada', 'postura': 'sentada sobre roca con piernas extendidas y manos detrás apoyadas'}, {'id': 19, 'grupo': 'sentada', 'postura': 'sentada en el suelo con ambas rodillas al pecho abrazándolas'}, {'id': 20, 'grupo': 'sentada', 'postura': 'sentada sobre escalón con una rodilla elevada, codo sobre rodilla y mentón en mano'}, {'id': 21, 'grupo': 'sentada', 'postura': 'sentada de lado con piernas dobladas hacia la izquierda y manos sobre el suelo'}, {'id': 22, 'grupo': 'sentada', 'postura': 'sentada en el borde de una plataforma, piernas colgando y manos a los lados'}, {'id': 23, 'grupo': 'sentada', 'postura': 'sentada sobre un asiento alto con ambos pies cruzados en el aire'}, {'id': 24, 'grupo': 'sentada', 'postura': 'sentada con piernas abiertas en V y torso inclinado hacia el suelo, ambas manos al frente'}, {'id': 25, 'grupo': 'marcha', 'postura': 'caminando con pierna derecha adelantada, brazo izquierdo al frente y derecho atrás'}, {'id': 26, 'grupo': 'marcha', 'postura': 'subiendo un escalón con pie derecho y mano izquierda extendida para equilibrarse'}, {'id': 27, 'grupo': 'marcha', 'postura': 'descendiendo escaleras, rodilla izquierda doblada y brazo derecho en barandilla'}, {'id': 28, 'grupo': 'marcha', 'postura': 'caminando de espaldas con cabeza girada sobre el hombro'}, {'id': 29, 'grupo': 'marcha', 'postura': 'dando un paso lateral amplio con torso erguido y brazos extendidos'}, {'id': 30, 'grupo': 'marcha', 'postura': 'avanzando inclinada contra el viento con un antebrazo protegiendo la frente'}, {'id': 31, 'grupo': 'marcha', 'postura': 'cruzando un puente con pasos amplios y brazos abiertos para equilibrarse'}, {'id': 32, 'grupo': 'marcha', 'postura': 'saltando sobre un pequeño desnivel con ambas rodillas recogidas'}, {'id': 33, 'grupo': 'marcha', 'postura': 'corriendo con ambas piernas en tijera y codos flexionados en dirección contraria'}, {'id': 34, 'grupo': 'arrodillada', 'postura': 'arrodillada sobre rodilla derecha, pie izquierdo plantado y manos en muslo izquierdo'}, {'id': 35, 'grupo': 'arrodillada', 'postura': 'arrodillada sobre ambas rodillas con torso erguido y palmas abiertas a los lados'}, {'id': 36, 'grupo': 'arrodillada', 'postura': 'arrodillada sobre ambas rodillas con torso doblado hasta apoyar manos en el suelo'}, {'id': 37, 'grupo': 'arrodillada', 'postura': 'arrodillada sobre pie y rodilla contrarios con una mano extendida hacia el cielo'}, {'id': 38, 'grupo': 'arrodillada', 'postura': 'arrodillada sobre rodillas separadas, brazos elevados formando un arco'}, {'id': 39, 'grupo': 'arrodillada', 'postura': 'arrodillada en posición de propuesta con una esfera entre ambas manos'}, {'id': 40, 'grupo': 'arrodillada', 'postura': 'arrodillada con torso girado lateralmente y una mano apoyada sobre una roca'}, {'id': 41, 'grupo': 'arrodillada', 'postura': 'arrodillada con rodillas juntas y ambas manos detrás de la espalda'}, {'id': 42, 'grupo': 'arrodillada', 'postura': 'arrodillada con un pie adelantado, brazo opuesto extendido al suelo'}, {'id': 43, 'grupo': 'gestos', 'postura': 'de pie con brazos abiertos en gesto de bienvenida y ambas palmas mirando al frente'}, {'id': 44, 'grupo': 'gestos', 'postura': 'de pie levantando una mano con índice extendido y otra descansando en la cintura'}, {'id': 45, 'grupo': 'gestos', 'postura': 'de pie acercando ambas palmas entre sí sin tocarlas a altura del rostro'}, {'id': 46, 'grupo': 'gestos', 'postura': 'de pie con una mano extendida hacia delante como ofreciendo ayuda y otra en hombro opuesto'}, {'id': 47, 'grupo': 'gestos', 'postura': 'de pie con ambos puños relajados cerca del pecho y codos hacia abajo'}, {'id': 48, 'grupo': 'gestos', 'postura': 'de pie cubriendo suavemente los ojos con ambas manos'}, {'id': 49, 'grupo': 'gestos', 'postura': 'de pie con brazos elevados formando una V, piernas separadas'}, {'id': 50, 'grupo': 'gestos', 'postura': 'de pie con una mano en la sien y otra extendida hacia abajo'}, {'id': 51, 'grupo': 'gestos', 'postura': 'de pie cruzando los antebrazos por encima de la cabeza'}, {'id': 52, 'grupo': 'meditacion', 'postura': 'sentada en loto con manos sobre rodillas y dedos formando mudras'}, {'id': 53, 'grupo': 'meditacion', 'postura': 'sentada en medio loto con palmas juntas sobre el pecho y espalda recta'}, {'id': 54, 'grupo': 'meditacion', 'postura': 'sentada de rodillas con manos descansando sobre talones y ojos cerrados'}, {'id': 55, 'grupo': 'meditacion', 'postura': 'en posición de árbol sobre un pie, planta contraria junto a pantorrilla y palmas juntas'}, {'id': 56, 'grupo': 'meditacion', 'postura': 'en postura de montaña con brazos relajados y ojos cerrados, pies juntos'}, {'id': 57, 'grupo': 'meditacion', 'postura': 'sentada con ambas plantas de los pies juntas y manos sujetando tobillos'}, {'id': 58, 'grupo': 'meditacion', 'postura': 'tumbada boca arriba en reposo con brazos y piernas separados'}, {'id': 59, 'grupo': 'meditacion', 'postura': 'de pie con rodillas suavemente flexionadas y brazos redondeados ante el vientre'}, {'id': 60, 'grupo': 'meditacion', 'postura': 'en posición de guerrera con pierna delantera flexionada y brazos en línea horizontal'}, {'id': 61, 'grupo': 'objetos', 'postura': 'sentada ante una mesa con ambas manos sobre un libro abierto'}, {'id': 62, 'grupo': 'objetos', 'postura': 'de pie sosteniendo una esfera luminosa en una sola mano por encima del hombro'}, {'id': 63, 'grupo': 'objetos', 'postura': 'de pie inclinada frente a un espejo con ambas manos apoyadas en el marco'}, {'id': 64, 'grupo': 'objetos', 'postura': 'sentada en roca examinando una piedra entre pulgar e índice con mano cercana al rostro'}, {'id': 65, 'grupo': 'objetos', 'postura': 'de pie sujetando un telescopio con ambos brazos y torso inclinado'}, {'id': 66, 'grupo': 'objetos', 'postura': 'en cuclillas colocando un pequeño cristal sobre el suelo con las dos manos'}, {'id': 67, 'grupo': 'objetos', 'postura': 'de pie empujando una puerta monumental con ambos brazos'}, {'id': 68, 'grupo': 'objetos', 'postura': 'sentada manipulando un holograma con una mano levantada y la otra apoyada sobre consola'}, {'id': 69, 'grupo': 'objetos', 'postura': 'de pie abrazando una esfera de cristal contra el torso con ambos brazos'}, {'id': 70, 'grupo': 'objetos', 'postura': 'inclinada sobre un reloj de arena con una mano sujetando su base y otra arriba'}, {'id': 71, 'grupo': 'emociones', 'postura': 'sentada con codos sobre rodillas y rostro entre las manos'}, {'id': 72, 'grupo': 'emociones', 'postura': 'de pie retrocediendo un paso con ambas manos delante del torso'}, {'id': 73, 'grupo': 'emociones', 'postura': 'sentada abrazándose los hombros con rodillas juntas'}, {'id': 74, 'grupo': 'emociones', 'postura': 'de pie con la cabeza inclinada y brazos caídos, un hombro más bajo'}, {'id': 75, 'grupo': 'emociones', 'postura': 'de pie con manos abiertas hacia los lados y cabeza ligeramente hacia atrás'}, {'id': 76, 'grupo': 'emociones', 'postura': 'en cuclillas con un brazo rodeando la rodilla y el otro extendido hacia alguien'}, {'id': 77, 'grupo': 'emociones', 'postura': 'sentada con espalda erguida y mano derecha extendida hacia una silueta distante'}, {'id': 78, 'grupo': 'emociones', 'postura': 'de pie sosteniendo ambos brazos sobre el corazón y pie izquierdo retrasado'}, {'id': 79, 'grupo': 'emociones', 'postura': 'de rodillas con brazos abiertos y rostro levantado en gesto de alivio'}, {'id': 80, 'grupo': 'emociones', 'postura': 'de pie con torso inclinado hacia delante, ambas manos apoyadas en los muslos'}, {'id': 81, 'grupo': 'apoyada', 'postura': 'apoyada de espaldas contra una columna, una rodilla doblada y pie apoyado en columna'}, {'id': 82, 'grupo': 'apoyada', 'postura': 'apoyada de costado contra una columna con antebrazo izquierdo flexionado sobre ella'}, {'id': 83, 'grupo': 'apoyada', 'postura': 'reclinada sobre una roca de lado apoyándose en un codo, piernas ligeramente flexionadas'}, {'id': 84, 'grupo': 'apoyada', 'postura': 'recostada boca arriba sobre plataforma con una rodilla flexionada y otra extendida'}, {'id': 85, 'grupo': 'apoyada', 'postura': 'reclinada en una roca con ambos brazos detrás sustentando el torso y rodillas flexionadas'}, {'id': 86, 'grupo': 'apoyada', 'postura': 'inclinada sobre una baranda con ambos antebrazos apoyados'}, {'id': 87, 'grupo': 'apoyada', 'postura': 'inclinada sobre una superficie con una palma abierta y la otra mano en la cintura'}, {'id': 88, 'grupo': 'apoyada', 'postura': 'apoyada de frente sobre un muro con ambos antebrazos y frente próxima a los brazos'}, {'id': 89, 'grupo': 'apoyada', 'postura': 'sentada contra un pilar con una pierna extendida y otra doblada'}, {'id': 90, 'grupo': 'apoyada', 'postura': 'recostada de lado sobre superficie, una mano bajo mejilla y brazo libre sobre cadera'}, {'id': 91, 'grupo': 'dinamica', 'postura': 'flotando horizontalmente de espaldas con brazos extendidos a los lados'}, {'id': 92, 'grupo': 'dinamica', 'postura': 'flotando verticalmente con rodillas juntas, ambas manos alzadas por encima de cabeza'}, {'id': 93, 'grupo': 'dinamica', 'postura': 'flotando con piernas recogidas contra torso y brazos envolviendo rodillas'}, {'id': 94, 'grupo': 'dinamica', 'postura': 'flotando de lado con una pierna extendida y otra doblada, brazo contrario extendido'}, {'id': 95, 'grupo': 'dinamica', 'postura': 'saltando en posición abierta, ambos brazos y piernas separados'}, {'id': 96, 'grupo': 'dinamica', 'postura': 'girando en suspensión con antebrazos frente al pecho y piernas cruzadas'}, {'id': 97, 'grupo': 'dinamica', 'postura': 'suspendida con torso arqueado hacia atrás y brazos extendidos en diagonal'}, {'id': 98, 'grupo': 'dinamica', 'postura': 'flotando boca abajo con una mano extendida hacia delante y piernas alineadas'}, {'id': 99, 'grupo': 'dinamica', 'postura': 'descendiendo en suspensión con rodilla izquierda doblada, pierna derecha extendida y brazos abiertos'}, {'id': 100, 'grupo': 'dinamica', 'postura': 'en el aire con una pierna extendida hacia delante, otra hacia atrás y brazos en oposición'}]
+NUMEN_ARTE_103 = {}  # Rellenado por --integrar-banco-103, nunca con imitaciones.
+NUMEN_IMAGENES_POR_VIDEO = max(1,min(16,int(os.getenv('NUMEN_IMAGENES_POR_VIDEO','16'))))
+NUMEN_BANCO_ESTRICTO_103 = os.getenv('NUMEN_BANCO_ESTRICTO_103','false').lower()=='true'
+NUMEN_REGISTRO_103 = Path('state/numen_poses_103.json')
+
+def _v103_prompt(slot):
+    pose=NUMEN_POSES_103[slot-1]
+    return ('Crea UNA SOLA ilustración independiente horizontal 1920x1080 para Deus Digitalis. '
+        'Usa la referencia visual adjunta solo para conservar a la misma mujer androide adulta: '
+        'mismo rostro humano, cabello largo ondulado rubio platino, armadura marfil y dorada, '
+        'articulaciones luminosas azules. No cambiar la identidad. '
+        'Postura corporal específica (cabeza, manos y pies dentro del encuadre): '+pose['postura']+
+        '. Escenario cósmico cinematográfico original, detalle hiperrealista. '
+        'Sin texto, collage, paneles, marcas de agua ni posturas extra. '
+        'Una sola personaje, anatomía coherente. Composición con personaje a la izquierda '
+        'y espacio negativo a la derecha para una eventual portada. No copiar la postura de la referencia.')
+
+def _v103_exportar():
+    import base64
+    d=NUMEN_BANCO_HD; d.mkdir(parents=True,exist_ok=True)
+    referencia=d/'referencia_rubia.jpg'
+    referencia.write_bytes(base64.b64decode(_NUMEN_ARTE[NUMEN_REFERENCIA_RUBIA]))
+    filas=[dict(x,prompt=_v103_prompt(x['id']),archivo=f"{x['id']:03d}.jpg") for x in NUMEN_POSES_103]
+    _cola_json(d/'CATALOGO_100_POSTURAS.json',filas)
+    (d/'PROMPTS_100_POSTURAS.txt').write_text(chr(10).join(f"{x['archivo']} | {x['prompt']}" for x in filas),encoding='utf-8')
+    for i,idx in enumerate(NUMEN_RUBIA,1):
+        f=d/f'{i:03d}.jpg'
+        if not f.exists():f.write_bytes(base64.b64decode(_NUMEN_ARTE[idx]))
+    print('Catálogo de 100 posturas exportado; seis imágenes originales disponibles. Las 94 faltantes se deben generar individualmente.',flush=True)
+
+def _v103_resaltar_ass(texto):
+    relevantes={'miedo','amor','soledad','tiempo','verdad','dolor','identidad','vida','libertad','silencio','esperanza','perdón','perdon','conciencia','memoria','culpa','paz','cambio','angustia','tristeza'}
+    out=[];hecho=False
+    for palabra in texto.split():
+        literal=ass_escape(palabra)
+        clave=re.sub(r'[^\wáéíóúüñ]','',palabra.lower())
+        if not hecho and clave in relevantes:
+            literal='{'+chr(92)+'c&H4AE1FF&}'+literal+'{'+chr(92)+'c&HFFFFFF&}'
+            hecho=True
+        out.append(literal)
+    return ' '.join(out)
+
+def _v103_jpeg(data):
+    import io
+    from PIL import Image
+    with Image.open(io.BytesIO(data)) as im:
+        if im.format!='JPEG' or im.size!=(1920,1080) or im.getexif().get(274,1)!=1:
+            raise ValueError('Se requiere JPEG horizontal 1920x1080 sin rotación EXIF')
+        im.verify()
+    return data
+
+def _v103_banco():
+    import base64,io
+    from PIL import Image
+    import numpy as np
+    fotos={};huellas=set(); perceptuales=[]
+    def agregar(slot,data):
+        try:
+            _v103_jpeg(data)
+            sha=hashlib.sha256(data).hexdigest()
+            with Image.open(io.BytesIO(data)) as im:
+                a=np.asarray(im.convert('L').resize((9,8)),dtype=np.int16)
+            ph=int(''.join('1' if x else '0' for x in (a[:,1:]>a[:,:-1]).flatten()),2)
+            if sha in huellas or any((ph^y).bit_count()<=3 for y in perceptuales):
+                print('Banco 10.3: imagen repetida o muy similar descartada |',slot,flush=True);return
+            fotos[slot]=data;huellas.add(sha);perceptuales.append(ph)
+        except (ValueError,OSError) as exc:
+            print('Banco 10.3: archivo no válido |',slot,type(exc).__name__,flush=True)
+    for i,idx in enumerate(NUMEN_RUBIA,1):
+        agregar(i,base64.b64decode(_NUMEN_ARTE[idx]))
+    for i in range(7,101):
+        f=NUMEN_BANCO_HD/f'{i:03d}.jpg'
+        if i in NUMEN_ARTE_103:
+            try:agregar(i,base64.b64decode(NUMEN_ARTE_103[i],validate=True))
+            except ValueError:print('Banco integrado inválido |',i,flush=True)
+        elif f.is_file():agregar(i,f.read_bytes())
+    return fotos
+
+def _v103_integrar():
+    # Produce una copia autónoma; no cambia el script que se está ejecutando.
+    # El usuario puede actualizar el SHA del YML con el resultado.
+    import base64
+    fotos=_v103_banco()
+    if len(fotos)!=100:
+        raise RuntimeError(f'Banco incompleto: {len(fotos)}/100 imágenes válidas. Completar las posturas faltantes antes de integrar.')
+    codigo=Path(__file__).read_text(encoding='utf-8')
+    ini=codigo.index('NUMEN_ARTE_103 = ');fin=codigo.index(chr(10),ini)
+    # Comprimir las nuevas imágenes conservando sus 1920x1080 píxeles.
+    # Evita superar el límite de archivo de GitHub al integrar 94 JPEG.
+    import io
+    from PIL import Image
+    compactas={}
+    for i in range(7,101):
+        data=fotos[i]
+        if len(data)>400000:
+            with Image.open(io.BytesIO(data)) as im:
+                for calidad in (92,88,84,80,75,68,60,50,40):
+                    buf=io.BytesIO()
+                    im.convert('RGB').save(buf,format='JPEG',quality=calidad,optimize=True)
+                    if buf.tell()<=400000:break
+                else:raise ValueError('No se pudo compactar la imagen '+str(i))
+                data=buf.getvalue()
+        _v103_jpeg(data)
+        compactas[i]=base64.b64encode(data).decode('ascii')
+    literal=repr(compactas)
+    codigo=codigo[:ini]+'NUMEN_ARTE_103 = '+literal+codigo[fin:]
+    salida=Path('numenexcodice_integrado.py')
+    compile(codigo,str(salida),'exec')
+    salida.write_text(codigo,encoding='utf-8')
+    print('Banco integrado: 100 imágenes | SHA256:',hashlib.sha256(salida.read_bytes()).hexdigest(),flush=True)
+    if salida.stat().st_size>25*1024*1024:print('Archivo grande: subir mediante Git, no mediante el editor web.',flush=True)
+
+def _v103_generar_banco():
+    # Herramienta manual opcional existente, protegida por opt-in explícito.
+    # Sin esta autorización el flujo del workflow no tiene coste de imágenes.
+    if os.getenv('NUMEN_PERMITIR_API_IMAGEN_PAGADA','false').lower()!='true':
+        raise SystemExit('Generación de pago desactivada. Usar --exportar-banco-103 y generar las imágenes en ChatGPT Plus.')
+    clave=os.getenv('OPENAI_API_KEY','').strip()
+    if not clave:raise SystemExit('Falta OPENAI_API_KEY.')
+    import base64,io,requests
+    from PIL import Image
+    _v103_exportar()
+    limite=max(1,min(94,int(os.getenv('NUMEN_MAX_IMAGENES_API','1'))))
+    existentes=_v103_banco()
+    referencia=base64.b64decode(_NUMEN_ARTE[NUMEN_REFERENCIA_RUBIA])
+    n=0
+    for slot in range(7,101):
+        if slot in existentes:continue
+        if n>=limite:break
+        f=NUMEN_BANCO_HD/f'{slot:03d}.jpg'
+        if f.exists():
+            print('Archivo rechazado: revisar manualmente antes de reemplazar',f,flush=True);continue
+        r=requests.post('https://api.openai.com/v1/images/edits',
+            headers={'Authorization':'Bearer '+clave},
+            data={'model':os.getenv('NUMEN_MODELO_IMAGEN','gpt-image-2.5-sunburst'),
+                  'prompt':_v103_prompt(slot),'size':'1920x1080','quality':'high','n':'1'},
+            files={'image':('androide.jpg',referencia,'image/jpeg')},timeout=(15,300))
+        n+=1
+        if not r.ok:raise RuntimeError('Generación de imagen no confirmada: HTTP '+str(r.status_code))
+        data=base64.b64decode(r.json()['data'][0]['b64_json'],validate=True)
+        with Image.open(io.BytesIO(data)) as im:
+            if im.size!=(1920,1080):raise RuntimeError('Resolución de origen no coincide con Full HD')
+            tmp=f.with_suffix('.tmp');im.convert('RGB').save(tmp,format='JPEG',quality=93,optimize=True);tmp.replace(f)
+        print('Imagen generada | slot',slot,'| verificar identidad y postura antes de integrar',flush=True)
+    print('Banco disponible:',len(_v103_banco()),'/100',flush=True)
+
+def _v103_gancho(d):
+    # Pregunta editorial ya aprobada. No delegar su sustitución a otra IA.
+    q=' '.join(str(d.get('pregunta') or '').strip().split())
+    q=q.strip('¿?¡! .')
+    if not q:
+        titulo=' '.join(str(d.get('titulo') or 'Qué cambia en nuestra vida').split()).strip('¿?¡! .')
+        q='Qué podemos aprender de '+titulo
+    return '¿'+q+'?'
+
+def _v103_inicio(d,empaque=None):
+    q=_v103_gancho(d)
+    escenas=d['escenas']
+    texto=escenas[0]['texto'].strip()
+    # Si ya es la primera pregunta, no duplicarla.
+    if not _univ_normalizar(texto).startswith(_univ_normalizar(q)):
+        escenas[0]['texto']=q+' '+texto
+    d['gancho_103']=q
+    if empaque is not None:
+        for c in empaque.get('candidatos',[]):c['miniatura']=q
+        short=empaque.get('short')
+        if isinstance(short,dict) and isinstance(short.get('texto'),str):
+            txt=short['texto'].strip()
+            if not _univ_normalizar(txt).startswith(_univ_normalizar(q)):txt=q+' '+txt
+            short['texto']=txt
+    return q
+
+def _v103_visual(d,carpeta):
+    carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
+    banco=_v103_banco()
+    print(f'BANCO REAL 10.3 | {len(banco)}/100 imagenes verificadas en formato y similitud | objetivo 100',flush=True)
+    if NUMEN_BANCO_ESTRICTO_103 and len(banco)!=100:
+        raise FondoHDNoDisponible(f'Banco estricto incompleto {len(banco)}/100. No se publica.')
+    if not banco:raise FondoHDNoDisponible('Banco rubio vacío')
+    memoria=_ent_read(NUMEN_REGISTRO_103,{})
+    if not isinstance(memoria,dict):raise EpisodioRecuperable('Registro de posturas dañado')
+    eid=str(d['id']);prev=memoria.get(eid)
+    if isinstance(prev,list) and prev and all(x in banco for x in prev):
+        slots=prev
+    else:
+        uso={i:sum(isinstance(v,list) and i in v for k,v in memoria.items() if k!=eid) for i in banco}
+        orden=list(banco);random.Random(eid).shuffle(orden);orden.sort(key=uso.get)
+        slots=orden[:min(NUMEN_IMAGENES_POR_VIDEO,len(orden))]
+        # Evitar repetir una misma secuencia cuando el banco lo permite.
+        anteriores={tuple(v) for v in memoria.values() if isinstance(v,list)}
+        for _ in range(100):
+            if tuple(slots) not in anteriores:break
+            if len(slots)<2:break
+            slots=slots[1:]+slots[:1]
+        memoria[eid]=slots;_cola_json(NUMEN_REGISTRO_103,memoria)
+    fotos=[];creditos=[]
+    for slot in slots:
+        nombre=f'plano_rubio_{NUMEN_RUBIA[slot-1]}.jpg' if slot<=6 else f'plano_103_{slot:03d}.jpg'
+        path=carpeta/nombre;path.write_bytes(banco[slot]);fotos.append(path)
+        c=_v10_credito(path);c['numen_pose_103']=slot;c['postura_descripcion']=NUMEN_POSES_103[slot-1]['postura']
+        if slot>6:
+            c.pop('numen_clasificacion_visual',None);c['numen_version_visual']='banco_103';c['consulta_origen']='banco ampliado, referencia rubia'
+        creditos.append(c)
+    # Mantener el fondo CTA sin personaje que requiere el render original.
+    seed=int(hashlib.sha256(eid.encode()).hexdigest()[:16],16)
+    _,cosmos=_numen_fondo_original_91(seed,NUMEN_REFERENCIA_RUBIA)
+    cosmos.save(carpeta/'cta_cosmos.png',format='PNG')
+    mapa=[str(fotos[i%len(fotos)]) for i in range(len(d['escenas']))]
+    _cola_json(carpeta/'creditos_imagenes.json',creditos)
+    _cola_json(carpeta/'PLANOS_103.json',{'disponibles':len(banco),'objetivo':100,'seleccion':slots,'mapa':mapa,'faltantes':[i for i in range(1,101) if i not in banco]})
+    return fotos,creditos,mapa
+
 if __name__=='__main__':
     if '--diagnostico' in sys.argv:_v101_diagnostico()
-    elif '--generar-banco-hd' in sys.argv:_numen_generar_banco_hd()
+    elif '--exportar-banco-103' in sys.argv:_v103_exportar()
+    elif '--integrar-banco-103' in sys.argv:_v103_integrar()
+    elif '--generar-banco-hd' in sys.argv:_v103_generar_banco()
+    elif '--verificar-banco-103' in sys.argv:print(f'BANCO REAL: {len(_v103_banco())}/100',flush=True)
     elif '--self-test' in sys.argv:_ent_test()
     elif '--auth-init' in sys.argv:iniciar_oauth_local()
     elif '--check-facebook' in sys.argv:_fb_diagnostico()
