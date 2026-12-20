@@ -34,6 +34,4 @@ jobs:
           PLAY_DURATION: "300"
           HEADLESS: "true"
           MAX_VIDEOS: "3"
-          MAX_PROXIES: "100"
-          PARALLEL_WORKERS: "20"
         run: python reproduce.py
