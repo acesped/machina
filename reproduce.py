@@ -1,42 +1,81 @@
 #!/usr/bin/env python3
 """
-v7.0: CORS proxy + parallel free proxy testing.
+v8.0: InnerTube con visitorData + headers correctos + ANDROID_VR.
 """
 import asyncio
-import json
 import os
-import random
 import sys
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
-from urllib.parse import quote
 from playwright.async_api import async_playwright
 
-print("[VERSION] reproduce.py v7.0-corsproxy-parallel")
+print("[VERSION] reproduce.py v8.0-visitordata-headers")
 
-CHANNEL          = os.environ.get("CHANNEL", "deusdigitalis").lstrip("@")
-CHANNEL_URL      = os.environ.get("CHANNEL_URL") or f"https://www.youtube.com/@{CHANNEL}/videos"
-PLAY_DURATION    = int(os.environ.get("PLAY_DURATION", "300"))
-HEADLESS         = os.environ.get("HEADLESS", "true").lower() == "true"
-MAX_VIDEOS       = int(os.environ.get("MAX_VIDEOS", "3"))
-MAX_PROXIES      = int(os.environ.get("MAX_PROXIES", "100"))
-PARALLEL_WORKERS = int(os.environ.get("PARALLEL_WORKERS", "20"))
+CHANNEL       = os.environ.get("CHANNEL", "deusdigitalis").lstrip("@")
+CHANNEL_URL   = os.environ.get("CHANNEL_URL") or f"https://www.youtube.com/@{CHANNEL}/videos"
+PLAY_DURATION = int(os.environ.get("PLAY_DURATION", "300"))
+HEADLESS      = os.environ.get("HEADLESS", "true").lower() == "true"
+MAX_VIDEOS    = int(os.environ.get("MAX_VIDEOS", "3"))
 
 INNERTUBE_KEY = "AIzaSyA8eiZmM1FaDVjRy-df2KTyQ_vz_yYM39w"
 INNERTUBE_URL = f"https://www.youtube.com/youtubei/v1/player?key={INNERTUBE_KEY}"
 
-CORS_PROXIES = [
-    "https://corsproxy.io/?url={url}",
-    "https://api.codetabs.com/v1/proxy?quest={url}",
-    "https://cors.eu.org/{url}",
-    "https://test.cors.workers.dev/?{url}",
-]
+# (name, client_name_header, client_version, client_dict, user_agent)
+CLIENTS = [
+    ("ANDROID_VR", "28", "1.60.19", {
+        "clientName": "ANDROID_VR",
+        "clientVersion": "1.60.19",
+        "androidSdkVersion": 32,
+        "osName": "Android",
+        "osVersion": "12L",
+        "hl": "en", "gl": "US",
+    }, "com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip"),
 
-PROXY_SOURCES = [
-    "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=10000&country=all&ssl=yes&anonymity=all",
-    "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",
-    "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt",
-    "https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt",
+    ("ANDROID", "3", "19.09.37", {
+        "clientName": "ANDROID",
+        "clientVersion": "19.09.37",
+        "androidSdkVersion": 30,
+        "osName": "Android",
+        "osVersion": "11",
+        "hl": "en", "gl": "US",
+    }, "com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip"),
+
+    ("IOS", "5", "19.09.3", {
+        "clientName": "IOS",
+        "clientVersion": "19.09.3",
+        "deviceMake": "Apple",
+        "deviceModel": "iPhone14,3",
+        "osName": "iPhone",
+        "osVersion": "15.6.0.19G71",
+        "hl": "en", "gl": "US",
+    }, "com.google.ios.youtube/19.09.3 (iPhone14,3; U; CPU iOS 15_6 like Mac OS X)"),
+
+    ("TVHTML5", "7", "7.20241201.18.00", {
+        "clientName": "TVHTML5",
+        "clientVersion": "7.20241201.18.00",
+        "hl": "en", "gl": "US",
+    }, "Mozilla/5.0 (SMART-TV; Linux; Tizen 6.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/6.0 TV Safari/537.36"),
+
+    ("WEB_EMBEDDED_PLAYER", "56", "1.20241201.01.00", {
+        "clientName": "WEB_EMBEDDED_PLAYER",
+        "clientVersion": "1.20241201.01.00",
+        "clientScreen": "EMBED",
+        "hl": "en", "gl": "US",
+    }, None),
+
+    ("MWEB", "2", "2.20241201.01.00", {
+        "clientName": "MWEB",
+        "clientVersion": "2.20241201.01.00",
+        "hl": "en", "gl": "US",
+    }, "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"),
+
+    ("ANDROID_UNPLUGGED", "29", "8.11.53", {
+        "clientName": "ANDROID_UNPLUGGED",
+        "clientVersion": "8.11.53",
+        "androidSdkVersion": 30,
+        "osName": "Android",
+        "osVersion": "11",
+        "hl": "en", "gl": "US",
+    }, "com.google.android.apps.youtube.music/8.11.53 (Linux; U; Android 11) gzip"),
 ]
 
 
@@ -50,126 +89,86 @@ def is_duration(s):
     return all(p.isdigit() for p in parts)
 
 
-def test_cors_proxy(proxy_template):
+async def get_visitor_data(page):
     try:
-        from curl_cffi import requests as cffi_requests
-    except ImportError:
-        return False
-    test_url = quote("https://httpbin.org/ip", safe="")
-    url = proxy_template.format(url=test_url)
-    try:
-        r = cffi_requests.get(url, impersonate="chrome124", timeout=10)
-        return r.status_code == 200
-    except Exception:
-        return False
+        await page.goto("https://www.youtube.com/", wait_until="domcontentloaded", timeout=30000)
+        await asyncio.sleep(2)
+        visitor = await page.evaluate("() => window.ytcfg?.data_?.VISITOR_DATA || ''")
+        if visitor:
+            print(f"[INFO] visitorData: {visitor[:40]}...")
+        else:
+            print("[WARN] No visitorData found")
+        return visitor
+    except Exception as e:
+        print(f"[WARN] visitorData error: {e}")
+        return ""
 
 
-def try_innertube_via_cors(video_id, cors_proxy):
-    try:
-        from curl_cffi import requests as cffi_requests
-    except ImportError:
-        return None
-    payload = {
-        "context": {"client": {"clientName": "WEB", "clientVersion": "2.20241201.01.00", "hl": "en", "gl": "US"}},
-        "videoId": video_id, "contentCheckOk": True, "racyCheckOk": True,
-    }
-    encoded = quote(INNERTUBE_URL, safe="")
-    url = cors_proxy.format(url=encoded)
-    try:
-        r = cffi_requests.post(url, json=payload, headers={"Content-Type": "application/json"},
-                               impersonate="chrome124", timeout=20)
-        if r.status_code != 200:
-            return None
-        data = r.json()
-        if data.get("playabilityStatus", {}).get("status") != "OK":
-            return None
-        streaming = data.get("streamingData", {})
-        formats = streaming.get("formats", []) + streaming.get("adaptiveFormats", [])
-        for f in formats:
-            if "url" in f and "mp4" in f.get("mimeType", ""):
-                return f["url"]
-    except Exception:
-        pass
-    return None
-
-
-def fetch_free_proxies():
-    try:
-        from curl_cffi import requests as cffi_requests
-    except ImportError:
-        return []
-    proxies = set()
-    for src in PROXY_SOURCES:
-        try:
-            r = cffi_requests.get(src, impersonate="chrome124", timeout=15)
-            if r.status_code != 200:
-                continue
-            for line in r.text.splitlines():
-                line = line.strip()
-                if not line or line.startswith("#"):
-                    continue
-                if ":" in line and not line.startswith("http"):
-                    proxies.add(f"http://{line}")
-                elif line.startswith("http"):
-                    proxies.add(line)
-        except Exception:
-            continue
-    result = list(proxies)
-    random.shuffle(result)
-    return result[:MAX_PROXIES]
-
-
-def try_innertube_with_proxy(video_id, proxy_url):
+def try_innertube_client(video_id, visitor_data, client_name, client_name_header,
+                         client_version, client_dict, user_agent):
     try:
         from curl_cffi import requests as cffi_requests
     except ImportError:
         return None
+
+    client = dict(client_dict)
+    if visitor_data:
+        client["visitorData"] = visitor_data
+
     payload = {
-        "context": {"client": {"clientName": "WEB", "clientVersion": "2.20241201.01.00", "hl": "en", "gl": "US"}},
-        "videoId": video_id, "contentCheckOk": True, "racyCheckOk": True,
+        "context": {"client": client},
+        "videoId": video_id,
+        "contentCheckOk": True,
+        "racyCheckOk": True,
     }
+
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "X-Goog-Api-Format-Version": "2",
+        "X-Youtube-Client-Name": client_name_header,
+        "X-Youtube-Client-Version": client_version,
+    }
+    if visitor_data:
+        headers["X-Goog-Visitor-Id"] = visitor_data
+    if user_agent:
+        headers["User-Agent"] = user_agent
+
     try:
         r = cffi_requests.post(
-            INNERTUBE_URL, json=payload,
-            headers={"Content-Type": "application/json", "Accept": "application/json",
-                     "Origin": "https://www.youtube.com", "Referer": "https://www.youtube.com/"},
-            impersonate="chrome124",
-            proxies={"http": proxy_url, "https": proxy_url},
-            timeout=8,
+            INNERTUBE_URL, json=payload, headers=headers,
+            impersonate="chrome124", timeout=20,
         )
-        if r.status_code != 200:
-            return None
-        data = r.json()
-        if data.get("playabilityStatus", {}).get("status") != "OK":
-            return None
-        streaming = data.get("streamingData", {})
-        formats = streaming.get("formats", []) + streaming.get("adaptiveFormats", [])
-        for f in formats:
-            if "url" in f and "mp4" in f.get("mimeType", ""):
-                return f["url"]
-    except Exception:
+    except Exception as e:
+        print(f"[WARN] {client_name}: {str(e)[:100]}")
         return None
+
+    if r.status_code != 200:
+        print(f"[WARN] {client_name}: HTTP {r.status_code} {r.text[:150]}")
+        return None
+
+    try:
+        data = r.json()
+    except Exception:
+        print(f"[WARN] {client_name}: invalid JSON")
+        return None
+
+    playability = data.get("playabilityStatus", {})
+    status = playability.get("status")
+    if status != "OK":
+        reason = playability.get("reason", "unknown")
+        print(f"[WARN] {client_name}: status={status} reason={reason[:100]}")
+        return None
+
+    streaming = data.get("streamingData", {})
+    formats = streaming.get("formats", []) + streaming.get("adaptiveFormats", [])
+    for f in formats:
+        if "url" in f and "mp4" in f.get("mimeType", ""):
+            print(f"[OK] {client_name}: got URL")
+            return f["url"]
+
+    print(f"[WARN] {client_name}: no mp4 formats")
     return None
-
-
-def try_innertube_with_proxies_parallel(video_id, proxies):
-    print(f"[INFO] Testing {len(proxies)} proxies in parallel ({PARALLEL_WORKERS} workers)...")
-    with ThreadPoolExecutor(max_workers=PARALLEL_WORKERS) as ex:
-        futures = {ex.submit(try_innertube_with_proxy, video_id, p): p for p in proxies}
-        for i, fut in enumerate(as_completed(futures), 1):
-            proxy = futures[fut]
-            try:
-                url = fut.result()
-            except Exception:
-                url = None
-            if url:
-                print(f"[OK] Proxy worked ({i}/{len(proxies)}): {proxy[:50]}")
-                for f in futures:
-                    f.cancel()
-                return url, proxy
-            if i % 10 == 0:
-                print(f"[INFO] Tested {i}/{len(proxies)} proxies...")
-    return None, None
 
 
 async def accept_consent(page):
@@ -273,21 +272,6 @@ async def play_direct_url(page, url, label):
 async def main():
     print(f"[{datetime.now().isoformat()}] Canal: @{CHANNEL} | Duración: {PLAY_DURATION}s")
 
-    # 1. Test CORS proxies
-    print("[INFO] Testing CORS proxies...")
-    working_cors = []
-    for cors in CORS_PROXIES:
-        if test_cors_proxy(cors):
-            working_cors.append(cors)
-            print(f"[OK] CORS proxy works: {cors}")
-        else:
-            print(f"[WARN] CORS proxy failed: {cors}")
-
-    # 2. Fetch free proxies
-    print("[INFO] Fetching free proxies...")
-    free_proxies = fetch_free_proxies()
-    print(f"[INFO] {len(free_proxies)} free proxies downloaded")
-
     async with async_playwright() as p:
         browser = await p.chromium.launch(
             headless=HEADLESS,
@@ -305,91 +289,4 @@ async def main():
                 "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
             ),
             locale="es-ES",
-            viewport={"width": 1280, "height": 720},
-        )
-        await context.add_cookies([
-            {"name": "SOCS",    "value": "CAI",    "domain": ".youtube.com", "path": "/"},
-            {"name": "CONSENT", "value": "YES+cb", "domain": ".youtube.com", "path": "/"},
-        ])
-        page = await context.new_page()
-
-        try:
-            print(f"[INFO] Navegando a {CHANNEL_URL}")
-            await page.goto(CHANNEL_URL, wait_until="domcontentloaded", timeout=60000)
-            await asyncio.sleep(3)
-            await accept_consent(page)
-            await asyncio.sleep(2)
-
-            videos = await get_video_list(page, limit=MAX_VIDEOS)
-            if not videos:
-                print("[ERROR] No se encontró ningún video")
-                sys.exit(1)
-
-            print(f"[INFO] {len(videos)} videos a probar:")
-            for i, (vid, title) in enumerate(videos):
-                print(f"  {i+1}. {vid} — {title}")
-
-            playing = False
-            for i, (vid, title) in enumerate(videos):
-                print(f"\n[INFO] === Video {i+1}/{len(videos)}: {vid} — {title} ===")
-
-                # 1. Try CORS proxies
-                for cors in working_cors:
-                    print(f"[INFO] Trying CORS proxy: {cors[:50]}")
-                    url = try_innertube_via_cors(vid, cors)
-                    if url:
-                        await play_direct_url(page, url, f"cors/{cors[:30]}")
-                        playing = True
-                        break
-                if playing:
-                    break
-
-                # 2. Try free proxies in parallel
-                if free_proxies:
-                    url, proxy = try_innertube_with_proxies_parallel(vid, free_proxies)
-                    if url:
-                        await play_direct_url(page, url, f"proxy/{proxy[:30]}")
-                        playing = True
-                        break
-
-                print(f"[WARN] Video {vid} falló con todos los métodos")
-
-            if not playing:
-                print("[ERROR] Ningún método funcionó para ningún video")
-                sys.exit(1)
-
-            await force_play(page)
-            await asyncio.sleep(2)
-
-            elapsed = 0
-            while elapsed < PLAY_DURATION:
-                await asyncio.sleep(5)
-                elapsed += 5
-                state = await page.evaluate("""
-                    () => {
-                        const v = document.querySelector('video');
-                        return v ? {
-                            paused: v.paused,
-                            currentTime: Math.round(v.currentTime),
-                            duration: Math.round(v.duration || 0),
-                            ended: v.ended
-                        } : null;
-                    }
-                """)
-                print(f"[INFO] t={elapsed}s estado={state}")
-                if state and state["paused"] and not state["ended"]:
-                    await force_play(page)
-                if state and state["ended"]:
-                    break
-
-            print("[OK] Reproducción completada")
-
-        except Exception as e:
-            print(f"[ERROR] {e}")
-            sys.exit(1)
-        finally:
-            await browser.close()
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+            viewport={"width": 1280, "height": 
