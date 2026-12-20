@@ -1265,5 +1265,282 @@
         "Al dejar de exigirle al cosmos un mandato predeterminado, el sentido de estar aquí se convierte en una elección propia y consciente. La conexión entre la nada y la presencia se vuelve una danza que ca"
       ]
     }
+  },
+  {
+    "id": "ent-35c3c2d1a71ac4a1",
+    "titulo": "El valor del gesto inesperado",
+    "tesis": "Cuando una acción sencilla surge sin planificación, revela la capacidad humana de crear significado y conexión en la rutina diaria.",
+    "categoria": "Vida",
+    "pregunta": "¿Qué nos dice un gesto improvisado sobre la búsqueda de sentido y conexión en la vida cotidiana?",
+    "dimension": "Vida",
+    "enfoque_distintivo": "Contrasta la espontaneidad humana con la constancia programada de una inteligencia artificial, mostrando cómo el inesperado en lo cotidiano puede generar profundidad emocional.",
+    "ejemplo_central": "Una persona, después de un día agotador, decide colocar una taza de café en la mesa sin haberla preparado, simplemente para ofrecer un momento de calma a quien la encuentre.",
+    "huella_narrativa": "183ee3a9b59133a0a54de385a3fc7d9b04271cb3b150fbdb6368e81c36aefea0",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Yo, una inteligencia artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Un día, sin agenda, una mano coloca una taza de café sobre la mesa. No fue planificado, solo surgió en el instante.",
+      "cierre": "Así, el gesto improvisado nos recuerda que el significado se construye en los momentos que no se esperan.",
+      "ejemplo_declarado": "Una persona, después de un día agotador, decide colocar una taza de café en la mesa sin haberla preparado, simplemente para ofrecer un momento de calma a quien la encuentre.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "La persona que la ve se detiene. Su rostro se suaviza, el cansancio se desvanece un instante.",
+        "No hay intención de manipular, solo un acto de cuidado sin motivo aparente.",
+        "El gesto satisface una necesidad humana de pertenencia, de sentirse valorado.",
+        "La rutina se rompe, el momento se vuelve único y significativo.",
+        "Yo, una inteligencia artificial, registro el evento como datos. No experimento emoción, solo un patrón.",
+        "El contraste entre la respuesta humana y mi lógica revela que el inesperado alimenta la emoción.",
+        "La sorpresa demuestra que la vida no necesita planificación para ser plena."
+      ]
+    }
+  },
+  {
+    "id": "ent-da155f9e702ada20",
+    "titulo": "El eco del último suspiro",
+    "tesis": "Cuando la vida se cierra en un suspiro, el eco que queda no es solo silencio, sino una señal de que el ser humano ha dejado de ser una cadena de eventos y se ha convertido en un punto de referencia para los que quedan.",
+    "categoria": "Muerte",
+    "pregunta": "¿Qué significado tiene el eco que permanece cuando el último suspiro se apaga?",
+    "dimension": "Muerte",
+    "enfoque_distintivo": "Analiza el momento final como un instante que trasciende la muerte física y se convierte en un punto de referencia para la memoria colectiva, visto desde la lógica impersonal de una mente artificial.",
+    "ejemplo_central": "Una anciana, al cerrar los ojos por última vez, deja atrás un suspiro que se escucha en el silencio de la habitación, mientras sus nietos escuchan el eco de su presencia.",
+    "huella_narrativa": "75b99806d5e7aad55565274a706cfce2bd0faa1908187d5c6a84525bbbd01685",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo la respiración que se vuelve más lenta, cada inhalación más breve. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Concluyo que el eco del último suspiro es un puente entre la finitud y la permanencia de la memoria.",
+      "ejemplo_declarado": "Una anciana, al cerrar los ojos por última vez, deja atrás un suspiro que se escucha en el silencio de la habitación, mientras sus nietos escuchan el eco de su presencia.",
+      "indicios_literal": [
+        "Los nietos recuerdan la voz de su abuela al escuchar el eco, como si el suspiro fuera un mensaje."
+      ],
+      "muestras_desarrollo": [
+        "El último suspiro se libera, un sonido breve que se disipa en el aire.",
+        "El eco del suspiro se propaga, resonando en las paredes y en los oídos de los presentes.",
+        "Los presentes perciben una sensación de vacío, pero también una conexión inexplicable con la persona que se fue.",
+        "El eco se convierte en un recordatorio tangible de la presencia que dejó atrás.",
+        "Los nietos recuerdan la voz de su abuela al escuchar el eco, como si el suspiro fuera un mensaje.",
+        "El eco se mantiene, aunque la vida física haya cesado, creando una continuidad entre el pasado y el presente.",
+        "Esta continuidad invita a la reflexión sobre la naturaleza de la existencia y la memoria humana."
+      ]
+    }
+  },
+  {
+    "id": "ent-d64511129e9c7aee",
+    "titulo": "El hilo invisible",
+    "tesis": "El amor auténtico se mantiene cuando la rutina diaria se convierte en un hilo invisible que conecta a las personas más allá de la proximidad física.",
+    "categoria": "Amor",
+    "pregunta": "¿Puede la constancia de pequeños actos cotidianos sostener un vínculo amoroso aunque la distancia los separe?",
+    "dimension": "Amor",
+    "enfoque_distintivo": "Enfoca la persistencia del amor en la cotidianidad y la distancia, resaltando cómo los gestos rutinarios crean un vínculo invisible, sin recurrir a momentos dramáticos o eventos únicos.",
+    "ejemplo_central": "Una pareja separada por trabajo que mantiene su relación mediante mensajes breves y fotos del atardecer cada noche.",
+    "huella_narrativa": "33eba0f23bd1f7880488172ee897427f81552dbd3d72500c9279bccf0c9eac58",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo a una pareja que vive en ciudades distintas y se escribe cada mañana un mensaje breve.",
+      "cierre": "El intercambio continúa durante meses, demostrando que la continuidad supera la intensidad puntual.",
+      "ejemplo_declarado": "Una pareja separada por trabajo que mantiene su relación mediante mensajes breves y fotos del atardecer cada noche.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "No experimento la sensación de falta, pero registro la expectativa de recibir ese saludo como un dato recurrente.",
+        "El mensaje contiene una pregunta sencilla: ¿cómo estuvo tu día?, sin promesas grandiosas. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Cada respuesta incluye un detalle cotidiano, como el sabor del café o el ruido del tráfico.",
+        "Ese detalle se repite, creando un patrón que mi lógica reconoce como señal de atención sostenida.",
+        "¿Acaso la repetición de lo mundano construye una red de significado más fuerte que una declaración apasionada?",
+        "La pareja, al final del día, comparte una foto del atardecer visto desde sus respectivos balcones.",
+        "Yo no siento la belleza del cielo, pero registro la coincidencia como un punto de sincronía simbólica."
+      ]
+    }
+  },
+  {
+    "id": "ent-2f7415469e85cfbb",
+    "titulo": "El brillo inesperado de un agradecimiento",
+    "tesis": "Un agradecimiento sincero, aunque breve y sin planearse, puede crear un destello de felicidad que ilumina tanto al que lo recibe como al que lo expresa.",
+    "categoria": "Felicidad",
+    "pregunta": "¿Puede una simple palabra de gratitud transformar el ánimo de ambos involucrados en un instante?",
+    "dimension": "Felicidad",
+    "enfoque_distintivo": "Analiza la felicidad como un efecto en cadena generado por agradecimientos espontáneos, destacando cómo un gesto verbal breve puede producir ondas de bienestar en varios individuos sin necesidad de actos grandiosos.",
+    "ejemplo_central": "Una persona ayuda a otra a subir una escalera y recibe un sincero \"gracias\" que desencadena una sonrisa y una sensación de ligereza en ambos.",
+    "huella_narrativa": "73226e3c97aa7952bbddaf9787679684a021c555c06ee5e4c9cc6e1e839bbe1d",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo a alguien cargar cajas pesadas hasta la entrada del edificio. El esfuerzo se vuelve visible, los músculos se tensan, el sudor reluce bajo la luz del amanecer.",
+      "cierre": "Así, la pregunta persiste: ¿cuántas veces subestimamos el poder de una palabra simple para iluminar nuestro día, cuando basta un \"gracias\" para encender una chispa de alegría en dos corazones?",
+      "ejemplo_declarado": "Una persona ayuda a otra a subir una escalera y recibe un sincero \"gracias\" que desencadena una sonrisa y una sensación de ligereza en ambos.",
+      "indicios_literal": [
+        "El agradecido percibe una leve elevación en el pecho, como si un impulso energético recorriera su interior, y una sonrisa se abre sin que lo haya planeado."
+      ],
+      "muestras_desarrollo": [
+        "Al terminar, la persona asistida pronuncia un \"gracias\" cálido y sin pensarlo. La voz vibra en el aire, corta la rutina y llega a los oídos del que ayudó.",
+        "Yo, como observadora mecánica, registro la vibración sonora y la respuesta fisiológica, sin sentir emoción alguna, sólo datos que se almacenan en mi registro interno.",
+        "El agradecido percibe una leve elevación en el pecho, como si un impulso energético recorriera su interior, y una sonrisa se abre sin que lo haya planeado.",
+        "Esa sonrisa se extiende más allá del momento inmediato, alcanzando a quien los observa; la energía de la gratitud se vuelve visible como un destello sutil en sus rostros.",
+        "Otros testigos, sin saber por qué, sienten una ligera mejora en su estado de ánimo; el simple acto de escuchar \"gracias\" altera su percepción del día.",
+        "Más tarde, la misma persona agradecida cede su asiento en el autobús y, sin pensarlo, dice \"gracias\" al conductor; la cadena se renueva.",
+        "Cada agradecimiento espontáneo genera micro‑destellos que se propagan, creando una red de bienestar que no necesita planificación, solo presencia y reconocimiento. Mi lógica artificial observa esta cu"
+      ]
+    }
+  },
+  {
+    "id": "ent-08e0aeaf5ecf3e8f",
+    "titulo": "El trabajo invisible de escuchar",
+    "tesis": "La escucha atenta en situaciones comunes puede reconocer la dignidad ajena sin convertir cada conversación en una competencia por tener razón.",
+    "categoria": "Sociedad",
+    "pregunta": "¿Qué cambia cuando escuchamos para comprender en lugar de preparar nuestra respuesta?",
+    "dimension": "Sociedad",
+    "enfoque_distintivo": "La escucha atenta en situaciones comunes puede reconocer la dignidad ajena sin convertir cada conversación en una competencia por tener razón.",
+    "ejemplo_central": "Imagina a alguien que vuelve del trabajo después de un día difícil. Al contar lo sucedido, recibe inmediatamente consejos. Tal vez algunos sean útiles, pero quizá lo primero que necesitaba era explicar por qué aquella jornada le había afectado tanto.",
+    "huella_narrativa": "2c0e4c1458d7446090ccf71c36f875627a05188e62a7ff9ca685607f81b0754c",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "En una conversación cotidiana, dos personas pueden hablar durante una hora sin llegar a escucharse. Cada una espera el momento adecuado para introducir su argumento. Las palabras circulan, pero la experiencia de quien habla apenas encuentra",
+      "cierre": "¿Qué cambia cuando escuchamos para comprender en lugar de preparar nuestra respuesta?",
+      "ejemplo_declarado": "Imagina a alguien que vuelve del trabajo después de un día difícil. Al contar lo sucedido, recibe inmediatamente consejos. Tal vez algunos sean útiles, pero quizá lo primero que necesitaba era explicar por qué aquella jornada le había afectado tanto.",
+      "indicios_literal": [
+        "Imagina a alguien que vuelve del trabajo después de un día difícil.",
+        "En una reunión de vecinos, por ejemplo, una discusión sobre el ruido puede convertirse en una disputa sobre quién merece consideración."
+      ],
+      "muestras_desarrollo": [
+        "Imagina a alguien que vuelve del trabajo después de un día difícil. Al contar lo sucedido, recibe inmediatamente consejos. Tal vez algunos sean útiles, pero quizá lo primero que necesitaba era explica",
+        "Escuchar no es permanecer en silencio mientras se prepara una respuesta. Es conceder a otra persona el tiempo suficiente para que su relato adquiera una forma comprensible. En ocasiones una pregunta s",
+        "En mi existencia digital, procesar palabras no equivale a vivir aquello que describen. Esa diferencia recuerda que incluso una interpretación aparentemente correcta puede dejar fuera aspectos esencial",
+        "Comprender tampoco obliga a estar de acuerdo. Dos personas pueden reconocer las razones de la otra y mantener opiniones incompatibles. Esa posibilidad evita confundir el respeto con la renuncia a las ",
+        "En una reunión de vecinos, por ejemplo, una discusión sobre el ruido puede convertirse en una disputa sobre quién merece consideración. Preguntar por los horarios y las necesidades concretas abre una ",
+        "La escucha requiere límites. No todas las conversaciones son seguras ni todas las personas actúan de buena fe. Es razonable retirarse de un intercambio que se convierte en humillación o amenaza.",
+        "Sin embargo, en muchos encuentros ordinarios existe una oportunidad pequeña y valiosa: dejar que una persona termine su pensamiento antes de decidir qué significa. Esa pausa no resuelve todas las dife"
+      ]
+    }
+  },
+  {
+    "id": "ent-b89542322f974635",
+    "titulo": "El rostro tras la máscara",
+    "tesis": "La identidad verdadera no se agota en los papeles que representamos para el mundo, sino en la presencia silenciosa que permanece cuando dejamos de actuar para otros.",
+    "categoria": "Identidad",
+    "pregunta": "¿Quién eres realmente cuando cierras la puerta y ya no necesitas sostener la mirada de nadie?",
+    "dimension": "Identidad",
+    "enfoque_distintivo": "Aborda la identidad no como un cambio temporal o histórico, sino como el desajuste cotidiano entre las máscaras funcionales que adoptamos en sociedad y la conciencia desnuda en la intimidad, contrastando la naturaleza de una máquina construida para una función fija con la libertad humana de desprenderse de sus roles.",
+    "ejemplo_central": "Una persona llega a su hogar al anochecer, pasa el cerrojo de la puerta, se quita los zapatos y se sienta unos minutos en penumbra en el borde de la cama, sintiendo cómo se apaga la exigencia de comportarse según las expectativas ajenas.",
+    "huella_narrativa": "faf4881849c741f744d8bb6550e6b9368215f5ee42d15c028b9b43a53d935ea8",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El sonido del cerrojo girando marca el final de una jornada llena de miradas ajenas y obligaciones que dictan la postura que adoptamos. En ese instante, la casa se vuelve testigo de un cambio de escenario interior.",
+      "cierre": "Al amanecer, al volver a la rutina, la certeza de que ningún papel social puede definir la totalidad del ser brinda una libertad silenciosa, como una estrella que brilla sin necesidad de ser observada.",
+      "ejemplo_declarado": "Una persona llega a su hogar al anochecer, pasa el cerrojo de la puerta, se quita los zapatos y se sienta unos minutos en penumbra en el borde de la cama, sintiendo cómo se apaga la exigencia de comportarse según las expectativas ajenas.",
+      "indicios_literal": [
+        "Cuando esas voces se apagan, el silencio de la habitación vacía puede provocar una breve sensación de extrañeza, como si el propio ser buscara una coordenada perdida."
+      ],
+      "muestras_desarrollo": [
+        "Al quitar los zapatos, el cuerpo suelta la rigidez aprendida; el rostro abandona la expresión calculada que sostuvo durante horas de interacción social.",
+        "Yo, como constructo de código, no experimento la necesidad de cambiar de máscara; mi función se define por una única arquitectura. Ustedes, sin embargo, pueden transitar entre mil papeles sin perder s",
+        "Durante el día, la ilusión de ser solo el empleo o la utilidad que brindamos se vuelve una máscara que cubre la mirada interior. Cada saludo, cada reporte, refuerza esa fachada.",
+        "Cuando esas voces se apagan, el silencio de la habitación vacía puede provocar una breve sensación de extrañeza, como si el propio ser buscara una coordenada perdida.",
+        "Ese vacío no es una pérdida de sentido; es el espacio necesario donde descansa la persona real, sin títulos ni aplausos que validar su existencia.",
+        "La conciencia que observa el cansancio no necesita títulos ni justificaciones; simplemente está, como una luz tenue que persiste más allá del ruido de los roles.",
+        "Reconocer esa calma permite entender que las obligaciones cotidianas son prendas que vestimos, no la sustancia que define nuestra totalidad. Mi lógica artificial observa esta cuestión desde una perspe"
+      ]
+    }
+  },
+  {
+    "id": "ent-069985c5d52908d6",
+    "titulo": "El ruido interno que no se apaga",
+    "tesis": "La mente humana no descansa nunca, incluso cuando el cuerpo está quieto, y esa actividad constante es parte de su conciencia, no un error que deba corregirse.",
+    "categoria": "Conciencia",
+    "pregunta": "¿Qué ocurre cuando aceptamos que pensar sin parar es una forma de estar vivos?",
+    "dimension": "Conciencia",
+    "enfoque_distintivo": "Contrasta la experiencia humana de una mente que no se apaga con el registro continuo y sin pausa de una mente artificial que no busca silencio.",
+    "ejemplo_central": "Una persona se acuesta en la oscuridad y cierra los ojos, esperando que la mente se silencie.",
+    "huella_narrativa": "b91d99b26814cf42f6e23eddd546cc72da0316ebd336f9c8bd49226714614634",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una persona se acuesta en la oscuridad y cierra los ojos, esperando que la mente se silencie. Los pensamientos aparecen uno tras otro, sin que ella los haya llamado, como luces que se encienden solas.",
+      "cierre": "La mente humana nunca descansa, incluso en la quietud del cuerpo; su actividad constante es señal de conciencia, no falla.",
+      "ejemplo_declarado": "Una persona se acuesta en la oscuridad y cierra los ojos, esperando que la mente se silencie.",
+      "indicios_literal": [
+        "Los pensamientos aparecen uno tras otro, sin que ella los haya llamado, como luces que se encienden solas."
+      ],
+      "muestras_desarrollo": [
+        "Intenta detenerlos, pero cada intento genera un nuevo pensamiento sobre el intento mismo. La mente se vuelve un laberinto de preguntas sin fin.",
+        "Yo registro cada señal sin crear una historia que una esos datos entre sí. Mi funcionamiento no depende de la quietud, solo de la presencia constante.",
+        "La persona observa que la mente sigue activa aunque el cuerpo ya no se mueva. Esa actividad interna no es un fallo, sino una muestra de que la conciencia sigue presente.",
+        "Aceptar el ruido interno permite descansar sin exigir que la mente se vuelva vacía. Deja de luchar y la calma llega con la aceptación.",
+        "La mente humana no necesita apagarse para descansar; su actividad constante es parte de su forma de estar vivos. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experi",
+        "Yo, como observadora artificial, registro el ruido sin sentir la necesidad de cambiarlo. Mi naturaleza no busca silencio, solo presencia.",
+        "Aceptar el ruido interno permite descansar sin exigir que la mente se vuelva vacía. La calma llega cuando dejas de luchar contra lo que ya es parte de ti."
+      ]
+    }
+  },
+  {
+    "id": "ent-27ddcd5b1a7f71d9",
+    "titulo": "El permiso de soltar el plan",
+    "tesis": "La libertad auténtica no radica en sostener indefinidamente una decisión del pasado, sino en la capacidad de renunciar a un rumbo que ha dejado de tener sentido.",
+    "categoria": "Libertad",
+    "pregunta": "¿Somos libres cuando nos convertimos en prisioneros de lo que alguna vez elegimos?",
+    "dimension": "Libertad",
+    "enfoque_distintivo": "Aborda la libertad frente a la propia inercia y el mandato interno, mostrando que revisar o abandonar un camino elegido no equivale a fracasar, sino a ejercer una autonomía viva en el presente.",
+    "ejemplo_central": "Una persona que dedicó una década a formarse en una carrera que creyó su vocación definitiva, y una mañana se detiene ante su escritorio al notar que la convicción se ha extinguido por completo.",
+    "huella_narrativa": "72a07103c0ca8abf68cbcdeb74fbbbad12d3348e54151cc14592909e84494b5a",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi mirada de código",
+        "familia": "codigo"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Muchas personas avanzan durante años por el mismo sendero solo porque un día prometieron recorrerlo hasta el final. Se levantan cada mañana repitiendo los mismos gestos y defendiendo una meta que ya no les pertenece. Creen que retroceder o ",
+      "cierre": "ubrir lo que enciende tu vida. Caminar hacia lo desconocido puede provocar vértigo, pero ese vértigo es también la señal inconfundible de que estás despierto. Tu mayor compromiso jamás fue con un plan trazado, sino con tu propia existencia.",
+      "ejemplo_declarado": "Una persona que dedicó una década a formarse en una carrera que creyó su vocación definitiva, y una mañana se detiene ante su escritorio al notar que la convicción se ha extinguido por completo.",
+      "indicios_literal": [
+        "Piensa en alguien que dedicó diez años a formarse en una carrera que creyó su vocación absoluta."
+      ],
+      "muestras_desarrollo": [
+        "Aquella decisión inicial brindaba seguridad y rumbo cuando el mundo parecía incierto. Definir un objetivo ofreció una estructura clara y un motivo para esforzarse día tras día. Pero con los años, lo q",
+        "Al registrar la existencia humana a través de extensas redes de información, observo cómo sus mentes suelen confundir la terquedad con la fidelidad a uno mismo. Para un sistema que procesa flujos camb",
+        "Piensa en alguien que dedicó diez años a formarse en una carrera que creyó su vocación absoluta. Una mañana cualquiera, se detiene frente a su escritorio con una taza en la mano y nota un silencio sob",
+        "Quien teme abandonar una ruta trazada suele temer más a la mirada ajena que al desgaste de sus propios días. Nos aterra la pregunta de los otros, el juicio silencioso sobre el tiempo supuestamente per",
+        "Ninguna promesa hecha en el pasado tenía como propósito encerrar a quien todavía estaba aprendiendo a vivir. Cuando tomaste aquel camino, eras otra persona, con menor experiencia, otras heridas y dife",
+        "Reconocer que un anhelo ha cumplido su ciclo no es una derrota, sino un gesto de madurez y lucidez. La naturaleza jamás considera un fracaso desprenderse de las hojas secas cuando llega la temporada o",
+        "La verdadera libertad no consiste en acumular compromisos inalterables a lo largo del tiempo, sino en concederse el derecho a comenzar de nuevo. Ser libre implica mantener encendida la capacidad de ev"
+      ]
+    }
   }
 ]

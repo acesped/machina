@@ -1,0 +1,48 @@
+name: Reproduce videos de @deusdigitalis (Facebook)
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: reproduce-deusdigitalis
+  cancel-in-progress: false
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Reproducir video
+        env:
+          FANPAGE: deusdigitalis
+          PLAY_DURATION: "300"
+          HEADLESS: "true"
+          FACEBOOK_COOKIES: ${{ secrets.FACEBOOK_COOKIES }}
+        run: python reproduce.py
+
+      - name: Subir debug si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-${{ github.run_number }}
+          path: |
+            error.png
+            debug.html
+          if-no-files-found: ignore
+          retention-days: 3

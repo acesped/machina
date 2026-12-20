@@ -464,5 +464,85 @@
     "phash": "73ceb6a669448c38",
     "version": "cosmos-v12-original-hd-91",
     "tema": "El azar de haber nacido"
+  },
+  "ent-35c3c2d1a71ac4a1": {
+    "seed": 17881844039818853303,
+    "indice": 5,
+    "pose_id": 5,
+    "pose": "original_hd_06",
+    "sha256": "ab067b40fd356bf039498e2a43f9aea96a3c3260624092ac2c227035d2333a07",
+    "phash": "a47255acb366f0b0",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El valor del gesto inesperado"
+  },
+  "ent-da155f9e702ada20": {
+    "seed": 716621624344474651,
+    "indice": 5,
+    "pose_id": 5,
+    "pose": "original_hd_06",
+    "sha256": "c04513ab52a6c90c29a75f6786fc0e5ea6e78bddeae52d1f15b1b202c036a17e",
+    "phash": "ac725184b3f6a3b0",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El eco del último suspiro"
+  },
+  "ent-d64511129e9c7aee": {
+    "seed": 7517106805944512399,
+    "indice": 4,
+    "pose_id": 4,
+    "pose": "original_hd_05",
+    "sha256": "0a8ce951807e10320ffa87415d540cc722f7850ae382e318ddab66ed47e44efc",
+    "phash": "636b662e13dce822",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El hilo invisible"
+  },
+  "ent-2f7415469e85cfbb": {
+    "seed": 1523236441762727988,
+    "indice": 2,
+    "pose_id": 2,
+    "pose": "original_hd_03",
+    "sha256": "87fa520bd501992f31b5cc900571a6d5d8fe536411f102c0adcdb4cf348a3cc1",
+    "phash": "dede159882eee802",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El brillo inesperado de un agradecimiento"
+  },
+  "ent-08e0aeaf5ecf3e8f": {
+    "seed": 5801224160000764397,
+    "indice": 3,
+    "pose_id": 3,
+    "pose": "original_hd_04",
+    "sha256": "4181244285ac69a3aa4e4c71857c332752d0e791d1b437201bc9a61cefc2e1ac",
+    "phash": "e336f06c36909cc6",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El trabajo invisible de escuchar"
+  },
+  "ent-b89542322f974635": {
+    "seed": 9533423852586914435,
+    "indice": 8,
+    "pose_id": 8,
+    "pose": "original_hd_09",
+    "sha256": "9dbd31f85ddbca200c3b1db1bc7edbfb3e719439cdd120658540821dc0bca735",
+    "phash": "a69fe41f994c1312",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El rostro tras la máscara"
+  },
+  "ent-069985c5d52908d6": {
+    "seed": 5232804699115602697,
+    "indice": 0,
+    "pose_id": 0,
+    "pose": "original_hd_01",
+    "sha256": "7ed265aaa8192dd3b0ea1c149b97d1c4cb0535194b9444442ec01bc6e25425b5",
+    "phash": "7c425e74423eb692",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El ruido interno que no se apaga"
+  },
+  "ent-27ddcd5b1a7f71d9": {
+    "seed": 10861184745231127128,
+    "indice": 9,
+    "pose_id": 9,
+    "pose": "original_hd_10",
+    "sha256": "80f52c76f7f1dc8a553d165ebd9aa6ddeac2cbc7abae053222681660d261f3c0",
+    "phash": "d3f496d0c37c2d02",
+    "version": "cosmos-v12-original-hd-91",
+    "tema": "El permiso de soltar el plan"
   }
 }

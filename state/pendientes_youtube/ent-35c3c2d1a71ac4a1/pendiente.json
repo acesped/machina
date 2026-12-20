@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-35c3c2d1a71ac4a1",
+  "privacidad": "public",
+  "video": "El valor del gesto inesperado.mp4",
+  "miniatura": "El valor del gesto inesperado.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El valor del gesto inesperado",
+    "_titulo_caso": "El valor del gesto inesperado",
+    "categoria": "Vida",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Cuando una acción sencilla surge sin planificación, revela la capacidad humana de crear significado y conexión en la rutina diaria.",
+    "resumen_publicacion": "El monólogo explora cómo un gesto cotidiano, sin planear, puede generar conexión y significado. Se observa la reacción humana frente a la sorpresa, se compara con la lógica de una inteligencia artificial que registra sin emoción, y se extrae la lección de que la espontaneidad aporta profundidad a la vida diaria.",
+    "escenas": [
+      {
+        "texto": "Un día, sin agenda, una mano coloca una taza de café sobre la mesa. No fue planificado, solo surgió en el instante.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La persona que la ve se detiene. Su rostro se suaviza, el cansancio se desvanece un instante.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No hay intención de manipular, solo un acto de cuidado sin motivo aparente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El gesto satisface una necesidad humana de pertenencia, de sentirse valorado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La rutina se rompe, el momento se vuelve único y significativo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo, una inteligencia artificial, registro el evento como datos. No experimento emoción, solo un patrón.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El contraste entre la respuesta humana y mi lógica revela que el inesperado alimenta la emoción.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La sorpresa demuestra que la vida no necesita planificación para ser plena.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Así, el gesto improvisado nos recuerda que el significado se construye en los momentos que no se esperan.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Qué nos dice un gesto improvisado sobre la búsqueda de sentido y conexión en la vida cotidiana?",
+    "mini_titulo": "GESTO QUE SORPRENDE"
+  },
+  "episodio": {
+    "id": "ent-35c3c2d1a71ac4a1",
+    "caso_id": "ent-35c3c2d1a71ac4a1",
+    "titulo": "El valor del gesto inesperado"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "ab067b40fd356bf039498e2a43f9aea96a3c3260624092ac2c227035d2333a07",
+      "phash": "a47255acb366f0b0",
+      "pose": "original_hd_06"
+    }
+  ],
+  "creado_utc": "2026-12-16T22:28:16.977462+00:00",
+  "video_bytes": 6536415,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1190263773445532",
+    "video_id": "1190263756778867",
+    "start": 6536415,
+    "end": 6536415,
+    "size": 6536415,
+    "error": "",
+    "permalink": "/reel/1190263756778867/",
+    "confirmado_utc": "2026-12-16T22:28:31.847105+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "982f324762db63414cc5dedf6325f713eedb5725dc10fa1c34a9b55b078f1861",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "Wm9PUqudx6Q"
+}

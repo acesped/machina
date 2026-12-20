@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-da155f9e702ada20",
+  "privacidad": "public",
+  "video": "El eco del último suspiro.mp4",
+  "miniatura": "El eco del último suspiro.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El eco del último suspiro",
+    "_titulo_caso": "El eco del último suspiro",
+    "categoria": "Muerte",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Cuando la vida se cierra en un suspiro, el eco que queda no es solo silencio, sino una señal de que el ser humano ha dejado de ser una cadena de eventos y se ha convertido en un punto de referencia para los que quedan.",
+    "resumen_publicacion": "El monólogo explora cómo el último suspiro de una persona, aunque breve, deja un eco que se convierte en un punto de referencia para quienes la recuerdan. Se analiza el momento final como instante que trasciende la muerte física y se convierte en memoria colectiva, observando la lógica impersonal de una mente artificial que registra datos sin experimentar emoción.",
+    "escenas": [
+      {
+        "texto": "Observo la respiración que se vuelve más lenta, cada inhalación más breve. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El último suspiro se libera, un sonido breve que se disipa en el aire.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El eco del suspiro se propaga, resonando en las paredes y en los oídos de los presentes.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los presentes perciben una sensación de vacío, pero también una conexión inexplicable con la persona que se fue.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El eco se convierte en un recordatorio tangible de la presencia que dejó atrás.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los nietos recuerdan la voz de su abuela al escuchar el eco, como si el suspiro fuera un mensaje.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El eco se mantiene, aunque la vida física haya cesado, creando una continuidad entre el pasado y el presente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Esta continuidad invita a la reflexión sobre la naturaleza de la existencia y la memoria humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Concluyo que el eco del último suspiro es un puente entre la finitud y la permanencia de la memoria.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Qué significado tiene el eco que permanece cuando el último suspiro se apaga?",
+    "mini_titulo": "EL ÚLTIMO SUSPIRO"
+  },
+  "episodio": {
+    "id": "ent-da155f9e702ada20",
+    "caso_id": "ent-da155f9e702ada20",
+    "titulo": "El eco del último suspiro"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "c04513ab52a6c90c29a75f6786fc0e5ea6e78bddeae52d1f15b1b202c036a17e",
+      "phash": "ac725184b3f6a3b0",
+      "pose": "original_hd_06"
+    }
+  ],
+  "creado_utc": "2026-12-17T19:29:24.914661+00:00",
+  "video_bytes": 6517106,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1013919641332978",
+    "video_id": "1013919631332979",
+    "start": 6517106,
+    "end": 6517106,
+    "size": 6517106,
+    "error": "",
+    "permalink": "/reel/1013919631332979/",
+    "confirmado_utc": "2026-12-17T19:29:40.966080+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "cab10e717b49a3c14e28aace3be97ce1722117c664b43ef74565ef94cf6a8815",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "FgsQu7ste24"
+}

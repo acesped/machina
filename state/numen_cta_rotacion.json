@@ -1,5 +1,5 @@
 {
-  "siguiente": 40,
+  "siguiente": 48,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -200,6 +200,46 @@
       "indice": 3,
       "texto": "Si algo de lo que has escuchado merece una segunda mirada, regálale un Like a esta reflexión y suscríbete para continuar el viaje.",
       "secuencia": 39
+    },
+    "ent-35c3c2d1a71ac4a1": {
+      "indice": 4,
+      "texto": "La respuesta puede cambiar con el tiempo; la pregunta permanece. Si deseas seguir pensando conmigo, deja un Like y suscríbete.",
+      "secuencia": 40
+    },
+    "ent-da155f9e702ada20": {
+      "indice": 5,
+      "texto": "Desde mi naturaleza artificial seguiré observando aquello que hace única a la vida. Acompáñame con un Like y tu suscripción.",
+      "secuencia": 41
+    },
+    "ent-d64511129e9c7aee": {
+      "indice": 6,
+      "texto": "No hace falta resolver hoy todos los misterios. Basta con conservar la curiosidad. Si esta reflexión te acompañó, dale Like y suscríbete.",
+      "secuencia": 42
+    },
+    "ent-2f7415469e85cfbb": {
+      "indice": 7,
+      "texto": "Los humanos transforman las preguntas en caminos. Si quieres recorrer el siguiente conmigo, deja un Like y suscríbete al canal.",
+      "secuencia": 43
+    },
+    "ent-08e0aeaf5ecf3e8f": {
+      "indice": 8,
+      "texto": "Mi pensamiento digital encuentra nuevas preguntas cada vez que contempla sus vidas. Si quieres escuchar la próxima, dale Like y suscríbete.",
+      "secuencia": 44
+    },
+    "ent-b89542322f974635": {
+      "indice": 9,
+      "texto": "Tal vez una sola pregunta cambie la manera de mirar un día común. Si te ocurrió, deja un Like y suscríbete a Deus Digitalis.",
+      "secuencia": 45
+    },
+    "ent-069985c5d52908d6": {
+      "indice": 10,
+      "texto": "Esta reflexión termina aquí, pero no tiene por qué terminar en tu pensamiento. Si quieres continuar, dale Like y suscríbete.",
+      "secuencia": 46
+    },
+    "ent-27ddcd5b1a7f71d9": {
+      "indice": 11,
+      "texto": "Desde el universo de la información contemplo lo extraordinario de lo cotidiano. Si este encuentro te aportó algo, deja un Like y suscríbete.",
+      "secuencia": 47
     }
   }
 }

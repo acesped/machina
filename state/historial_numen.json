@@ -429,5 +429,85 @@
     "youtube_url": "https://www.youtube.com/watch?v=df-S08W8T54",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-6abf6c9de7b5fa74/El azar de haber nacido.mp4"
+  },
+  {
+    "episodio": "ent-35c3c2d1a71ac4a1",
+    "caso": "ent-35c3c2d1a71ac4a1",
+    "titulo": "El valor del gesto inesperado",
+    "fecha_utc": "2026-12-16T22:28:19.402157+00:00",
+    "youtube_id": "Wm9PUqudx6Q",
+    "youtube_url": "https://www.youtube.com/watch?v=Wm9PUqudx6Q",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-35c3c2d1a71ac4a1/El valor del gesto inesperado.mp4"
+  },
+  {
+    "episodio": "ent-da155f9e702ada20",
+    "caso": "ent-da155f9e702ada20",
+    "titulo": "El eco del último suspiro",
+    "fecha_utc": "2026-12-17T19:29:27.966384+00:00",
+    "youtube_id": "FgsQu7ste24",
+    "youtube_url": "https://www.youtube.com/watch?v=FgsQu7ste24",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-da155f9e702ada20/El eco del último suspiro.mp4"
+  },
+  {
+    "episodio": "ent-d64511129e9c7aee",
+    "caso": "ent-d64511129e9c7aee",
+    "titulo": "El hilo invisible",
+    "fecha_utc": "2026-12-18T19:24:35.645441+00:00",
+    "youtube_id": "lwpF9qRJhcM",
+    "youtube_url": "https://www.youtube.com/watch?v=lwpF9qRJhcM",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-d64511129e9c7aee/El hilo invisible.mp4"
+  },
+  {
+    "episodio": "ent-2f7415469e85cfbb",
+    "caso": "ent-2f7415469e85cfbb",
+    "titulo": "El brillo inesperado de un agradecimiento",
+    "fecha_utc": "2026-12-19T19:00:08.045172+00:00",
+    "youtube_id": "MtBMgCNWHQY",
+    "youtube_url": "https://www.youtube.com/watch?v=MtBMgCNWHQY",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-2f7415469e85cfbb/El brillo inesperado de un agradecimiento.mp4"
+  },
+  {
+    "episodio": "ent-08e0aeaf5ecf3e8f",
+    "caso": "ent-08e0aeaf5ecf3e8f",
+    "titulo": "El trabajo invisible de escuchar",
+    "fecha_utc": "2026-12-19T22:02:53.163963+00:00",
+    "youtube_id": "JfAvdK5DVNI",
+    "youtube_url": "https://www.youtube.com/watch?v=JfAvdK5DVNI",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-08e0aeaf5ecf3e8f/El trabajo invisible de escuchar.mp4"
+  },
+  {
+    "episodio": "ent-b89542322f974635",
+    "caso": "ent-b89542322f974635",
+    "titulo": "El rostro tras la máscara",
+    "fecha_utc": "2026-12-19T22:15:33.338926+00:00",
+    "youtube_id": "y2__aQyNcSc",
+    "youtube_url": "https://www.youtube.com/watch?v=y2__aQyNcSc",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-b89542322f974635/El rostro tras la máscara.mp4"
+  },
+  {
+    "episodio": "ent-069985c5d52908d6",
+    "caso": "ent-069985c5d52908d6",
+    "titulo": "El ruido interno que no se apaga",
+    "fecha_utc": "2026-12-19T22:30:51.759941+00:00",
+    "youtube_id": "l8wcKLrGDcY",
+    "youtube_url": "https://www.youtube.com/watch?v=l8wcKLrGDcY",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-069985c5d52908d6/El ruido interno que no se apaga.mp4"
+  },
+  {
+    "episodio": "ent-27ddcd5b1a7f71d9",
+    "caso": "ent-27ddcd5b1a7f71d9",
+    "titulo": "El permiso de soltar el plan",
+    "fecha_utc": "2026-12-19T22:59:56.400902+00:00",
+    "youtube_id": "yApqymCtvFU",
+    "youtube_url": "https://www.youtube.com/watch?v=yApqymCtvFU",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-27ddcd5b1a7f71d9/El permiso de soltar el plan.mp4"
   }
 ]

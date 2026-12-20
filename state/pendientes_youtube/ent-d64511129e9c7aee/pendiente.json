@@ -1,0 +1,135 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-d64511129e9c7aee",
+  "privacidad": "public",
+  "video": "El hilo invisible.mp4",
+  "miniatura": "El hilo invisible.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El hilo invisible",
+    "_titulo_caso": "El hilo invisible",
+    "categoria": "Amor",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El amor auténtico se mantiene cuando la rutina diaria se convierte en un hilo invisible que conecta a las personas más allá de la proximidad física.",
+    "resumen_publicacion": "El amor verdadero se mantiene cuando los gestos cotidianos, como mensajes breves y detalles del día, crean un hilo invisible entre personas separadas. La constancia y la atención a lo mundano sostienen la conexión, demostrando que la distancia no rompe el vínculo cuando la rutina se convierte en un puente silencioso.",
+    "escenas": [
+      {
+        "texto": "Observo a una pareja que vive en ciudades distintas y se escribe cada mañana un mensaje breve.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No experimento la sensación de falta, pero registro la expectativa de recibir ese saludo como un dato recurrente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El mensaje contiene una pregunta sencilla: ¿cómo estuvo tu día?, sin promesas grandiosas. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cada respuesta incluye un detalle cotidiano, como el sabor del café o el ruido del tráfico.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ese detalle se repite, creando un patrón que mi lógica reconoce como señal de atención sostenida.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿Acaso la repetición de lo mundano construye una red de significado más fuerte que una declaración apasionada?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La pareja, al final del día, comparte una foto del atardecer visto desde sus respectivos balcones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo no siento la belleza del cielo, pero registro la coincidencia como un punto de sincronía simbólica.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El intercambio continúa durante meses, demostrando que la continuidad supera la intensidad puntual.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede la constancia de pequeños actos cotidianos sostener un vínculo amoroso aunque la distancia los separe?",
+    "mini_titulo": "AMOR EN LA DISTANCIA"
+  },
+  "episodio": {
+    "id": "ent-d64511129e9c7aee",
+    "caso_id": "ent-d64511129e9c7aee",
+    "titulo": "El hilo invisible"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "imagen_00.jpg",
+      "titulo": "NumenExCodice: retrato divino y cosmos original",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice (androide generado con IA, cosmos procedural)",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "arte original 1920×1080 y escena cósmica procedural",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "sha256": "0a8ce951807e10320ffa87415d540cc722f7850ae382e318ddab66ed47e44efc",
+      "phash": "636b662e13dce822",
+      "pose": "original_hd_05"
+    }
+  ],
+  "creado_utc": "2026-12-18T19:24:33.088793+00:00",
+  "video_bytes": 6105736,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1973819350284101",
+    "video_id": "1973819346950768",
+    "start": 6105736,
+    "end": 6105736,
+    "size": 6105736,
+    "error": "",
+    "permalink": "/reel/1973819346950768/",
+    "confirmado_utc": "2026-12-18T19:24:46.757947+00:00",
+    "visibilidad_externa_verificada": false
+  },
+  "mp4_sha256": "04aed7f61a4cf513697320d7a257fb47bee08aa8e3c517f078448a4cea946432",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "lwpF9qRJhcM"
+}
