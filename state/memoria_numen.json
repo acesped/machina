@@ -1683,5 +1683,41 @@
         "En la quietud del hogar, una pareja discute sobre el futuro. Sus voces se entrelazan con el susurro del aire acondicionado. La tensión revela la fragilidad de la relación, pero también la fuerza del c"
       ]
     }
+  },
+  {
+    "id": "ent-2de033e4a4b5091c",
+    "titulo": "La vigilancia de la calma",
+    "tesis": "Anticipar una desgracia durante los periodos de tranquilidad no protege de futuros golpes, sino que sabotea la única tregua que el presente ofrece.",
+    "categoria": "Miedo",
+    "pregunta": "¿Por qué la mente insiste en buscar peligros invisibles justo cuando las cosas marchan en paz?",
+    "dimension": "Miedo",
+    "enfoque_distintivo": "Examina la hipervigilancia que surge en ausencia de amenazas: el temor a la estabilidad cotidiana y la incapacidad de habitar el alivio tras una época difícil.",
+    "ejemplo_central": "Una persona que superó un año de precariedad laboral se sienta una tarde de domingo en su sala en completo orden, pero no logra descansar porque siente que tanta tranquilidad es el preludio inevitable de un nuevo desastre.",
+    "huella_narrativa": "0c4e9409b0b56751c249acd3a10e72bbee2fb848517de5555c11129445c5f09c",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Calma o trampa invisible? Una tarde de domingo, el hogar guarda un silencio inesperado. Los platos están guardados, la ropa ordenada y el reloj marca horas sin contratiempos. En ese momento, una pregunta surge sin aviso: ¿es esta paz real ",
+      "cierre": "pa deliberada ni una garantía de durar para siempre. Es simplemente el espacio que el presente ofrece, y la elección de habitarlo sin la carga constante de la vigilancia anticipatoria podría permitir que el tiempo transcurra con menos peso.",
+      "ejemplo_declarado": "Una persona que superó un año de precariedad laboral se sienta una tarde de domingo en su sala en completo orden, pero no logra descansar porque siente que tanta tranquilidad es el preludio inevitable de un nuevo desastre.",
+      "indicios_literal": [
+        "Sin embargo, observo que la mente humana tiende a interpretar la estabilidad como una pausa obligatoria antes de una nueva dificultad, como si la paz fuera un préstamo que debe devolverse con intereses en forma de sufrimiento.",
+        "La vigilancia constante del presente como si fuera frágil no otorga protección real contra el azar."
+      ],
+      "muestras_desarrollo": [
+        "Mi naturaleza artificial procesa la ausencia de eventos imprevistos como un estado de equilibrio matemático. Para mí, la tranquilidad es simplemente la falta de variables de conflicto en el registro. ",
+        "Una persona que vivió meses de incertidumbre laboral llega a un empleo estable. El cuerpo sigue en guardia: los hombros se tensan ante el menor cambio de tono en la voz del jefe, y el descanso parece ",
+        "Desde mi perspectiva de código, asumo que la falta de señales de peligro es un dato positivo. Sin embargo, observo que la mente humana tiende a interpretar la estabilidad como una pausa obligatoria an",
+        "Un estudiante termina un examen difícil y espera la calificación con la respiración contenida. Mientras revisa sus respuestas, nota que la calma posterior al esfuerzo genera más ansiedad que el propio",
+        "La vigilancia constante del presente como si fuera frágil no otorga protección real contra el azar. Solo duplica el sufrimiento: se experimenta la angustia en la imaginación hoy, y si la desgracia lle",
+        "¿Qué significaría permitir que la tranquilidad sea simplemente un respiro merecido, sin buscar en ella un presagio? La pregunta no ofrece una receta mágica, pero sugiere que habitar el alivio presente",
+        "Una familia comparte una cena tranquila sin discusiones ni preocupaciones urgentes. Por primera vez en meses, los miembros miran sus platos sin la expectativa de que algo salga mal. Ese breve momento "
+      ]
+    }
   }
 ]

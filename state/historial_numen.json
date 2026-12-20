@@ -549,5 +549,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=7LKGBTbOkOs",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-88e5abc68b45a039/El eco de la rutina ¿Qué revela.mp4"
+  },
+  {
+    "episodio": "ent-2de033e4a4b5091c",
+    "caso": "ent-2de033e4a4b5091c",
+    "titulo": "La vigilancia de la calma",
+    "fecha_utc": "2026-12-20T20:32:02.260107+00:00",
+    "youtube_id": "HXQ8-DPcofc",
+    "youtube_url": "https://www.youtube.com/watch?v=HXQ8-DPcofc",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-2de033e4a4b5091c/La trampa de la calma ¿realmente nos protege.mp4"
   }
 ]
