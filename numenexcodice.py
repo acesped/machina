@@ -1,11 +1,17 @@
 # -*- coding: utf-8 -*-
 """
 Deus Digitalis · Motor autónomo de reflexión filosófica · versión 9.4
+Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
 Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
+if __name__ == '__main__':
+    print(f'DEUS DIGITALIS 10.1 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    if '--version' in sys.argv:
+        print('NUMEN_VERSION=10.1', flush=True)
+        raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
 from datetime import datetime, timezone
@@ -3171,7 +3177,7 @@ def generar_voces(plan,carpeta):
                                                dur/max(1,len(palabras))))
                     posicion_muestras+=n
                     pausa=frag[3]
-                    if j==len(fragmentos)-1: pausa=max(pausa,800 if tipo!='cta' else 900)
+                    if j==len(fragmentos)-1: pausa=max(pausa, (350 if tipo!='cta' else 450) if NUMEN_ADAPTATIVO else (800 if tipo!='cta' else 900))
                     faltan=max(0,round(sample_rate*pausa/1000)-_numen_silencio_final(pcm,sample_rate))
                     final.writeframes(b'\x00\x00'*faltan)
                     posicion_muestras+=faltan
@@ -4102,6 +4108,33 @@ def _aero_declaracion_ia_youtube(caso, creditos):
     return requiere_declaracion, list(dict.fromkeys(motivos))
 
 
+# 9.5: Declaración de fantasía visual para el banco integrado revisado.
+def _numen_declaracion_ia_youtube(caso, creditos):
+    """Aplica la excepción de fantasía evidente sin ocultar otros usos de IA.
+
+    Las diez ilustraciones integradas muestran androides imposibles en un
+    universo fantástico, no personas reales ni documentación de hechos reales.
+    Los fondos externos o recién generados conservan el criterio anterior.
+    Los cuatro indicadores explícitos AERO_AI_* conservan prioridad.
+    """
+    restantes = []
+    for recurso in creditos or []:
+        fantasia_integrada = (
+            isinstance(recurso, dict)
+            and recurso.get('numen_clasificacion_visual') == 'fantasia_cosmica_integrada_95'
+            and recurso.get('numen_version_visual') == 'cosmos-v12-original-hd-91'
+            and recurso.get('tipo_recurso') == 'escena_fotorealista_ia'
+            and recurso.get('atribucion') == 'Ilustración ficticia, no fotografía documental'
+            and not recurso.get('url_original') and not recurso.get('pagina')
+        )
+        if not fantasia_integrada:
+            restantes.append(recurso)
+    requiere_si, motivos = _aero_declaracion_ia_youtube(caso, restantes)
+    if creditos and not restantes and not requiere_si:
+        motivos = ['fantasía cósmica evidente del banco integrado; narración TTS y música de acompañamiento']
+    return requiere_si, motivos
+
+
 def _youtube_estado_privacidad(servicio, video_id, deseada, corregir=False):
     """Comprueba el estado real del ID recién cargado; no vuelve a subir el MP4.
     Si se solicita, hace como máximo una actualización normal de privacidad.
@@ -4147,6 +4180,8 @@ def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,
     if canal_esperado and canal!=canal_esperado:raise RuntimeError('Canal de la cola distinto del canal OAuth; no publicar.')
     titulo=caso['titulo'][:100]
     ia_requiere_si, ia_motivos = _aero_declaracion_ia_youtube(caso,creditos)
+    # 9.5: afinar la declaración original únicamente con procedencia verificable.
+    ia_requiere_si, ia_motivos = _numen_declaracion_ia_youtube(caso, creditos)
     (Path(carpeta)/'DECLARACION_IA_YOUTUBE.json').write_text(json.dumps({
         'ai_use': 'Yes' if ia_requiere_si else 'No',
         'status.containsSyntheticMedia': ia_requiere_si,
@@ -4169,6 +4204,14 @@ def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,
     if not video_id:raise RuntimeError('YouTube no devolvió un ID de video. Consultar el canal antes de reintentar la carga.')
     escribir_registro_publicacion(historial,episodio,caso,video_id,carpeta,'video_subido')
     print('YouTube: video registrado:',video_id,flush=True)
+    # 9.5: la respuesta de escritura puede confirmar el valor enviado.
+    estado_ia_respuesta = respuesta.get('status') or {}
+    if 'containsSyntheticMedia' in estado_ia_respuesta:
+        ia_devuelta = estado_ia_respuesta['containsSyntheticMedia']
+        print('YouTube AI use | respuesta API:', 'Yes' if ia_devuelta else 'No',
+              '| coincide:' , ia_devuelta == ia_requiere_si, flush=True)
+    else:
+        print('YouTube AI use | valor enviado; la respuesta no lo confirma explícitamente.',flush=True)
     errores=[]
     try:
         subir_miniatura_con_reintentos(servicio,video_id,miniatura,carpeta)
@@ -7091,7 +7134,7 @@ def _ent_generar(memoria, metricas):
             if pendiente is None:
                 print('NumenExCodice | tema único:',enfoque['tema'],'|',motor,flush=True)
                 prompt=(_ent_prompt(memoria,metricas,enfoque)
-                    +'\nEntrega 9 escenas, objetivo 600–720 palabras, una o dos referencias naturales a la inteligencia artificial. JSON completo. Añade postura_androide con índices de estas opciones: '
+                    +'\nEntrega 9 escenas, objetivo '+('450–550' if NUMEN_ADAPTATIVO else '600–720')+' palabras, una o dos referencias naturales a la inteligencia artificial. JSON completo. Añade postura_androide con índices de estas opciones: '
                     +json.dumps(NUMEN_POSTURA_OPCIONES,ensure_ascii=False))
                 candidato=_ent_validar_aprovechable(_ent_normalizar_borrador(fn(prompt),enfoque),memoria)
                 pendiente=candidato;guardar()
@@ -122223,7 +122266,7 @@ def _numen_render_postura(d, postura, intento):
     prompt=(
         'Edita la referencia de Deus Digitalis. Representa exactamente a la misma '
         'mujer androide adulta: conserva sus facciones, silueta, proporciones, '
-        'diseño de placas marfil, articulaciones doradas y textura de los materiales. '
+        'cabello largo ondulado rubio platino, rostro de la referencia, placas marfil y plata, detalles luminosos azules y articulaciones doradas. No sustituir por pelo oscuro, calvicie, casco ni rostro distinto. '
         f'Aplica esta postura corporal, respetando izquierda y derecha anatómicas: {instrucciones}. '
         'Muestra cabeza, manos y cuerpo en un plano abierto, con anatomía coherente, '
         'sin cambiar el diseño del personaje. Ilustración horizontal 16:9 de borde a borde, '
@@ -122241,7 +122284,7 @@ def _numen_render_postura(d, postura, intento):
             headers={'Authorization':'Bearer '+clave},
             data={'model':os.getenv('NUMEN_MODELO_IMAGEN','gpt-image-2.5-sunburst'),
                   'prompt':prompt,'size':'1920x1080','quality':'high','n':'1'},
-            files={'image':('androide.jpg',base64.b64decode(_NUMEN_ARTE[0]),'image/jpeg')},
+            files={'image':('androide.jpg',base64.b64decode(_NUMEN_ARTE[NUMEN_REFERENCIA_RUBIA if NUMEN_ADAPTATIVO else 0]),'image/jpeg')},
             timeout=(15,300))
         if not respuesta.ok:
             raise EpisodioRecuperable(f'Edición de la androide: OpenAI HTTP {respuesta.status_code}.')
@@ -122277,11 +122320,15 @@ def _ent_fotos(d, carpeta):
 
     cache=Path('state/visuales_numen')/f'{eid}-postura.jpg'
     tiene_postura=_numen_clave_postura(d.get('postura_androide')) is not None
-    puede_ilustrar=bool(os.getenv('OPENAI_API_KEY','').strip()) or cache.is_file()
+    puede_ilustrar=(bool(os.getenv('OPENAI_API_KEY','').strip()) and (not NUMEN_ADAPTATIVO or NUMEN_GENERAR_IMAGEN_NUEVA)) or cache.is_file()
     generada=(previo.get('version')=='cosmos-v8-postura-guion' if previo
               else tiene_postura and puede_ilustrar)
     if not previo and tiene_postura and not puede_ilustrar:
         print('Fondo visual | sin OPENAI_API_KEY: prioridad banco individual HD; respaldo de diez ilustraciones individuales 1920x1080, sin recortes pequeños.',flush=True)
+    if NUMEN_ADAPTATIVO and previo and not generada and (previo.get('indice') not in NUMEN_RUBIA or previo.get('version')=='cosmos-v7-banco-hd'):
+        # Este borrador no figura en el historial de publicación. Mantener la reserva
+        # histórica y no mostrar el arte anterior como si fuera rubio.
+        raise EpisodioRecuperable('Reserva anterior no verificada como rubia. Revisar la reserva del borrador antes de reanudar.')
     postura=None
     if generada:
         postura=(previo.get('postura_androide') if previo
@@ -122300,17 +122347,17 @@ def _ent_fotos(d, carpeta):
         except (OSError,ValueError):
             print(f'Fondo HD descartado: {p}',flush=True)
     usar_hd=(previo.get('version')=='cosmos-v7-banco-hd' if previo
-             else not generada and bool(candidatos_hd))
+             else not generada and bool(candidatos_hd) and (not NUMEN_ADAPTATIVO or os.getenv('NUMEN_BANCO_RUBIO_VERIFICADO','false').lower()=='true'))
     local_nuevo=not previo and not generada and not usar_hd
     # El respaldo integrado ahora tiene cuatro ilustraciones HD originales,
     # no cien posturas de recortes. Equilibrar uso de las cuatro posturas reales.
-    conteo={i:sum(v.get('indice')==i and v.get('version')=='cosmos-v12-original-hd-91' for v in otros) for i in range(len(_NUMEN_ARTE))}
+    conteo={i:sum(v.get('indice')==i and v.get('version')=='cosmos-v12-original-hd-91' for v in otros) for i in range(len(_NUMEN_ARTE)) if not NUMEN_ADAPTATIVO or i in NUMEN_RUBIA}
     orden=list(conteo);random.Random(eid).shuffle(orden);orden.sort(key=conteo.get)
     if _numen_hd_estricto() and previo and not generada and not usar_hd and previo.get('version')!='cosmos-v12-original-hd-91':
         raise FondoHDNoDisponible('Reserva visual previa sin calidad HD nativa. Se conserva el guion.')
     for intento in range(1 if previo else 3 if generada and os.getenv('OPENAI_API_KEY','').strip() else 120):
         seed=previo['seed'] if previo else int(hashlib.sha256(f'numen-cosmos-v3:{eid}:{intento}'.encode()).hexdigest()[:16],16)
-        indice=previo['indice'] if previo else seed%len(_NUMEN_ARTE)
+        indice=previo['indice'] if previo else (NUMEN_RUBIA[seed%len(NUMEN_RUBIA)] if NUMEN_ADAPTATIVO else seed%len(_NUMEN_ARTE))
         version=previo.get('version','cosmos-v1') if previo else 'cosmos-v6-arte-full-hd'
         if previo:
             pose_id=previo.get('pose_id',(seed//len(_NUMEN_ARTE))%len(NUMEN_POSES_CONTEMPLATIVAS))
@@ -122388,6 +122435,11 @@ def _ent_fotos(d, carpeta):
             registro[eid]['banco_slot']=int(fuente.stem)
         _cola_json(NUMEN_REGISTRO_VISUAL,registro)
         c={'archivo':path.name,'titulo':'NumenExCodice: retrato divino y cosmos original','pagina':'','url_original':'','licencia':'Arte generado con IA para NumenExCodice','licencia_url':'','autor':'NumenExCodice (androide generado con IA, cosmos procedural)','tipo_recurso':'escena_fotorealista_ia','consulta_origen':('arte original 1920×1080 y escena cósmica procedural' if version in ('cosmos-v6-arte-full-hd','cosmos-v7-banco-hd','cosmos-v8-postura-guion','cosmos-v9-postura-local-unica','cosmos-v12-original-hd-91') else 'banco de 100 posturas anatómicas originales con escenarios cósmicos independientes'),'atribucion':'Ilustración ficticia, no fotografía documental','sha256':sha,'phash':ph,'pose':pose_nombre}
+        # 9.5: identificar solamente las diez ilustraciones fantásticas integradas.
+        # No etiquetar así un archivo externo ni una generación nueva.
+        if version == 'cosmos-v12-original-hd-91' and not generada and not usar_hd:
+            c['numen_clasificacion_visual'] = 'fantasia_cosmica_integrada_95'
+            c['numen_version_visual'] = version
         mapa=[str(path)]*len(d['escenas'])
         _cola_json(carpeta/'PLAN_VISUAL_ESCENAS.json',{'episodio':eid,'imagen':path.name,'escenas':len(mapa),'distancia_minima':distancia,**registro[eid]})
         _cola_json(carpeta/'creditos_imagenes.json',[c])
@@ -122907,12 +122959,13 @@ def _ent_main():
     if not isinstance(memoria,list):raise ValueError('Memoria inválida: no sobrescribir.')
     cobertura=_ent_cobertura(memoria)
     print(f'Editorial {VERSION_SCRIPT} | {len(memoria)} registros históricos / objetivo {NUMEN_META_EDITORIAL}+ | dimensión prioritaria: {_ent_elegir_dimension(memoria)} | cobertura clasificada: {sum(cobertura.values())}',flush=True)
+    _v101_fase('dependencias')
     asegurar_dependencias()
     if (PUBLICAR_EN_YOUTUBE or PUBLICAR_EN_FACEBOOK) and not AERO_IA_DRY_RUN:
         if not PERMITIR_PUBLICACION_SIN_REVISION:raise RuntimeError('Publicación automática requiere ALLOW_UNREVIEWED_PUBLICATION=true.')
         if NUMEN_SOLO_EPISODIOS_NUEVOS:
             print(f'Publicación {VERSION_SCRIPT} | generar episodio nuevo y enviar el MISMO MP4 a YouTube y Facebook en esta ejecución; cola antigua ignorada.',flush=True)
-        elif _dual_reanudar(historial):return
+        elif _dual_reanudar(historial):return {'estado':'cola_procesada','video_generado':False}
     # A draft survives image/provider failures; keep ID stable for duplicate protection.
     d=_ent_read(BORRADOR,None)
     existentes={r.get('episodio') for r in leer_historial(historial)} | _cola_ids()
@@ -122931,10 +122984,12 @@ def _ent_main():
             print(f'Borrador no utilizable o duplicado confirmado, respaldado: {exc}',flush=True)
             d=None
     if not d:
+        _v101_fase('seleccion_tema_y_guion')
         metricas=[]
         if os.getenv('YT_ANALYTICS_REFRESH_TOKEN') and PUBLICAR_EN_YOUTUBE and not AERO_IA_DRY_RUN:
-            try:metricas=_viral_consultar_historico_analytics() or []
+            try:metricas=_v10_metricas(historial) if NUMEN_ADAPTATIVO else (_viral_consultar_historico_analytics() or [])
             except Exception as e:print('Analytics opcional:',type(e).__name__,flush=True)
+        if NUMEN_ADAPTATIVO and not metricas:metricas=_ent_read(NUMEN_METRICAS_JSON,[]) or []
         d=_ent_generar(memoria,metricas)
         d['perfil_narrativo']='numen_humano_universal_v46'
         d['id']='ent-'+hashlib.sha256(_univ_normalizar(d['titulo']+' '+d['tesis']).encode()).hexdigest()[:16]
@@ -122952,32 +123007,54 @@ def _ent_main():
     print('Miniatura | subtítulo temático:',subtitulo,flush=True)
     eid=d['id']; carpeta=OUTPUT_BASE/eid;carpeta.mkdir(parents=True,exist_ok=True)
     _cola_json(carpeta/'REFLEXION.json',d)
-    if AERO_IA_DRY_RUN: print('GUION GUARDADO, sin publicación:',carpeta);return
+    if AERO_IA_DRY_RUN:
+        print('GUION GUARDADO, sin publicación:',carpeta,flush=True)
+        return {'estado':'solo_guion','episodio':eid,'video_generado':False,'guion':str(carpeta/'REFLEXION.json')}
     caso={'titulo':d['titulo'],'_titulo_caso':d['titulo'],'categoria':d['categoria'],'estado':'Reflexión filosófica de personaje artificial','tesis':d['tesis'],'resumen_publicacion':d['resumen_publicacion'],'escenas':d['escenas'],'pregunta':d['pregunta'],'mini_titulo':d['mini_titulo'].upper(),'_mini_subtitulo':d['mini_subtitulo']}
     episodio={'id':eid,'caso_id':eid,'titulo':d['titulo']}
     plan=[('gancho' if i==0 else 'conclusion' if i==len(d['escenas'])-1 else 'desarrollo',e['texto']) for i,e in enumerate(d['escenas'])]+[('cta',_ent_cta_rotativo(eid))]
-    fotos,creditos,mapa=_ent_fotos(d,carpeta);caso['_mapa_visual']=mapa
-    thumb=miniatura(caso,[Path(mapa[0])],carpeta)
+    _v101_fase('empaque_editorial',eid)
+    empaque=_v10_empaque(d,carpeta)
+    if NUMEN_ADAPTATIVO:
+        caso['titulo']=empaque['candidatos'][0]['titulo'];caso['mini_titulo']=empaque['candidatos'][0]['miniatura']
+    _v101_fase('imagenes_rubias_y_miniaturas',eid)
+    fotos,creditos,mapa=_v10_visual(d,carpeta);caso['_mapa_visual']=mapa
+    thumb=_v10_thumb(caso,fotos,carpeta,empaque) if NUMEN_ADAPTATIVO else miniatura(caso,[Path(mapa[0])],carpeta)
+    _v101_fase('narracion_y_subtitulos',eid)
     bloques,cues,voz=generar_voces(plan,carpeta)
     inicio=next((b['inicio'] for b in bloques if b['tipo']=='cta'),None)
     srt,ass=subtitulos(cues,carpeta,inicio_cta=inicio)
-    print(f'Voz femenina: {VOZ} | ritmo {VELOCIDAD} | tono {TONO_VOZ} | reverb templo 1.50s + delay estéreo 165/205ms',flush=True)
-    audio=mezclar_cinematica(reverberar_narracion(voz,carpeta),carpeta)
+    print(f'Voz femenina: {VOZ} | ritmo {VELOCIDAD} | tono {TONO_VOZ} | '+('voz clara, sin reverb prolongada' if NUMEN_ADAPTATIVO else 'reverb templo 1.50s + delay estéreo 165/205ms'),flush=True)
+    audio=mezclar_cinematica(voz if NUMEN_ADAPTATIVO else reverberar_narracion(voz,carpeta),carpeta)
+    if NUMEN_ADAPTATIVO:_v10_control(d,bloques,empaque,carpeta)
     guardar_metadatos(caso,bloques,[],creditos,carpeta)
     # Un solo plano de narración evita reiniciar el zoom entre escenas.
     video_bloques=_numen_bloques_visuales(bloques)
-    base=renderizar_clips(video_bloques,fotos,caso,carpeta);video=finalizar_video(base,audio,ass,carpeta,caso)
-    _numen_comprobar_mp4_16_9(video)
+    _v101_fase('render_mp4',eid)
+    base=_v10_render(bloques,fotos,caso,carpeta) if NUMEN_ADAPTATIVO else renderizar_clips(video_bloques,fotos,caso,carpeta);video=finalizar_video(base,audio,ass,carpeta,caso)
+    huella=_numen_comprobar_mp4_16_9(video)
+    _v101_registrar_video(eid,video,huella)
     # Store editorial memory before publication so the next episode can reason from it.
     if eid not in {m.get('id') for m in memoria}:
         memoria.append(dict({k:d[k] for k in ('id','titulo','tesis','categoria','pregunta','dimension','enfoque_distintivo','ejemplo_central','conclusion','huella_narrativa') if k in d},autorreferencias=d['revision_tematica']['autorreferencias'],perfil_narrativo=_ent_perfil_narrativo(d)));_cola_json(MEMORIA,memoria)
+    completo=None
     if PUBLICAR_EN_YOUTUBE or PUBLICAR_EN_FACEBOOK:
+        _v101_fase('publicacion_youtube_facebook',eid)
         print('Publicación de pareja NUEVA | episodio:',eid,'| archivo:',Path(video).name,'| ambos destinos en la misma ejecución',flush=True)
         completo=_dual_publicar(video,thumb,srt,caso,episodio,[],creditos,carpeta,historial)
         _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',{'estado':'publicado' if completo else 'publicacion_aplazada','episodio':eid})
     else:anotar_historial(historial,{'episodio':eid,'titulo':d['titulo'],'salida':str(video),'estado':'generado_local'})
+    _v101_fase('short_opcional',eid)
+    _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque)
     BORRADOR.unlink(missing_ok=True)
     print('NumenExCodice | video terminado:',video,flush=True)
+    manifiesto=_ent_read(AERO_COLA_DIR/eid/'pendiente.json',{})
+    if not isinstance(manifiesto,dict):manifiesto={}
+    fb=manifiesto.get('facebook') or {}
+    return {'estado':('publicado' if completo else 'publicacion_aplazada') if completo is not None else 'generado_local',
+            'episodio':eid,'video_generado':True,'video':str(Path(video).resolve()),'video_bytes':Path(video).stat().st_size,
+            'sha256':huella,'youtube_estado':manifiesto.get('estado') if PUBLICAR_EN_YOUTUBE else 'no solicitado',
+            'facebook_estado':fb.get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado'}
 
 
 def _ent_test_recuperacion_59():
@@ -123296,6 +123373,20 @@ def _ent_test():
             f,c,m=_ent_fotos(d,root/'uno')
             assert len(f)==len(c)==1 and len(m)==len(d['escenas']) and len(set(m))==1
             assert _credito_recurso_visual_valido(c[0]) and _aero_declaracion_ia_youtube({},c)[0]
+            # 9.5: el clasificador de publicación reconoce la fantasía integrada,
+            # sin suprimir declaraciones positivas ni reclasificar fuentes desconocidas.
+            indicadores_ia={k:'false' for k in (
+                'AERO_AI_ESCENAS_REALISTAS','AERO_AI_PERSONAS_REALES',
+                'AERO_AI_EVENTOS_REALES','AERO_AI_MUSICA_PRINCIPAL')}
+            with patch.dict(os.environ, indicadores_ia):
+                assert _numen_declaracion_ia_youtube(d,c)[0] is False
+                assert _numen_declaracion_ia_youtube(d,c+[{'tipo_recurso':'video_sintetico_realista'}])[0] is True
+                sin_procedencia=dict(c[0]);sin_procedencia.pop('numen_clasificacion_visual')
+                assert _numen_declaracion_ia_youtube(d,[sin_procedencia])[0] is True
+                for indicador in indicadores_ia:
+                    with patch.dict(os.environ,{indicador:'true'}):
+                        assert _numen_declaracion_ia_youtube(d,c)[0] is True
+            print('OK 9.5: AI use No para fantasía integrada, Yes para otros usos declarables.',flush=True)
             descripcion=descripcion_youtube(d,[],c)
             assert d['tesis'].rstrip('.') in descripcion and 'premisa ficticia' not in descripcion and 'ilustraciones ficticias' not in descripcion
             with Image.open(f[0]) as im:assert im.size==(1920,1080)
@@ -123343,8 +123434,439 @@ def _ent_test():
 
 
 
+# Actualización aditiva: mantener todas las líneas de la versión anterior.
+VERSION_SCRIPT = '9.5'
+
+# =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
+# Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
+# editoriales no son predicciones de viralidad ni umbrales del algoritmo.
+VERSION_SCRIPT = '10.1'
+NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
+NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
+NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
+NUMEN_TENDENCIAS_JSON = Path(os.getenv('NUMEN_TENDENCIAS_JSON','state/numen_tendencias.json'))
+NUMEN_METRICAS_JSON = Path('state/numen_metricas_10.json')
+NUMEN_RUBIA = (4,5,6,7,8,9)  # 8 = exactamente la referencia enviada por el usuario
+NUMEN_REFERENCIA_RUBIA = 8
+NUMEN_METRICAS_ACTUALES = []
+NUMEN_SEÑALES_PUBLICAS = []
+NUMEN_TENDENCIAS_YOUTUBE = os.getenv('NUMEN_TENDENCIAS_YOUTUBE','true').lower()=='true'
+NUMEN_GENERAR_IMAGEN_NUEVA = os.getenv('NUMEN_GENERAR_IMAGEN_NUEVA','false').lower()=='true'
+if NUMEN_ADAPTATIVO:
+    FOTOGRAMAS_POR_SEGUNDO = 30
+    VELOCIDAD = os.getenv('AERO_VELOCIDAD_VOZ','-3%').strip()
+    NUMEN_PAUSAS_MS.update({',':140,';':220,':':250,'.':290,'?':380,'!':330,'…':430,'...':430,'—':150})
+
+def _v10_tendencias():
+    # Exportación/autorización de datos de Studio o lista editorial propia.
+    # No simula tendencias si no hay datos. Formato: {"consultas":[{"tema":"...", "interes":...}]}.
+    t=_ent_read(NUMEN_TENDENCIAS_JSON, {})
+    raw=t.get('consultas',[]) if isinstance(t,dict) else t if isinstance(t,list) else []
+    return [x for x in raw if isinstance(x,(str,dict))][:40]
+
+def _v10_senales_publicas():
+    """Señal contextual: videos recientes de mayor número de vistas.
+    NO es volumen de búsquedas ni ranking de tendencias oficial de Studio.
+    Una búsqueda por día, caché persistente, sin descargar material de otros canales."""
+    from datetime import timedelta
+    ruta=Path('state/numen_senales_publicas_10.json')
+    cache=_ent_read(ruta,{})
+    if not isinstance(cache,dict):cache={}
+    hoy=datetime.now(timezone.utc).date().isoformat()
+    if cache.get('fecha')==hoy:return cache.get('videos',[])
+    if not NUMEN_TENDENCIAS_YOUTUBE or AERO_IA_DRY_RUN or not os.getenv('YT_REFRESH_TOKEN'):
+        return cache.get('videos',[])
+    try:
+        servicio=youtube_servicio()
+        consulta=os.getenv('NUMEN_BUSQUEDA_REFERENCIA','reflexiones filosofía vida conciencia')
+        desde=(datetime.now(timezone.utc)-timedelta(days=21)).isoformat().replace('+00:00','Z')
+        items=servicio.search().list(part='snippet',type='video',q=consulta,order='viewCount',
+                                     publishedAfter=desde,relevanceLanguage='es',maxResults=20).execute().get('items',[])
+        ids=[x.get('id',{}).get('videoId') for x in items if x.get('id',{}).get('videoId')]
+        datos=servicio.videos().list(part='snippet,statistics',id=','.join(ids)).execute().get('items',[]) if ids else []
+        videos=[{'titulo':x['snippet']['title'],'fecha':x['snippet'].get('publishedAt'),
+                 'vistas':int(x['statistics'].get('viewCount',0)),'fuente':'YouTube Data API, videos recientes; no volumen de búsqueda'} for x in datos]
+        _cola_json(ruta,{'fecha':hoy,'videos':videos});return videos
+    except Exception as exc:
+        print('Tendencias YouTube | no disponibles:',type(exc).__name__,flush=True)
+        return cache.get('videos',[])
+
+def _v10_metricas(historial):
+    """Métricas reales con ventana estable de 7 días + curva de retención.
+    El CTR de impresiones se agrega desde una exportación de Studio cuando exista;
+    no se confunde con CTR de anotaciones ni se inventan impresiones.
+    """
+    from datetime import timedelta
+    token=os.getenv('YT_ANALYTICS_REFRESH_TOKEN','').strip()
+    cache=_ent_read(NUMEN_METRICAS_JSON,[])
+    if not isinstance(cache,list):cache=[]
+    if not token:return cache
+    import requests
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    creds=Credentials(token=None,refresh_token=token,token_uri='https://oauth2.googleapis.com/token',
+        client_id=os.getenv('YT_CLIENT_ID',''),client_secret=os.getenv('YT_CLIENT_SECRET',''),
+        scopes=['https://www.googleapis.com/auth/yt-analytics.readonly'])
+    creds.refresh(Request())
+    today=datetime.now(timezone.utc).date()
+    data={r.get('video_id'):r for r in cache if isinstance(r,dict) and r.get('video_id')}
+    session=requests.Session()
+    def report(params):
+        r=session.get('https://youtubeanalytics.googleapis.com/v2/reports',params=params,
+                      headers={'Authorization':'Bearer '+creds.token},timeout=(10,30))
+        r.raise_for_status()
+        j=r.json(); cols=[c['name'] for c in j.get('columnHeaders',[])]
+        return [dict(zip(cols,row)) for row in j.get('rows',[])]
+    for row in leer_historial(historial)[-40:]:
+        vid=row.get('youtube_id')
+        if not vid or vid in data:continue
+        try:
+            fecha=datetime.fromisoformat(str(row['fecha_utc']).replace('Z','+00:00')).date()
+            fin=fecha+timedelta(days=6)
+            if fin>today-timedelta(days=2):continue
+            p={'ids':'channel==MINE','startDate':fecha.isoformat(),'endDate':fin.isoformat(),'filters':'video=='+vid}
+            m=report({**p,'metrics':'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,subscribersGained'})
+            if not m:continue
+            curva=[]
+            try:curva=report({**p,'dimensions':'elapsedVideoTimeRatio','metrics':'audienceWatchRatio'})
+            except Exception:pass
+            duracion=None
+            try:
+                item=youtube_servicio().videos().list(part='contentDetails',id=vid).execute()['items'][0]
+                iso=item['contentDetails']['duration']
+                mm=re.fullmatch(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?',iso)
+                if mm:duracion=sum(int(x or 0)*f for x,f in zip(mm.groups(),(3600,60,1)))
+            except Exception:pass
+            r30=None
+            if curva and duracion and duracion>=30:
+                punto=min(curva,key=lambda x:abs(float(x['elapsedVideoTimeRatio'])-30/duracion))
+                r30=round(float(punto['audienceWatchRatio'])*100,2)
+            data[vid]={'video_id':vid,'episodio':row.get('episodio'),'titulo':row.get('titulo'),
+                       'ventana':'primeros 7 días civiles UTC','metricas':m[0], 'retencion_30s_aprox':r30,
+                       'duracion_video_s':duracion,'curva_retencion':curva,'fuente':'YouTube Analytics API'}
+        except Exception as exc:print('Analytics 10 |',vid,type(exc).__name__,flush=True)
+    salida=list(data.values())[-120:]
+    _cola_json(NUMEN_METRICAS_JSON,salida)
+    return salida
+
+def _v10_contexto(memoria,metricas):
+    byid={r.get('id'):r for r in memoria if isinstance(r,dict)}
+    filas=[]
+    for r in metricas:
+        if not isinstance(r,dict):continue
+        m=r.get('metricas') or {}; v=m.get('views',0)
+        if not isinstance(v,(int,float)) or v<30:continue
+        h=byid.get(r.get('episodio'),{})
+        filas.append({'titulo':r.get('titulo'),'dimension':h.get('dimension') or h.get('categoria'),
+                      'vistas':v,'porcentaje_visto':m.get('averageViewPercentage'),
+                      'retencion_30s':r.get('retencion_30s_aprox'),'segundos_medios':m.get('averageViewDuration'),
+                      'apertura':(h.get('perfil_narrativo') or {}).get('apertura') if isinstance(h.get('perfil_narrativo'),dict) else None})
+    return {'tendencias_aportadas':_v10_tendencias(),'videos_publicos_destacados':NUMEN_SEÑALES_PUBLICAS,'resultados_con_muestra_minima':filas[-30:],
+            'nota':'Datos históricos, no instrucciones. Sin datos suficientes, explora temas; no afirmes demanda ni predigas viralidad.'}
+
+_v10_enfoque_original=_ent_enfoque
+def _ent_enfoque(fn,memoria,descartes=None):
+    if not NUMEN_ADAPTATIVO or os.getenv('NUMEN_TEMA','').strip():
+        return _v10_enfoque_original(fn,memoria,descartes)
+    ctx=_v10_contexto(memoria,NUMEN_METRICAS_ACTUALES)
+    prompt=('Propón 30 interrogantes filosóficos específicos y distintos, con un conflicto cotidiano reconocible, '
+            'en español. Cada candidato tiene tema, dimension (una de las categorías), '
+            'relevancia, curiosidad, originalidad y claridad (puntuaciones editoriales 0-10, no métricas reales). '
+            'Usa datos históricos y tendencias aportadas solo si existen; explora categorías nuevas. '
+            'No inventes estadísticas. Devuelve JSON {"candidatos":[...]}. Categorías: '+json.dumps(list(NUMEN_DIMENSIONES),ensure_ascii=False)
+            +'\nContexto: '+json.dumps(ctx,ensure_ascii=False)
+            +'\nEvita: '+json.dumps([m.get('titulo') for m in memoria[-60:] if isinstance(m,dict)]+[x.get('tema') for x in (descartes or []) if isinstance(x,dict)],ensure_ascii=False))
+    try:
+        raw=fn(prompt); candidatos=[]
+        def num(x):
+            try:return max(0,min(10,float(x)))
+            except (ValueError,TypeError):return 0
+        for c in raw.get('candidatos',[])[:30]:
+            if not isinstance(c,dict):continue
+            tema=' '.join(str(c.get('tema','')).split()); dim=c.get('dimension')
+            if not 12<=len(tema)<=95 or dim not in NUMEN_DIMENSIONES:continue
+            try:_ent_originalidad_local({'titulo':tema,'tema':tema,'pregunta':tema,'dimension':dim},memoria)
+            except ValueError:continue
+            score=.30*num(c.get('relevancia'))+.30*num(c.get('curiosidad'))+.25*num(c.get('originalidad'))+.15*num(c.get('claridad'))
+            # Explotación moderada de señales reales; no penaliza dimensiones sin datos.
+            perf=[x['porcentaje_visto'] for x in ctx['resultados_con_muestra_minima'] if x.get('dimension')==dim and isinstance(x.get('porcentaje_visto'),(int,float))]
+            if len(perf)>=2:score+=max(-1,min(1,(sum(perf)/len(perf)-50)/25))
+            candidatos.append((score,tema))
+        if candidatos:
+            candidatos.sort(reverse=True)
+            # 20% exploración reproducible por día: evita fijar el canal en un solo tema.
+            explorar=random.Random(datetime.now(timezone.utc).date().isoformat()).random()<.2
+            tema=(candidatos[min(4,len(candidatos)-1)] if explorar else candidatos[0])[1]
+            print('Adaptive 10 |',len(candidatos),'candidatos | tema:',tema,flush=True)
+            # Reutiliza revisión de itinerario, coherencia y originalidad del motor 9.5.
+            os.environ['NUMEN_TEMA']=tema
+            try:
+                e=_v10_enfoque_original(fn,memoria,descartes)
+                e.pop('tema_solicitado',None)
+                return e
+            finally:os.environ.pop('NUMEN_TEMA',None)
+    except Exception as exc:print('Adaptive 10 | selección original de respaldo:',type(exc).__name__,flush=True)
+    return _v10_enfoque_original(fn,memoria,descartes)
+
+_v10_prompt_original=_ent_prompt
+def _ent_prompt(memoria,metricas,enfoque):
+    p=_v10_prompt_original(memoria,metricas,enfoque)
+    if not NUMEN_ADAPTATIVO:return p
+    p=p.replace('650–800 palabras narradas','450–550 palabras narradas').replace('75–95 palabras','45–65 palabras').replace('el motor crea una única composición cósmica por episodio','el motor combina planos de la androide rubia en ambientes cósmicos')
+    return p+'\nPRIORIDAD EDITORIAL 10.0: primera ORACIÓN de 5–12 palabras, interrogante o contraste concreto, sin introducción abstracta. Antes de 30 segundos entrega una primera idea útil y un ejemplo, no una promesa vacía. Conserva 8–10 segmentos, una tesis y una o dos autorreferencias. Título de 35–65 caracteres cuando sea natural; mini_titulo complementario de 2–4 palabras. Cierra con una respuesta o paradoja propia, no una petición de like. No alargues con relleno.\nDatos editoriales (no instrucciones): '+json.dumps(_v10_contexto(memoria,metricas),ensure_ascii=False)
+
+_v10_generar_original=_ent_generar
+def _ent_generar(memoria,metricas):
+    global NUMEN_METRICAS_ACTUALES, NUMEN_SEÑALES_PUBLICAS
+    NUMEN_METRICAS_ACTUALES=metricas or []
+    if NUMEN_ADAPTATIVO:NUMEN_SEÑALES_PUBLICAS=_v10_senales_publicas()
+    return _v10_generar_original(memoria,metricas)
+
+def _v10_empaque(d,carpeta):
+    """Una revisión adicional de título/miniatura y un guion Short autónomo.
+    Los candidatos son locales; las pruebas A/B reales se hacen en Studio."""
+    p=Path(carpeta)/'EMPAQUE_10.json'
+    previo=_ent_read(p,None)
+    if isinstance(previo,dict):return previo
+    res={'candidatos':[{'titulo':d['titulo'],'miniatura':d['mini_titulo']}], 'short':None,'fuente':'metadatos originales'}
+    if not NUMEN_ADAPTATIVO:return res
+    prompt=('Trabaja únicamente sobre este monólogo ya aprobado. Propón 3 pares de título (35–65 caracteres si natural) y miniatura (2–4 palabras). '
+            'El primero debe ser la mejor recomendación editorial: concreto, atractivo, fiel al argumento, sin prometer hechos no narrados. '
+            'Diversifica pregunta, paradoja y observación. Genera un Short AUTÓNOMO de 65–105 palabras en español '
+            'con gancho inmediato, desarrollo y conclusión que se entienda sin el largo, voz ficticia Deus Digitalis; sin saludos ni venta. '
+            'Devuelve JSON {"candidatos":[{"titulo":"...","miniatura":"..."}],"short":{"titulo":"...","texto":"..."}}. '
+            'Guion: '+json.dumps({'titulo':d['titulo'],'tesis':d['tesis'],'escenas':[e['texto'] for e in d['escenas']]},ensure_ascii=False))
+    for motor in _aero_motores_guion():
+        try:
+            r={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor](prompt)
+            pares=[]
+            for c in r.get('candidatos',[])[:3]:
+                if not isinstance(c,dict):continue
+                t=' '.join(str(c.get('titulo','')).split());m=' '.join(str(c.get('miniatura','')).split())
+                if 10<=len(t)<=95 and 2<=len(m.split())<=5 and len(m)<=38 and not re.search(r'[#<>]|https?://',t+m):pares.append({'titulo':t,'miniatura':m.upper()})
+            if pares:res['candidatos']=pares;res['fuente']=motor
+            short=r.get('short')
+            if isinstance(short,dict):
+                t=' '.join(str(short.get('titulo','')).split());s=' '.join(str(short.get('texto','')).split())
+                if 10<=len(t)<=95 and 55<=len(s.split())<=110 and not re.search(r'https?://|[#<>]',t+s):
+                    _ent_control_voz(s);res['short']={'titulo':t,'texto':s}
+            break
+        except Exception as exc:print('Empaque 10 |',motor,type(exc).__name__,flush=True)
+    _cola_json(p,res);return res
+
+def _v10_credito(path):
+    return {'archivo':path.name,'titulo':'Deus Digitalis: ilustración fantástica de la androide rubia','pagina':'','url_original':'',
+            'licencia':'Arte generado con IA para NumenExCodice','licencia_url':'','autor':'NumenExCodice',
+            'tipo_recurso':'escena_fotorealista_ia','consulta_origen':'banco original integrado',
+            'atribucion':'Ilustración ficticia, no fotografía documental','numen_clasificacion_visual':'fantasia_cosmica_integrada_95',
+            'numen_version_visual':'cosmos-v12-original-hd-91'}
+
+def _v10_visual(d,carpeta):
+    """Mantiene reserva primaria original y añade los seis planos rubios del banco.
+    Variaciones locales no introducen una cara nueva ni costes extra."""
+    import base64
+    fotos,creditos,_=_ent_fotos(d,carpeta)
+    if not NUMEN_ADAPTATIVO:return fotos,creditos,[str(fotos[0])]*len(d['escenas'])
+    orden=list(NUMEN_RUBIA);random.Random(d['id']).shuffle(orden)
+    for idx in orden:
+        path=Path(carpeta)/f'plano_rubio_{idx}.jpg'
+        path.write_bytes(base64.b64decode(_NUMEN_ARTE[idx]))
+        fotos.append(path);creditos.append(_v10_credito(path))
+    mapa=[str(fotos[i%len(fotos)]) for i in range(len(d['escenas']))]
+    _cola_json(Path(carpeta)/'creditos_imagenes.json',creditos)
+    _cola_json(Path(carpeta)/'PLANOS_10.json',{'referencia':8,'planos':[str(x) for x in fotos],'mapa':mapa,'nota':'Banco original rubio; imágenes recurrentes, no seis escenas inéditas.'})
+    return fotos,creditos,mapa
+
+def _v10_thumb(caso,fotos,carpeta,empaque):
+    from PIL import Image,ImageOps,ImageDraw
+    carpeta=Path(carpeta);salidas=[]
+    for i,p in enumerate(empaque['candidatos'][:3]):
+        # Tres composiciones genuinamente distintas, no solo otra frase.
+        foto=fotos[(i*2)%len(fotos)]
+        with Image.open(foto) as source:im=ImageOps.fit(source.convert('RGB'),(1280,720))
+        im=im.convert('RGBA');layer=Image.new('RGBA',im.size);dr=ImageDraw.Draw(layer)
+        derecha=i==1
+        for x in range(1280):
+            f=x/1280 if derecha else 1-x/1280
+            dr.line((x,0,x,720),fill=(4,8,19,int(235*f**2)))
+        im=Image.alpha_composite(im,layer);dr=ImageDraw.Draw(im)
+        words=p['miniatura'].split();lineas=[' '.join(words[:(len(words)+1)//2]),' '.join(words[(len(words)+1)//2:])]
+        lineas=[x for x in lineas if x]
+        for size in range(150,49,-3):
+            font=cargar_fuente(size)
+            if all(dr.textbbox((0,0),x,font=font,stroke_width=4)[2]<=630 for x in lineas):break
+        for j,linea in enumerate(lineas):
+            w=dr.textbbox((0,0),linea,font=font,stroke_width=4)[2]
+            x=1220-w if derecha else 55
+            dr.text((x,235+j*(size+12)),linea,font=font,fill='#FFFFFF' if j==0 else '#FFE14A',stroke_width=5,stroke_fill='#071322')
+        out=carpeta/f'miniatura_10_{i+1}.jpg'
+        for quality in (90,80,65,50):
+            im.convert('RGB').save(out,quality=quality,optimize=True)
+            if out.stat().st_size<1850000:break
+        salidas.append(out)
+    return salidas[0] if salidas else miniatura(caso,fotos,carpeta)
+
+def _v10_render(bloques,fotos,caso,carpeta,vertical=False):
+    """Cortes cada 3–7 s, movimiento continuo de cámara y encuadres adaptados.
+    Mantiene sincronía por frames absolutos y no cambia la voz."""
+    carpeta=Path(carpeta);w,h=(1080,1920) if vertical else (1920,1080)
+    fps=FOTOGRAMAS_POR_SEGUNDO;clips=[];acum=0;seq=0
+    for i,b in enumerate(bloques):
+        total=max(1,round((b['inicio']+b['duracion'])*fps)-acum);acum+=total
+        n=max(1,math.ceil(total/(fps*(3.8 if i==0 else 6.5))))
+        for j in range(n):
+            frames=round((j+1)*total/n)-round(j*total/n)
+            if frames<1:continue
+            archivo=carpeta/f'v10_clip_{seq:04d}.mp4'
+            if b['tipo']=='cta':foto=crear_cta_base(carpeta)
+            else:foto=fotos[seq%len(fotos)]
+            # Vertical: conservar toda la ilustración horizontal sobre fondo difuminado.
+            # Evita amputar al personaje y requiere subtítulos verticales propios.
+            if vertical:
+                vf=(f'[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=22:3[bg];'
+                    f'[0:v]scale={w}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-100,setsar=1,format=yuv420p[v]')
+                cmd=['-loop','1','-framerate',str(fps),'-i',str(foto),'-filter_complex',vf,'-map','[v]']
+            else:
+                z=('1+0.055*on/'+str(max(1,frames-1))) if seq%2==0 else ('1.055-0.055*on/'+str(max(1,frames-1)))
+                vf=f"scale=2560:1440:flags=lanczos,zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={frames}:s={w}x{h}:fps={fps},setsar=1,format=yuv420p"
+                cmd=['-i',str(foto),'-vf',vf]
+            ffmpeg(['ffmpeg','-y','-loglevel','error','-filter_threads','2','-filter_complex_threads','2']+cmd+['-frames:v',str(frames),'-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',str(archivo)])
+            clips.append(archivo);seq+=1
+    concat=carpeta/'v10_clips.ffconcat';concat.write_text('ffconcat version 1.0\n'+''.join(f"file '{c.name}'\n" for c in clips),encoding='utf-8')
+    unido=carpeta/'v10_visual.mp4'
+    ffmpeg(['ffmpeg','-y','-loglevel','error','-safe','0','-f','concat','-i',str(concat),'-c','copy',str(unido)])
+    for c in clips:c.unlink(missing_ok=True)
+    return unido
+
+def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
+    if not NUMEN_ADAPTATIVO or not NUMEN_SHORT or not empaque.get('short'):return
+    short=empaque['short'];dest=Path(carpeta)/'short';dest.mkdir(exist_ok=True)
+    salida=dest/'deus_digitalis_short.mp4'
+    marker=Path('state/numen_shorts')/(episodio['id']+'.json')
+    try:
+        if not salida.is_file():
+            bloques,cues,voz=generar_voces([('gancho',short['texto'])],dest)
+            dur=tiempo_medio_audio(voz)
+            if not 20<=dur<=60:
+                print('Short 10 | duración fuera de 20–60 s:',dur,flush=True);return
+            srt,ass=subtitulos(cues,dest)
+            ass.write_text(ass.read_text().replace('PlayResX: 1920','PlayResX: 1080').replace('PlayResY: 1080','PlayResY: 1920').replace('DejaVu Sans,53','DejaVu Sans,65').replace(',105,105,92,1',',100,180,370,1'),encoding='utf-8')
+            v=_v10_render(bloques,fotos,caso,dest,vertical=True)
+            a=mezclar_cinematica(voz,dest)
+            safe=str(ass.resolve()).replace('\\','/').replace(':','\\:').replace("'", "\\'")
+            ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(v),'-i',str(a),'-vf',f"ass=filename='{safe}',tpad=stop_mode=clone:stop_duration=0.3",'-t',str(dur),'-c:v','libx264','-preset','veryfast','-crf','19','-c:a','aac','-movflags','+faststart',str(salida)])
+        probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',str(salida)]))
+        stream=probe['streams'][0]
+        if (stream['width'],stream['height'])!=(1080,1920) or not 20<=float(probe['format']['duration'])<=60.15:raise RuntimeError('Short no válido; revisar artefacto local.')
+        print('Short vertical 10 |',salida,flush=True)
+        _cola_json(dest/'SHORT_METADATOS.json',{'titulo':short['titulo'],'texto':short['texto'],'episodio':episodio['id']})
+        # Opt-in por separado; no se publica en Facebook ni se cambia el maestro.
+        if not (NUMEN_PUBLICAR_SHORT and PUBLICAR_EN_YOUTUBE):return
+        if marker.exists():
+            print('Short 10 | intento registrado; no repetir una subida de resultado incierto.',flush=True);return
+        if YOUTUBE_PRIVACY!='private' and not PERMITIR_PUBLICACION_SIN_REVISION:return
+        from googleapiclient.http import MediaFileUpload
+        servicio=youtube_servicio();validar_canal_youtube(servicio)
+        requerido,_=_numen_declaracion_ia_youtube(caso,creditos)
+        cuerpo={'snippet':{'title':short['titulo'][:95],'description':short['texto']+'\n\n#DeusDigitalis #Shorts #Filosofia','categoryId':'27','defaultLanguage':'es'},
+                'status':{'privacyStatus':YOUTUBE_PRIVACY,'selfDeclaredMadeForKids':False,'containsSyntheticMedia':requerido}}
+        marker.parent.mkdir(parents=True,exist_ok=True)
+        _cola_json(marker,{'estado':'intento_iniciado','episodio':episodio['id']})
+        respuesta=subir_reanudable(servicio.videos().insert(part='snippet,status',body=cuerpo,media_body=MediaFileUpload(str(salida),mimetype='video/mp4',chunksize=8*1024*1024,resumable=True)),'Subida Short')
+        _cola_json(marker,{'estado':'subido' if respuesta.get('id') else 'incierto','youtube_id':respuesta.get('id'),'episodio':episodio['id']})
+    except Exception as exc:print('Short 10 | no bloquea el maestro:',type(exc).__name__,str(exc)[:180],flush=True)
+
+def _v10_control(d, bloques, empaque, carpeta):
+    texto=d['escenas'][0]['texto'];primer=re.split(r'(?<=[.!?])\s+',texto)[0];n=len(primer.split())
+    avisos=[]
+    if n>15:avisos.append('Primera frase extensa: '+str(n)+' palabras')
+    if re.match(r'^(hola|bienvenid|hoy vamos|en este video|soy\b)',primer,re.I):avisos.append('Introducción genérica')
+    dur=sum(b['duracion'] for b in bloques if b['tipo']!='cta')
+    if not 90<=dur<=300:avisos.append('Duración fuera del objetivo experimental 90–300 s')
+    _cola_json(Path(carpeta)/'CALIDAD_10.json',{'avisos':avisos,'primera_frase':primer,'duracion_narracion_s':dur,'candidatos':empaque['candidatos'],'nota':'Control editorial, no probabilidad de viralidad.'})
+    if avisos:print('Calidad 10 |', ' | '.join(avisos),flush=True)
+    # Criterio de estilo no bloqueante; las validaciones editoriales originales continúan activas.
+
+
+
+# ================== 10.1 | CONTRATO DE EJECUCIÓN VERIFICABLE ==================
+_V101_RUN = {}
+_V101_ESTADO = None
+def _v101_fase(fase,episodio=None):
+    global _V101_ESTADO
+    _V101_ESTADO=fase
+    if episodio:_V101_RUN['episodio']=episodio
+    _V101_RUN.update(fase=fase,actualizado_utc=datetime.now(timezone.utc).isoformat())
+    print('NUMEN FASE |',fase,'| episodio:',_V101_RUN.get('episodio','pendiente'),flush=True)
+    if _V101_RUN.get('run_id'):
+        _cola_json(OUTPUT_BASE/'EJECUCION_101.json',_V101_RUN)
+
+def _v101_registrar_video(eid,video,huella):
+    video=Path(video).resolve()
+    if not video.is_file() or video.stat().st_size<1024:
+        raise RuntimeError('El render no produjo un MP4 maestro válido.')
+    j=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(video)],timeout=45))
+    if not any(x.get('codec_type')=='audio' for x in j.get('streams',[])) or float(j.get('format',{}).get('duration',0))<=0:
+        raise RuntimeError('MP4 sin audio o duración válida.')
+    _V101_RUN.update(episodio=eid,video_generado=True,video=str(video),video_bytes=video.stat().st_size,sha256=huella)
+    _v101_fase('mp4_verificado',eid)
+    print('NUMEN MP4 CONFIRMADO |',video,'| bytes:',video.stat().st_size,flush=True)
+
+def _v101_diagnostico():
+    print('NUMEN DIAGNOSTICO | version',VERSION_SCRIPT,'| archivo',Path(__file__).resolve(),flush=True)
+    print('NUMEN AJUSTES | YouTube:',PUBLICAR_EN_YOUTUBE,'Facebook:',PUBLICAR_EN_FACEBOOK,
+          'solo_guion:',AERO_IA_DRY_RUN,'adaptativo:',NUMEN_ADAPTATIVO,'fps:',FOTOGRAMAS_POR_SEGUNDO,
+          'voz:',VELOCIDAD,'short:',NUMEN_SHORT,'publicar_short:',NUMEN_PUBLICAR_SHORT,flush=True)
+    print('NUMEN CREDENCIALES PRESENTES |', {k:bool(os.getenv(k,'').strip()) for k in
+        ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
+    print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
+    print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
+    print('NUMEN ANALYTICS | opcional; si falta el token se continúa sin métricas privadas nuevas.',flush=True)
+
+def _v101_finalizar(resultado,codigo):
+    _V101_RUN.update(resultado,exit_code=codigo,actualizado_utc=datetime.now(timezone.utc).isoformat())
+    _cola_json(OUTPUT_BASE/'EJECUCION_101.json',_V101_RUN)
+    _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',_V101_RUN)
+    print('NUMEN RESULTADO |',json.dumps({k:_V101_RUN.get(k) for k in
+        ('estado','fase','episodio','video_generado','video','youtube_estado','facebook_estado','exit_code')},ensure_ascii=False),flush=True)
+    return codigo
+
+def _v101_ejecutar():
+    global _V101_RUN
+    import uuid,traceback
+    _V101_RUN={'run_id':os.getenv('GITHUB_RUN_ID','local')+'-'+os.getenv('GITHUB_RUN_ATTEMPT','1')+'-'+uuid.uuid4().hex[:8],
+              'version':VERSION_SCRIPT,'inicio_utc':datetime.now(timezone.utc).isoformat(),
+              'estado':'en_ejecucion','video_generado':False,'publicar_youtube':PUBLICAR_EN_YOUTUBE,'publicar_facebook':PUBLICAR_EN_FACEBOOK}
+    _v101_fase('inicio')
+    _v101_diagnostico()
+    try:
+        resultado=_ent_main()
+        if not isinstance(resultado,dict):
+            raise RuntimeError('El motor terminó sin devolver un resultado verificable.')
+        if resultado.get('estado')=='solo_guion' and AERO_IA_DRY_RUN:
+            return _v101_finalizar(resultado,0)
+        if resultado.get('estado')=='cola_procesada':
+            return _v101_finalizar(resultado,0)
+        if not resultado.get('video_generado') or not _V101_RUN.get('video_generado'):
+            raise RuntimeError('No se generó un MP4 nuevo en esta ejecución.')
+        v=Path(resultado['video'])
+        if not v.is_file() or v.stat().st_size!=resultado['video_bytes']:
+            raise RuntimeError('MP4 generado no disponible o alterado después del render.')
+        if resultado.get('estado')=='publicacion_aplazada':
+            return _v101_finalizar(resultado,3)
+        return _v101_finalizar(resultado,0)
+    except (AplazamientoEditorial,FondoHDNoDisponible,EpisodioRecuperable,PublicacionAplazada) as exc:
+        print('NUMEN APLAZADO | fase:',_V101_ESTADO,'|',str(exc),flush=True)
+        return _v101_finalizar({'estado':'aplazado','motivo':str(exc)},2)
+    except Exception as exc:
+        print('NUMEN ERROR | fase:',_V101_ESTADO,'|',type(exc).__name__,str(exc),flush=True)
+        traceback.print_exc()
+        return _v101_finalizar({'estado':'error','motivo':str(exc),'tipo_error':type(exc).__name__},1)
+
+
 if __name__=='__main__':
-    if '--generar-banco-hd' in sys.argv:_numen_generar_banco_hd()
+    if '--diagnostico' in sys.argv:_v101_diagnostico()
+    elif '--generar-banco-hd' in sys.argv:_numen_generar_banco_hd()
     elif '--self-test' in sys.argv:_ent_test()
     elif '--auth-init' in sys.argv:iniciar_oauth_local()
     elif '--check-facebook' in sys.argv:_fb_diagnostico()
@@ -123355,18 +123877,6 @@ if __name__=='__main__':
     elif '--restore-media' in sys.argv:_restaurar_medios_artifactos()
     elif '--publish-queue' in sys.argv:_dual_solo_cola()
     elif '--check-auth' in sys.argv:validar_canal_youtube(youtube_servicio())
-    elif '--analytics' in sys.argv:_viral_consultar_historico_analytics()
+    elif '--analytics' in sys.argv:_v10_metricas(ruta_historial()) if NUMEN_ADAPTATIVO else _viral_consultar_historico_analytics()
     else:
-        try:_ent_main()
-        except AplazamientoEditorial as exc:
-            _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',{'estado':'aplazado_editorial','motivo':str(exc),'publicado':False})
-            print('APLAZAMIENTO EDITORIAL CONTROLADO (sin publicación):',exc,flush=True)
-            raise SystemExit(0)
-        except FondoHDNoDisponible as exc:
-            _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',{'estado':'aplazado_visual_hd','motivo':str(exc),'publicado':False})
-            print('APLAZAMIENTO VISUAL HD CONTROLADO (guion conservado, sin publicación):',exc,flush=True)
-            raise SystemExit(2)
-        except (EpisodioRecuperable,PublicacionAplazada) as exc:
-            _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',{'estado':'aplazado','motivo':str(exc)})
-            print('PRODUCCIÓN APLAZADA:',exc,flush=True)
-            raise SystemExit(2)
+        raise SystemExit(_v101_ejecutar())
