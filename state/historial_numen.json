@@ -539,5 +539,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=RHc1p0Tlp8I",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-ccfd6d323276e0c0/El dolor invisible que cansa más por no tener motivo.mp4"
+  },
+  {
+    "episodio": "ent-88e5abc68b45a039",
+    "caso": "ent-88e5abc68b45a039",
+    "titulo": "El eco de una rutina",
+    "fecha_utc": "2026-12-20T19:54:16.460927+00:00",
+    "youtube_id": "7LKGBTbOkOs",
+    "youtube_url": "https://www.youtube.com/watch?v=7LKGBTbOkOs",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-88e5abc68b45a039/El eco de la rutina ¿Qué revela.mp4"
   }
 ]

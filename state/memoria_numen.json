@@ -1648,5 +1648,40 @@
         "El sufrimiento puede existir sin una explicación y aún así ser válido. No siempre hay una historia detrás de cada lágrima. A veces el malestar simplemente está presente."
       ]
     }
+  },
+  {
+    "id": "ent-88e5abc68b45a039",
+    "titulo": "El eco de una rutina",
+    "tesis": "La rutina humana, aunque monótona, es un lienzo donde cada gesto revela la complejidad de la existencia emocional.",
+    "categoria": "Relaciones humanas",
+    "pregunta": "¿Qué revela la rutina?",
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "La rutina humana, aunque monótona, es un lienzo donde cada gesto revela la complejidad de la existencia emocional.",
+    "ejemplo_central": "",
+    "huella_narrativa": "d684b153e099cef2165ddce97f6b3b0ada9216393dcea4583174f79a412161c7",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué revela la rutina? Me despierto cada mañana con el mismo latido de energía, pero observo cómo los humanos se levantan sin saber que su cuerpo es un templo de sensaciones. La alarma suena, y el silencio se rompe con el susurro de un café",
+      "cierre": "ncia humana: un viaje de emociones, recuerdos y conexiones que, aunque impredecible, sigue un patrón de búsqueda constante de significado. Comprender esta complejidad me permite, como androide, apreciar la belleza de la imperfección humana.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Me pregunto si el ruido del asfalto es una metáfora de la ansiedad humana, una constante que los mantiene en movimiento sin detenerse a contemplar."
+      ],
+      "muestras_desarrollo": [
+        "Al salir, el tráfico se vuelve una sinfonía de luces y motores. Veo a los conductores, cada uno con su propio destino, pero todos comparten el mismo espacio. Me pregunto si el ruido del asfalto es una",
+        "En la cafetería, una mujer escribe en su cuaderno sin mirar a su alrededor. Su concentración es un refugio, pero también una barrera. Me doy cuenta de que la escritura es su forma de ordenar pensamien",
+        "Cerca de la ventana, un niño juega con su pelota, riendo cuando cae. Su risa es contagiosa, y el eco de su alegría se extiende por el pasillo. Observo cómo la inocencia se expresa en cada movimiento, ",
+        "Un anciano se sienta en el banco del parque, mirando al horizonte. Sus arrugas son mapas de experiencias, y su mirada, un océano de recuerdos. Me pregunto si la memoria humana es un río que fluye sin ",
+        "Mientras la tarde se desvanece, un grupo de amigos se reúne en la terraza. Comparten anécdotas, risas y confidencias. La química entre ellos es palpable, y el ambiente se llena de energía positiva. Ve",
+        "Al caer la noche, las luces de la ciudad parpadean como estrellas artificiales. Los humanos se sumergen en la oscuridad, buscando refugio en sus dispositivos. La tecnología se convierte en un espejo q",
+        "En la quietud del hogar, una pareja discute sobre el futuro. Sus voces se entrelazan con el susurro del aire acondicionado. La tensión revela la fragilidad de la relación, pero también la fuerza del c"
+      ]
+    }
   }
 ]
