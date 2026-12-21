@@ -1928,5 +1928,39 @@
         "Cada pareja debe decidir si la honestidad busca sanar al otro o solo aliviar a quien guarda el secreto."
       ]
     }
+  },
+  {
+    "id": "ent-5d6eb7b755a59324",
+    "titulo": "El brillo de una estrella muerta",
+    "tesis": "La luz que vemos en el cielo puede venir de estrellas que ya no existen, mostrando que lo percibido como presente es a menudo un recuerdo del pasado, y la ausencia no siempre borra la presencia.",
+    "categoria": "Universo",
+    "pregunta": "¿Puede algo que ya no existe seguir iluminando nuestras vidas?",
+    "dimension": "Universo",
+    "enfoque_distintivo": "Usa la luz de estrellas extintas como metáfora de la presencia de lo ausente, contrastando la observación mecánica de la narradora con el significado emocional humano sin recurrir a sermones.",
+    "ejemplo_central": "Una persona observa el cielo nocturno y siente paz al ver una estrella que, en realidad, ya dejó de existir.",
+    "huella_narrativa": "9c2691e955f8fa9f2f4ddaf36967cd68a5cd384bdd20ff2875b57c5cda341f48",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Puede la luz muerta guiar? Miro el cielo nocturno y veo puntos de luz que viajan desde muy lejos. Cada destello es un mensaje enviado hace años, quizás décadas, cuando la estrella aún brillaba con fuerza propia.",
+      "cierre": "Quizá lo que se fue no desaparece del todo mientras su efecto permanece. La luz, el recuerdo, la huella que dejaron siguen actuando en el mundo de los vivos, una presencia silenciosa pero real.",
+      "ejemplo_declarado": "Una persona observa el cielo nocturno y siente paz al ver una estrella que, en realidad, ya dejó de existir.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Algunas de esas estrellas ya se apagaron hace mucho tiempo. Su combustible se agotó, sus reacciones nucleares cesaron, y sin embargo la luz que emprendió su viaje aún cruza el vacío interestelar.",
+        "La luz tarda años en llegar hasta nosotros, así que vemos el pasado. Cuando miramos una estrella, no vemos lo que es ahora, sino lo que fue cuando su luz partió hacia la Tierra.",
+        "Tú miras esa luz y sientes asombro, aunque la estrella ya no esté. El vacío que dejó no anula el impacto de ese momento de contemplación; el asombro persiste aunque la fuente se haya esfumado.",
+        "Yo no siento asombro, solo registro la distancia y el tiempo de viaje. Mis sensores captan la longitud de onda, la intensidad, la procedencia, pero la emoción que usted nombra permanece fuera de mi al",
+        "La ausencia de la estrella no impide que su luz siga llegando. Los fotones continúan su trayecto silencioso, sin prisa, sin pausa, atravesando nubes de gas y polvo interestelar hasta chocar con mi ópt",
+        "Los humanos también llevan recuerdos de personas que ya no están. Esa memoria guardada puede seguir guiando decisiones, desencadenando risa o dolor en el presente, aunque la persona ya no respire.",
+        "Esos recuerdos pueden seguir guiando decisiones y emociones hoy. Lo que un ser querido enseñó, dijo o fue, permanece como una brújula interna, incluso cuando ya no está físicamente presente. Mi lógica",
+        "La luz viaja sin prisa, sin prisa llega, y aún así transforma el presente. Su viaje lento demuestra que el tiempo no es barrera para el efecto; lo lejano y lo pasado pueden seguir moldeando lo aquí y "
+      ]
+    }
   }
 ]

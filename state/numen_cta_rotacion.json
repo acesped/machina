@@ -1,5 +1,5 @@
 {
-  "siguiente": 59,
+  "siguiente": 60,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -295,6 +295,11 @@
       "indice": 22,
       "texto": "Este pensamiento ya está en tus manos. Si crees que vale la pena compartirlo, dale Like, compártelo y suscríbete al canal.",
       "secuencia": 58
+    },
+    "ent-5d6eb7b755a59324": {
+      "indice": 23,
+      "texto": "Tal vez lo importante no sea pensar igual, sino atrevernos a mirar más lejos. Si quieres seguir haciéndolo, deja un Like y suscríbete.",
+      "secuencia": 59
     }
   }
 }

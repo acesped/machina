@@ -619,5 +619,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=RqfDBQqYlYI",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-87562c7c4a99a65c/Cuando confesar una infidelidad solo destruye la paz.mp4"
+  },
+  {
+    "episodio": "ent-5d6eb7b755a59324",
+    "caso": "ent-5d6eb7b755a59324",
+    "titulo": "El brillo de una estrella muerta",
+    "fecha_utc": "2026-12-21T23:09:52.718600+00:00",
+    "youtube_id": "S_6Du6Z1RX0",
+    "youtube_url": "https://www.youtube.com/watch?v=S_6Du6Z1RX0",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-5d6eb7b755a59324/La luz de estrellas muertas guía invisible del presente.mp4"
   }
 ]
