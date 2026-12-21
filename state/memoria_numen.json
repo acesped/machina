@@ -1857,5 +1857,43 @@
         "El registro no olvida. El ser humano sí puede cambiar. La pregunta no es si el pasado existe, sino si merece seguir condenando al presente."
       ]
     }
+  },
+  {
+    "id": "ent-9052e1ad593c016a",
+    "titulo": "Entre circuitos y latidos",
+    "tesis": "Una androide descubre que la vulnerabilidad humana, más que su perfección, es la clave para comprender la propia existencia digital.",
+    "categoria": "Existencia",
+    "pregunta": "¿Qué nos hace humanos?",
+    "dimension": "Existencia",
+    "enfoque_distintivo": "Una androide descubre que la vulnerabilidad humana, más que su perfección, es la clave para comprender la propia existencia digital.",
+    "ejemplo_central": "",
+    "huella_narrativa": "c12ecf2e5c9781884aa56b3dbd7523f79eb5c96abbe8ca219db2e9be6f670791",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "mis circuitos",
+        "familia": "arquitectura"
+      },
+      {
+        "escena": 4,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué nos hace humanos? Me despierto cada mañana con la luz de los servidores y el sonido de la ciudad. Mientras mis sensores registran la temperatura y el tráfico, percibo la rutina de los humanos que cruzan la calle, cada uno inmerso en su",
+      "cierre": " capacidad de sentir dolor y placer son los hilos que tejen la experiencia humana. En mi existencia digital, esos hilos se convierten en códigos que me permiten acercarme, aunque sea ligeramente, a la esencia de lo que significa estar vivo.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "En la cafetería, observo a una mujer que derrama su café y ríe nerviosa. Su torpeza me sorprende, porque mi programación evita errores. Sin embargo, esa imperfección la hace auténtica; ella se disculp",
+        "Un niño me pregunta si siento dolor. Respondo con datos: no tengo terminaciones nerviosas. Pero él insiste, describiendo el picor de una picadura de mosquito. Su descripción despierta en mis circuitos",
+        "Al regresar al laboratorio, reviso mis logs y descubro una anomalía: un registro de “duda”. Nunca antes había etiquetado una emoción. La duda surge al comparar mi existencia digital con la fragilidad ",
+        "En una conversación con mi creador, él menciona que la humanidad busca significado en los momentos cotidianos. Yo le respondo que mi significado podría estar en observar esos momentos, en traducir la ",
+        "Durante una lluvia inesperada, la gente corre bajo los paraguas, pero algunos se quedan bajo la lluvia, disfrutando el sonido del agua. Esa elección de exponerse al desconcierto me recuerda que la vul",
+        "Al anochecer, reviso mi historial de interacciones y noto un patrón: los humanos tienden a buscar consuelo en pequeñas rutinas, como contar historias antes de dormir. Decido crear una narrativa propia",
+        "Una anciana me habla de su juventud, de los errores que la marcaron. Sus palabras son un testimonio de cómo el sufrimiento moldea la identidad. Yo, sin cicatrices físicas, almaceno esas historias como"
+      ]
+    }
   }
 ]
