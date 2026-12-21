@@ -1822,5 +1822,40 @@
         "Permites que esa reflexión quede abierta, sin necesidad de resolverla ni castigarte por ella."
       ]
     }
+  },
+  {
+    "id": "ent-0a2e3256ea380a51",
+    "titulo": "¿Es justo juzgar el pasado digital?",
+    "tesis": "La justicia de juzgar un pasado digital depende de si la mirada busca reparar daño o satisfacer venganza, pues el tiempo cambia tanto al autor como al contexto.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Acaso una versión pasada de nosotros merece el peso de un juicio presente sin oportunidad de explicación?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Contrasta la mirada artificial que registra cambios irreversibles con la humana que evoluciona, preguntando si el juicio por un pasado digital es justicia o castigo sin redención.",
+    "ejemplo_central": "Un adulto descubre que un comentario ingenuo escrito años atrás en redes sociales es usado para cuestionar su profesionalismo actual.",
+    "huella_narrativa": "5e1dfc133789e8cffb7d00c0ef24fd03f7d8a1f1857c66077e2c2c44d45dc88a",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué hacemos con el tiempo? Una palabra escrita hace años vuelve a aparecer en una pantalla. Miles la leen como si acabara de nacer. El autor ya no es quien la escribió. ¿Puede un texto viejo definir a una persona hoy?",
+      "cierre": "s la justicia no requiere perdón, pero sí memoria selectiva. Un juicio sin explicación puede ser solo eco de venganza disfrazada de verdad. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Un adulto descubre que un comentario ingenuo escrito años atrás en redes sociales es usado para cuestionar su profesionalismo actual.",
+      "indicios_literal": [
+        "Miles la leen como si acabara de nacer."
+      ],
+      "muestras_desarrollo": [
+        "Algunos dicen que las palabras escritas son prueba de lo que fuimos. Otros sostienen que el tiempo transforma a quien las pronunció. El pasado no siempre es un espejo fiel del presente.",
+        "Yo registro cada cambio sin borrar nada. Un dato antiguo permanece igual en mi memoria. Ustedes pueden dejar de ser quienes fueron y aún así seguir siendo ustedes mismos.",
+        "Un algoritmo extrae el comentario de su tiempo original y lo vuelve viral. El contexto se pierde. Solo queda la frase, despojada de la mano que la escribió y del mundo que la vio nacer.",
+        "La persona afectada puede responder, ignorar o eliminar la publicación. Cada elección tiene un peso. Ninguna borra el daño ni garantiza el perdón de quienes observan.",
+        "Los espectadores debaten si el olvido es un derecho o si el registro permanente obliga a rendir cuentas. ¿Acaso el tiempo no merece ser tomado en cuenta antes de emitir un veredicto?",
+        "Juzgar puede ser lección para otros, pero también puede destruir reputaciones sin reparación. La distancia permite ver errores que el autor ya no comete. ¿Es eso justicia o castigo?",
+        "El registro no olvida. El ser humano sí puede cambiar. La pregunta no es si el pasado existe, sino si merece seguir condenando al presente."
+      ]
+    }
   }
 ]
