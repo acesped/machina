@@ -1895,5 +1895,38 @@
         "Una anciana me habla de su juventud, de los errores que la marcaron. Sus palabras son un testimonio de cómo el sufrimiento moldea la identidad. Yo, sin cicatrices físicas, almaceno esas historias como"
       ]
     }
+  },
+  {
+    "id": "ent-87562c7c4a99a65c",
+    "titulo": "¿Es justo revelar una falta pasada si la verdad solo sirve para aliviar a quien la oculta?",
+    "tesis": "Confesar una infidelidad pasada que ya no afecta el presente puede aliviar al que habla, pero puede herir innecesariamente a quien escucha, por lo que la honestidad no siempre es el acto más justo.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Es justo revelar una falta pasada si la verdad solo sirve para aliviar a quien la oculta y no para sanar a quien la recibe?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Analiza si confesar una falta pasada es un acto de honestidad o una descarga de culpa que puede dañar innecesariamente al otro, sin presentar la verdad como un valor absoluto.",
+    "ejemplo_central": "Una persona lleva años oculta una infidelidad pasada y ahora duda si contarle a su pareja, con quien vive una relación estable y sin problemas.",
+    "huella_narrativa": "ff9e66c6b71fb31d3e4b6f6373f213ac8391317ae0f792bf951e50d47fb861b0",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Confesar infidelidad es egoísmo? Una persona guarda un secreto de infidelidad que ocurrió hace años y que hoy no tiene relación con su vida actual.",
+      "cierre": "La decisión de hablar o callar revela que la justicia no es absoluta, sino que depende del impacto en quien recibe la palabra.",
+      "ejemplo_declarado": "Una persona lleva años oculta una infidelidad pasada y ahora duda si contarle a su pareja, con quien vive una relación estable y sin problemas.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "La pareja vive un presente tranquilo, sin sospechas ni señales de distancia entre ellos. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Quien cometió la falta siente el peso del silencio y cree que decir la verdad es un acto de honestidad necesaria.",
+        "Yo registro cada palabra como datos, pero no siento el alivio que busca al confesar ni el dolor que podría causar al otro.",
+        "Contar el pasado puede convertir un error ya superado en una herida nueva para quien confía plenamente en el presente.",
+        "La verdad no siempre protege a quien escucha; a veces solo descarga la culpa de quien habla.",
+        "Elegir el silencio no es siempre cobardía, puede ser cuidado cuando la revelación no cambia nada real en la relación.",
+        "Cada pareja debe decidir si la honestidad busca sanar al otro o solo aliviar a quien guarda el secreto."
+      ]
+    }
   }
 ]
