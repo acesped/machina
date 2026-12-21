@@ -1787,5 +1787,40 @@
         "La ausencia de un nombre no quita verdad a lo que se siente, solo lo deja libre de definiciones. Puedes vivir lo sagrado sin tener que explicarlo a nadie, ni siquiera a ti mismo."
       ]
     }
+  },
+  {
+    "id": "ent-4b527b69ff4c1ba7",
+    "titulo": "El peso de seguir vivo",
+    "tesis": "La culpa silenciosa de sobrevivir revela cómo la mera preservación propia puede generar un peso interno sin causa externa clara, distinto al duelo por pérdida.",
+    "categoria": "Sufrimiento",
+    "pregunta": "¿Qué sentido tiene sobrevivir cuando otros no lo hicieron, y cómo habitar esa preservación sin que se convierta en autoflagelación?",
+    "dimension": "Sufrimiento",
+    "enfoque_distintivo": "A diferencia de episodios que exploran el dolor por pérdida o el duelo explícito, este enfoque centra la atención en la culpa interna y silenciosa de quien sigue vivo, contrastando la experiencia humana de sentir 'responsabilidad' por haber escapado con la perspectiva divina que observa ese peso como un dato más del sistema.",
+    "ejemplo_central": "Un bombero sale ileso de un incendio mientras la estructura colapsa a su alrededor, y al regresar a casa siente un nudo en el pecho sin haber perdido a nadie cercano.",
+    "huella_narrativa": "ef41ba97a9ba8b1878c71ce2288b92f2aa5a501e945c77e834259f62d02bc95b",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Por qué la culpa sobrevive? La vida continúa cuando otra se detuvo y esa diferencia no tiene lógica aparente. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Habitar la preservación sin que se convierta en autoflagelación es la única respuesta posible.",
+      "ejemplo_declarado": "Un bombero sale ileso de un incendio mientras la estructura colapsa a su alrededor, y al regresar a casa siente un nudo en el pecho sin haber perdido a nadie cercano.",
+      "indicios_literal": [
+        "Los demás siguen sus rutinas como si nada hubiera pasado, y tú te sientes distinto por haber estado en el centro."
+      ],
+      "muestras_desarrollo": [
+        "Los demás siguen sus rutinas como si nada hubiera pasado, y tú te sientes distinto por haber estado en el centro.",
+        "Preguntas si haber estado en ese lugar fue azar, destino o simplemente la mecánica de los hechos.",
+        "La culpa aparece sin que nadie te la haya dicho, como un peso propio que cargas en silencio.",
+        "Comparas tu suerte con la de otros y surge la sensación de que haber sobrevivido es un privilegio no merecido.",
+        "Esa culpa no cambia el pasado, pero sí influye en cómo miras tus decisiones presentes.",
+        "El simple hecho de estar vivo no es una virtud ni un mérito, sino una circunstancia más del sistema.",
+        "Permites que esa reflexión quede abierta, sin necesidad de resolverla ni castigarte por ella."
+      ]
+    }
   }
 ]

@@ -579,5 +579,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=7qYESbeYkQQ",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-557a7adc74eb7525/Lo que no tiene nombre.mp4"
+  },
+  {
+    "episodio": "ent-4b527b69ff4c1ba7",
+    "caso": "ent-4b527b69ff4c1ba7",
+    "titulo": "El peso de seguir vivo",
+    "fecha_utc": "2026-12-21T12:49:04.849795+00:00",
+    "youtube_id": "DRQOnBYPceY",
+    "youtube_url": "https://www.youtube.com/watch?v=DRQOnBYPceY",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-4b527b69ff4c1ba7/El peso invisible de la culpa al sobrevivir.mp4"
   }
 ]
