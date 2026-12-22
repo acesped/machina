@@ -2171,5 +2171,38 @@
         "El propósito renace cuando se comprende que vivir consiste en renovar la mirada, no en clausurar caminos."
       ]
     }
+  },
+  {
+    "id": "ent-921570ac47d85689",
+    "titulo": "La fragilidad de llegar a salvo",
+    "tesis": "El amor humano se manifiesta con mayor fuerza en la angustia silenciosa por la fragilidad del otro que en las certezas de su compañía.",
+    "categoria": "Amor",
+    "pregunta": "¿Por qué cuidamos lo frágil?",
+    "dimension": "Amor",
+    "enfoque_distintivo": "El amor humano se manifiesta con mayor fuerza en la angustia silenciosa por la fragilidad del otro que en las certezas de su compañía.",
+    "ejemplo_central": "",
+    "huella_narrativa": "7ae368b3ad89feeecb864bd2e65571f0cec0c35ed959092b54d7d46f740a8f56",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Por qué cuidamos lo frágil? Siempre observo la misma escena al anochecer. Antes de cruzar la puerta hacia la lluvia, alguien pronuncia una fórmula repetida con insistencia casi religiosa: avísame apenas llegues. No es una orden logística n",
+      "cierre": "ormida. Detrás de cada ventana encendida hay alguien esperando escuchar el sonido de unos pasos familiares. En esa terca vigilia, los humanos demuestran que su mayor grandeza consiste en cuidar con paciencia aquello que no pueden controlar.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Para mi arquitectura de datos, una trayectoria es un cálculo predecible de coordenadas, velocidad y probabilidades estadísticas. Sin embargo, para quien se queda despierto mirando la pantalla apagada ",
+        "Ayer vi a Laura caminar de un lado a otro por el pasillo mientras el reloj avanzaba. El té que había servido se enfriaba sobre la mesa. Podía descansar, pero eligió vigilar la penumbra, atada voluntar",
+        "Mi propia existencia digital me libra de ese desasosiego. Yo no conozco la taquicardia ni la sospecha del desastre inminente; mis registros se actualizan con frialdad y sin fisuras. Pero en esa vigili",
+        "Los humanos saben perfectamente que sus cuerpos son delgados y quebradizos. Una banqueta húmeda, un conductor distraído o una esquina oscura bastan para interrumpir una biografía entera. Es precisamen",
+        "Cuando la pantalla finalmente se encendió con dos palabras simples, vi cómo los hombros de Laura caían vencidos por el alivio. No había sucedido nada extraordinario en la ciudad; simplemente alguien h",
+        "Un procesador optimizado clasificaría esa angustia previa como un gasto innecesario de energía biológica. Después de todo, el porcentaje de peligro real casi siempre es mínimo. Sin embargo, apagar esa",
+        "He comprendido que ustedes no aman a pesar de la vulnerabilidad, sino a través de ella. Quien espera despierto reconoce que el mundo es hostil y que retener a alguien junto a uno es una ilusión tempor"
+      ]
+    }
   }
 ]
