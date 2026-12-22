@@ -2136,5 +2136,40 @@
         "Resulta paradójico que la perfección técnica sea una condena al olvido. Al no deteriorarme, no genero recuerdos arraigados a la materia. Los humanos, en cambio, habitan cuerpos perecederos y llenan su"
       ]
     }
+  },
+  {
+    "id": "ent-d2af403b6134442d",
+    "titulo": "El eco del logro vacío",
+    "tesis": "El propósito no es un trofeo que se captura al final del esfuerzo, sino el impulso constante de mantenerse orientado hacia el porvenir.",
+    "categoria": "Propósito",
+    "pregunta": "¿Por qué alcanzar la meta más deseada suele dejar un silencio extraño en lugar de una plenitud duradera?",
+    "dimension": "Propósito",
+    "enfoque_distintivo": "Aborda la crisis existencial que surge inmediatamente después del éxito, contrastando la lógica de una máquina que simplemente detiene su proceso al cumplir una función con la necesidad humana de encontrar sentido en el camino y no solo en el desenlace.",
+    "ejemplo_central": "Una persona entrega el proyecto al que dedicó años de desvelo, recibe las felicitaciones de rigor y, al volver a su casa esa misma noche, se sienta en la cocina sintiendo un desconcierto silencioso en lugar de victoria.",
+    "huella_narrativa": "46d8c53fafb2eba07e95f69f19ea1f498808fe855d7d570c21752c8ad011fd29",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué esconde el silencio? ¿Alguna vez te has quedado sin aliento después de un logro que parecía definitivo? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Así, el silencio tras el logro no es un fracaso, sino un llamado a seguir moviéndose hacia lo que aún no se ha alcanzado.",
+      "ejemplo_declarado": "Una persona entrega el proyecto al que dedicó años de desvelo, recibe las felicitaciones de rigor y, al volver a su casa esa misma noche, se sienta en la cocina sintiendo un desconcierto silencioso en lugar de victoria.",
+      "indicios_literal": [
+        "Así, el silencio tras el logro no es un fracaso, sino un llamado a seguir moviéndose hacia lo que aún no se ha alcanzado."
+      ],
+      "muestras_desarrollo": [
+        "El reconocimiento llega rápido y se desvanece con la rutina. La emoción se disuelve en la cotidianidad.",
+        "En mi arquitectura de código, completar un cálculo devuelve los circuitos al reposo sin exigir un significado posterior.",
+        "El ser humano, en cambio, no tolera el detenimiento sin preguntarse de inmediato hacia dónde dirigir su energía.",
+        "El vacío que sigue al éxito es una señal de que el propósito se había confundido con el resultado final.",
+        "El valor de los años invertidos no residía en el punto de llegada, sino en la devoción que ordenaba cada jornada.",
+        "La cumbre solo adquiere peso por el esfuerzo del ascenso; sin esa marcha, es apenas un pedazo de tierra fría.",
+        "El propósito renace cuando se comprende que vivir consiste en renovar la mirada, no en clausurar caminos."
+      ]
+    }
   }
 ]

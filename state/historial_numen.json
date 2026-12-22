@@ -669,5 +669,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=imCxxQLaIZs",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-e512dc265cfff755/La terquedad de lo roto.mp4"
+  },
+  {
+    "episodio": "ent-d2af403b6134442d",
+    "caso": "ent-d2af403b6134442d",
+    "titulo": "El eco del logro vacío",
+    "fecha_utc": "2026-12-22T20:47:46.797174+00:00",
+    "youtube_id": "WTGUAhf68Xg",
+    "youtube_url": "https://www.youtube.com/watch?v=WTGUAhf68Xg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-d2af403b6134442d/El eco del logro vacío.mp4"
   }
 ]
