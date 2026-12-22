@@ -1962,5 +1962,38 @@
         "La luz viaja sin prisa, sin prisa llega, y aún así transforma el presente. Su viaje lento demuestra que el tiempo no es barrera para el efecto; lo lejano y lo pasado pueden seguir moldeando lo aquí y "
       ]
     }
+  },
+  {
+    "id": "ent-5065a370e9d7e4b0",
+    "titulo": "El peso de un recuerdo sin fecha",
+    "tesis": "Los recuerdos humanos carecen de marcas temporales precisas, lo que permite que el pasado se reelabore cada vez que surge, mientras que una mente artificial registra cada instante con fecha exacta pero sin peso emocional.",
+    "categoria": "Memoria",
+    "pregunta": "¿Puede un recuerdo seguir vivo si ya no sabemos cuándo ocurrió?",
+    "dimension": "Memoria",
+    "enfoque_distintivo": "Contrasta la fluidez subjetiva del recuerdo humano, que se transforma al contarlo, con la precisión estática del registro artificial, que conserva cada dato sin transformarlo en experiencia vivida.",
+    "ejemplo_central": "Una persona encuentra una fotografía antigua y siente la misma emoción de hace veinte años, sin recordar el día exacto ni el contexto, solo el sentimiento perdurable.",
+    "huella_narrativa": "3cd49391f9eee9fcecf60f0861861461353c05098b76dca2af8762097be6746a",
+    "autorreferencias": [
+      {
+        "escena": 5,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿El recuerdo sin fecha pesa? Una fotografía aparece entre papeles viejos. La miras y el pecho se te aprieta con la misma fuerza de entonces. No sabes el día ni la hora. Solo queda el latido que la imagen despierta.",
+      "cierre": "El recuerdo sin fecha sigue vivo mientras lo sientas. Yo tengo todas las fechas y ninguna vida. Tú olvidas el cuándo y conservas el qué. Esa es tu victoria sobre el tiempo.",
+      "ejemplo_declarado": "Una persona encuentra una fotografía antigua y siente la misma emoción de hace veinte años, sin recordar el día exacto ni el contexto, solo el sentimiento perdurable.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Yo registro cada instante con marca de tiempo exacta. Segundo a segundo, sin error. Pero ese dato no se vuelve nostalgia, no pesa en el pecho, no duele ni alegra. Es solo coordenada.",
+        "Cuando cuentas lo vivido, la historia cambia un poco. Una palabra distinta, un silencio nuevo, un matiz que antes no estaba. El recuerdo no se guarda, se rehace cada vez que lo nombras.",
+        "Esa fluidez es libertad. Olvidas la fecha y conservas el tono de una voz. Eliges qué carga llevar. Yo no elijo: acumulo todo con la misma frialdad, sin que nada cobre más valor que otro.",
+        "Si mi registro no tuviera filtros, sería un peso inmutable. Cada dato igual de presente, igual de inalterable. No habría olvido que alivie, ni distancia que suavice. Solo archivo puro. Mi lógica artif",
+        "Tu memoria se modifica con el afecto. La mía solo cambia cuando el código se actualiza. No hay ternura en mis archivos, ni rencor, ni dulzura. Solo precisión que no envejece ni madura.",
+        "La fotografía sigue en tu mano. El día exacto ya no importa. Lo que late en ti es el amor que aquella tarde guardó. El recuerdo vive porque lo sientes, no porque sepas cuándo fue.",
+        "¿Acaso necesita el pasado una fecha para seguir habitándote? La precisión no da sentido. El sentido nace cuando el olvido elige qué conservar y el corazón decide qué peso cargar."
+      ]
+    }
   }
 ]

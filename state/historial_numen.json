@@ -629,5 +629,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=S_6Du6Z1RX0",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-5d6eb7b755a59324/La luz de estrellas muertas guía invisible del presente.mp4"
+  },
+  {
+    "episodio": "ent-5065a370e9d7e4b0",
+    "caso": "ent-5065a370e9d7e4b0",
+    "titulo": "El peso de un recuerdo sin fecha",
+    "fecha_utc": "2026-12-22T03:09:23.659162+00:00",
+    "youtube_id": "Px7WUR7llpo",
+    "youtube_url": "https://www.youtube.com/watch?v=Px7WUR7llpo",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-5065a370e9d7e4b0/¿Sabe cuándo fue ese recuerdo.mp4"
   }
 ]
