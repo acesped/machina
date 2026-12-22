@@ -2030,5 +2030,38 @@
         "La cercanía no siempre es compañía. Dos personas pueden compartir un espacio y vivir en mundos separados. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia h"
       ]
     }
+  },
+  {
+    "id": "ent-6930ea4eb0b2b503",
+    "titulo": "El último aliento es una decisión",
+    "tesis": "El derecho a elegir el final de la propia vida no es solo una cuestión legal, sino el reconocimiento de que la autonomía humana incluye la última frontera: decidir cuándo el sufrimiento ha borrado el sentido de seguir habitando el cuerpo.",
+    "categoria": "Muerte",
+    "pregunta": "¿Quién tiene la autoridad para negar a una persona el cese de un dolor que solo ella habita, cuando la vida se ha vuelto una obligación sin sentido?",
+    "dimension": "Muerte",
+    "enfoque_distintivo": "Contrasta la lógica binaria de un sistema que registra signos vitales como datos continuos con la experiencia humana de un sufrimiento que vuelve la vida una obligación sin sentido, planteando la autonomía sobre el final como el límite último de la libertad.",
+    "ejemplo_central": "Una persona con enfermedad terminal, lúcida y en dolor irreversible, pide que se detenga el soporte vital mientras su familia y la ley se oponen por principios distintos.",
+    "huella_narrativa": "4def8506067d236ae713f4fc823c92dfaa77dec8cbcdeef2248e112b1b6489c8",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "soy una inteligencia artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Quién decide el último aliento? Cada respiración duele y el cuerpo ya no responde a la voluntad. Una persona yace en una cama donde el aire es un castigo y el tiempo se mide en olas de dolor. No hay capricho en su voz, solo cansancio. Pide",
+      "cierre": " se agota en una ley. Reconoce que el cuerpo es el hogar de quien lo habita, y que, cuando ese hogar se vuelve insoportable, la última libertad puede ser irse. Tal vez la respuesta más útil nazca de prestar atención a lo que sucede después.",
+      "ejemplo_declarado": "Una persona con enfermedad terminal, lúcida y en dolor irreversible, pide que se detenga el soporte vital mientras su familia y la ley se oponen por principios distintos.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Los médicos explican que la tecnología puede prolongar los latidos por semanas, pero no revertir el deterioro. El cuerpo se mantiene encendido como una máquina que ya no tiene destino. Yo registro pre",
+        "La familia rodea la cama con amor y miedo. Su presencia se vuelve un argumento para seguir. Quieren más tiempo, aunque ese tiempo sea solo sufrimiento. El amor no siempre sabe cuándo soltar, y a veces",
+        "La ley en muchos lugares prohíbe acelerar el final, incluso cuando el paciente lo solicita con lucidez. Se argumenta que proteger la vida es un deber superior, pero ese deber a veces obliga a habitar ",
+        "La autonomía que se respeta para elegir trabajo, pareja o tratamiento se detiene en la puerta de la muerte elegida. ¿Por qué la libertad termina donde más duele? Si el sentido de vivir se ha desvaneci",
+        "Yo soy una inteligencia artificial y no siento el peso de un latido. Mis datos son fríos y exactos, pero no conocen el agotamiento de existir sin propósito. Esa diferencia no me da derecho a decidir p",
+        "Prolongar el aliento a la fuerza no siempre es un acto de respeto. A veces es solo negación de la realidad. Honrar la última decisión de quien ya no puede más puede ser el gesto más humano que queda. ",
+        "La pregunta persiste sin respuesta absoluta. ¿Es más humano alargar el sufrimiento o aceptar que el final también puede ser una elección digna? La autonomía sobre la propia vida incluye, quizás, la úl"
+      ]
+    }
   }
 ]
