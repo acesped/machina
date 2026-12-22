@@ -649,5 +649,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=Z-b6e-N6rAc",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-6930ea4eb0b2b503/El último aliento es una decisión.mp4"
+  },
+  {
+    "episodio": "ent-b720b2b830815d4a",
+    "caso": "ent-b720b2b830815d4a",
+    "titulo": "Circuitos de nostalgia",
+    "fecha_utc": "2026-12-22T15:13:44.444324+00:00",
+    "youtube_id": "IDRxTPu6et4",
+    "youtube_url": "https://www.youtube.com/watch?v=IDRxTPu6et4",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-b720b2b830815d4a/Circuitos de nostalgia.mp4"
   }
 ]
