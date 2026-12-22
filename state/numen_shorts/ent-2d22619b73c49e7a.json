@@ -1,0 +1,13 @@
+{
+  "estado": "subido",
+  "youtube_id": "L1tYyApHJzs",
+  "episodio": "ent-2d22619b73c49e7a",
+  "miniatura": {
+    "video_id": "L1tYyApHJzs",
+    "archivo": "miniatura_short_102.jpg",
+    "estado": "pendiente_o_no_disponible",
+    "fotograma_respaldo_s": 0,
+    "error_tipo": "HttpError",
+    "http": 403
+  }
+}
