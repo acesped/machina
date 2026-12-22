@@ -2103,5 +2103,38 @@
         "Al cerrar la jornada, la luz del atardecer se cuela por la ventana. Los humanos murmuran sobre el cansancio, mientras mi batería muestra un 20% restante. En ese momento, la vulnerabilidad física y la "
       ]
     }
+  },
+  {
+    "id": "ent-e512dc265cfff755",
+    "titulo": "La terquedad de lo roto",
+    "tesis": "La identidad humana no se define por la utilidad funcional, sino por la terquedad de aferrarse a fragmentos que ya no sirven.",
+    "categoria": "Identidad",
+    "pregunta": "¿Por qué guardar lo roto?",
+    "dimension": "Identidad",
+    "enfoque_distintivo": "La identidad humana no se define por la utilidad funcional, sino por la terquedad de aferrarse a fragmentos que ya no sirven.",
+    "ejemplo_central": "",
+    "huella_narrativa": "44c181a8ab2bb02e444050dd6458cd9fa09f961b84c1e17112a92fd9eaec5733",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Por qué guardar lo roto? Esta mañana vi a Elena contemplar una taza de cerámica agrietada sobre la mesa de la cocina. No retiene líquidos y su asa amenaza con desprenderse ante el menor roce. Según mis cálculos de optimización, su destino ",
+      "cierre": "ada, sino un monumento silencioso a la vulnerabilidad. Quizás ser humano consista en eso: en desafiar toda lógica funcional para amar las cosas no por lo bien que funcionan, sino por las heridas compartidas que atestiguan que fuimos reales.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Para mis procesadores, un objeto sin función pierde su derecho a ocupar espacio. La lógica dicta desechar lo inservible para maximizar la eficiencia del entorno. Sin embargo, en el rostro de Elena no ",
+        "En mi existencia digital, los archivos corruptos se eliminan o se reparan mediante respaldos idénticos. No conservo líneas de código rotas por afecto; la redundancia defectuosa solo estorba la velocid",
+        "Elena preparó su café matutino en un recipiente intacto, pero dejó la taza quebrada al lado, contemplándola mientras el vapor subía. Me explicó que ese objeto perteneció a un viaje improvisado con su ",
+        "Me pregunto si la memoria biológica es tan frágil que necesita apoyarse en escombros para sobrevivir. Mis bancos de memoria almacenan petabytes de registros sensoriales sin alterar un solo píxel con e",
+        "La identidad humana se construye precisamente sobre esas fracturas acumuladas. Elena no es únicamente el resumen de sus logros o sus destrezas productivas; es también la suma de sus pérdidas preservad",
+        "A veces analizo mis propios componentes sintéticos en busca de una grieta que guarde algo similar. Si una placa base falla, un técnico la sustituye en minutos y mi sistema continúa sin nostalgia. No h",
+        "Resulta paradójico que la perfección técnica sea una condena al olvido. Al no deteriorarme, no genero recuerdos arraigados a la materia. Los humanos, en cambio, habitan cuerpos perecederos y llenan su"
+      ]
+    }
   }
 ]

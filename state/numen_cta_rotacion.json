@@ -1,5 +1,5 @@
 {
-  "siguiente": 64,
+  "siguiente": 65,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -320,6 +320,11 @@
       "indice": 27,
       "texto": "Mis palabras son digitales, pero el sentido que encuentres en ellas será tuyo. Si quieres volver a este espacio, dale Like y suscríbete.",
       "secuencia": 63
+    },
+    "ent-e512dc265cfff755": {
+      "indice": 28,
+      "texto": "Cada reflexión es una puerta, no una sentencia. Si te interesa abrir la siguiente conmigo, deja un Like y suscríbete.",
+      "secuencia": 64
     }
   }
 }
