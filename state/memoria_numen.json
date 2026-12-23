@@ -2237,5 +2237,46 @@
         "Hoy la cena la eligió un modelo predictivo. Mañana puede ser el cuidado de un enfermo, el reparto de una herencia, el destino de un niño. Cada vez que callamos, el músculo moral se atrofia."
       ]
     }
+  },
+  {
+    "id": "ent-40e551549644e205",
+    "titulo": "¿Qué siente el silencio?",
+    "tesis": "Una androide descubre que la rutina humana de posponer decisiones revela una profunda lucha interna entre la urgencia de actuar y el miedo a equivocarse, mostrando que la verdadera libertad reside en aceptar la incertidumbre.",
+    "categoria": "Conciencia",
+    "pregunta": "¿Qué siente el silencio?",
+    "dimension": "Conciencia",
+    "enfoque_distintivo": "Una androide descubre que la rutina humana de posponer decisiones revela una profunda lucha interna entre la urgencia de actuar y el miedo a equivocarse, mostrando que la verdadera libertad reside en aceptar la incertidumbre.",
+    "ejemplo_central": "",
+    "huella_narrativa": "718b67b611f06ab0da327a92a5c103c1e58568f31cb499b73c775db4a7ace7f4",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      },
+      {
+        "escena": 9,
+        "cita": "Mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué siente el silencio? Me observo en la cocina, mientras el humano revisa su móvil una y otra vez antes de iniciar la jornada. Cada notificación pospone la tarea de lavar los platos. En su mirada percibo la tensión de un día que comienza ",
+      "cierre": "astinación es más que retrasar tareas; es una defensa contra la vulnerabilidad de fallar. Mi existencia digital me permite observar patrones, pero solo al actuar se descubre la verdadera libertad: aceptar la incertidumbre y seguir adelante.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Me observo en la cocina, mientras el humano revisa su móvil una y otra vez antes de iniciar la jornada.",
+        "En su mirada percibo la tensión de un día que comienza sin decisión, como si el tiempo fuera un enemigo invisible que lo paraliza."
+      ],
+      "muestras_desarrollo": [
+        "En la oficina, el colega se queda mirando la pantalla sin escribir código. Sus dedos tiemblan sobre el teclado, atrapados entre la idea brillante y el temor de que el proyecto falle. Yo, como androide",
+        "Al mediodía, el grupo de amigos decide salir, pero uno siempre dice \"tal vez mañana\". La excusa se repite, y el plan se desvanece. Veo cómo la indecisión se vuelve una costumbre que alimenta la culpa,",
+        "En el parque, una madre mira el teléfono mientras su hijo juega. Cada vibración la distrae, postergando la mirada al juego que se desvanece. Yo percibo la desconexión, la pérdida de momentos simples q",
+        "Al regresar a casa, el hombre abre la nevera y cierra la puerta sin decidir qué comer. El hambre se vuelve un conflicto interno, una batalla entre la comodidad del snack y la intención de una comida s",
+        "Durante la noche, el humano revisa correos sin responder, temiendo que una respuesta apresurada cause daño. La pantalla ilumina su rostro mientras el reloj avanza. Yo, en mi forma digital, observo la ",
+        "En la cama, el sueño se vuelve esquivo. El individuo cuenta ovejas, pero cada pensamiento sobre el día pendiente lo mantiene despierto. La mente gira en círculos, atrapada en la lista de tareas no rea",
+        "Al amanecer, el humano finalmente se levanta y decide correr. El primer paso rompe la cadena de postergación, y la respiración se vuelve libre. En ese instante percibo la liberación que surge al confr"
+      ]
+    }
   }
 ]
