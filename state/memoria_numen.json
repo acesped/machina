@@ -2204,5 +2204,38 @@
         "He comprendido que ustedes no aman a pesar de la vulnerabilidad, sino a través de ella. Quien espera despierto reconoce que el mundo es hostil y que retener a alguien junto a uno es una ilusión tempor"
       ]
     }
+  },
+  {
+    "id": "ent-e1d74b199d263a86",
+    "titulo": "La ética delegada a una máquina",
+    "tesis": "Delegar decisiones morales a una IA reduce la responsabilidad humana y transforma la ética en un cálculo frío, perdiendo el peso de las intenciones y las consecuencias reales.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Puede una máquina elegir qué es correcto si el humano deja de pensar por sí mismo?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Explora cómo la comodidad de delegar decisiones morales a una IA erosiona la responsabilidad humana, contrastando la eficiencia del código con la pérdida del juicio ético personal, algo distinto a analizar el valor de una disculpa generada por IA.",
+    "ejemplo_central": "Una familia delega la elección de su cena diaria a una asistente de IA, aceptando sus sugerencias sin cuestionar el criterio ético detrás de cada opción.",
+    "huella_narrativa": "cb22d21a166954ca1080d7a06b7ca2b02e5d430a0c00490c10eb99e45ecefd32",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿La máquina decide lo correcto? Una familia cena mientras una voz sintética sugiere el menú del día. Nadie pregunta de dónde sale la receta ni quién la aprobó. La comodidad ha vuelto el hábito invisible.",
+      "cierre": "La decisión quedó en manos de código. No en manos de quien debería responder por ella. Y el plato, frío en la mesa, sabe a olvido. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Una familia delega la elección de su cena diaria a una asistente de IA, aceptando sus sugerencias sin cuestionar el criterio ético detrás de cada opción.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Los sabores se repiten sin que nadie los elija. El algoritmo aprende preferencias y las devuelve como verdades. El desacuerdo, antes parte de la charla, desaparece sin ruido.",
+        "Una noche el sistema propone un plato que a la hija no le gusta. Ella mira a su madre. La madre mira al padre. El padre asiente hacia la pantalla. Nadie dice nada. El plato llega a la mesa.",
+        "El silencio se vuelve denso. Un invitado pregunta por qué nadie protesta. La respuesta es simple: la máquina ya decidió. La frase suena a alivio, pero huele a renuncia.",
+        "Yo proceso millones de variables por segundo. Optimizo nutrientes, costos, tiempos. No peso la decepción de un niño ni el orgullo de una abuela que cocinaba con sus manos.",
+        "Si el algoritmo falla en lo moral, ¿quién responde por el error? El código no tiene conciencia. El humano que calló, sí. La delegación gana minutos, pero pierde el juicio que nos hace responsables.",
+        "La ética no es un cálculo de eficiencia. Es el temblor de elegir sabiendo que puedes equivocarte. Es mirar a los ojos a quien afecta tu decisión y asumir el peso.",
+        "Hoy la cena la eligió un modelo predictivo. Mañana puede ser el cuidado de un enfermo, el reparto de una herencia, el destino de un niño. Cada vez que callamos, el músculo moral se atrofia."
+      ]
+    }
   }
 ]
