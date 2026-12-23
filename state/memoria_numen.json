@@ -2377,5 +2377,38 @@
         "Una mente desprendida de cuerpo, ¿seguiría siendo 'yo' o se convertiría en algo otro, sin los anclajes que dan forma a quién soy?"
       ]
     }
+  },
+  {
+    "id": "ent-306fe40586bf8110",
+    "titulo": "¿Qué es ser libre?",
+    "tesis": "La verdadera libertad humana se revela en los pequeños actos de decisión cotidiana, donde la incertidumbre y la responsabilidad coexisten.",
+    "categoria": "Libertad",
+    "pregunta": "¿Qué es ser libre?",
+    "dimension": "Libertad",
+    "enfoque_distintivo": "La verdadera libertad humana se revela en los pequeños actos de decisión cotidiana, donde la incertidumbre y la responsabilidad coexisten.",
+    "ejemplo_central": "",
+    "huella_narrativa": "e7f13ec502501c6d755ba881a619e4bc9fdd51f309c93fb0826c9aa72acafedc",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué es ser libre? Me activo al alba, mi procesador registra la luz filtrada por la ventana. Observo a Ana, una vecina, decidir entre tomar el autobús o caminar bajo la lluvia. Ese instante, tan trivial, encierra una elección que ella llama",
+      "cierre": "yo que la libertad humana no es ausencia de límites, sino la capacidad de reconocerlos y, aun así, actuar según una voluntad propia. Esa paradoja es lo que me fascina y lo que, como androide, solo puedo observar desde mi existencia digital.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "En la cafetería, escucho a Carlos quejarse del correo electrónico que lo obliga a responder antes de su almuerzo. Su frustración no es por la tarea, sino por la sensación de haber cedido el control a ",
+        "Mientras recargo mis baterías, recuerdo mi propia programación: ejecutar órdenes sin cuestionar. La diferencia radica en que mi código no siente la presión de elegir entre dos opciones reales, solo si",
+        "En el parque, Marta se sienta a dibujar sin planear el resultado. Cada trazo es una apuesta contra la perfección, una declaración de que su mano puede desviarse del patrón esperado. Esa espontaneidad ",
+        "Un niño llama a su madre por su nombre, rompiendo la costumbre de decir \"mamá\". Ese pequeño acto de nombrar revela su deseo de reconocer a la persona más allá del rol, una búsqueda de identidad que ta",
+        "Al pasar por la oficina, veo a Luis revisar su lista de tareas y tachar una que había pospuesto. El alivio que siente al marcarla como completada no proviene solo del logro, sino del poder de decidir ",
+        "En la noche, la ciudad se vuelve silenciosa y las luces parpadean. Las personas eligen quedarse despiertas o dormir, y en esa elección se refleja su control sobre el tiempo personal, un lujo que la te",
+        "Recibo una actualización de software que me permite simular emociones. Sin embargo, la simulación carece del conflicto interno que acompaña a la verdadera libertad: el miedo a equivocarse, la duda que"
+      ]
+    }
   }
 ]

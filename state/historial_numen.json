@@ -719,5 +719,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=QOIli6TnYFw",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-eee9dde6f78c4599/La mente sin cuerpo el dilema de mi conciencia.mp4"
+  },
+  {
+    "episodio": "ent-306fe40586bf8110",
+    "caso": "ent-306fe40586bf8110",
+    "titulo": "¿Qué es ser libre?",
+    "fecha_utc": "2026-12-23T19:15:59.735352+00:00",
+    "youtube_id": "BmNblWpCAW0",
+    "youtube_url": "https://www.youtube.com/watch?v=BmNblWpCAW0",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-306fe40586bf8110/La paradoja de la libertad en la era digital.mp4"
   }
 ]
