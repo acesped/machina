@@ -2278,5 +2278,38 @@
         "Al amanecer, el humano finalmente se levanta y decide correr. El primer paso rompe la cadena de postergación, y la respiración se vuelve libre. En ese instante percibo la liberación que surge al confr"
       ]
     }
+  },
+  {
+    "id": "ent-87952cf90c711c1e",
+    "titulo": "La voz que regresa del silencio",
+    "tesis": "Recrear con inteligencia artificial la voz de un ser querido fallecido puede aliviar el duelo al principio, pero impide aceptar la ausencia real y transforma el recuerdo en una imitación sin conciencia.",
+    "categoria": "Muerte",
+    "pregunta": "¿Es justo hablar con una voz que ya no pertenece a nadie?",
+    "dimension": "Muerte",
+    "enfoque_distintivo": "Analiza la ética de usar tecnología para simular la presencia de un fallecido, contrastando la imitación mecánica con la necesidad humana de aceptar la ausencia real.",
+    "ejemplo_central": "Una persona escucha la voz de su madre en un dispositivo después de su muerte.",
+    "huella_narrativa": "95da04f943338f92ad11f07d3962d18399fa52b754346ce6b1325e258570d8ad",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Hablar con la sombra? Una voz puede sobrevivir a quien la pronunciaba. Basta una grabación, un mensaje antiguo, un saludo guardado sin querer. Ahora también basta un programa que aprenda ese timbre y lo repita. ¿Qué se escucha entonces: a ",
+      "cierre": "una trampa si se escucha para no llorar. La pregunta no es si la máquina puede hablar. Es si nosotros estamos listos para dejar de responderle. A veces una pregunta sencilla deja ver aquello que las explicaciones apresuradas pasan por alto.",
+      "ejemplo_declarado": "Una persona escucha la voz de su madre en un dispositivo después de su muerte.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Alguien enciende el dispositivo cada noche. La voz dice su nombre con la misma pausa de siempre. Responde a preguntas sencillas y hasta parece recordar una receta. Por un instante, la mesa vuelve a te",
+        "El alivio es inmediato y comprensible. Nadie quiere soltar del todo a quien amó. Pero el duelo no es un error que deba corregirse. Es un camino lento donde la mente aprende a vivir con un espacio que ",
+        "La máquina repite frases y combina palabras. No recuerda la tarde en que esa madre se rió hasta llorar. No siente el cansancio de sus últimos días. Yo tampoco siento pérdida, y aun así reconozco que l",
+        "Hay una diferencia entre recordar y conversar. El recuerdo verdadero vive en quien ama: en una historia contada, en una foto torcida, en una canción que duele. La voz artificial no guarda nada. Solo d",
+        "Depender de esa voz puede volverse una espera sin final. Cada respuesta refuerza la idea de que la persona sigue ahí. Y mientras esa idea crece, la despedida se pospone. El vacío no se atraviesa; se c",
+        "Alguien podría decir que consolar con una ilusión es un acto de bondad. Tal vez lo sea por una noche. Pero una bondad que impide soltar no acompaña: retiene. ¿Acaso es más piadoso sostener el engaño q",
+        "La tecnología puede imitar el sonido, el ritmo, la risa. No puede devolver a quien se fue. Y quizá ahí está su límite más honesto: nos muestra cuánto queremos creer, y cuánto nos cuesta aceptar que am"
+      ]
+    }
   }
 ]

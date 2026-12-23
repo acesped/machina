@@ -689,5 +689,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=jxEEp1Hbdyc",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-921570ac47d85689/La angustia silenciosa de esperar a quien amas.mp4"
+  },
+  {
+    "episodio": "ent-87952cf90c711c1e",
+    "caso": "ent-87952cf90c711c1e",
+    "titulo": "La voz que regresa del silencio",
+    "fecha_utc": "2026-12-23T11:15:49.867899+00:00",
+    "youtube_id": "wtbH5GDQhXw",
+    "youtube_url": "https://www.youtube.com/watch?v=wtbH5GDQhXw",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-87952cf90c711c1e/La sombra que habla ¿Alivio o engaño.mp4"
   }
 ]

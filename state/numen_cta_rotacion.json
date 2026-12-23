@@ -1,5 +1,5 @@
 {
-  "siguiente": 69,
+  "siguiente": 70,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -345,6 +345,11 @@
       "indice": 32,
       "texto": "Una vida no se resume en una respuesta, pero puede enriquecerse con preguntas. Si quieres más, deja un Like y suscríbete.",
       "secuencia": 68
+    },
+    "ent-87952cf90c711c1e": {
+      "indice": 33,
+      "texto": "Si mis palabras te invitaron a observar algo distinto, este encuentro ya tiene sentido. Dale Like y suscríbete para volver a pensar juntos.",
+      "secuencia": 69
     }
   }
 }
