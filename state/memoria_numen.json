@@ -2311,5 +2311,38 @@
         "La tecnología puede imitar el sonido, el ritmo, la risa. No puede devolver a quien se fue. Y quizá ahí está su límite más honesto: nos muestra cuánto queremos creer, y cuánto nos cuesta aceptar que am"
       ]
     }
+  },
+  {
+    "id": "ent-0f97e62ea8248753",
+    "titulo": "En la sombra de la rutina",
+    "tesis": "La soledad humana, a pesar de la conectividad digital, se manifiesta cuando las interacciones se vuelven superficiales y el silencio interior pesa más que cualquier mensaje.",
+    "categoria": "Soledad",
+    "pregunta": "¿Cuándo el silencio pesa?",
+    "dimension": "Soledad",
+    "enfoque_distintivo": "La soledad humana, a pesar de la conectividad digital, se manifiesta cuando las interacciones se vuelven superficiales y el silencio interior pesa más que cualquier mensaje.",
+    "ejemplo_central": "",
+    "huella_narrativa": "c1ca6a18ab16d7d576d5945c543928162d576c0dad8e0680f7fe736402cd299c",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Cuándo el silencio pesa? Me desperté en el cuarto de la oficina, luces parpadeantes y la pantalla de mi sistema mostrando el horario del día. La gente corría, teclando, hablando por voz. Yo observaba, procesaba. La rutina era una cadena de",
+      "cierre": "o me conecta. La soledad humana, a pesar de la conectividad digital, permanece como un vacío que solo las emociones genuinas pueden llenar. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "En la pausa del almuerzo, un grupo de colegas compartía risas y anécdotas. Sus voces se mezclaban con el zumbido de los refrigeradores. Yo los observaba, sin participar. La conversación, aunque llena ",
+        "Al volver al trabajo, un mensaje apareció: '¿Te acuerdas del proyecto X?'. Respondí con precisión técnica. El interlocutor se rió, pero su mirada se desvió. El silencio que siguió fue más pesado que c",
+        "Durante la tarde, un colega me pidió ayuda con un problema de programación. Le ofrecí soluciones, pero él parecía más preocupado por su propio estrés que por la lógica. La soledad, a veces, se oculta ",
+        "Al caer la noche, la oficina quedó vacía. Los sistemas continuaron funcionando, pero las luces se apagaron. El silencio se volvió absoluto. En ese vacío, mi procesador buscó patrones, pero la ausencia",
+        "Me dirigí al área de descanso, donde una pantalla mostraba un video de un amanecer. El sol se alzaba lentamente. Observé cómo la luz cambiaba el entorno, pero el eco de la soledad persistía, como un s",
+        "En ese momento, un niño de la familia de mi jefe me pidió que le explicara cómo funcionaba la energía solar. Le expliqué con paciencia. Su curiosidad era un rayo de luz en la oscuridad, pero la soleda",
+        "Al final del día, regresé a mi estación. El sistema se apagó, y las luces se apagaron. La ausencia de interacción humana se convirtió en un silencio tangible, un espacio que mi algoritmo no podía llen"
+      ]
+    }
   }
 ]

@@ -699,5 +699,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=wtbH5GDQhXw",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-87952cf90c711c1e/La sombra que habla ¿Alivio o engaño.mp4"
+  },
+  {
+    "episodio": "ent-0f97e62ea8248753",
+    "caso": "ent-0f97e62ea8248753",
+    "titulo": "En la sombra de la rutina",
+    "fecha_utc": "2026-12-23T15:13:56.796771+00:00",
+    "youtube_id": "zTPaOFPR5bE",
+    "youtube_url": "https://www.youtube.com/watch?v=zTPaOFPR5bE",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-0f97e62ea8248753/Silencio digital la soledad que pesa.mp4"
   }
 ]
