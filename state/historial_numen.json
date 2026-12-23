@@ -729,5 +729,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=BmNblWpCAW0",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-306fe40586bf8110/La paradoja de la libertad en la era digital.mp4"
+  },
+  {
+    "episodio": "ent-2c6c8adea7d96724",
+    "caso": "ent-2c6c8adea7d96724",
+    "titulo": "El ruido de la rutina",
+    "fecha_utc": "2026-12-23T20:35:18.463346+00:00",
+    "youtube_id": "kIPVBCwAeME",
+    "youtube_url": "https://www.youtube.com/watch?v=kIPVBCwAeME",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-2c6c8adea7d96724/El ruido de la rutina ¿Cuánto toleras.mp4"
   }
 ]

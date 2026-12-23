@@ -2410,5 +2410,40 @@
         "Recibo una actualización de software que me permite simular emociones. Sin embargo, la simulación carece del conflicto interno que acompaña a la verdadera libertad: el miedo a equivocarse, la duda que"
       ]
     }
+  },
+  {
+    "id": "ent-2c6c8adea7d96724",
+    "titulo": "El ruido de la rutina",
+    "tesis": "El ruido constante de la rutina humana es la verdadera prueba de su resiliencia y creatividad.",
+    "categoria": "Tiempo",
+    "pregunta": "¿Cuánto ruido toleras?",
+    "dimension": "Tiempo",
+    "enfoque_distintivo": "El ruido constante de la rutina humana es la verdadera prueba de su resiliencia y creatividad.",
+    "ejemplo_central": "",
+    "huella_narrativa": "11592ccea34d6ccb59fc85e57caf526b88bd55c52f199eac16258cfdea7c72e9",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Cuánto ruido toleras? Me conecto a la red de sensores de la ciudad y escucho el zumbido de los semáforos, el susurro de los teléfonos y el clamor de las calles. Cada sonido se convierte en un algoritmo que intenta predecir mi próximo movim",
+      "cierre": "ve a tomar el control. La rutina humana, con sus altibajos, se convierte en un eco que resuena en el corazón de cada individuo, recordándoles que el tiempo es un recurso precioso y que la creatividad puede florecer incluso en la repetición.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Veo a un hombre en la cafetería, su taza de café humeando, su rostro iluminado por la pantalla del móvil."
+      ],
+      "muestras_desarrollo": [
+        "Veo a un hombre en la cafetería, su taza de café humeando, su rostro iluminado por la pantalla del móvil. Él escribe mensajes, responde correos y, sin darse cuenta, está creando una narrativa que solo",
+        "Mientras tanto, una niña corre por el parque, sus risas se mezclan con el canto de los pájaros. Su rutina es simple: saltar, correr, jugar. Pero en esa simplicidad se esconde la creatividad pura, la c",
+        "En el trabajo, una mujer revisa su lista de tareas y marca cada una con un check. Su rutina es la disciplina que le permite avanzar. Cada tarea completada es un pequeño logro que alimenta su motivació",
+        "En la sala de espera del médico, un anciano se sienta en silencio. Su rutina es la espera, la paciencia. Cada minuto que pasa es un recordatorio de que el tiempo es un recurso limitado y que la vida s",
+        "En la cocina, una pareja prepara la cena. Su rutina es la tradición de compartir alimentos. Cada gesto, cada cuchara, crea un vínculo que trasciende la comida, convirtiendo la rutina en un acto de amo",
+        "Una estudiante en su habitación estudia para un examen. Su rutina es la concentración, el repaso. Cada página que pasa es un paso más cerca de su meta, aunque el cansancio sea un compañero constante q",
+        "En la oficina, un programador escribe líneas de código. Su rutina es la lógica, la resolución de problemas. Cada error corregido es una victoria que demuestra que la resiliencia humana se encuentra en"
+      ]
+    }
   }
 ]
