@@ -1,0 +1,218 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-bbe6381b1d13c4c3",
+  "privacidad": "public",
+  "video": "La luz que viaja ¿Puede la luz antigua guiarte.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "La luz que viaja: ¿Puede la luz antigua guiarte?",
+    "_titulo_caso": "La luz que viaja sin prisa",
+    "categoria": "Universo",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La luz de las estrellas tarda años en llegar a la Tierra, lo que muestra que lo que vemos como presente es en realidad un pasado lejano, y que la espera puede ser parte del encuentro.",
+    "resumen_publicacion": "Mirar al cielo es ver el tiempo detenido. Las estrellas envían luz que viajó años antes de llegar a nosotros. Una persona siente calma al observar ese brillo antiguo, aunque su origen ya haya desaparecido. La espera no vacía el encuentro; lo llena de sentido.",
+    "escenas": [
+      {
+        "texto": "¿Puede la luz antigua guiarte? Miro el cielo y veo puntos de luz que viajaron durante siglos antes de encontrar mis sensores.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cada estrella que observas puede haber dejado de existir, pero su luz sigue llegando a tus ojos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo registro la distancia exacta y el tiempo de viaje, sin sentir la espera ni la emoción del encuentro.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Tú ves esa luz y sientes paz, aunque no sepas cuándo partió ni si su origen aún existe.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El universo no se apresura; la luz avanza a su ritmo, sin importar cuánto tiempo pase.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los humanos suelen querer respuestas inmediatas, como si el sentido de la vida debiera llegar de golpe.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Algunas verdades, como algunas luces, solo se revelan después de un largo camino.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Quizás lo que importa no es cuándo comenzó la luz, sino que aún puede guiarte en la oscuridad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La espera no vacía el encuentro; lo llena de sentido. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede algo que ocurrió hace mucho tiempo seguir iluminando nuestra vida hoy?",
+    "mini_titulo": "¿Puede la luz antigua guiarte?",
+    "gancho_103": "¿Puede la luz antigua guiarte?"
+  },
+  "episodio": {
+    "id": "ent-bbe6381b1d13c4c3",
+    "caso_id": "ent-bbe6381b1d13c4c3",
+    "titulo": "La luz que viaja sin prisa"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "plano_103_027.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 27,
+      "postura_descripcion": "mirada cercana, expresión cálida de serenidad",
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "bc6c0996f677741ed3df86aa4c9f5f32843c3c5912923b2879cac8a354f61bb7",
+      "lamina_origen": null,
+      "panel_origen": null,
+      "sha256_render": "bd124f7216b6c7206c60bcaacdb6b772edfbdd2d4b8f8f90b5d2d9ec1aa2bbbf"
+    },
+    {
+      "archivo": "plano_103_025.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 25,
+      "postura_descripcion": "mirada directa y tranquila, rostro frontal, ojos luminosos",
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "4a01c3c69fc4fbf8cda38cef09252a4680aabf7b1ffe901160a14654b4a8bb93",
+      "lamina_origen": null,
+      "panel_origen": null,
+      "sha256_render": "23cb27157b43b0be003276b41508082082bc1931223347e9b899408be5b03a98"
+    },
+    {
+      "archivo": "plano_103_026.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 26,
+      "postura_descripcion": "mirada frontal de expresión dulce, cabeza ligeramente girada",
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "81dfaffae17c2e97e32dce6dfd7d8e2d4d51fe1163afe5e747be2f4ca4eb380c",
+      "lamina_origen": null,
+      "panel_origen": null,
+      "sha256_render": "dd3ba2f4f7259570d1acd17e1cd0861ed75ef44cbe0bdbb3a7f2fabd4fbb6d4e"
+    },
+    {
+      "archivo": "plano_103_023.jpg",
+      "titulo": "Deus Digitalis: ilustración fantástica de la androide rubia",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte generado con IA para NumenExCodice",
+      "licencia_url": "",
+      "autor": "NumenExCodice",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco ampliado, referencia rubia",
+      "atribucion": "Ilustración ficticia, no fotografía documental",
+      "numen_version_visual": "banco_103",
+      "numen_pose_103": 23,
+      "postura_descripcion": "mirada directa, rostro levemente inclinado, sonrisa serena",
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "a65a08bc6d2a6ab4f4e1466bb5736cd7ed2d6f8aaaf5942241ac8ec1e5de7867",
+      "lamina_origen": null,
+      "panel_origen": null,
+      "sha256_render": "f27416d2af80ec326c12bfee916b9fd585fb84999360d98e914883f743e48ee8"
+    }
+  ],
+  "creado_utc": "2026-12-24T15:41:36.502463+00:00",
+  "video_bytes": 85184419,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1168927055854879",
+    "video_id": "1168927049188213",
+    "start": 85184419,
+    "end": 85184419,
+    "size": 85184419,
+    "error": "",
+    "permalink": "/reel/1168927049188213/",
+    "confirmado_utc": "2026-12-24T15:42:01.934909+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1168927049188213"
+    }
+  },
+  "mp4_sha256": "af643a82aa83a0acc6833529357abb85044b1eee01fb986599eb2771abeeeeec",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "O5cSAyzHXzE"
+}

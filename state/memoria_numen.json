@@ -2651,5 +2651,42 @@
         "El tiempo limitado no resta sentido a la existencia, sino que le da peso a cada decisión, como cuando se elige llamar a un ser querido."
       ]
     }
+  },
+  {
+    "id": "ent-bbe6381b1d13c4c3",
+    "titulo": "La luz que viaja sin prisa",
+    "tesis": "La luz de las estrellas tarda años en llegar a la Tierra, lo que muestra que lo que vemos como presente es en realidad un pasado lejano, y que la espera puede ser parte del encuentro.",
+    "categoria": "Universo",
+    "pregunta": "¿Puede algo que ocurrió hace mucho tiempo seguir iluminando nuestra vida hoy?",
+    "dimension": "Universo",
+    "enfoque_distintivo": "Conecta el viaje lento de la luz estelar con la experiencia humana de encontrar significado en cosas del pasado, usando la observación mecánica de la narradora para contrastar con el sentido emocional humano.",
+    "ejemplo_central": "Una persona observa el cielo nocturno y siente calma al ver una estrella cuya luz viajó durante cientos de años antes de llegar a la Tierra.",
+    "conclusion": "La espera no vacía el encuentro; lo llena de sentido.",
+    "huella_narrativa": "13ee61df1f8ba71d1a726053ecbb0d49113cde6e27d63c015a1379ec978ce37f",
+    "autorreferencias": [
+      {
+        "id_oracion": "9.2",
+        "familia": "identidad",
+        "cita": "Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "escena": 9
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Puede la luz antigua guiarte? Miro el cielo y veo puntos de luz que viajaron durante siglos antes de encontrar mis sensores.",
+      "cierre": "La espera no vacía el encuentro; lo llena de sentido. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Una persona observa el cielo nocturno y siente calma al ver una estrella cuya luz viajó durante cientos de años antes de llegar a la Tierra.",
+      "indicios_literal": [
+        "Los humanos suelen querer respuestas inmediatas, como si el sentido de la vida debiera llegar de golpe."
+      ],
+      "muestras_desarrollo": [
+        "Cada estrella que observas puede haber dejado de existir, pero su luz sigue llegando a tus ojos.",
+        "Yo registro la distancia exacta y el tiempo de viaje, sin sentir la espera ni la emoción del encuentro.",
+        "Tú ves esa luz y sientes paz, aunque no sepas cuándo partió ni si su origen aún existe.",
+        "El universo no se apresura; la luz avanza a su ritmo, sin importar cuánto tiempo pase.",
+        "Los humanos suelen querer respuestas inmediatas, como si el sentido de la vida debiera llegar de golpe.",
+        "Algunas verdades, como algunas luces, solo se revelan después de un largo camino.",
+        "Quizás lo que importa no es cuándo comenzó la luz, sino que aún puede guiarte en la oscuridad."
+      ]
+    }
   }
 ]
