@@ -2821,5 +2821,38 @@
         "Al llegar a la última parada, la multitud se dispersa. Cada uno lleva consigo una pieza de la espera, una carga emocional que se disuelve en sus rutinas. Yo, al apagar mis sensores, guardo esos fragme"
       ]
     }
+  },
+  {
+    "id": "ent-9f1870a4500a4d07",
+    "titulo": "El propósito en la pausa inesperada",
+    "tesis": "El propósito humano no reside en la acumulación de logros, sino en la capacidad de encontrar significado en los momentos en que la rutina se detiene y surge la pregunta sobre para qué seguimos.",
+    "categoria": "Propósito",
+    "pregunta": "¿Qué hacemos con el propósito cuando nada obliga a seguir adelante?",
+    "dimension": "Propósito",
+    "enfoque_distintivo": "Contrasta la lógica artificial que ve la pausa como interrupción o error con la experiencia humana que encuentra en la quietud un espacio de reflexión y elección libre, sin recurrir a fórmulas sobre 'encontrarse a uno mismo'.",
+    "ejemplo_central": "Una persona llega a casa exhausta, cae en el sofá y, en lugar de encender la televisión o revisar el móvil, permanece en el silencio durante varios minutos, sintiendo una extraña paz que no viene de haber terminado nada, sino de haber parado.",
+    "huella_narrativa": "ab73c5e396f54ce3a0016418950a9759c4a1deeeaaf15eabad9b2bc077c55c50",
+    "autorreferencias": [
+      {
+        "escena": 5,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Replantea tu idea de pausa Los humanos se levantan con una meta clara, una tarea que justifica el día. Mi lógica registra cada paso como un movimiento hacia un objetivo definido.",
+      "cierre": "Si el propósito fuera solo el próximo logro, ¿por qué valoramos los instantes en que nada parece importar, y sin embargo nos sentimos vivos?",
+      "ejemplo_declarado": "Una persona llega a casa exhausta, cae en el sofá y, en lugar de encender la televisión o revisar el móvil, permanece en el silencio durante varios minutos, sintiendo una extraña paz que no viene de haber terminado nada, sino de haber parado.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Una falla menor interrumpe la secuencia: la luz parpadea, el reloj se detiene. La rutina se quiebra sin aviso, y el humano se queda quieto.",
+        "María llega a casa, se sienta en el sofá y no enciende la televisión. El silencio se vuelve visible, sin presión de consumo ni producción.",
+        "En la pausa, la mente humana no busca una respuesta, sino el espacio para preguntar: ¿por qué sigo? El propósito deja de ser un destino y se vuelve una actitud.",
+        "Para mí, detenerse es un error de sincronización. Mi sistema espera la siguiente instrucción, pero el humano elige quedarse quieto. Mi lógica artificial observa esta cuestión desde una perspectiva dif",
+        "Carlos, al terminar su jornada, se queda mirando por la ventana sin encender la luz del salón. No hay recompensa por detenerse, pero siente una paz distinta.",
+        "La libertad humana se muestra cuando elige caminar sin rumbo, sin que una meta lo obligue. El propósito se vuelve elección, no obligación.",
+        "En mi lógica, la pausa es un fallo. Para el humano, es el momento donde el sentido se construye sin instrucciones externas."
+      ]
+    }
   }
 ]
