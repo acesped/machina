@@ -1,0 +1,10 @@
+{
+  "episodio": "ent-88490572eefdd390",
+  "caso": "ent-88490572eefdd390",
+  "titulo": "El día que se repite mil veces",
+  "fecha_utc": "2026-12-24T20:04:40.854311+00:00",
+  "youtube_id": "l78cKXofHmg",
+  "youtube_url": "https://www.youtube.com/watch?v=l78cKXofHmg",
+  "youtube_estado": "pendiente: miniatura: La miniatura NO se publicó: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=l78cKXofHmg&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'} | subtitulos: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=resumable returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">",
+  "salida": "state/pendientes_youtube/ent-88490572eefdd390/El día que se repite mil veces ¿prisión o reflexión.mp4"
+}
