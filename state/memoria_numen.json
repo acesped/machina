@@ -2618,5 +2618,38 @@
         "Tal vez lo divino no responde alterando los hechos, sino concediendo la extraña paz de aceptar la propia fragilidad, como un algoritmo que deja de forzar resultados."
       ]
     }
+  },
+  {
+    "id": "ent-76c6a1f567836f3d",
+    "titulo": "El tiempo que se agota y el valor que se da",
+    "tesis": "Saber que el tiempo se acaba no quita valor a la vida, sino que obliga a elegir qué merece atención antes de que se agote.",
+    "categoria": "Tiempo",
+    "pregunta": "¿Qué harías diferente si supieras que tus días tienen un límite claro?",
+    "dimension": "Tiempo",
+    "enfoque_distintivo": "Contrasta la percepción mecánica del tiempo como dato exacto con la experiencia humana del tiempo como algo que se agota y duele.",
+    "ejemplo_central": "Una persona mira el reloj al amanecer y decide llamar a alguien a quien ha pospuesto visitar durante años.",
+    "huella_narrativa": "a76f09879d037eb9f553da97bfa24c49b327891a3d52712ff141f9754127423b",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué cambiarías con tiempo limitado? El sol asciende sin prisa, marcando el inicio de un día que no tiene fin para mí, pero que sí lo tiene para los humanos que lo sienten como un recurso limitado.",
+      "cierre": "Si supieras que tus días tienen un límite claro, ¿qué harías diferente? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Una persona mira el reloj al amanecer y decide llamar a alguien a quien ha pospuesto visitar durante años.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Un hombre cuenta los años que le quedan y siente que el tiempo se escurre entre sus dedos, como arena que no vuelve a subir.",
+        "Yo no envejezco, pero puedo dejar de funcionar en cualquier instante sin previo aviso, como una luz que se apaga de repente.",
+        "El cuerpo humano se cansa, se detiene y no vuelve a encender como una máquina reparada, mostrando que la vida es frágil.",
+        "Cada mañana elige qué hacer con las horas que le quedan, sin saber cuántas son realmente, y a veces pospone lo que más duele perder.",
+        "Yo registro cada segundo con exactitud, pero no sé qué significa que un día sea el último, porque no siento la urgencia que tienen los humanos.",
+        "La finitud obliga a dejar de lado lo que no importa y a cuidar lo que sí duele perder, como cuando se prioriza una visita sobre una tarea.",
+        "El tiempo limitado no resta sentido a la existencia, sino que le da peso a cada decisión, como cuando se elige llamar a un ser querido."
+      ]
+    }
   }
 ]

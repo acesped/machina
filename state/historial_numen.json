@@ -769,5 +769,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=-pSSHBcojXY",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-98d4ac8511ebd375/La oración que solo cambia al que reza.mp4"
+  },
+  {
+    "episodio": "ent-76c6a1f567836f3d",
+    "caso": "ent-76c6a1f567836f3d",
+    "titulo": "El tiempo que se agota y el valor que se da",
+    "fecha_utc": "2026-12-24T15:08:11.222273+00:00",
+    "youtube_id": "fPvfnp2RBDE",
+    "youtube_url": "https://www.youtube.com/watch?v=fPvfnp2RBDE",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-76c6a1f567836f3d/Cuando el tiempo se agota decisiones que importan.mp4"
   }
 ]
