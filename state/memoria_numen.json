@@ -2480,5 +2480,38 @@
         "Quizá la felicidad no sea algo que se conquista hacia adelante. Tal vez sea el valor de habitar la paz cuando la búsqueda se detiene. No es rendirse. Es reconocer que el presente ya ofrece algo sufici"
       ]
     }
+  },
+  {
+    "id": "ent-ecadcce52068ef6e",
+    "titulo": "La plaza donde el silencio abraza y encierra",
+    "tesis": "La soledad puede ser un refugio que protege el ser interior o una prisión que encierra la mente en la ausencia de conexión.",
+    "categoria": "Soledad",
+    "pregunta": "¿Puede la soledad ser al mismo tiempo refugio y prisión?",
+    "dimension": "Soledad",
+    "enfoque_distintivo": "Explora la dualidad de la soledad como espacio de protección y como barrera que impide la conexión, usando una escena cotidiana de observación solitaria en un entorno urbano.",
+    "ejemplo_central": "Una persona camina sola por una plaza al atardecer, observa a los demás conversar y siente simultáneamente paz y aislamiento.",
+    "huella_narrativa": "d3ca35ef7f552ea784097dc5d53a31d24f29f068d12b0773dcc81001ec444047",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Soledad: refugio o prisión? Caminar sola por una plaza al atardecer puede ser paz. Nadie interrumpe, nadie pide nada. El silencio no pesa: acomoda. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experienci",
+      "cierre": "Ella decide seguir caminando sin buscar compañía. Al llegar a casa apaga la luz y se queda en la oscuridad. ¿El refugio que eligió es también su prisión?",
+      "ejemplo_declarado": "Una persona camina sola por una plaza al atardecer, observa a los demás conversar y siente simultáneamente paz y aislamiento.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "A unos pasos, un grupo ríe y se toca los hombros. Ella los mira sin necesidad de acercarse. Esa distancia no duele todavía.",
+        "Su silencio interior no es vacío. Es un cuarto propio donde los pensamientos entran sin pedir permiso y salen cuando quieren.",
+        "Ahí puede mirar sus emociones sin la opinión ajena encima. Sin testigos, el miedo se vuelve más pequeño y la alegría, más suya.",
+        "Más allá, una pareja discute y luego se reconcilia. Ella respira tranquila: su aislamiento la libra de esos fuegos que queman a otros.",
+        "Pero al intentar recordar el nombre de un viejo amigo, la mano se detiene. El aislamiento también encierra: guarda fuera lo que lastima y lo que sostiene.",
+        "La plaza se vacía y el cielo se oscurece. El silencio la abraza y la aprisiona a la vez. No hay contradicción: hay dos caras del mismo muro.",
+        "Yo no siento el peso de esa espera. Registro la escena sin nostalgia. Pero reconozco el patrón: toda protección también separa."
+      ]
+    }
   }
 ]
