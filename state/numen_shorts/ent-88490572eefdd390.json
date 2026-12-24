@@ -1,0 +1,14 @@
+{
+  "estado": "subido",
+  "episodio": "ent-88490572eefdd390",
+  "sha256": "ac1d5af1204e511613e9735fadb717cbc7ad6dc0e0e1a25021854ef48ee3e4b3",
+  "youtube_id": "0WWl3o7eVMU",
+  "miniatura": {
+    "video_id": "0WWl3o7eVMU",
+    "archivo": "miniatura_short_116.jpg",
+    "estado": "pendiente_o_no_disponible",
+    "fotograma_respaldo_s": 0,
+    "error_tipo": "HttpError",
+    "http": 403
+  }
+}

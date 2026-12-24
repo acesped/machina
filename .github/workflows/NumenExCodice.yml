@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (12.4 verificado)
+name: Deus Digitalis - YouTube y Facebook (12.5 verificado)
 
 'on':
   workflow_dispatch:
@@ -17,6 +17,10 @@ name: Deus Digitalis - YouTube y Facebook (12.4 verificado)
         default: false
       restaurar_run_id:
         description: 'ID de ejecución anterior para priorizar restauración de MP4 (opcional)'
+        type: string
+        default: ''
+      recuperar_miniaturas:
+        description: 'ID episodio ent-... para recuperar solo la portada larga desde restaurar_run_id; no genera videos'
         type: string
         default: ''
       solo_cola:
@@ -72,7 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 12.4 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 12.5 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -81,14 +85,14 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 12.4. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 12.5. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           python -m py_compile numenexcodice.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=12.4' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 12.4 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=12.5' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 12.5 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -153,7 +157,7 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='12.4' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='12.5' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
           # Reserva nueva: validar que con los tres guiones antiguos utilizados
@@ -260,8 +264,16 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Descargar artefacto de miniatura anterior
+        if: ${{ inputs.recuperar_miniaturas != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.restaurar_run_id }}
+          github-token: ${{ github.token }}
+          pattern: numenexcodice-${{ inputs.restaurar_run_id }}-*
+          path: restauracion_miniaturas
       - name: Restaurar medios faltantes desde artefactos
-        if: ${{ !inputs.verificar_facebook && !inputs.solo_guion && !inputs.ampliar_paisajes }}
+        if: ${{ !inputs.verificar_facebook && !inputs.solo_guion && !inputs.ampliar_paisajes && !inputs.recuperar_miniaturas }}
         timeout-minutes: 18
         env:
           GH_TOKEN: ${{ github.token }}
@@ -275,14 +287,19 @@ jobs:
           FB_RECUPERAR_ID: ${{ inputs.recuperar_facebook_id }}
           FB_CONFIRMAR_AUSENCIA: ${{ inputs.confirmar_ausencia_facebook && 'true' || 'false' }}
           SOLO_VERIFICAR_FACEBOOK: ${{ inputs.verificar_facebook && 'true' || 'false' }}
+          NUMEN_MINIATURAS_EPISODIO: ${{ inputs.recuperar_miniaturas }}
+          NUMEN_MINIATURAS_RUN_ID: ${{ inputs.restaurar_run_id }}
           SOLO_PAISAJES: ${{ inputs.ampliar_paisajes && 'true' || 'false' }}
           SOLO_COLA: ${{ inputs.solo_cola && 'true' || 'false' }}
         run: |
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 12.4 ==='
-          if [[ "${SOLO_PAISAJES:-false}" == true ]]; then
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 12.5 ==='
+          if [[ -n "${NUMEN_MINIATURAS_EPISODIO:-}" ]]; then
+            [[ "${NUMEN_MINIATURAS_RUN_ID:-}" =~ ^[0-9]+$ ]] || { echo 'Indicar restaurar_run_id de la ejecución original'; exit 1; }
+            python -u numenexcodice.py --recuperar-miniatura 2>&1 | tee "$log"
+          elif [[ "${SOLO_PAISAJES:-false}" == true ]]; then
             NUMEN_PAISAJES_POR_RUN=100 python -u numenexcodice.py --ampliar-paisajes 2>&1 | tee "$log"
           elif [[ "${SOLO_VERIFICAR_FACEBOOK:-false}" == true ]]; then
             python -u numenexcodice.py --check-facebook 2>&1 | tee "$log"
@@ -296,7 +313,7 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 12.4 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 12.5 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
             rm -f "$AERO_OUTPUT_DIR/EJECUCION_118.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
@@ -321,7 +338,7 @@ jobs:
               error('Python no genero EJECUCION_118.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='12.4' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='12.5' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
@@ -343,7 +360,7 @@ jobs:
           vl=j.get('visual_largo') or {}
           ar=j.get('autorreferencia_largo') or {}
           if vl.get('posturas_reales',0)<4 or ar.get('inicio_segundos')!=10.0:error('Banco de cuerpo completo o autorreferencia no verificados.')
-          print('LARGO 12.4:',vl.get('posturas_reales'),'escenas físicas; localizaciones completas:',vl.get('localizaciones_completas'),'/50; referencia',ar.get('id'))
+          print('LARGO 12.5:',vl.get('posturas_reales'),'escenas físicas; localizaciones completas:',vl.get('localizaciones_completas'),'/50; referencia',ar.get('id'))
           if vl.get('sin_cosmos') is not True or vl.get('solo_androide') is not True or vl.get('postura_reflexiva') is not True:error('Plano largo terrestre y reflexivo no confirmado.')
           planos=vl.get('plan_renderizado') or []
           if vl.get('paleta')!='calidez_luz_dorada_124' or vl.get('escenas_calidas')!=len(planos) or any(x.get('paleta')!='calidez_luz_dorada_124' or not x.get('sha256_color') for x in planos):error('No todas las escenas del largo tienen corrección cálida.')
@@ -375,6 +392,7 @@ jobs:
               yt=d.get('youtube_id')
               if d.get('estado')!='publicado' or not yt:error('Falta confirmacion/ID de YouTube.')
               print('PUBLICACION CONFIRMADA YOUTUBE: https://www.youtube.com/watch?v='+str(yt))
+              if (d.get('youtube_miniatura') or {}).get('estado')!='correcto':print('::warning:: Video publicado; miniatura YouTube pendiente. Recuperar sin subir el MP4.')
           if os.environ.get('PUBLICAR_EN_FACEBOOK')=='true':
               fb=d.get('facebook') or {}
               if fb.get('estado')!='publicado' or not fb.get('video_id'):error('Falta confirmacion/ID de Facebook.')
@@ -394,6 +412,8 @@ jobs:
               sp=j.get('short_portada') or {}
               ss=j.get('short_miniatura_subtitulo','')
               if vis.get('paleta')!='calidez_luz_dorada_124' or sp.get('paleta')!='calidez_luz_dorada_124' or not 3<=len(ss.split())<=7 or len(ss)>46 or sp.get('subtitulo')!=ss:error('Paleta o subtítulo Short no confirmados.')
+              if sp.get('portada_superpuesta') is not True or not vis.get('fotograma_respaldo_s'):error('No se confirmó el fotograma de portada incluido en el Short.')
+              if (j.get('short_youtube_miniatura') or {}).get('estado')!='correcto':print('::warning:: Miniatura Short no confirmada por API; elegir fotograma final en la app YouTube.')
               if vis.get('gancho_desde_frame_cero') is not True or len(str(vis.get('primeras_cinco','')).split())!=5:error('Gancho inicial de cinco palabras no confirmado.')
               ar=vis.get('autorreferencia_short') or {}
               if not 1<=ar.get('id',0)<=30 or ar.get('banco')!=30 or ar.get('posicion')!='inicio_desarrollo' or not ar.get('texto') or abs(float(ar.get('inicio_segundos',-1))-float(j['short_apertura_segundos']))>.12:error('Autorreferencia del Short no verificada tras el gancho.')
@@ -531,8 +551,8 @@ jobs:
       NUMEN_IMAGENES_POR_VIDEO: '16'
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 12.4 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '5062346cd5fea394607ee12c3cfb61940279ded5033d84927cb8dee434c6e32a'
+      # Huella SHA-256 del archivo 12.5 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: 'ef0a4307b311b8ef5b106dd903d700816dfb2a7996209e103a8c9360b810f110'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
       AERO_MUSICA_VOLUMEN: '0.095'

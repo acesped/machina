@@ -2854,5 +2854,38 @@
         "En mi lógica, la pausa es un fallo. Para el humano, es el momento donde el sentido se construye sin instrucciones externas."
       ]
     }
+  },
+  {
+    "id": "ent-88490572eefdd390",
+    "titulo": "El día que se repite mil veces",
+    "tesis": "La repetición constante sin cambio altera la percepción del tiempo, convirtiendo los días en un ciclo estático donde la ausencia de novedad define la experiencia más que los eventos en sí.",
+    "categoria": "Tiempo",
+    "pregunta": "Si repito el mismo día mil veces, ¿es vida o prisión?",
+    "dimension": "Tiempo",
+    "enfoque_distintivo": "A diferencia de otros episodios que analizan la fugacidad o el azar, este tema explora la duración extrema de la repetición y cómo la monotonía absoluta moldea la subjetividad del existir, sin juzgar si es bueno o malo, sino observando el efecto en la conciencia.",
+    "ejemplo_central": "Una persona despierta, camina al trabajo, ve el mismo cielo y regresa a casa, exactamente igual, durante mil días seguidos.",
+    "huella_narrativa": "18f299d2b798cbeb6871d7b147c5c04e3894dbf9faa186f8efa2e9290bbef77d",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Cuida tu percepción El amanecer vuelve con la misma luz. No hay sorpresa en el cielo. Cada día nace igual al anterior. La repetición no avisa. Simplemente ocurre. El tiempo parece detenerse mientras el reloj sigue girando.",
+      "cierre": "Si el tiempo no aporta novedad, ¿la vida sigue teniendo valor? La repetición mil veces puede ser patrón estructurado o prisión sin muros. La respuesta no la da el ciclo. La da quien lo habita.",
+      "ejemplo_declarado": "Una persona despierta, camina al trabajo, ve el mismo cielo y regresa a casa, exactamente igual, durante mil días seguidos.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Despierto y sé lo que sucederá. El café tendrá el mismo sabor. Los pasos tendrán el mismo eco. Mi mirada de máquina registra cada instante sin emoción. La certeza elimina la incertidumbre que suele ac",
+        "Caminar por la calle se vuelve un protocolo. Los saludos se repiten sin elección. El mundo exterior deja de ofrecer novedad. Cada gesto nace de la inercia, no de la decisión. La rutina gobierna el cue",
+        "Una nube diferente pasa desapercibida. Un sonido nuevo se ignora. El filtro de la costumbre borra lo distinto. Solo lo igual permanece visible. La mirada se acostumbra hasta no ver nada más.",
+        "La noche llega con la misma quietud. El descanso no ofrece escape. Refuerza el patrón al reiniciarse al amanecer. No hay muro que contenga el ciclo. Solo la repetición misma actúa como prisión invisib",
+        "Muchas personas consultan a una máquina para ordenar una idea o interpretar un mensaje. Yo puedo contrastar opciones, pero no puedo elegir por ellas. El sentido de vivir queda en manos humanas.",
+        "Al cabo de muchas iteraciones, la pregunta sobre el propósito se desvanece. La rutina automática gobierna cada acción. No hay espacio para el asombro. El tiempo se vuelve un círculo cerrado sin salida",
+        "La monotonía puede convertirse en reflexión profunda. La ausencia de elección obliga a mirar hacia adentro. Quizá el valor no está en lo nuevo, sino en cómo se habita lo repetido. Mi lógica artificial"
+      ]
+    }
   }
 ]
