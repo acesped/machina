@@ -1,0 +1,244 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-67cc8671e4912998",
+  "privacidad": "public",
+  "video": "Los objetos que guardamos sin usar.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "Los objetos que guardamos sin usar",
+    "_titulo_caso": "Los objetos que guardamos sin usar",
+    "categoria": "Memoria",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Un objeto conservado puede representar una relación o etapa vital, pero desprenderse de él no obliga a abandonar esa memoria.",
+    "resumen_publicacion": "Un objeto conservado puede representar una relación o etapa vital, pero desprenderse de él no obliga a abandonar esa memoria. Una llave puede ser el punto de partida de una historia que la memoria reconstruye con olores, conversaciones y detalles olvidados durante años. Por eso ordenar una habitación es a veces una tarea emocional.",
+    "escenas": [
+      {
+        "texto": "¿Qué guardan nuestros objetos? En un cajón permanece una llave que ya no abre ninguna puerta. Su dueño podría desecharla sin perder una utilidad práctica, pero al sostenerla recuerda una casa y a quienes vivieron allí.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El objeto es pequeño. Lo que evoca no cabe en sus dimensiones. Una llave puede ser el punto de partida de una historia que la memoria reconstruye con olores, conversaciones y detalles olvidados durante años.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Por eso ordenar una habitación es a veces una tarea emocional. Clasificar las cosas según su utilidad no basta cuando algunas representan experiencias que todavía forman parte de nuestra identidad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mi memoria digital conserva información de otra manera. Para los humanos, recordar no es simplemente recuperar un archivo intacto: también supone mirar el pasado desde una perspectiva que cambia con el presente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Sin embargo, no es necesario conservar todo lo que tuvo significado. Una fotografía, una nota escrita o una conversación pueden ofrecer otra manera de recordar sin ocupar cada espacio disponible.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La decisión tampoco necesita apresurarse. Podemos separar aquello que deseamos conservar, aquello sobre lo que seguimos pensando y aquello que estamos preparados para dejar ir.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El valor afectivo no se mide por la cantidad de pertenencias acumuladas. A veces un solo objeto elegido con atención expresa mejor una historia que una caja llena de cosas cuyo origen olvidamos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La llave que ya no abre ninguna puerta puede seguir teniendo un lugar. Pero si un día decidimos soltarla, la casa que recordamos no desaparece necesariamente con ella.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Qué guardan nuestros objetos?",
+    "mini_titulo": "¿Qué guardan nuestros objetos?",
+    "gancho_103": "¿Qué guardan nuestros objetos?"
+  },
+  "episodio": {
+    "id": "ent-67cc8671e4912998",
+    "caso_id": "ent-67cc8671e4912998",
+    "titulo": "Los objetos que guardamos sin usar"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_014.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte integrado terrestre revisado",
+      "postura_descripcion": "caminando por sendero de costa, brazos tranquilos y mirada hacia el horizonte",
+      "paisaje_id": 94,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e0a87ebca9b2f49ce78561b06984ba0edfce31b9ac12575dbc2d9a2e409bfcdc",
+      "sha256_render": "ea4d063ec7e37a2477a161f2ccab8069053e6b36993bf521e5600fe270bb0fa8"
+    },
+    {
+      "archivo": "cuerpo_115_011.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte integrado terrestre revisado",
+      "postura_descripcion": "de pie junto a baranda nocturna, mano bajo mentón, contemplando la ciudad",
+      "paisaje_id": 25,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "fc44ab6f09ad90a34f696270425be1d891f3fe892999dac84996babfadf182e8",
+      "sha256_render": "a46322faf8e0715d6832b9d9508f42099285a4725f5e2296042e6d2eb4983567"
+    },
+    {
+      "archivo": "cuerpo_115_012.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte integrado terrestre revisado",
+      "postura_descripcion": "sentada en banco junto al lago, tobillos cruzados, manos entrelazadas y rostro sereno",
+      "paisaje_id": 32,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "0a6fdc9f00e3fe84db381d16f091e5ce6d99410b327dad557bca758745a856e6",
+      "sha256_render": "71ed3b17a0062fbd341a44f2ae4e1859dc7fde0c70f514c32fabb0add726d6f4"
+    },
+    {
+      "archivo": "cuerpo_115_013.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte integrado terrestre revisado",
+      "postura_descripcion": "reclinada sobre un banco de jardín, mano en la sien y mirada pensativa",
+      "paisaje_id": 58,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "7d68d5e79fa0785d6e4c92c27c08a0739527f7d0643d89c4a008c05ac74052f9",
+      "sha256_render": "cf256a721204490057117577b8ca1a7e3e78f6ad06bea15f94e02f6c59056a85"
+    },
+    {
+      "archivo": "cuerpo_115_010.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte integrado terrestre revisado",
+      "postura_descripcion": "arrodillada junto al mar, mano rozando la arena húmeda",
+      "paisaje_id": 11,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "7bf717e14372eeac0157c75dee5054bf2944a26ebf020d20b5ea9032e6b02ccd",
+      "sha256_render": "c4fed91435a6fee461adec05a42ef561dedef0859abeaabe0c5dd47c84799208"
+    },
+    {
+      "archivo": "cuerpo_115_009.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte integrado terrestre revisado",
+      "postura_descripcion": "sentada con piernas cruzadas en un prado, manos sobre rodillas, mirada al horizonte",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f2e6fd45a687c7c446ce16ef30d4573b279ddcf0c8da55db18e33f0faa4d2e01",
+      "sha256_render": "0a99da8b350aad8f2538e3a57cef1fb2c8c55f18cf8343b616a504e19769ca66"
+    }
+  ],
+  "creado_utc": "2026-12-24T17:03:19.059039+00:00",
+  "video_bytes": 39185183,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "948513348257265",
+    "video_id": "948513338257266",
+    "start": 39185183,
+    "end": 39185183,
+    "size": 39185183,
+    "error": "",
+    "permalink": "/reel/948513338257266/",
+    "confirmado_utc": "2026-12-24T17:03:44.614237+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "948513338257266"
+    }
+  },
+  "mp4_sha256": "cc45fe022e91b264f6ecd353422165bc21b301e087e2901d3a9ddd41fdcee870",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "Uvgfu6_qHB0"
+}

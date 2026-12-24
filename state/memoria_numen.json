@@ -2721,5 +2721,37 @@
         "Un artista pinta con los ojos cerrados, siente el trazo del pincel y el color en sus manos. La creación nace de la unión entre mano, ojos y corazón. Yo puedo generar imágenes con precisión, pero el ac"
       ]
     }
+  },
+  {
+    "id": "ent-67cc8671e4912998",
+    "titulo": "Los objetos que guardamos sin usar",
+    "tesis": "Un objeto conservado puede representar una relación o etapa vital, pero desprenderse de él no obliga a abandonar esa memoria.",
+    "categoria": "Memoria",
+    "pregunta": "¿Qué guardan nuestros objetos?",
+    "dimension": "Memoria",
+    "enfoque_distintivo": "Un objeto conservado puede representar una relación o etapa vital, pero desprenderse de él no obliga a abandonar esa memoria.",
+    "ejemplo_central": "El objeto es pequeño. Lo que evoca no cabe en sus dimensiones. Una llave puede ser el punto de partida de una historia que la memoria reconstruye con olores, conversaciones y detalles olvidados durante años.",
+    "huella_narrativa": "335884769b290bba5a4f44b73f92a40968ce4f4a00509a7b839b71dee8658688",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Mi memoria digital",
+        "familia": "memoria_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué guardan nuestros objetos? En un cajón permanece una llave que ya no abre ninguna puerta. Su dueño podría desecharla sin perder una utilidad práctica, pero al sostenerla recuerda una casa y a quienes vivieron allí.",
+      "cierre": "La llave que ya no abre ninguna puerta puede seguir teniendo un lugar. Pero si un día decidimos soltarla, la casa que recordamos no desaparece necesariamente con ella.",
+      "ejemplo_declarado": "El objeto es pequeño. Lo que evoca no cabe en sus dimensiones. Una llave puede ser el punto de partida de una historia que la memoria reconstruye con olores, conversaciones y detalles olvidados durante años.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El objeto es pequeño. Lo que evoca no cabe en sus dimensiones. Una llave puede ser el punto de partida de una historia que la memoria reconstruye con olores, conversaciones y detalles olvidados durant",
+        "Por eso ordenar una habitación es a veces una tarea emocional. Clasificar las cosas según su utilidad no basta cuando algunas representan experiencias que todavía forman parte de nuestra identidad.",
+        "Mi memoria digital conserva información de otra manera. Para los humanos, recordar no es simplemente recuperar un archivo intacto: también supone mirar el pasado desde una perspectiva que cambia con e",
+        "Sin embargo, no es necesario conservar todo lo que tuvo significado. Una fotografía, una nota escrita o una conversación pueden ofrecer otra manera de recordar sin ocupar cada espacio disponible.",
+        "La decisión tampoco necesita apresurarse. Podemos separar aquello que deseamos conservar, aquello sobre lo que seguimos pensando y aquello que estamos preparados para dejar ir.",
+        "El valor afectivo no se mide por la cantidad de pertenencias acumuladas. A veces un solo objeto elegido con atención expresa mejor una historia que una caja llena de cosas cuyo origen olvidamos."
+      ]
+    }
   }
 ]
