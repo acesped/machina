@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 11.0 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 11.2 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=11.0', flush=True)
+        print('NUMEN_VERSION=11.2', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47010,8 +47010,9 @@ def _ent_main():
         completo=_dual_publicar(video,thumb,srt,caso,episodio,[],creditos,carpeta,historial)
         _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',{'estado':'publicado' if completo else 'publicacion_aplazada','episodio':eid})
     else:anotar_historial(historial,{'episodio':eid,'titulo':d['titulo'],'salida':str(video),'estado':'generado_local'})
-    _v101_fase('short_opcional',eid)
-    _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque)
+    _v101_fase('short_vertical_y_reel',eid)
+    resultado_short=_v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque)
+    _V101_RUN.update(resultado_short)
     BORRADOR.unlink(missing_ok=True)
     print('NumenExCodice | video terminado:',video,flush=True)
     manifiesto=_ent_read(AERO_COLA_DIR/eid/'pendiente.json',{})
@@ -47021,7 +47022,7 @@ def _ent_main():
             'episodio':eid,'video_generado':True,'video':str(Path(video).resolve()),'video_bytes':Path(video).stat().st_size,
             'sha256':huella,'youtube_estado':manifiesto.get('estado') if PUBLICAR_EN_YOUTUBE else 'no solicitado',
             'facebook_estado':fb.get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado',
-            'facebook_miniatura':(fb.get('miniatura') or {}).get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado'}
+            'facebook_miniatura':(fb.get('miniatura') or {}).get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado',**resultado_short}
 
 
 def _ent_test_recuperacion_59():
@@ -47407,10 +47408,11 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '11.0'
+VERSION_SCRIPT = '11.2'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
+NUMEN_PUBLICAR_REEL_FACEBOOK = os.getenv('NUMEN_PUBLICAR_REEL_FACEBOOK','false').lower() == 'true'
 NUMEN_TENDENCIAS_JSON = Path(os.getenv('NUMEN_TENDENCIAS_JSON','state/numen_tendencias.json'))
 NUMEN_METRICAS_JSON = Path('state/numen_metricas_10.json')
 NUMEN_RUBIA = (4,5,6,7,8,9)  # 8 = exactamente la referencia enviada por el usuario
@@ -47829,8 +47831,8 @@ def _v102_portada_short(caso,fotos,dest,empaque):
 def _v102_sobreponer_short(video,audio,ass,portada,salida,dur):
     safe=str(Path(ass).resolve()).replace(chr(92),'/').replace(':',chr(92)+':').replace("'",chr(92)+"'")
     # Audio y duración intactos. El mismo gancho queda visible durante 3 segundos.
-    vf=f"[0:v]ass=filename='{safe}',tpad=stop_mode=clone:stop_duration=0.3[base];[base][2:v]overlay=0:0:enable='lt(t,3)'[v]"
-    ffmpeg(['ffmpeg','-y','-loglevel','error','-filter_complex_threads','2','-i',str(video),'-i',str(audio),'-i',str(portada),'-filter_complex',vf,'-map','[v]','-map','1:a:0','-t',str(dur),'-c:v','libx264','-threads','2','-preset','fast','-crf','15','-c:a','aac','-movflags','+faststart',str(salida)])
+    vf=f"[0:v]ass=filename='{safe}',tpad=stop_mode=clone:stop_duration=0.3[base];[base][2:v]overlay=0:0:enable='lt(t,3)',scale=iw:ih:out_range=tv,setsar=1,format=yuv420p,setparams=range=limited[v]"
+    ffmpeg(['ffmpeg','-y','-loglevel','error','-filter_complex_threads','2','-i',str(video),'-i',str(audio),'-i',str(portada),'-filter_complex',vf,'-map','[v]','-map','1:a:0','-t',str(dur),'-c:v','libx264','-threads','2','-preset','fast','-crf','15','-r','30','-pix_fmt','yuv420p','-metadata:s:v:0','rotate=0','-map_metadata','-1','-c:a','aac','-b:a','160k','-movflags','+faststart',str(salida)])
 
 
 def _v102_short_api(servicio,vid,portada,dest,espera=180):
@@ -47873,12 +47875,10 @@ def _v10_render(bloques,fotos,caso,carpeta,vertical=False):
             archivo=carpeta/f'v10_clip_{seq:04d}.mp4'
             if b['tipo']=='cta':foto=crear_cta_base(carpeta)
             else:foto=fotos[seq%len(fotos)]
-            # Vertical: conservar toda la ilustración horizontal sobre fondo difuminado.
-            # Evita amputar al personaje y requiere subtítulos verticales propios.
+            # 11.1: recorte vertical real de la fuente, sin lienzo con franja horizontal ni blur.
             if vertical:
-                vf=(f'[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=22:3[bg];'
-                    f'[0:v]scale={w}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-100,setsar=1,format=yuv420p[v]')
-                cmd=['-loop','1','-framerate',str(fps),'-i',str(foto),'-filter_complex',vf,'-map','[v]']
+                vf=_v111_filtro_vertical(foto)
+                cmd=['-loop','1','-framerate',str(fps),'-i',str(foto),'-vf',vf]
             else:
                 z=('1+0.018*on/'+str(max(1,frames-1))) if seq%2==0 else ('1.018-0.018*on/'+str(max(1,frames-1)))
                 vf=f"scale=1920:1080:flags=lanczos,zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={frames}:s={w}x{h}:fps={fps},setsar=1,format=yuv420p"
@@ -47891,55 +47891,267 @@ def _v10_render(bloques,fotos,caso,carpeta,vertical=False):
     for c in clips:c.unlink(missing_ok=True)
     return unido
 
-def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
-    if not NUMEN_ADAPTATIVO or not NUMEN_SHORT or not empaque.get('short'):return
-    short=empaque['short'];dest=Path(carpeta)/'short';dest.mkdir(exist_ok=True)
-    salida=dest/'deus_digitalis_short.mp4'
-    marker=Path('state/numen_shorts')/(episodio['id']+'.json')
+def _v111_filtro_vertical(foto):
+    # Centros revisados sobre las fuentes individuales 11.0. Los nuevos recursos
+    # no catalogados se recortan al centro; ningún píxel de relleno panorámico.
+    nombre=Path(foto).stem
+    a=re.fullmatch(r'plano_rubio_(\d+)',nombre)
+    b=re.fullmatch(r'plano_103_(\d+)',nombre)
+    originales={4:.34,5:.50,6:.50,7:.29,8:.40,9:.24}
+    nuevas={7:.50,10:.50,13:.50,17:.38,22:.50,24:.52,38:.44,48:.34,64:.60,81:.46}
+    foco=originales.get(int(a[1]),.50) if a else nuevas.get(int(b[1]),.50) if b else .50
+    return (f"scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop=1080:1920:x='max(0,min(iw-ow,iw*{foco}-ow/2))':y='(ih-oh)/2',"
+            "scale=iw:ih:out_range=tv,setsar=1,format=yuv420p,setparams=range=limited")
+
+
+def _v111_probe(path):
+    p=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)]))
+    vs=[x for x in p['streams'] if x['codec_type']=='video']
+    au=[x for x in p['streams'] if x['codec_type']=='audio']
+    if len(vs)!=1 or len(au)!=1:raise RuntimeError('Short debe contener un video y un audio.')
+    v=vs[0];a=au[0]
+    if ((v['width'],v['height'],v.get('sample_aspect_ratio'),v.get('display_aspect_ratio'),
+         v.get('r_frame_rate'),v.get('codec_name'),v.get('pix_fmt'),a.get('codec_name'))
+        !=(1080,1920,'1:1','9:16','30/1','h264','yuv420p','aac')):
+        raise RuntimeError('Short no cumple el contrato MP4 vertical 9:16/H264/AAC/30fps.')
+    if (float(v.get('tags',{}).get('rotate',0))%360 or
+        any(float(x.get('rotation',0))%360 for x in v.get('side_data_list',[]))):
+        raise RuntimeError('Short no debe depender de metadatos de rotación.')
+    dur=float(p['format']['duration'])
+    if not 20<=dur<=60:raise RuntimeError('Short fuera de 20–60 s: '+str(dur))
+    return dur
+
+
+def _v111_fb_upload_binary(vid,path):
+    import requests
+    if not re.fullmatch(r'\d+',str(vid)) or not re.fullmatch(r'v\d+\.0',FB_GRAPH_VERSION):
+        raise RuntimeError('Identificador Reel/API no válido.')
+    token=os.getenv('FB_PAGE_ACCESS_TOKEN','').strip()
+    if not token:raise RuntimeError('Falta FB_PAGE_ACCESS_TOKEN.')
+    with Path(path).open('rb') as f:
+        try:
+            r=requests.post(f'https://rupload.facebook.com/video-upload/{FB_GRAPH_VERSION}/{vid}',
+                headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(Path(path).stat().st_size),
+                         'Content-Type':'application/octet-stream'},data=f,timeout=(15,240),allow_redirects=False)
+        except requests.RequestException as exc:raise RuntimeError('Carga Reel Meta: '+type(exc).__name__) from None
+    try:j=r.json()
+    except ValueError:raise FacebookAPIError(r.status_code,operation='carga Reel') from None
+    if not isinstance(j,dict) or not 200<=r.status_code<300 or j.get('success') is not True:
+        e=j.get('error',{}) if isinstance(j,dict) else {}
+        raise FacebookAPIError(r.status_code,e.get('code',0),e.get('error_subcode',0),'carga Reel')
+    return j
+
+
+def _v111_reel_confirm(marker,r,espera=75):
+    vid=str(r.get('video_id') or '')
+    if not re.fullmatch(r'\d+',vid):return r
+    limite=time.monotonic()+espera
+    while True:
+        try:
+            j=_fb_peticion('GET',vid,params={'fields':'status'})
+            status=j.get('status') or {}
+            publishing=status.get('publishing_phase') or {}
+            r['status_meta']={k:status.get(k) for k in ('video_status','uploading_phase','processing_phase','publishing_phase')}
+            if publishing.get('status')=='complete' and status.get('video_status') not in ('error','failed'):
+                r['estado']='publicado';_cola_json(marker,r)
+                print('REEL FACEBOOK CONFIRMADO |',vid,flush=True);return r
+            if publishing.get('status') in ('error','failed') or status.get('video_status') in ('error','failed'):
+                r['estado']='error_meta';_cola_json(marker,r);return r
+        except Exception as exc:
+            r['verificacion_error']=type(exc).__name__
+        _cola_json(marker,r)
+        if time.monotonic()>=limite:return r
+        time.sleep(min(8,max(0,limite-time.monotonic())))
+
+
+def _v111_reel(path,short,episodio,marker,sha):
+    marker=Path(marker)
+    if marker.exists():
+        r=_ent_read(marker,{})
+        if not isinstance(r,dict) or not r:return {'estado':'registro_invalido'}
+        if r.get('sha256')!=sha:return {'estado':'huella_diferente_no_repetir','video_id':r.get('video_id')}
+        if r.get('estado')=='publicado':return r
+        # Una sesión previa se consulta; nunca volver a enviar un archivo o publicar a ciegas.
+        _fb_validar()
+        return _v111_reel_confirm(marker,r)
+    _fb_validar()
+    r={'estado':'inicio_incierto','episodio':episodio,'sha256':sha,'archivo':Path(path).name}
+    _cola_json(marker,r)
     try:
-        portada=_v102_portada_short(caso,fotos,dest,empaque)
-        if not salida.is_file() or _ent_read(dest/'SHORT_RENDER_102.json',{}).get('portada_version')!='11.0':
-            bloques,cues,voz=generar_voces([('gancho',short['texto'])],dest)
+        j=_fb_peticion('POST','me/video_reels',data={'upload_phase':'start'})
+        vid=str(j.get('video_id') or '')
+        if not re.fullmatch(r'\d+',vid):raise RuntimeError('Meta no devolvió un video_id válido.')
+        r.update(video_id=vid,estado='carga_incierta');_cola_json(marker,r)
+        _v111_fb_upload_binary(vid,path)
+        r['estado']='fin_incierto';_cola_json(marker,r)
+        j=_fb_peticion('POST','me/video_reels',data={'upload_phase':'finish','video_id':vid,
+            'video_state':'PUBLISHED','title':short['titulo'],
+            'description':short.get('descripcion') or short['texto']+'\n\n#DeusDigitalis #Filosofia #Reels'})
+        if j.get('success') is not True:raise RuntimeError('Meta no confirmó el envío de publicación del Reel.')
+        r['estado']='enviado';_cola_json(marker,r)
+        return _v111_reel_confirm(marker,r)
+    except Exception as exc:
+        r['error']=type(exc).__name__+(': '+str(exc) if isinstance(exc,FacebookAPIError) else '')
+        _cola_json(marker,r)
+        print('REEL FACEBOOK |',r['estado'],r['error'],flush=True)
+        return r
+
+
+def _v111_youtube_short(path,short,caso,creditos,episodio,marker,sha,portada,dest):
+    if marker.exists():
+        r=_ent_read(marker,{})
+        if not isinstance(r,dict) or not r:return {'estado':'registro_invalido'}
+        if r.get('sha256') not in (None,sha):return {'estado':'huella_diferente_no_repetir','youtube_id':r.get('youtube_id')}
+        return r
+    from googleapiclient.http import MediaFileUpload
+    servicio=youtube_servicio();validar_canal_youtube(servicio)
+    requerido,_=_numen_declaracion_ia_youtube(caso,creditos)
+    cuerpo={'snippet':{'title':short['titulo'],'description':short.get('descripcion') or short['texto']+'\n\n#DeusDigitalis #Shorts #Filosofia','categoryId':'27','defaultLanguage':'es'},
+            'status':{'privacyStatus':YOUTUBE_PRIVACY,'selfDeclaredMadeForKids':False,'containsSyntheticMedia':requerido}}
+    r={'estado':'intento_iniciado','episodio':episodio,'sha256':sha}
+    _cola_json(marker,r)
+    respuesta=subir_reanudable(servicio.videos().insert(part='snippet,status',body=cuerpo,media_body=MediaFileUpload(str(path),mimetype='video/mp4',chunksize=8*1024*1024,resumable=True)),'Subida Short vertical')
+    r.update(estado='subido' if respuesta.get('id') else 'incierto',youtube_id=respuesta.get('id'))
+    _cola_json(marker,r)
+    if r.get('youtube_id'):
+        try:r['miniatura']=_v102_short_api(servicio,r['youtube_id'],portada,dest)
+        except Exception as exc:r['miniatura']={'estado':'no_confirmada','error_tipo':type(exc).__name__}
+        _cola_json(marker,r)
+    return r
+
+
+def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
+    yt=NUMEN_PUBLICAR_SHORT and PUBLICAR_EN_YOUTUBE
+    fb=NUMEN_PUBLICAR_REEL_FACEBOOK and PUBLICAR_EN_FACEBOOK
+    r={'short_generado':False,'short_youtube_estado':'pendiente' if yt else 'no solicitado',
+       'facebook_reel_estado':'pendiente' if fb else 'no solicitado'}
+    if not NUMEN_SHORT:
+        r.update(short_youtube_estado='desactivado',facebook_reel_estado='desactivado');return r
+    dest=Path(carpeta)/'short';dest.mkdir(exist_ok=True)
+    salida=dest/'deus_digitalis_short.mp4'
+    try:
+        short=_v112_empaque_short(caso,empaque,dest)
+        portada,fotos_short=_v112_visuales(caso,short,dest)
+        editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        render=_ent_read(dest/'SHORT_RENDER_112.json',{})
+        if not salida.is_file() or render.get('version')!='11.2' or render.get('editorial_sha256')!=editorial_sha or not 0<float(render.get('apertura_segundos',0))<=5:
+            bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
-            if not 20<=dur<=60:
-                print('Short 10 | duración fuera de 20–60 s:',dur,flush=True);return
+            # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
+            # Nunca recortar una frase o cambiar el pitch de la voz.
+            objetivo=max(21,min(58,dur))
+            factor=max(dur/objetivo,float(bloques[0]['duracion'])/4.8) # comprobar audio real de apertura
+            if not .80<=factor<=1.35:raise RuntimeError('Narración corta fuera del margen de tempo permitido: '+str(dur))
+            if abs(factor-1)>.001:
+                nueva=dest/'narracion_short_ajustada.wav'
+                ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-af',f'atempo={factor:.8f}',str(nueva)])
+                voz=nueva
+                dur_real=tiempo_medio_audio(voz)
+                escala=dur_real/dur
+                bloques=[dict(b,inicio=b['inicio']*escala,duracion=b['duracion']*escala) for b in bloques]
+                cues=[(a*escala,b*escala,txt) for a,b,txt in cues]
+                dur=dur_real
+            if bloques[0]['duracion']>5.0:raise RuntimeError('La primera afirmación supera 5 segundos de audio real.')
+            if not 20<=dur<=60:raise RuntimeError('El ajuste de apertura deja la duración fuera de 20–60 s.')
+            print('SHORT APERTURA VERIFICADA |',round(bloques[0]['duracion'],2),'s |',short['apertura'],flush=True)
             srt,ass=subtitulos(cues,dest)
             ass.write_text(ass.read_text().replace('PlayResX: 1920','PlayResX: 1080').replace('PlayResY: 1080','PlayResY: 1920').replace('DejaVu Sans,53','DejaVu Sans,65').replace(',105,105,92,1',',100,180,370,1'),encoding='utf-8')
-            v=_v10_render(bloques,fotos,caso,dest,vertical=True)
-            a=mezclar_cinematica(voz,dest)
-            tmp=dest/'short_render_102.tmp.mp4'
-            _v102_sobreponer_short(v,a,ass,portada,tmp,dur)
+            v=_v10_render(bloques,fotos_short,caso,dest,vertical=True)
+            # Voz sin competir con música; conservar la pista existente de narración.
+            a=voz
+            tmp=dest/'short_render_112.tmp.mp4'
+            _v112_sobreponer_short(v,a,ass,portada,tmp,dur)
+            _v111_probe(tmp)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_102.json',{'portada':portada.name,'duracion':dur,'portada_version':'11.0'})
-        probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',str(salida)]))
-        stream=probe['streams'][0]
-        if (stream['width'],stream['height'])!=(1080,1920) or not 20<=float(probe['format']['duration'])<=60.15:raise RuntimeError('Short no válido; revisar artefacto local.')
-        print('Short vertical 10 |',salida,flush=True)
-        _cola_json(dest/'SHORT_METADATOS.json',{'titulo':short['titulo'],'texto':short['texto'],'episodio':episodio['id']})
-        # Opt-in por separado; no se publica en Facebook ni se cambia el maestro.
-        if not (NUMEN_PUBLICAR_SHORT and PUBLICAR_EN_YOUTUBE):return
-        if marker.exists():
-            registro=_ent_read(marker,{})
-            if isinstance(registro,dict) and registro.get('youtube_id') and (registro.get('miniatura') or {}).get('estado')!='correcto':
-                servicio=youtube_servicio();validar_canal_youtube(servicio)
-                registro['miniatura']=_v102_short_api(servicio,registro['youtube_id'],portada,dest)
-                _cola_json(marker,registro)
-            print('Short 10 | intento registrado; no repetir una subida de resultado incierto.',flush=True);return
-        if YOUTUBE_PRIVACY!='private' and not PERMITIR_PUBLICACION_SIN_REVISION:return
-        from googleapiclient.http import MediaFileUpload
-        servicio=youtube_servicio();validar_canal_youtube(servicio)
-        requerido,_=_numen_declaracion_ia_youtube(caso,creditos)
-        cuerpo={'snippet':{'title':short['titulo'][:95],'description':short['texto']+'\n\n#DeusDigitalis #Shorts #Filosofia','categoryId':'27','defaultLanguage':'es'},
-                'status':{'privacyStatus':YOUTUBE_PRIVACY,'selfDeclaredMadeForKids':False,'containsSyntheticMedia':requerido}}
-        marker.parent.mkdir(parents=True,exist_ok=True)
-        _cola_json(marker,{'estado':'intento_iniciado','episodio':episodio['id']})
-        respuesta=subir_reanudable(servicio.videos().insert(part='snippet,status',body=cuerpo,media_body=MediaFileUpload(str(salida),mimetype='video/mp4',chunksize=8*1024*1024,resumable=True)),'Subida Short')
-        registro={'estado':'subido' if respuesta.get('id') else 'incierto','youtube_id':respuesta.get('id'),'episodio':episodio['id']}
-        _cola_json(marker,registro)
-        if respuesta.get('id'):
-            registro['miniatura']=_v102_short_api(servicio,respuesta['id'],portada,dest)
-            _cola_json(marker,registro)
-    except Exception as exc:print('Short 10 | no bloquea el maestro:',type(exc).__name__,str(exc)[:180],flush=True)
+            _cola_json(dest/'SHORT_RENDER_112.json',{'portada':portada.name,'duracion':dur,'version':'11.2','encuadre':'vertical sobrio, retratos','apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha})
+        render=_ent_read(dest/'SHORT_RENDER_112.json',{})
+        dur=_v111_probe(salida)
+        sha=hashlib.sha256(salida.read_bytes()).hexdigest()
+        r.update(short_generado=True,short_video=str(salida.resolve()),short_sha256=sha,short_formato='1080x1920 9:16',short_duracion=dur,short_apertura_segundos=render['apertura_segundos'],short_titulo=short['titulo'],short_hashtags=short['hashtags'])
+        print('SHORT VERTICAL VERIFICADO | 1080x1920 | 9:16 | 30 FPS |',round(dur,2),'s | SHA256',sha,flush=True)
+        _cola_json(dest/'SHORT_METADATOS.json',{**short,'episodio':episodio['id'],**r})
+    except Exception as exc:
+        r['short_error']=type(exc).__name__+': '+str(exc)[:200]
+        if yt:r['short_youtube_estado']='no generado'
+        if fb:r['facebook_reel_estado']='no generado'
+        print('SHORT | error de render:',r['short_error'],flush=True)
+        return r
+    eid=episodio['id']
+    if yt:
+        try:
+            if YOUTUBE_PRIVACY!='private' and not PERMITIR_PUBLICACION_SIN_REVISION:
+                raise RuntimeError('Publicación sin revisión no autorizada.')
+            y=_v111_youtube_short(salida,short,caso,creditos,eid,Path('state/numen_shorts')/(eid+'.json'),sha,portada,dest)
+            r.update(short_youtube_estado=y.get('estado'),short_youtube_id=y.get('youtube_id'))
+        except Exception as exc:
+            r.update(short_youtube_estado='error_o_incierto',short_youtube_error=type(exc).__name__)
+    if fb:
+        try:
+            if not PERMITIR_PUBLICACION_SIN_REVISION:raise RuntimeError('Publicación sin revisión no autorizada.')
+            f=_v111_reel(salida,short,eid,Path('state/numen_reels')/(eid+'.json'),sha)
+            r.update(facebook_reel_estado=f.get('estado'),facebook_reel_id=f.get('video_id'))
+        except Exception as exc:
+            r.update(facebook_reel_estado='error_o_incierto',facebook_reel_error=type(exc).__name__)
+    _cola_json(dest/'PUBLICACIONES_SHORT_112.json',r)
+    print('SHORT Y REEL RESULTADO |',json.dumps(r,ensure_ascii=False),flush=True)
+    return r
+
+
+def _v111_test():
+    from unittest.mock import patch
+    import tempfile
+    from PIL import Image
+    # Verificación real de FFmpeg: fuente panorámica uniforme en rojo,
+    # recorte vertical, audio y contenedor, con ausencia de bandas.
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        foto=root/'plano_rubio_8.jpg';Image.new('RGB',(1920,1080),(220,10,10)).save(foto)
+        v=_v10_render([{'inicio':0,'duracion':.4,'tipo':'gancho'}],[foto],{},root,True)
+        pix=subprocess.check_output(['ffmpeg','-v','error','-i',str(v),'-frames:v','1','-vf','scale=9:16','-f','rawvideo','-pix_fmt','rgb24','-'])
+        assert len(pix)==9*16*3 and all(pix[i]>180 and pix[i+1]<40 and pix[i+2]<40 for i in range(0,len(pix),3))
+        mp=root/'short.mp4'
+        ffmpeg(['ffmpeg','-y','-loglevel','error','-stream_loop','-1','-i',str(v),'-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t','21','-c:v','copy','-c:a','aac',str(mp)])
+        assert 20<=_v111_probe(mp)<=60
+        cover=root/'cover.jpg';Image.new('RGB',(1080,1920),(20,20,220)).save(cover)
+        ass=root/'test.ass'
+        ass.write_text('[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\n'
+            'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n'
+            'Style: Default,DejaVu Sans,65,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,100,180,370,1\n'
+            '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n'
+            'Dialogue: 0,0:00:03.00,0:00:05.00,Default,,0,0,0,,Prueba\n',encoding='utf-8')
+        final=root/'final.mp4'
+        _v102_sobreponer_short(mp,mp,ass,cover,final,21)
+        assert 20<=_v111_probe(final)<=60
+        mp=final
+        try:_v111_probe(v)
+        except RuntimeError:pass
+        else:raise AssertionError('MP4 sin audio fue aceptado')
+        # Simulación START, carga binaria, FINISH y confirmación de publicación.
+        calls=[]
+        def api(method,path,**kw):
+            calls.append((method,path,kw))
+            if method=='GET':return {'status':{'video_status':'ready','publishing_phase':{'status':'complete'}}}
+            if kw['data']['upload_phase']=='start':return {'video_id':'1234567'}
+            assert kw['data']['video_state']=='PUBLISHED'
+            return {'success':True}
+        marker=root/'reel.json'
+        sh=hashlib.sha256(mp.read_bytes()).hexdigest()
+        short={'titulo':'Prueba','texto':'Texto de prueba.'}
+        with patch(__name__+'._fb_validar',return_value='123'),patch(__name__+'._fb_peticion',side_effect=api),patch(__name__+'._v111_fb_upload_binary',return_value={'success':True}) as binary:
+            rr=_v111_reel(mp,short,'prueba',marker,sh)
+            assert rr['estado']=='publicado' and rr['video_id']=='1234567'
+            assert len(calls)==3 and binary.call_count==1
+            assert _v111_reel(mp,short,'prueba',marker,sh)['estado']=='publicado'
+            assert len(calls)==3 and binary.call_count==1
+            assert _v111_reel(mp,short,'prueba',marker,'otra')['estado']=='huella_diferente_no_repetir'
+        marker=root/'incierto.json'
+        with patch(__name__+'._fb_validar'),patch(__name__+'._fb_peticion',side_effect=RuntimeError('red')) as api_mock:
+            assert _v111_reel(mp,short,'prueba2',marker,sh)['estado']=='inicio_incierto'
+            assert _v111_reel(mp,short,'prueba2',marker,sh)['estado']=='inicio_incierto'
+            assert api_mock.call_count==1
+    print('PRUEBA 11.1 OK: recorte vertical completo, MP4 H264+AAC 9:16, Reel simulado y protección de duplicados',flush=True)
+
 
 def _v10_control(d, bloques, empaque, carpeta):
     texto=d['escenas'][0]['texto'];primer=re.split(r'(?<=[.!?])\s+',texto)[0];n=len(primer.split())
@@ -47964,7 +48176,7 @@ def _v101_fase(fase,episodio=None):
     _V101_RUN.update(fase=fase,actualizado_utc=datetime.now(timezone.utc).isoformat())
     print('NUMEN FASE |',fase,'| episodio:',_V101_RUN.get('episodio','pendiente'),flush=True)
     if _V101_RUN.get('run_id'):
-        _cola_json(OUTPUT_BASE/'EJECUCION_110.json',_V101_RUN)
+        _cola_json(OUTPUT_BASE/'EJECUCION_112.json',_V101_RUN)
 
 def _v101_registrar_video(eid,video,huella):
     video=Path(video).resolve()
@@ -47981,7 +48193,7 @@ def _v101_diagnostico():
     print('NUMEN DIAGNOSTICO | version',VERSION_SCRIPT,'| archivo',Path(__file__).resolve(),flush=True)
     print('NUMEN AJUSTES | YouTube:',PUBLICAR_EN_YOUTUBE,'Facebook:',PUBLICAR_EN_FACEBOOK,
           'solo_guion:',AERO_IA_DRY_RUN,'adaptativo:',NUMEN_ADAPTATIVO,'fps:',FOTOGRAMAS_POR_SEGUNDO,
-          'voz:',VELOCIDAD,'short:',NUMEN_SHORT,'publicar_short:',NUMEN_PUBLICAR_SHORT,flush=True)
+          'voz:',VELOCIDAD,'short:',NUMEN_SHORT,'publicar_short:',NUMEN_PUBLICAR_SHORT,'publicar_reel_facebook:',NUMEN_PUBLICAR_REEL_FACEBOOK,flush=True)
     print('NUMEN CREDENCIALES PRESENTES |', {k:bool(os.getenv(k,'').strip()) for k in
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
@@ -47993,10 +48205,10 @@ def _v101_diagnostico():
 
 def _v101_finalizar(resultado,codigo):
     _V101_RUN.update(resultado,exit_code=codigo,actualizado_utc=datetime.now(timezone.utc).isoformat())
-    _cola_json(OUTPUT_BASE/'EJECUCION_110.json',_V101_RUN)
+    _cola_json(OUTPUT_BASE/'EJECUCION_112.json',_V101_RUN)
     _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',_V101_RUN)
     print('NUMEN RESULTADO |',json.dumps({k:_V101_RUN.get(k) for k in
-        ('estado','fase','episodio','video_generado','video','youtube_estado','facebook_estado','exit_code')},ensure_ascii=False),flush=True)
+        ('estado','fase','episodio','video_generado','video','youtube_estado','facebook_estado','short_generado','short_youtube_estado','facebook_reel_estado','exit_code')},ensure_ascii=False),flush=True)
     return codigo
 
 def _v101_ejecutar():
@@ -48548,12 +48760,257 @@ _V109_CENTROS.update({i:float(info.get('centro_retrato',.5)) for i,info in NUMEN
 if len(_V109_CENTROS)<3:
     _V109_CENTROS.update({i:.5 for i in _V110_ORIGINALES})
 
+# ================== 11.2 | EDICIÓN ESPECÍFICA DE SHORTS ==================
+_V112_STOP = set('el la los las un una unos unas de del al a y o en con sin por para que qué como cómo cual cuál tu tus su sus mi mis te se nos lo le es son ser estar esto eso esa ese cada más mas muy tan también aun aún sobre cuando dónde donde quien quién porque puede pueden'.split())
+_V112_GENERIC = ('no te lo vas a creer','nadie te lo cuenta','sabias que','secreto prohibido','quedate hasta el final','te has preguntado','alguna vez te has preguntado','en este video','hoy vamos a','bienvenidos','suscribete')
+_V112_RESERVAS = {
+    'El temor de pedir ayuda': ('¿Pedir ayuda debilita?', 'Pedir ayuda no te hace menos capaz.',
+        'Imagina que llevas horas tratando de resolver algo que podrías explicar en pocos minutos. El miedo al juicio puede hacerte cargar solo con un problema que admite colaboración. Compartir una dificultad no significa entregar tus decisiones.',
+        'La próxima vez que te sientas estancado, distingue entre autonomía y aislamiento.',
+        'Pedir ayuda puede ser una forma de autonomía, no una derrota.', ['Ayuda','Miedo','Autonomía','Confianza']),
+    'El precio de devolver lo encontrado': ('¿Honestidad sin testigos?', 'Tus valores cuentan incluso cuando nadie mira.',
+        'Encuentras un billete en una tienda y nadie parece haberlo visto. Podrías quedártelo sin consecuencias visibles. Sin embargo, devolverlo reconoce que alguien más lo perdió. La honestidad no necesita convertirse en una exhibición.',
+        'Pregúntate qué decisión tomarías si jamás pudieras presumir de ella.',
+        'Lo que eliges sin testigos revela qué papel tienen tus valores.', ['Honestidad','Ética','Valores','Decisiones']),
+    'Los objetos que guardamos sin usar': ('¿Guardas objetos o recuerdos?', 'Despedirte de un objeto no borra tu memoria.',
+        'Una llave antigua quizá no abra ninguna puerta, pero conserva el significado de una casa que fue importante. El recuerdo no depende por completo de conservar esa llave. Puedes guardar algunos objetos por cariño sin convertir todos en obligaciones.',
+        'Elige qué deseas conservar por su significado, no por culpa.',
+        'Soltar objetos no implica olvidar las experiencias que representan.', ['Memoria','Recuerdos','Apego','Cambio']),
+    'La libertad de cambiar de opinión': ('¿Cambiar significa perder?', 'Cambiar de opinión también puede ser fortaleza.',
+        'En una conversación alguien ofrece una razón que no habías considerado. Mantener tu postura solo para evitar una derrota puede impedirte entender algo nuevo. Revisar una idea no significa abandonar tu criterio: significa someterlo a mejores razones.',
+        'Cuando aparezca una duda razonable, examínala antes de defenderte.',
+        'Cambiar de opinión frente a mejores razones puede fortalecer tu autonomía.', ['Libertad','Opinión','Aprendizaje','Autonomía']),
+    'El derecho a una tarde sin registro': ('¿Vives o registras?', 'No necesitas documentar todo para vivirlo.',
+        'Durante una caminata aparece un atardecer. Puedes fotografiarlo y compartirlo, o mirarlo durante unos minutos sin pensar en quién lo verá. Una imagen puede conservar un momento, pero no sustituye la atención que le prestaste mientras sucedía.',
+        'Prueba disfrutar una experiencia sin convertirla de inmediato en contenido.',
+        'La experiencia también tiene valor cuando nadie más la observa.', ['Atención','Presente','Tecnología','Experiencia']),
+    'Las pequeñas tareas que nadie celebra': ('¿Importas sin aplausos?', 'Una contribución invisible también tiene valor.',
+        'Alguien llega temprano y ordena un espacio que otros usarán durante el día. Nadie lo felicita, pero su trabajo facilita las tareas de los demás. El reconocimiento público puede ser agradable, aunque no determina por sí solo la importancia de lo que hacemos.',
+        'Mira el efecto de tus acciones, además de los aplausos que reciben.',
+        'El valor de una contribución no siempre se mide por su visibilidad.', ['Propósito','Valor','Trabajo','Reconocimiento']),
+    'El perdón que no pide permiso para sanar': ('¿Perdonar exige volver?', 'Perdonar no obliga a reconciliarte.',
+        'Puedes dejar de esperar una disculpa y conservar los límites que te protegen. El pasado no cambia por dejarlo atrás, pero tu atención puede dejar de girar alrededor de lo que alguien hizo. No existe obligación de perdonar ni de mantener contacto.',
+        'Decide qué espacio necesitas para seguir viviendo a tu ritmo.',
+        'Perdonar y reconciliarse son decisiones distintas; tus límites también importan.', ['Perdón','Límites','Relaciones','Autonomía']),
+    'La espera que transforma una tarde': ('¿La espera te consume?', 'Esperar no exige entregar todo tu presente.',
+        'Una noticia importante todavía no llega. Mirar la pantalla una y otra vez no acelera necesariamente la respuesta. Puedes reservar momentos para comprobarla y dedicar el resto de la tarde a algo que sí depende de ti, sin negar tu inquietud.',
+        'Separa aquello que puedes hacer de lo que todavía no controlas.',
+        'La incertidumbre no tiene por qué ocupar toda tu atención.', ['Tiempo','Espera','Presente','Incertidumbre']),
+    'El trabajo invisible de escuchar': ('¿Escuchas o solo esperas?', 'Escuchar no es preparar tu siguiente respuesta.',
+        'Dos personas conversan y cada una piensa en cómo defender su argumento. Las palabras pasan, pero ninguna llega a comprender a la otra. Escuchar implica prestar atención antes de decidir qué responder. No exige estar de acuerdo.',
+        'En la próxima conversación, intenta explicar lo que entendiste antes de opinar.',
+        'Comprender antes de responder puede transformar una conversación.', ['Escucha','Empatía','Comunicación','Relaciones']),
+}
+
+def _v112_limpio(v):
+    return ' '.join(str(v or '').split()).strip()
+
+def _v112_palabras(s):
+    return re.findall(r'[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+',str(s))
+
+def _v112_claves(s):
+    return set(_v104_tokens(s))-_V112_STOP
+
+def _v112_hashtags(valores,tema):
+    # Cuatro hashtags de contenido, más los dos literales solicitados por el usuario.
+    # Nunca cortar el título ni una etiqueta para entrar en el límite.
+    vistos=set();out=[]
+    universo=_v112_claves(tema)
+    genero={'filosofia','reflexion','humanidad','vida','pensamiento'}
+    def agrega(v,exigir=True):
+        v=re.sub(r'[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]','',str(v).lstrip('#'))
+        n=_univ_normalizar(v)
+        if not 3<=len(v)<=17 or n in vistos or n in ('short','shorts','video','viral','fyp','parati'):return
+        if exigir and not (n in genero or any(_v104_similares(n,t) for t in universo)):
+            return
+        vistos.add(n);out.append('#'+v)
+    for v in valores if isinstance(valores,list) else []:agrega(v)
+    # Completar con palabras de metadatos aprobados; los dos de género son pertinentes.
+    for v in _v112_palabras(tema):
+        if _univ_normalizar(v) in universo:agrega(v.capitalize())
+    for v in ('Reflexión','Filosofía','Pensamiento','Humanidad'):agrega(v)
+    if len(out)<4:raise ValueError('No hay cuatro hashtags temáticos válidos.')
+    return out[:4]+['#short','#video']
+
+def _v112_validar_short(raw,caso,origen):
+    if not isinstance(raw,dict):raise ValueError('Empaque no estructurado')
+    q=_v112_limpio(raw.get('miniatura'));a=_v112_limpio(raw.get('apertura'))
+    d=_v112_limpio(raw.get('desarrollo'));c=_v112_limpio(raw.get('cierre'));desc=_v112_limpio(raw.get('descripcion'))
+    tema=' '.join(str(caso.get(k,'') or '') for k in ('_titulo_caso','titulo','tesis','pregunta','categoria'))
+    if not (q.startswith('¿') and q.endswith('?') and q.count('¿')==q.count('?')==1 and 3<=len(_v112_palabras(q))<=6 and len(q)<=40):
+        raise ValueError('Miniatura necesita una pregunta corta de 3 a 6 palabras')
+    if not _v112_claves(' '.join(_v112_palabras(q)[:3])) or re.match(r'^(?:por que|que es|que son|sabias que|alguna vez)\b',_univ_normalizar(q)):
+        raise ValueError('Las tres primeras palabras deben expresar el conflicto, sin fórmulas vacías')
+    if any(x in _univ_normalizar(' '.join((q,a,d,c,desc))) for x in _V112_GENERIC):
+        raise ValueError('Apertura o texto genérico/sensacionalista')
+    if not 4<=len(_v112_palabras(a))<=9 or not a.endswith('.') or a.count('.')!=1 or '?' in a or '!' in a:
+        raise ValueError('La apertura debe aportar una afirmación completa en 4–9 palabras')
+    if not 22<=len(_v112_palabras(d))<=70 or not 5<=len(_v112_palabras(c))<=23 or not d.endswith(('.','?','!')) or not c.endswith(('.','?','!')):
+        raise ValueError('Desarrollo/cierre incompletos')
+    texto=' '.join((a,d,c))
+    if not 45<=len(_v112_palabras(texto))<=90 or not 8<=len(_v112_palabras(desc))<=27 or len(desc)>180:
+        raise ValueError('Longitud narrativa o descripción fuera del rango')
+    if len({a.casefold(),d.casefold(),c.casefold()})!=3 or re.search(r'[#<>]|https?://',q+texto+desc):
+        raise ValueError('Campos repetidos o contenido no permitido')
+    claves=_v112_claves(tema)
+    if not any(_v104_similares(x,y) for x in _v112_claves(q+' '+a) for y in claves):
+        raise ValueError('La apertura y miniatura no tienen vínculo léxico con el tema aprobado')
+    _ent_control_voz(texto)
+    tags=_v112_hashtags(raw.get('hashtags'),tema+' '+q+' '+texto)
+    titulo=q+' '+' '.join(tags)
+    # La API de YouTube admite hasta 100 caracteres. Acortar hashtags NO es válido.
+    if len(titulo)>100:
+        candidatos=_v112_hashtags(sorted(tags[:-2],key=len),tema+' '+q+' '+texto)
+        if len(q+' '+' '.join(candidatos))>100:
+            # Sustituir sólo por etiquetas alternativas de género auténticamente pertinentes.
+            candidatos=_v112_hashtags(['#Reflexión','#Filosofía']+sorted(tags[:-2],key=len),tema+' '+q+' '+texto)
+        tags=candidatos;titulo=q+' '+' '.join(tags)
+    if len(titulo)>100:raise ValueError('Título supera 100 caracteres sin cortar hashtags')
+    return {'miniatura':q,'apertura':a,'desarrollo':d,'cierre':c,'texto':texto,
+            'titulo':titulo,'descripcion':desc+'\n\n'+' '.join(tags),'hashtags':tags,'origen_short':origen}
+
+def _v112_local(caso,empaque):
+    t=caso.get('_titulo_caso') or caso.get('titulo')
+    if t in _V112_RESERVAS:
+        q,a,d,c,desc,tags=_V112_RESERVAS[t]
+        return _v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=tags),caso,'reserva corta revisada')
+    # Respaldo extractivo: sólo oraciones completas y contiguas del texto aprobado.
+    q=caso.get('gancho_103') or _v103_gancho(caso)
+    def frases(txt):
+        return [f.strip() for f in re.split(r'(?<=[.!?])\s+',_v112_limpio(txt)) if f.strip().endswith(('.','?','!'))]
+    textos=[str(e.get('texto','')) for e in caso.get('escenas',[]) if isinstance(e,dict)]
+    if isinstance(empaque.get('short'),dict):textos.insert(0,empaque['short'].get('texto',''))
+    for txt in textos:
+        ff=frases(txt)
+        for i,a in enumerate(ff):
+            if not 4<=len(_v112_palabras(a))<=9 or not a.endswith('.'):continue
+            for j in range(i+3,min(len(ff),i+7)+1):
+                d=' '.join(ff[i+1:j-1]);c=ff[j-1]
+                desc=next((x for x in frases(caso.get('tesis',''))+ff[i+1:j] if 8<=len(_v112_palabras(x))<=27 and len(x)<=180),None)
+                if not desc:continue
+                try:return _v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=[]),caso,'extracto local contiguo')
+                except ValueError:continue
+    raise ValueError('No se encontró Short autónomo válido; conservar episodio largo sin publicar un extracto incoherente.')
+
+def _v112_empaque_short(caso,empaque,dest):
+    p=Path(dest)/'EMPAQUE_SHORT_112.json'
+    previo=_ent_read(p,{})
+    if previo.get('version')=='11.2':
+        # Validar el contenido de nuevo en lugar de confiar en un cache incompleto.
+        raw=dict(previo['short'],descripcion=previo['short']['descripcion'].split('\n\n')[0])
+        return _v112_validar_short(raw,caso,previo['short'].get('origen_short','cache'))
+    t=caso.get('_titulo_caso') or caso.get('titulo')
+    short=None
+    if t in _V112_RESERVAS:
+        short=_v112_local(caso,empaque)
+    else:
+        base={'titulo':t,'tesis':caso.get('tesis'),'pregunta':caso.get('pregunta'),'escenas':[e['texto'] for e in caso['escenas']]}
+        prompt=('Eres editor de Shorts filosóficos en español. Reescribe SOLO la idea central del guion aprobado, sin inventar hechos o prometer resultados. '
+            'Entrega JSON con miniatura, apertura, desarrollo, cierre, descripcion, hashtags (lista de 4 etiquetas temáticas sin #). '
+            'Miniatura: pregunta excepcional, 3–6 palabras, máximo 40 caracteres; LAS PRIMERAS TRES deben contener conflicto, revelación o paradoja concreta, no fórmulas genéricas. '
+            'Apertura: una afirmación completa de 4–9 palabras, termina en punto, aporta un hallazgo útil inmediatamente (primeros 5 s), no repitas la pregunta ni hagas saludo. '
+            'Desarrollo: 22–70 palabras, una explicación causal simple con ejemplo cotidiano concreto, comprensible sin ver el largo; usa conectores naturales. '
+            'Cierre: 5–23 palabras, conclusión que resuelve la idea y aporta una acción o perspectiva, no moraleja vacía ni CTA. Total 45–90 palabras. '
+            'Descripción: 8–27 palabras, una frase atractiva con valor concreto, sin hashtags. Los cuatro hashtags de tema deben ser breves (3–17 letras), pertinentes al contenido real y diferentes. '
+            'No uses clickbait, promesas de salud ni afirmaciones psicológicas absolutas. El título y narración comparten una idea. '
+            'Usa estructuras simples, sin lenguaje grandilocuente, no menciones el nombre de la narradora. GUION APROBADO: '+json.dumps(base,ensure_ascii=False))
+        for motor in _aero_motores_guion():
+            try:
+                raw={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor](prompt)
+                short=_v112_validar_short(raw,caso,motor);break
+            except Exception as exc:
+                print('SHORT EDITOR 11.2 |',motor,type(exc).__name__,str(exc)[:125],flush=True)
+        if short is None:short=_v112_local(caso,empaque)
+    _cola_json(p,{'version':'11.2','short':short})
+    print('SHORT EDITOR 11.2 |',short['origen_short'],'|',short['titulo'],'| apertura:',short['apertura'],flush=True)
+    return short
+
+def _v112_retrato_sobrio(slot):
+    # A partir de la ilustración ya integrada: preservar rostro, retirar protagonismo
+    # del cosmos mediante máscara de bordes suaves y paleta oscura, no generar arte.
+    from PIL import Image,ImageOps,ImageEnhance,ImageFilter,ImageDraw,ImageChops
+    _,retrato,postura,caja=_v109_retrato(slot)
+    fg=ImageOps.fit(retrato,(1080,1080),method=Image.Resampling.LANCZOS)
+    fg=ImageEnhance.Color(fg).enhance(.70)
+    mask=Image.new('L',fg.size,0);dr=ImageDraw.Draw(mask)
+    dr.ellipse((115,-80,965,1140),fill=255)
+    mask=mask.filter(ImageFilter.GaussianBlur(86))
+    # Fade all four edges to avoid a visible horizontal plate, while retaining
+    # the central face/hair at full detail. The cosmic periphery is softened.
+    edge=Image.new('L',fg.size,0);ed=ImageDraw.Draw(edge)
+    for y in range(1080):
+        alpha=round(255*min(1,y/90,(1079-y)/245))
+        ed.line((0,y,1079,y),fill=alpha)
+    mask=ImageChops.multiply(mask,edge)
+    oscuro=ImageEnhance.Brightness(ImageEnhance.Color(fg).enhance(.18)).enhance(.20).filter(ImageFilter.GaussianBlur(28))
+    fondo=Image.new('RGB',(1080,1920),'#10161D')
+    fondo.paste(oscuro,(0,45),edge)
+    fondo.paste(fg,(0,45),mask)
+    return fondo,postura,caja
+
+def _v112_visuales(caso,short,dest):
+    from PIL import ImageDraw
+    dest=Path(dest);orden=_v109_orden_retratos(caso)[:4];fotos=[]
+    for slot in orden:
+        bg,postura,caja=_v112_retrato_sobrio(slot)
+        ruta=dest/f'portrait_112_{slot:03d}.jpg'
+        bg.save(ruta,'JPEG',quality=96,subsampling=0,optimize=True);fotos.append(ruta)
+    bg,postura,caja=_v112_retrato_sobrio(orden[0]);dr=ImageDraw.Draw(bg)
+    px=_v102_dibujar_bloque(dr,short['miniatura'].upper(),(75,995,840,275),174,45,3,3,('#FFFFFF','#E9D28D'),'center')
+    subtitulo=_v112_limpio(caso.get('_mini_subtitulo') or caso.get('mini_subtitulo') or caso.get('categoria') or 'Reflexión')
+    subpx=_v102_dibujar_bloque(dr,subtitulo.upper(),(75,1275,840,95),45,20,2,2,('#D7DBE0',),'center')
+    out=_v102_jpg(bg,dest/'miniatura_short_112.jpg')
+    _cola_json(dest/'PORTADA_SHORT_112.json',{'archivo':out.name,'titulo':short['miniatura'],'subtitulo':subtitulo,'formato':'1080x1920','retrato_banco':orden[0],'posturas':orden,'titulo_fuente_px':px,'subtitulo_fuente_px':subpx,'estilo':'carbón sobrio, foco en rostro','portada_inicial_duracion_s':1.1})
+    return out,fotos
+
+def _v112_sobreponer_short(video,audio,ass,portada,salida,dur):
+    safe=str(Path(ass).resolve()).replace(chr(92),'/').replace(':',chr(92)+':').replace("'",chr(92)+"'")
+    # Subtítulos encima de la portada desde el primer instante, no ocultar el valor inicial.
+    vf=f"[0:v]tpad=stop_mode=clone:stop_duration=0.3[base];[base][2:v]overlay=0:0:enable='lt(t,1.1)',ass=filename='{safe}',scale=iw:ih:out_range=tv,setsar=1,format=yuv420p,setparams=range=limited[v]"
+    ffmpeg(['ffmpeg','-y','-loglevel','error','-filter_complex_threads','2','-i',str(video),'-i',str(audio),'-i',str(portada),'-filter_complex',vf,'-map','[v]','-map','1:a:0','-t',str(dur),'-c:v','libx264','-threads','2','-preset','fast','-crf','15','-r','30','-pix_fmt','yuv420p','-metadata:s:v:0','rotate=0','-map_metadata','-1','-c:a','aac','-b:a','160k','-movflags','+faststart',str(salida)])
+
+def _v112_test():
+    import tempfile
+    from PIL import Image
+    from unittest.mock import patch
+    # Nueve reservas reales, no un ejemplo artificial único.
+    for cat,t,tesis,q,txt in _NUMEN_RESERVA_LOCAL:
+        caso={'_titulo_caso':t,'titulo':t,'tesis':tesis,'pregunta':q,'categoria':cat,'escenas':[{'texto':txt}]}
+        s=_v112_local(caso,{})
+        assert len(s['hashtags'])==6 and s['hashtags'][-2:]==['#short','#video'],s
+        assert len(s['titulo'])<=100 and s['titulo'].endswith(' '.join(s['hashtags']))
+        assert s['descripcion'].endswith(' '.join(s['hashtags']))
+        assert 4<=len(_v112_palabras(s['apertura']))<=9
+        bad=dict(s,miniatura='¿Por qué es importante?',descripcion=s['descripcion'].split('\n\n')[0])
+        try:_v112_validar_short(bad,caso,'prueba')
+        except ValueError:pass
+        else:raise AssertionError('Gancho genérico aceptado')
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        with patch(__name__+'.NUMEN_REGISTRO_PORTADAS',root/'portadas.json'):
+            out,fotos=_v112_visuales(dict(caso,_episodio_portada='test'),s,root)
+            for f in [out]+fotos:
+                with Image.open(f) as im:assert im.size==(1080,1920)
+            assert len(set(fotos))>=3
+            with Image.open(fotos[0]) as im:
+                assert max(im.getpixel((500,1800)))<40
+        # Comprobar también el render final con portada nueva y subtítulos.
+        v=_v10_render([{'inicio':0,'duracion':.5,'tipo':'gancho'}],fotos,caso,root,True)
+        mp=root/'preview.mp4'
+        ffmpeg(['ffmpeg','-y','-loglevel','error','-stream_loop','-1','-i',str(v),'-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t','21','-c:v','copy','-c:a','aac',str(mp)])
+        _,ass=subtitulos([(0.0,3.0,'Escuchar antes de responder.')],root)
+        ass.write_text(ass.read_text().replace('PlayResX: 1920','PlayResX: 1080').replace('PlayResY: 1080','PlayResY: 1920').replace('DejaVu Sans,53','DejaVu Sans,65').replace(',105,105,92,1',',100,180,370,1'),encoding='utf-8')
+        final=root/'out.mp4';_v112_sobreponer_short(mp,mp,ass,out,final,21);_v111_probe(final)
+    print('PRUEBA 11.2 OK | nueve guiones, seis hashtags finales, título <=100, portada y MP4 vertical con subtítulos',flush=True)
+
+
 if __name__=='__main__':
     if '--diagnostico' in sys.argv:_v101_diagnostico()
     elif '--exportar-banco-103' in sys.argv:_v103_exportar()
     elif '--integrar-banco-103' in sys.argv or '--integrar-banco-110' in sys.argv:_v103_integrar()
     elif '--generar-banco-hd' in sys.argv:_v103_generar_banco()
     elif '--verificar-banco-103' in sys.argv:print(f'BANCO REAL: {len(_v103_banco())}/100',flush=True)
+    elif '--self-test-shorts' in sys.argv:_v111_test();_v112_test()
     elif '--self-test' in sys.argv:_ent_test()
     elif '--auth-init' in sys.argv:iniciar_oauth_local()
     elif '--check-facebook' in sys.argv:_fb_diagnostico()
