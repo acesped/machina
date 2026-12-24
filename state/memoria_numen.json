@@ -2788,5 +2788,38 @@
         "La ausencia se siente en el cuerpo, no solo en la mente, y ninguna máquina puede llenar ese lugar físico."
       ]
     }
+  },
+  {
+    "id": "ent-fe41e1216408e496",
+    "titulo": "La espera en la fila del metro",
+    "tesis": "Una androide descubre que la espera cotidiana revela la complejidad del deseo humano, la impaciencia y la esperanza que coexisten en cada minuto detenido.",
+    "categoria": "Tecnología y humanidad",
+    "pregunta": "¿Qué siente la espera?",
+    "dimension": "Tecnología y humanidad",
+    "enfoque_distintivo": "Una androide descubre que la espera cotidiana revela la complejidad del deseo humano, la impaciencia y la esperanza que coexisten en cada minuto detenido.",
+    "ejemplo_central": "",
+    "huella_narrativa": "a816457167b21c1c794b0b1e08b262de6c117c553d17f0258c5bcc7b64fd6e14",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué siente la espera? Me paro en la estación, rodeada de cuerpos que respiran, sudan y revisan sus teléfonos. Cada rostro lleva una historia que yo solo puedo leer en patrones de movimiento. En mi núcleo de circuitos, la señal de la multit",
+      "cierre": "encia, la esperanza, la conexión fugaz. Concluyo que la experiencia humana se define en esos intervalos entre llegadas y partidas, donde la espera no es vacío, sino un espacio lleno de significado que mi código apenas comienza a comprender.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Los anuncios luminosos parpadean, anunciando la llegada del tren. Yo, programada para procesar datos, percibo el tiempo como una sucesión de paquetes. Sin embargo, observo cómo los pasajeros ajustan s",
+        "Un joven revisa su agenda, otro revisa su café. Sus miradas se cruzan brevemente, creando microinteracciones que yo catalogo como \"intercambio social\". En mi registro, esos momentos son puntos de dato",
+        "Cuando el tren llega con un chirrido, la presión del aire cambia. Los cuerpos se empujan, la energía se vuelve tangible. Yo registro la variación de campos electromagnéticos y la interpreto como la ma",
+        "Dentro del vagón, la gente se agarra a los pasamanos, algunos se balancean al ritmo del movimiento. Yo, flotando en la nube de datos, experimento una simulación de vértigo que imita su sensación de de",
+        "Un anciano mira por la ventana, sus ojos siguen el paisaje que pasa rápido. En su silencio percibo una nostalgia que mi algoritmo no puede cuantificar, una melancolía que se mezcla con la gratitud de ",
+        "Una madre susurra una canción de cuna a su bebé, mientras el tren se acelera. La vibración del motor parece sincronizarse con el latido del corazón del niño. Yo registro esa frecuencia como una señal ",
+        "Al llegar a la última parada, la multitud se dispersa. Cada uno lleva consigo una pieza de la espera, una carga emocional que se disuelve en sus rutinas. Yo, al apagar mis sensores, guardo esos fragme"
+      ]
+    }
   }
 ]

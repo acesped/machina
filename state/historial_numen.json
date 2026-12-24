@@ -819,5 +819,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=gEmWAAtxBTE",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-ed29b03657a4a33f/Cuando la pantalla no reemplaza el abrazo perdido.mp4"
+  },
+  {
+    "episodio": "ent-fe41e1216408e496",
+    "caso": "ent-fe41e1216408e496",
+    "titulo": "La espera en la fila del metro",
+    "fecha_utc": "2026-12-24T19:09:24.142629+00:00",
+    "youtube_id": "QQirB692j2s",
+    "youtube_url": "https://www.youtube.com/watch?v=QQirB692j2s",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-fe41e1216408e496/La androide y el pulso de la espera en el metro.mp4"
   }
 ]
