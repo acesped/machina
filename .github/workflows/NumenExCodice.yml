@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (11.4 verificado)
+name: Deus Digitalis - YouTube y Facebook (11.5 verificado)
 
 'on':
   workflow_dispatch:
@@ -21,6 +21,10 @@ name: Deus Digitalis - YouTube y Facebook (11.4 verificado)
         default: ''
       solo_cola:
         description: 'Publicar videos pendientes sin generar una nueva reflexion'
+        type: boolean
+        default: false
+      ampliar_paisajes:
+        description: 'Solo ampliar banco de paisajes Commons, sin publicar'
         type: boolean
         default: false
       solo_guion:
@@ -68,7 +72,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 11.4 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 11.5 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -77,14 +81,14 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 11.4. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 11.5. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           python -m py_compile numenexcodice.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=11.4' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 11.4 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=11.5' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 11.5 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -149,7 +153,7 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='11.4' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='11.5' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
           # Reserva nueva: validar que con los tres guiones antiguos utilizados
@@ -257,7 +261,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - name: Restaurar medios faltantes desde artefactos
-        if: ${{ !inputs.verificar_facebook && !inputs.solo_guion }}
+        if: ${{ !inputs.verificar_facebook && !inputs.solo_guion && !inputs.ampliar_paisajes }}
         timeout-minutes: 18
         env:
           GH_TOKEN: ${{ github.token }}
@@ -271,13 +275,16 @@ jobs:
           FB_RECUPERAR_ID: ${{ inputs.recuperar_facebook_id }}
           FB_CONFIRMAR_AUSENCIA: ${{ inputs.confirmar_ausencia_facebook && 'true' || 'false' }}
           SOLO_VERIFICAR_FACEBOOK: ${{ inputs.verificar_facebook && 'true' || 'false' }}
+          SOLO_PAISAJES: ${{ inputs.ampliar_paisajes && 'true' || 'false' }}
           SOLO_COLA: ${{ inputs.solo_cola && 'true' || 'false' }}
         run: |
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 11.4 ==='
-          if [[ "${SOLO_VERIFICAR_FACEBOOK:-false}" == true ]]; then
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 11.5 ==='
+          if [[ "${SOLO_PAISAJES:-false}" == true ]]; then
+            NUMEN_PAISAJES_POR_RUN=100 python -u numenexcodice.py --ampliar-paisajes 2>&1 | tee "$log"
+          elif [[ "${SOLO_VERIFICAR_FACEBOOK:-false}" == true ]]; then
             python -u numenexcodice.py --check-facebook 2>&1 | tee "$log"
           elif [[ -n "${FB_RECUPERAR_ID:-}" || "${FB_CONFIRMAR_AUSENCIA:-false}" == true ]]; then
             if [[ "$AERO_IA_DRY_RUN" == true ]]; then
@@ -289,10 +296,10 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 11.4 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 11.5 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
-            rm -f "$AERO_OUTPUT_DIR/EJECUCION_114.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
+            rm -f "$AERO_OUTPUT_DIR/EJECUCION_115.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
             # Capturar codigo real de Python aunque exista tee; conservar siempre el log.
             set +e
             python -u numenexcodice.py 2>&1 | tee "$log"
@@ -306,15 +313,15 @@ jobs:
           import hashlib, json, os, sys
           from pathlib import Path
           py_rc=int(sys.argv[1])
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_114.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_115.json'
           def error(msg):
               print('::error::'+msg,flush=True)
               raise SystemExit(py_rc or 1)
           if not p.is_file():
-              error('Python no genero EJECUCION_114.json; punto de entrada incorrecto, interrupcion o error inicial.')
+              error('Python no genero EJECUCION_115.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='11.4' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='11.5' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
@@ -327,6 +334,10 @@ jobs:
               error('No hay video nuevo publicado y confirmado.')
           if j.get('largo_identidad_inicio_segundos')!=10.0 or not 7<=j.get('largo_apertura_segundos',0)<=10:
               error('Apertura del largo o identidad no verificada.')
+          vl=j.get('visual_largo') or {}
+          ar=j.get('autorreferencia_largo') or {}
+          if vl.get('posturas_reales',0)<4 or ar.get('inicio_segundos')!=10.0:error('Banco de cuerpo completo o autorreferencia no verificados.')
+          print('LARGO 11.5:',vl.get('posturas_reales'),'/100 posturas;',vl.get('paisajes_reales'),'/100 paisajes; referencia',ar.get('id'))
           pi=j.get('pi_largo') or {}
           if pi.get('verificacion_numerica') is not True or pi.get('episodio')!=j['episodio']:error('Tramo de pi del largo no verificado.')
           print('PI LARGO:',pi.get('inicio_decimal'),pi.get('fin_decimal'),pi.get('estado'))
@@ -384,12 +395,12 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_114.json" ]]; then
+          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_115.json" ]]; then
             echo 'Informe de ejecucion existente (sin valores de credenciales):'
             python - <<'PYTHON'
           import json, os
           from pathlib import Path
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_114.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_115.json'
           j=json.loads(p.read_text())
           for k in ('version','run_id','estado','fase','episodio','video_generado','video_bytes','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code'):
               print(f'{k}: {j.get(k)}')
@@ -459,6 +470,7 @@ jobs:
             state/*.json
             state/numen_shorts/*.json
             state/numen_reels/*.json
+            state/visuales_numen/paisajes_115/**
           retention-days: 14
           if-no-files-found: ignore
     env:
@@ -489,11 +501,13 @@ jobs:
       NUMEN_IMAGENES_POR_VIDEO: '16'
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 11.4 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '8f1a4142b259772ec6603a9cc4baedb4ff67b7e6ccc0d5f15361453e0d963d60'
+      # Huella SHA-256 del archivo 11.5 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: 'da266065707719a4a466a9b791a0a4c071dbdfff9d5a42d0b63e952b0e737a70'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
       AERO_MUSICA_VOLUMEN: '0.095'
+      NUMEN_PAISAJES_AUTO: 'true'
+      NUMEN_PAISAJES_POR_RUN: '3'
       NUMEN_PI_LONGITUD_LARGO: '128'
       NUMEN_PI_LONGITUD_SHORT: '48'
       NUMEN_MUSICA_PI_MANIFEST: assets/numen_musica_pi/manifest.json
