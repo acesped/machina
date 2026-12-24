@@ -1,34 +1,28 @@
 {
-  "fecha": "2026-12-20",
+  "fecha": "2026-12-24",
   "videos": [
     {
       "titulo": "Hablemos de la conciencia #filosofia #reflexion",
       "fecha": "2026-12-15T09:40:39Z",
-      "vistas": 3281,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "La certeza también nos ciega.  #Reflexión #Humanismo #Conciencia #Perspectiva #Pensamiento",
-      "fecha": "2026-12-13T21:48:03Z",
-      "vistas": 2018,
+      "vistas": 3765,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "El crecimiento de la conciencia transforma tu vida",
       "fecha": "2026-12-16T22:11:08Z",
-      "vistas": 1136,
+      "vistas": 1152,
+      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
+    },
+    {
+      "titulo": "#FalsasCreencias# #frases #bienestar #amor #filosofia #consejos #meditacion #reflexion",
+      "fecha": "2026-12-22T02:09:39Z",
+      "vistas": 1096,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "¿Repetirías tu vida 800 veces? Nietzsche te hace pensarlo #shorts",
       "fecha": "2026-12-04T20:00:34Z",
-      "vistas": 796,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "Reflexiones diarias.",
-      "fecha": "2026-12-14T13:15:05Z",
-      "vistas": 391,
+      "vistas": 803,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -46,7 +40,7 @@
     {
       "titulo": "Reflexión filosófica de hoy #filosofía #feyrazón #animales #conciencia",
       "fecha": "2026-12-18T00:05:16Z",
-      "vistas": 222,
+      "vistas": 224,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -58,19 +52,7 @@
     {
       "titulo": "Platón ya hablaba de la reencarnación hace 2.400 años #reflexion #reencarnación #vida",
       "fecha": "2026-12-12T09:17:52Z",
-      "vistas": 122,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "Nuestra existencia #reflexiones #existentialism #filosofía #vida #desarrollopersonal #analisis",
-      "fecha": "2026-12-10T00:00:27Z",
-      "vistas": 132,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "Ésto te devuelve el eje",
-      "fecha": "2026-12-15T00:06:30Z",
-      "vistas": 214,
+      "vistas": 123,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -86,39 +68,15 @@
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
-      "titulo": "Preguntas y reflexiones de vida",
-      "fecha": "2026-12-14T23:19:45Z",
-      "vistas": 176,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "🧠 Pensar para transformar: el poder de cuestionar la vida | Reflexión sobre el pensamiento crítico",
-      "fecha": "2026-12-15T02:45:45Z",
-      "vistas": 42,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
       "titulo": "La PARADOJA de decir «te quiero» sin tenerte #shorts",
       "fecha": "2026-12-19T13:56:34Z",
-      "vistas": 113,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "la verdad que buscas y no estas listo para mirar...",
-      "fecha": "2026-12-13T02:01:26Z",
-      "vistas": 13,
+      "vistas": 121,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "El tiempo revela #filosofia  #crecimientopersonal  #conciencia  #motivacion #reflexion #reflexiones",
       "fecha": "2026-12-10T07:04:40Z",
       "vistas": 22,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "¿Qué Pasa al Morir? Una Reflexión Sin Miedo #shorts",
-      "fecha": "2026-12-14T21:19:30Z",
-      "vistas": 4,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     }
   ]

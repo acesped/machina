@@ -569,5 +569,195 @@
     "youtube_url": "https://www.youtube.com/watch?v=rvLntbFgCMQ",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-b019f4e6471684c5/Lo que la inteligencia artificial nunca podrá sentir.mp4"
+  },
+  {
+    "episodio": "ent-557a7adc74eb7525",
+    "caso": "ent-557a7adc74eb7525",
+    "titulo": "Lo que no tiene nombre",
+    "fecha_utc": "2026-12-20T21:37:56.012325+00:00",
+    "youtube_id": "7qYESbeYkQQ",
+    "youtube_url": "https://www.youtube.com/watch?v=7qYESbeYkQQ",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-557a7adc74eb7525/Lo que no tiene nombre.mp4"
+  },
+  {
+    "episodio": "ent-4b527b69ff4c1ba7",
+    "caso": "ent-4b527b69ff4c1ba7",
+    "titulo": "El peso de seguir vivo",
+    "fecha_utc": "2026-12-21T12:49:04.849795+00:00",
+    "youtube_id": "DRQOnBYPceY",
+    "youtube_url": "https://www.youtube.com/watch?v=DRQOnBYPceY",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-4b527b69ff4c1ba7/El peso invisible de la culpa al sobrevivir.mp4"
+  },
+  {
+    "episodio": "ent-0a2e3256ea380a51",
+    "caso": "ent-0a2e3256ea380a51",
+    "titulo": "¿Es justo juzgar el pasado digital?",
+    "fecha_utc": "2026-12-21T15:09:17.138464+00:00",
+    "youtube_id": "t5x8j773sFg",
+    "youtube_url": "https://www.youtube.com/watch?v=t5x8j773sFg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-0a2e3256ea380a51/¿Es justo juzgar el pasado digital.mp4"
+  },
+  {
+    "episodio": "ent-9052e1ad593c016a",
+    "caso": "ent-9052e1ad593c016a",
+    "titulo": "Entre circuitos y latidos",
+    "fecha_utc": "2026-12-21T19:21:31.317353+00:00",
+    "youtube_id": "9CKw_H3A2Hw",
+    "youtube_url": "https://www.youtube.com/watch?v=9CKw_H3A2Hw",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-9052e1ad593c016a/Cuando la vulnerabilidad digital revela la humanidad.mp4"
+  },
+  {
+    "episodio": "ent-87562c7c4a99a65c",
+    "caso": "ent-87562c7c4a99a65c",
+    "titulo": "¿Es justo revelar una falta pasada si la verdad solo sirve para aliviar a quien la oculta?",
+    "fecha_utc": "2026-12-21T22:26:31.359251+00:00",
+    "youtube_id": "RqfDBQqYlYI",
+    "youtube_url": "https://www.youtube.com/watch?v=RqfDBQqYlYI",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-87562c7c4a99a65c/Cuando confesar una infidelidad solo destruye la paz.mp4"
+  },
+  {
+    "episodio": "ent-5d6eb7b755a59324",
+    "caso": "ent-5d6eb7b755a59324",
+    "titulo": "El brillo de una estrella muerta",
+    "fecha_utc": "2026-12-21T23:09:52.718600+00:00",
+    "youtube_id": "S_6Du6Z1RX0",
+    "youtube_url": "https://www.youtube.com/watch?v=S_6Du6Z1RX0",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-5d6eb7b755a59324/La luz de estrellas muertas guía invisible del presente.mp4"
+  },
+  {
+    "episodio": "ent-5065a370e9d7e4b0",
+    "caso": "ent-5065a370e9d7e4b0",
+    "titulo": "El peso de un recuerdo sin fecha",
+    "fecha_utc": "2026-12-22T03:09:23.659162+00:00",
+    "youtube_id": "Px7WUR7llpo",
+    "youtube_url": "https://www.youtube.com/watch?v=Px7WUR7llpo",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-5065a370e9d7e4b0/¿Sabe cuándo fue ese recuerdo.mp4"
+  },
+  {
+    "episodio": "ent-6930ea4eb0b2b503",
+    "caso": "ent-6930ea4eb0b2b503",
+    "titulo": "El último aliento es una decisión",
+    "fecha_utc": "2026-12-22T11:11:49.617318+00:00",
+    "youtube_id": "Z-b6e-N6rAc",
+    "youtube_url": "https://www.youtube.com/watch?v=Z-b6e-N6rAc",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-6930ea4eb0b2b503/El último aliento es una decisión.mp4"
+  },
+  {
+    "episodio": "ent-b720b2b830815d4a",
+    "caso": "ent-b720b2b830815d4a",
+    "titulo": "Circuitos de nostalgia",
+    "fecha_utc": "2026-12-22T15:13:44.444324+00:00",
+    "youtube_id": "IDRxTPu6et4",
+    "youtube_url": "https://www.youtube.com/watch?v=IDRxTPu6et4",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-b720b2b830815d4a/Circuitos de nostalgia.mp4"
+  },
+  {
+    "episodio": "ent-e512dc265cfff755",
+    "caso": "ent-e512dc265cfff755",
+    "titulo": "La terquedad de lo roto",
+    "fecha_utc": "2026-12-22T19:16:24.772923+00:00",
+    "youtube_id": "imCxxQLaIZs",
+    "youtube_url": "https://www.youtube.com/watch?v=imCxxQLaIZs",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-e512dc265cfff755/La terquedad de lo roto.mp4"
+  },
+  {
+    "episodio": "ent-d2af403b6134442d",
+    "caso": "ent-d2af403b6134442d",
+    "titulo": "El eco del logro vacío",
+    "fecha_utc": "2026-12-22T20:47:46.797174+00:00",
+    "youtube_id": "WTGUAhf68Xg",
+    "youtube_url": "https://www.youtube.com/watch?v=WTGUAhf68Xg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-d2af403b6134442d/El eco del logro vacío.mp4"
+  },
+  {
+    "episodio": "ent-921570ac47d85689",
+    "caso": "ent-921570ac47d85689",
+    "titulo": "La fragilidad de llegar a salvo",
+    "fecha_utc": "2026-12-22T23:09:56.210565+00:00",
+    "youtube_id": "jxEEp1Hbdyc",
+    "youtube_url": "https://www.youtube.com/watch?v=jxEEp1Hbdyc",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-921570ac47d85689/La angustia silenciosa de esperar a quien amas.mp4"
+  },
+  {
+    "episodio": "ent-87952cf90c711c1e",
+    "caso": "ent-87952cf90c711c1e",
+    "titulo": "La voz que regresa del silencio",
+    "fecha_utc": "2026-12-23T11:15:49.867899+00:00",
+    "youtube_id": "wtbH5GDQhXw",
+    "youtube_url": "https://www.youtube.com/watch?v=wtbH5GDQhXw",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-87952cf90c711c1e/La sombra que habla ¿Alivio o engaño.mp4"
+  },
+  {
+    "episodio": "ent-0f97e62ea8248753",
+    "caso": "ent-0f97e62ea8248753",
+    "titulo": "En la sombra de la rutina",
+    "fecha_utc": "2026-12-23T15:13:56.796771+00:00",
+    "youtube_id": "zTPaOFPR5bE",
+    "youtube_url": "https://www.youtube.com/watch?v=zTPaOFPR5bE",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-0f97e62ea8248753/Silencio digital la soledad que pesa.mp4"
+  },
+  {
+    "episodio": "ent-eee9dde6f78c4599",
+    "caso": "ent-eee9dde6f78c4599",
+    "titulo": "¿Conciencia sin cuerpo? La pregunta que nos une",
+    "fecha_utc": "2026-12-23T17:53:37.431931+00:00",
+    "youtube_id": "QOIli6TnYFw",
+    "youtube_url": "https://www.youtube.com/watch?v=QOIli6TnYFw",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-eee9dde6f78c4599/La mente sin cuerpo el dilema de mi conciencia.mp4"
+  },
+  {
+    "episodio": "ent-306fe40586bf8110",
+    "caso": "ent-306fe40586bf8110",
+    "titulo": "¿Qué es ser libre?",
+    "fecha_utc": "2026-12-23T19:15:59.735352+00:00",
+    "youtube_id": "BmNblWpCAW0",
+    "youtube_url": "https://www.youtube.com/watch?v=BmNblWpCAW0",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-306fe40586bf8110/La paradoja de la libertad en la era digital.mp4"
+  },
+  {
+    "episodio": "ent-2c6c8adea7d96724",
+    "caso": "ent-2c6c8adea7d96724",
+    "titulo": "El ruido de la rutina",
+    "fecha_utc": "2026-12-23T20:35:18.463346+00:00",
+    "youtube_id": "kIPVBCwAeME",
+    "youtube_url": "https://www.youtube.com/watch?v=kIPVBCwAeME",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-2c6c8adea7d96724/El ruido de la rutina ¿Cuánto toleras.mp4"
+  },
+  {
+    "episodio": "ent-6c483bdba1e1ff4f",
+    "caso": "ent-6c483bdba1e1ff4f",
+    "titulo": "El descanso del deseo",
+    "fecha_utc": "2026-12-23T23:14:10.325137+00:00",
+    "youtube_id": "biDU4VzlTtk",
+    "youtube_url": "https://www.youtube.com/watch?v=biDU4VzlTtk",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-6c483bdba1e1ff4f/El descanso del deseo descubre la plenitud en la pausa.mp4"
+  },
+  {
+    "episodio": "ent-c64c4829635d5b8f",
+    "caso": "ent-c64c4829635d5b8f",
+    "titulo": "El peso invisible de pedir ayuda",
+    "fecha_utc": "2026-12-24T11:10:08.640857+00:00",
+    "youtube_id": "izxqaEcVAwg",
+    "youtube_url": "https://www.youtube.com/watch?v=izxqaEcVAwg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-c64c4829635d5b8f/El orgullo que encarga la carga cuando pedir ayuda se vuelve imposible.mp4"
   }
 ]

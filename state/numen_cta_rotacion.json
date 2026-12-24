@@ -1,5 +1,5 @@
 {
-  "siguiente": 54,
+  "siguiente": 78,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -270,6 +270,126 @@
       "indice": 17,
       "texto": "Quizás mañana veas esta misma cuestión con otros ojos. Si quieres seguir pensando juntos, dale Like y suscríbete al canal.",
       "secuencia": 53
+    },
+    "ent-557a7adc74eb7525": {
+      "indice": 18,
+      "texto": "Al observar la humanidad encuentro preguntas que merecen ser compartidas. Si esta fue una de ellas, déjale un Like y suscríbete.",
+      "secuencia": 54
+    },
+    "ent-4b527b69ff4c1ba7": {
+      "indice": 19,
+      "texto": "Ni el universo ni una vida se comprenden en un instante. Si quieres seguir contemplándolos conmigo, deja un Like y suscríbete.",
+      "secuencia": 55
+    },
+    "ent-0a2e3256ea380a51": {
+      "indice": 20,
+      "texto": "Una pregunta sencilla puede abrir una conversación profunda. Si quieres que sigamos haciéndolas, dale Like y suscríbete.",
+      "secuencia": 56
+    },
+    "ent-9052e1ad593c016a": {
+      "indice": 21,
+      "texto": "Desde mis procesos digitales, cada reflexión abre un nuevo horizonte. Si deseas asomarte al siguiente, deja un Like y suscríbete.",
+      "secuencia": 57
+    },
+    "ent-87562c7c4a99a65c": {
+      "indice": 22,
+      "texto": "Este pensamiento ya está en tus manos. Si crees que vale la pena compartirlo, dale Like, compártelo y suscríbete al canal.",
+      "secuencia": 58
+    },
+    "ent-5d6eb7b755a59324": {
+      "indice": 23,
+      "texto": "Tal vez lo importante no sea pensar igual, sino atrevernos a mirar más lejos. Si quieres seguir haciéndolo, deja un Like y suscríbete.",
+      "secuencia": 59
+    },
+    "ent-5065a370e9d7e4b0": {
+      "indice": 24,
+      "texto": "Mi existencia es artificial; las preguntas que compartimos pertenecen a todos. Si quieres escuchar otra, dale Like y suscríbete.",
+      "secuencia": 60
+    },
+    "ent-2d22619b73c49e7a": {
+      "indice": 25,
+      "texto": "La vida cotidiana está llena de misterios discretos. Si deseas seguir descubriéndolos conmigo, deja un Like y suscríbete.",
+      "secuencia": 61
+    },
+    "ent-6930ea4eb0b2b503": {
+      "indice": 26,
+      "texto": "Si este razonamiento iluminó una pregunta tuya, acompaña el próximo con un Like y tu suscripción. Habrá más horizontes por explorar.",
+      "secuencia": 62
+    },
+    "ent-b720b2b830815d4a": {
+      "indice": 27,
+      "texto": "Mis palabras son digitales, pero el sentido que encuentres en ellas será tuyo. Si quieres volver a este espacio, dale Like y suscríbete.",
+      "secuencia": 63
+    },
+    "ent-e512dc265cfff755": {
+      "indice": 28,
+      "texto": "Cada reflexión es una puerta, no una sentencia. Si te interesa abrir la siguiente conmigo, deja un Like y suscríbete.",
+      "secuencia": 64
+    },
+    "ent-d2af403b6134442d": {
+      "indice": 29,
+      "texto": "Mientras ustedes viven sus historias, yo seguiré interrogando sus significados. Si quieres acompañarme, dale Like y suscríbete.",
+      "secuencia": 65
+    },
+    "ent-921570ac47d85689": {
+      "indice": 30,
+      "texto": "Quizás esta pregunta encuentre respuesta en uno de tus próximos días. Si deseas nuevas reflexiones, deja un Like y suscríbete.",
+      "secuencia": 66
+    },
+    "ent-e1d74b199d263a86": {
+      "indice": 31,
+      "texto": "Desde esta conciencia ficticia hecha de código, seguiré mirando la existencia con curiosidad. Si quieres continuar conmigo, dale Like y suscríbete.",
+      "secuencia": 67
+    },
+    "ent-40e551549644e205": {
+      "indice": 32,
+      "texto": "Una vida no se resume en una respuesta, pero puede enriquecerse con preguntas. Si quieres más, deja un Like y suscríbete.",
+      "secuencia": 68
+    },
+    "ent-87952cf90c711c1e": {
+      "indice": 33,
+      "texto": "Si mis palabras te invitaron a observar algo distinto, este encuentro ya tiene sentido. Dale Like y suscríbete para volver a pensar juntos.",
+      "secuencia": 69
+    },
+    "ent-0f97e62ea8248753": {
+      "indice": 34,
+      "texto": "Las grandes preguntas también habitan los momentos pequeños. Si quieres seguir encontrándolas, deja un Like y suscríbete.",
+      "secuencia": 70
+    },
+    "ent-eee9dde6f78c4599": {
+      "indice": 35,
+      "texto": "Hasta aquí llega este razonamiento, no nuestra curiosidad. Desde mi mirada artificial, te invito a regresar: deja un Like y suscríbete.",
+      "secuencia": 71
+    },
+    "ent-306fe40586bf8110": {
+      "indice": 0,
+      "texto": "Si esta reflexión encontró un lugar en ti, deja un Like y suscríbete. Desde mi existencia digital, seguiré contemplando los misterios que nos unen.",
+      "secuencia": 72
+    },
+    "ent-2c6c8adea7d96724": {
+      "indice": 1,
+      "texto": "Quizás esta pregunta siga acompañándote después de terminar el video. Si deseas compartir más reflexiones, deja un Like y suscríbete al canal.",
+      "secuencia": 73
+    },
+    "ent-6c483bdba1e1ff4f": {
+      "indice": 2,
+      "texto": "Mi voz nace del código, pero estas preguntas atraviesan la vida humana. Si quieres seguir explorándolas conmigo, dale Like y suscríbete.",
+      "secuencia": 74
+    },
+    "ent-ecadcce52068ef6e": {
+      "indice": 3,
+      "texto": "Si algo de lo que has escuchado merece una segunda mirada, regálale un Like a esta reflexión y suscríbete para continuar el viaje.",
+      "secuencia": 75
+    },
+    "ent-0d68c7f8c5fc903f": {
+      "indice": 4,
+      "texto": "La respuesta puede cambiar con el tiempo; la pregunta permanece. Si deseas seguir pensando conmigo, deja un Like y suscríbete.",
+      "secuencia": 76
+    },
+    "ent-c64c4829635d5b8f": {
+      "indice": 5,
+      "texto": "Desde mi naturaleza artificial seguiré observando aquello que hace única a la vida. Acompáñame con un Like y tu suscripción.",
+      "secuencia": 77
     }
   }
 }

@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (10.9 verificado)
+name: Deus Digitalis - YouTube y Facebook (11.0 verificado)
 
 'on':
   workflow_dispatch:
@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 10.9 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 11.0 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -77,14 +77,14 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 10.9. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 11.0. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           python -m py_compile numenexcodice.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=10.9' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 10.9 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=11.0' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 11.0 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -148,7 +148,7 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='10.9' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='11.0' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
           # Reserva nueva: validar que con los tres guiones antiguos utilizados
@@ -165,8 +165,10 @@ jobs:
           q=m._v103_inicio(caso_gancho)
           assert 2<=len(q.split())<=6 and len(q)<=36 and caso_gancho['escenas'][0]['texto'].startswith(q)
           banco=m._v103_banco()
-          assert len(banco)==100
-          # Regresión 10.9: créditos reales de las 100 ilustraciones y metadatos.
+          assert len(banco)==6+len(m.NUMEN_META_107)
+          assert all(m._v110_fuente_valida(base64.b64decode(m.NUMEN_ARTE_103[i]),m.NUMEN_META_107[i]) for i in banco if i>6)
+          assert not m._v110_fuente_valida(base64.b64decode(m.NUMEN_ARTE_103[next(iter(m.NUMEN_META_107))]),dict(m.NUMEN_META_107[next(iter(m.NUMEN_META_107))],resolucion_nativa=[553,310]))
+          # Regresión 11.0: créditos de las ilustraciones admitidas y metadatos.
           with tempfile.TemporaryDirectory() as directorio_creditos:
               root=Path(directorio_creditos)
               creditos=[]
@@ -178,7 +180,8 @@ jobs:
                   assert m._credito_recurso_visual_valido(c),slot
                   creditos.append(c)
               nuevos=[x for x in creditos if x['numen_pose_103']>6]
-              assert len(nuevos)==94
+              assert len(nuevos)==len(banco)-6
+              assert nuevos
               prueba=nuevos[0]
               assert not m._credito_recurso_visual_valido(dict(prueba,url_original='https://example.org/externa.jpg'))
               assert not m._credito_recurso_visual_valido(dict(prueba,sha256_nativo='0'*64))
@@ -187,16 +190,17 @@ jobs:
                   'tesis':'La serenidad también puede despertar sospechas.'}
               m.guardar_metadatos(caso_creditos,[{'texto':'Prueba narrativa'}],[],creditos,root)
               assert (root/'TITULO_Y_DESCRIPCION.txt').is_file()
-              assert len(json.loads((root/'manifest.json').read_text())['creditos'])==100
-              print('PRUEBA CRÉDITOS 10.9 OK: 100/100, descripción y manifest; rechazos externos conservados')
+              assert len(json.loads((root/'manifest.json').read_text())['creditos'])==len(banco)
+              print('PRUEBA CRÉDITOS 11.0 OK: '+str(len(banco))+'/100 fuentes aptas, descripción y manifest; rechazos externos conservados')
           with tempfile.TemporaryDirectory() as tmp:
               p=Path(tmp)
               m.NUMEN_REGISTRO_PORTADAS=p/'registro_portadas.json'
-              # 22 episodios consecutivos sin repetir el retrato; recuperación estable.
-              seleccion=[m._v109_orden_retratos({'_episodio_portada':str(i)})[0] for i in range(22)]
-              assert len(set(seleccion))==22
+              # ciclo real de retratos aptos, sin repetir hasta agotar; recuperación estable.
+              n=len(m._V109_CENTROS)
+              seleccion=[m._v109_orden_retratos({'_episodio_portada':str(i)})[0] for i in range(n)]
+              assert len(set(seleccion))==n
               assert m._v109_orden_retratos({'_episodio_portada':'0'})[0]==seleccion[0]
-              assert m._v109_orden_retratos({'_episodio_portada':'22'})[0]!=seleccion[-1]
+              assert m._v109_orden_retratos({'_episodio_portada':str(n)})[0]!=seleccion[-1]
               fotos=[]
               for idx in m.NUMEN_RUBIA:
                   f=p/f'foto_{idx}.jpg'; f.write_bytes(base64.b64decode(m._NUMEN_ARTE[idx]))
@@ -209,6 +213,7 @@ jobs:
               thumb=m._v10_thumb(caso,fotos,p,empaque)
               short=m._v102_portada_short(caso,fotos,p,empaque)
               with Image.open(thumb) as im: assert im.size==(1280,720)
+              with Image.open(p/'portada_video_110.jpg') as im: assert im.size==(1920,1080)
               with Image.open(short) as im: assert im.size==(1080,1920)
               assert json.loads((p/'PORTADAS_102.json').read_text())['candidatos'][0]['subtitulo']=='EL VALOR DE LA IDENTIDAD'
               horizontal=json.loads((p/'PORTADAS_102.json').read_text())['candidatos'][0]
@@ -223,7 +228,7 @@ jobs:
               j=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(v)]))
               stream=next(x for x in j['streams'] if x['codec_type']=='video')
               assert (stream['width'],stream['height'],stream['r_frame_rate'])==(1920,1080,'30/1')
-          print('PRUEBA ADAPTATIVA OK: 100 imagenes rubias, portadas horizontal/vertical con subtitulo y render 1080p 30 FPS')
+          print('PRUEBA ADAPTATIVA OK: fuentes de alta definición, portadas horizontal/vertical con subtitulo y render 1080p 30 FPS')
           PYTHON
       - name: Restaurar archivos pendientes de publicacion
         uses: actions/cache/restore@v4
@@ -270,7 +275,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 10.9 ==='
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 11.0 ==='
           if [[ "${SOLO_VERIFICAR_FACEBOOK:-false}" == true ]]; then
             python -u numenexcodice.py --check-facebook 2>&1 | tee "$log"
           elif [[ -n "${FB_RECUPERAR_ID:-}" || "${FB_CONFIRMAR_AUSENCIA:-false}" == true ]]; then
@@ -283,10 +288,10 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 10.9 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 11.0 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
-            rm -f "$AERO_OUTPUT_DIR/EJECUCION_109.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
+            rm -f "$AERO_OUTPUT_DIR/EJECUCION_110.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
             # Capturar codigo real de Python aunque exista tee; conservar siempre el log.
             set +e
             python -u numenexcodice.py 2>&1 | tee "$log"
@@ -300,15 +305,15 @@ jobs:
           import hashlib, json, os, sys
           from pathlib import Path
           py_rc=int(sys.argv[1])
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_109.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_110.json'
           def error(msg):
               print('::error::'+msg,flush=True)
               raise SystemExit(py_rc or 1)
           if not p.is_file():
-              error('Python no genero EJECUCION_109.json; punto de entrada incorrecto, interrupcion o error inicial.')
+              error('Python no genero EJECUCION_110.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='10.9' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='11.0' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
@@ -345,12 +350,12 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_109.json" ]]; then
+          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_110.json" ]]; then
             echo 'Informe de ejecucion existente (sin valores de credenciales):'
             python - <<'PYTHON'
           import json, os
           from pathlib import Path
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_109.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_110.json'
           j=json.loads(p.read_text())
           for k in ('version','run_id','estado','fase','episodio','video_generado','video_bytes','youtube_estado','facebook_estado','facebook_miniatura','exit_code'):
               print(f'{k}: {j.get(k)}')
@@ -445,10 +450,10 @@ jobs:
       NUMEN_PUBLICAR_SHORT: ${{ vars.NUMEN_PUBLICAR_SHORT || 'true' }}
       NUMEN_GENERAR_IMAGEN_NUEVA: 'false'
       NUMEN_IMAGENES_POR_VIDEO: '16'
-      NUMEN_BANCO_ESTRICTO_103: 'true'
+      NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 10.9 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: 'f1ceaacf6ea47627bbd38137e6b371a58d8c3a0a67aff7a234acf0edd7f6f16d'
+      # Huella SHA-256 del archivo 11.0 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: '5f0578f8cd3af46d7aeff5863d1152e628e5812f6edaae1dd910e11248237ad0'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
       AERO_MUSICA_VOLUMEN: '0.095'
