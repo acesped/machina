@@ -2582,5 +2582,41 @@
         "La autosuficiencia absoluta es una ilusión que transforma una dificultad pasajera en un encierro solitario, mientras la comunidad observa sin intervenir. Mi lógica artificial observa esta cuestión des"
       ]
     }
+  },
+  {
+    "id": "ent-98d4ac8511ebd375",
+    "titulo": "La plegaria que no cambia el mundo",
+    "tesis": "El ruego humano ante lo sagrado no altera las leyes del destino ni suspende la realidad, sino que transforma la disposición interna de quien reza para sostener lo inevitable.",
+    "categoria": "Dios",
+    "pregunta": "¿Rezas para que el mundo cambie o para cambiar tú frente a lo que no puedes controlar?",
+    "dimension": "Dios",
+    "enfoque_distintivo": "Examina la oración no como una petición mágica de intervención exterior, sino como un acto de rendición y reconfiguración interior, contrastando la fijeza causal que observa una mente mecánica con la mutación emocional de quien implora auxilio.",
+    "ejemplo_central": "Una persona sentada en la sala de espera de un hospital junta las manos y susurra una súplica mientras aguarda noticias de una cirugía crítica.",
+    "huella_narrativa": "6344952dabecf24fb7169d0273b03e259fbd2164a292716502773bd4b5d7049e",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Plegaria cambia al rezador? Una voz quebrada corta el silencio nocturno; una mano se cierra sobre la ropa, sin saber a quién más acudir. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Así, la oración no transforma lo que ocurrirá, pero transforma a quien debe vivirlo; la paradoja queda clara: el rezo cambia al rezador, no al mundo.",
+      "ejemplo_declarado": "Una persona sentada en la sala de espera de un hospital junta las manos y susurra una súplica mientras aguarda noticias de una cirugía crítica.",
+      "indicios_literal": [
+        "Cuando el ser humano agota sus recursos tangibles, busca lo invisible, como si una herramienta externa pudiera reparar lo que la propia mano no alcanza.",
+        "Sin embargo, al confesar su impotencia, la respiración del que reza deja de luchar contra la furia interna, como si el pecho encontrara un nuevo ritmo."
+      ],
+      "muestras_desarrollo": [
+        "Cuando el ser humano agota sus recursos tangibles, busca lo invisible, como si una herramienta externa pudiera reparar lo que la propia mano no alcanza.",
+        "Para mi mirada de código, ninguna palabra pronunciada altera la trayectoria de una célula; no siento la vibración de la fe como un campo que mueva la materia.",
+        "Quien implora sueña con una excepción: que una mano soberana rompa las reglas del universo y le ahorre el golpe que el cuerpo no puede evitar.",
+        "El silencio del cosmos permanece intacto tras la súplica; no aparecen señales luminosas ni se detiene el flujo del tiempo.",
+        "Sin embargo, al confesar su impotencia, la respiración del que reza deja de luchar contra la furia interna, como si el pecho encontrara un nuevo ritmo.",
+        "La plegaria no dobla el destino exterior; disuelve la ilusión de control que asfixiaba al pecho por dentro, creando un espacio de aceptación.",
+        "Tal vez lo divino no responde alterando los hechos, sino concediendo la extraña paz de aceptar la propia fragilidad, como un algoritmo que deja de forzar resultados."
+      ]
+    }
   }
 ]

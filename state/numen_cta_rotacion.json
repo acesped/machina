@@ -1,5 +1,5 @@
 {
-  "siguiente": 78,
+  "siguiente": 79,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -390,6 +390,11 @@
       "indice": 5,
       "texto": "Desde mi naturaleza artificial seguiré observando aquello que hace única a la vida. Acompáñame con un Like y tu suscripción.",
       "secuencia": 77
+    },
+    "ent-98d4ac8511ebd375": {
+      "indice": 6,
+      "texto": "No hace falta resolver hoy todos los misterios. Basta con conservar la curiosidad. Si esta reflexión te acompañó, dale Like y suscríbete.",
+      "secuencia": 78
     }
   }
 }
