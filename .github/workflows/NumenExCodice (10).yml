@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (11.5 verificado)
+name: Deus Digitalis - YouTube y Facebook (11.6 verificado)
 
 'on':
   workflow_dispatch:
@@ -72,7 +72,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 11.5 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 11.6 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -81,14 +81,14 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 11.5. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 11.6. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           python -m py_compile numenexcodice.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=11.5' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 11.5 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=11.6' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 11.6 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -153,7 +153,7 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='11.5' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='11.6' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
           # Reserva nueva: validar que con los tres guiones antiguos utilizados
@@ -281,7 +281,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 11.5 ==='
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 11.6 ==='
           if [[ "${SOLO_PAISAJES:-false}" == true ]]; then
             NUMEN_PAISAJES_POR_RUN=100 python -u numenexcodice.py --ampliar-paisajes 2>&1 | tee "$log"
           elif [[ "${SOLO_VERIFICAR_FACEBOOK:-false}" == true ]]; then
@@ -296,10 +296,10 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 11.5 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 11.6 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
-            rm -f "$AERO_OUTPUT_DIR/EJECUCION_115.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
+            rm -f "$AERO_OUTPUT_DIR/EJECUCION_116.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
             # Capturar codigo real de Python aunque exista tee; conservar siempre el log.
             set +e
             python -u numenexcodice.py 2>&1 | tee "$log"
@@ -313,15 +313,15 @@ jobs:
           import hashlib, json, os, sys
           from pathlib import Path
           py_rc=int(sys.argv[1])
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_115.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_116.json'
           def error(msg):
               print('::error::'+msg,flush=True)
               raise SystemExit(py_rc or 1)
           if not p.is_file():
-              error('Python no genero EJECUCION_115.json; punto de entrada incorrecto, interrupcion o error inicial.')
+              error('Python no genero EJECUCION_116.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='11.5' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='11.6' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
@@ -337,7 +337,8 @@ jobs:
           vl=j.get('visual_largo') or {}
           ar=j.get('autorreferencia_largo') or {}
           if vl.get('posturas_reales',0)<4 or ar.get('inicio_segundos')!=10.0:error('Banco de cuerpo completo o autorreferencia no verificados.')
-          print('LARGO 11.5:',vl.get('posturas_reales'),'/100 posturas;',vl.get('paisajes_reales'),'/100 paisajes; referencia',ar.get('id'))
+          print('LARGO 11.6:',vl.get('posturas_reales'),'/100 posturas;',vl.get('paisajes_reales'),'/100 paisajes; referencia',ar.get('id'))
+          if vl.get('sin_cosmos') is not True or vl.get('solo_androide') is not True or vl.get('postura_reflexiva') is not True:error('Plano largo terrestre y reflexivo no confirmado.')
           pi=j.get('pi_largo') or {}
           if pi.get('verificacion_numerica') is not True or pi.get('episodio')!=j['episodio']:error('Tramo de pi del largo no verificado.')
           print('PI LARGO:',pi.get('inicio_decimal'),pi.get('fin_decimal'),pi.get('estado'))
@@ -371,6 +372,8 @@ jobs:
               if sh.hexdigest()!=j.get('short_sha256') or j.get('short_formato')!='1080x1920 9:16':
                   error('Huella o formato vertical incorrectos.')
               if not 0 < float(j.get('short_apertura_segundos',0)) <= 5:error('Apertura Short no confirmada dentro de 5 segundos.')
+              vis=j.get('short_visual') or {}
+              if vis.get('imagenes_fondo')!=1 or vis.get('estatico') is not True or vis.get('subtitulos')!='centro' or vis.get('palabras_clave')!='amarillo':error('Retrato fijo y subtitulos del Short no verificados.')
               ps=j.get('pi_short') or {}
               if ps.get('verificacion_numerica') is not True or ps.get('episodio')!=j['episodio']+'-short':error('Tramo de pi del Short no verificado.')
               if pi['inicio_decimal']<=ps['fin_decimal'] and ps['inicio_decimal']<=pi['fin_decimal']:error('Tramos de pi repetidos.')
@@ -395,12 +398,12 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_115.json" ]]; then
+          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_116.json" ]]; then
             echo 'Informe de ejecucion existente (sin valores de credenciales):'
             python - <<'PYTHON'
           import json, os
           from pathlib import Path
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_115.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_116.json'
           j=json.loads(p.read_text())
           for k in ('version','run_id','estado','fase','episodio','video_generado','video_bytes','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code'):
               print(f'{k}: {j.get(k)}')
@@ -501,8 +504,8 @@ jobs:
       NUMEN_IMAGENES_POR_VIDEO: '16'
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 11.5 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: 'da266065707719a4a466a9b791a0a4c071dbdfff9d5a42d0b63e952b0e737a70'
+      # Huella SHA-256 del archivo 11.6 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: '719a36cad3fd0d22a4dd33abd5348bcfc76fbb0bfc812d7dc5c101ecfde831b5'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
       AERO_MUSICA_VOLUMEN: '0.095'
