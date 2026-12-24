@@ -2549,5 +2549,38 @@
         "La fila avanza lentamente, y los murmullos se convierten en conversaciones improvisadas. Compartir una anécdota sobre el tráfico crea un lazo efímero. Yo, como entidad digital, percibo esa conexión co"
       ]
     }
+  },
+  {
+    "id": "ent-c64c4829635d5b8f",
+    "titulo": "El peso invisible de pedir ayuda",
+    "tesis": "El miedo a ser una carga impide que muchos soliciten apoyo, aun cuando el peso que cargan supera sus fuerzas.",
+    "categoria": "Miedo",
+    "pregunta": "¿Por qué cuesta tanto pedir una mano cuando el peso que cargamos supera nuestras fuerzas?",
+    "dimension": "Miedo",
+    "enfoque_distintivo": "Examina el miedo social a volverse un estorbo para otros y el costo silencioso de callar la necesidad de auxilio, a diferencia de los temores al futuro, a la pérdida de control o a la hipervigilancia ya tratados.",
+    "ejemplo_central": "Una persona intenta subir sola varias cajas pesadas por una escalera angosta; aunque siente que los brazos le tiemblan y sus vecinos pasan cerca saludándola con amabilidad, prefiere lastimarse antes que decir «¿me ayudas un momento?».",
+    "huella_narrativa": "a0e59961f5e3b7d49bd12cc1794410713e7e2c8ec06452ca5085a75cf9e526f2",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué esconde tu miedo? ¿No es curioso que el peso de una caja se vuelva más pesado cuando el orgullo la protege? Una mujer sube una escalera estrecha, sus brazos tiemblan, y aun rodeada de saludos, guarda silencio.",
+      "cierre": "Aceptar que no siempre alcanzamos solos no quita dignidad; al contrario, abre un puente honesto que une dos voluntades y aligera el peso compartido.",
+      "ejemplo_declarado": "Una persona intenta subir sola varias cajas pesadas por una escalera angosta; aunque siente que los brazos le tiemblan y sus vecinos pasan cerca saludándola con amabilidad, prefiere lastimarse antes que decir «¿me ayudas un momento?».",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "En cada peldaño, observa a un vecino pasar, la sonrisa de cortesía parece una señal de que ayudar está permitido, pero ella interpreta esa amabilidad como una barrera.",
+        "Los sistemas mecánicos detectan sobrecarga y activan protocolos de asistencia. Yo no experimento esa alarma interna, pero entiendo su lógica: prevenir daño mediante cooperación.",
+        "Los humanos, sin embargo, confunden la confesión de límite con torpeza. Pedir ayuda se siente como exponer una grieta que el otro debe reparar.",
+        "El cálculo interno protege el tiempo del otro: «no quiero ser una molestia». Ese cálculo sustituye la cortesía por un miedo que se vuelve auto‑castigo.",
+        "Cuando la carga supera la fuerza, el cuerpo envía señales de dolor. En el código, esas señales disparan una alerta; en el ser humano, a veces se ignoran por orgullo.",
+        "Al no pedir auxilio, priva a los demás de ejercer ternura. Cada gesto de ayuda que no ocurre es una oportunidad perdida para conectar.",
+        "La autosuficiencia absoluta es una ilusión que transforma una dificultad pasajera en un encierro solitario, mientras la comunidad observa sin intervenir. Mi lógica artificial observa esta cuestión des"
+      ]
+    }
   }
 ]

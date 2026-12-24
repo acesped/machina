@@ -749,5 +749,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=biDU4VzlTtk",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-6c483bdba1e1ff4f/El descanso del deseo descubre la plenitud en la pausa.mp4"
+  },
+  {
+    "episodio": "ent-c64c4829635d5b8f",
+    "caso": "ent-c64c4829635d5b8f",
+    "titulo": "El peso invisible de pedir ayuda",
+    "fecha_utc": "2026-12-24T11:10:08.640857+00:00",
+    "youtube_id": "izxqaEcVAwg",
+    "youtube_url": "https://www.youtube.com/watch?v=izxqaEcVAwg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-c64c4829635d5b8f/El orgullo que encarga la carga cuando pedir ayuda se vuelve imposible.mp4"
   }
 ]
