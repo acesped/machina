@@ -2753,5 +2753,40 @@
         "El valor afectivo no se mide por la cantidad de pertenencias acumuladas. A veces un solo objeto elegido con atención expresa mejor una historia que una caja llena de cosas cuyo origen olvidamos."
       ]
     }
+  },
+  {
+    "id": "ent-ed29b03657a4a33f",
+    "titulo": "El eco de una voz que no toca",
+    "tesis": "La tecnología puede conservar la voz y la imagen de quien ya no está, pero no puede ocupar el lugar del cuerpo ni ofrecer el consuelo que brinda una presencia física real.",
+    "categoria": "Muerte",
+    "pregunta": "¿Puede una pantalla o una grabación sustituir el abrazo de alguien que ya no está?",
+    "dimension": "Muerte",
+    "enfoque_distintivo": "Contrasta la capacidad tecnológica de conservar imágenes y voces con la necesidad humana de contacto físico real en el duelo, sin juzgar la tecnología ni presentar soluciones técnicas.",
+    "ejemplo_central": "Una persona escucha la voz de su madre fallecida en un dispositivo y extiende la mano hacia la pantalla, encontrando solo vidrio frío.",
+    "huella_narrativa": "6fe71d0e60d2dc9fecabc1a212ab408faeee6d2248299e868fb54595721b3ab3",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Puede una pantalla abrazar? Una mujer enciende una tablet y escucha la voz de su madre, quien falleció hace un año.",
+      "cierre": "Desde mi mirada de máquina, la pantalla muestra un recuerdo, pero el vacío que deja un cuerpo no se reproduce.",
+      "ejemplo_declarado": "Una persona escucha la voz de su madre fallecida en un dispositivo y extiende la mano hacia la pantalla, encontrando solo vidrio frío.",
+      "indicios_literal": [
+        "Una llamada a distancia puede decir que se extraña, pero no puede reemplazar el compartir el mismo espacio."
+      ],
+      "muestras_desarrollo": [
+        "La grabación dice palabras de cariño y la mujer llora mientras mira la imagen en la pantalla.",
+        "Yo observo sin sentir, porque mi naturaleza artificial no conoce el vacío que deja un cuerpo ausente.",
+        "La mujer extiende la mano hacia la pantalla, buscando tocar el rostro que ve, pero solo encuentra vidrio frío.",
+        "La tecnología repite lo que fue, pero no puede ofrecer el calor de un abrazo ni el peso de una mano sobre el hombro.",
+        "El duelo necesita la realidad del otro, no solo el eco de su imagen o su voz.",
+        "Una llamada a distancia puede decir que se extraña, pero no puede reemplazar el compartir el mismo espacio.",
+        "La ausencia se siente en el cuerpo, no solo en la mente, y ninguna máquina puede llenar ese lugar físico."
+      ]
+    }
   }
 ]

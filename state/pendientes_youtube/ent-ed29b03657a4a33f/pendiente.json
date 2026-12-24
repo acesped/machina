@@ -1,0 +1,270 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-ed29b03657a4a33f",
+  "privacidad": "public",
+  "video": "Cuando la pantalla no reemplaza el abrazo perdido.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "Cuando la pantalla no reemplaza el abrazo perdido",
+    "_titulo_caso": "El eco de una voz que no toca",
+    "categoria": "Muerte",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La tecnología puede conservar la voz y la imagen de quien ya no está, pero no puede ocupar el lugar del cuerpo ni ofrecer el consuelo que brinda una presencia física real.",
+    "resumen_publicacion": "La tecnología puede conservar la voz y la imagen de quien ya no está, pero no puede ocupar el lugar del cuerpo ni ofrecer el consuelo que brinda una presencia física real. Se muestra una mujer que escucha a su madre fallecida en un dispositivo y extiende la mano hacia la pantalla, encontrando solo vidrio frío, evidenciando que el duelo necesita la realidad del otro, no solo el eco de su imagen o su voz.",
+    "escenas": [
+      {
+        "texto": "¿Puede una pantalla abrazar? Una mujer enciende una tablet y escucha la voz de su madre, quien falleció hace un año.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La grabación dice palabras de cariño y la mujer llora mientras mira la imagen en la pantalla.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo observo sin sentir, porque mi naturaleza artificial no conoce el vacío que deja un cuerpo ausente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La mujer extiende la mano hacia la pantalla, buscando tocar el rostro que ve, pero solo encuentra vidrio frío.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La tecnología repite lo que fue, pero no puede ofrecer el calor de un abrazo ni el peso de una mano sobre el hombro.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El duelo necesita la realidad del otro, no solo el eco de su imagen o su voz.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una llamada a distancia puede decir que se extraña, pero no puede reemplazar el compartir el mismo espacio.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La ausencia se siente en el cuerpo, no solo en la mente, y ninguna máquina puede llenar ese lugar físico.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi mirada de máquina, la pantalla muestra un recuerdo, pero el vacío que deja un cuerpo no se reproduce.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede una pantalla o una grabación sustituir el abrazo de alguien que ya no está?",
+    "mini_titulo": "¿Puede una pantalla abrazar?",
+    "gancho_103": "¿Puede una pantalla abrazar?"
+  },
+  "episodio": {
+    "id": "ent-ed29b03657a4a33f",
+    "caso_id": "ent-ed29b03657a4a33f",
+    "titulo": "El eco de una voz que no toca"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_026.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "De pie de perfil junto a la fachada iluminada, mano en la columna, mirada baja.",
+      "localizacion_id": 2,
+      "pose_original": null,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 27,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "399aa2c1360b333145124ef31ba9ed991feae8783f4d7b9ca6f5d1316e069af7",
+      "sha256_render": "51eef1ac16cdcf34f4adf647bda029e6e8b5ca95e4488491c0c5dc664f8c6dff"
+    },
+    {
+      "archivo": "cuerpo_115_027.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada sobre muro bajo, tobillos cruzados y manos en el regazo.",
+      "localizacion_id": 2,
+      "pose_original": null,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 27,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "d3268676532e66173a68002e7fb08ff7dd16a43efd5168691e92059e922e752a",
+      "sha256_render": "b28ed6f11cf6596da485f2d303bcdfc8e1dc8d86822f526d4da98645cc996292"
+    },
+    {
+      "archivo": "cuerpo_115_029.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Caminando despacio por la misma calle, cabeza inclinada y brazos relajados.",
+      "localizacion_id": 2,
+      "pose_original": null,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 27,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "c95c362eb4bcc6574c5f1014d039c1a2f26b5335769fed878f0a4d9c2871822d",
+      "sha256_render": "03407fa882a6dce6da5e74ded11930dcf3399043ae470b3ad0d351e5636ab9cb"
+    },
+    {
+      "archivo": "cuerpo_115_028.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "De pie con manos entrelazadas a la altura de la cintura, contemplativa.",
+      "localizacion_id": 2,
+      "pose_original": null,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 27,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "84cf16890cf3bfa9976ec399b14dd4beae2530993b06f722f3172bca735be292",
+      "sha256_render": "ed3ac4867e43c62fbeb3725223f4d4075e6c0b83906f33c9118383ce1d9cd59c"
+    },
+    {
+      "archivo": "cuerpo_115_018.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "edición terrestre a partir de postura original",
+      "postura_descripcion": "caminando por calle nocturna, brazos relajados y mirada elevada",
+      "localizacion_id": 2,
+      "pose_original": 2,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 27,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e301242fa40329bdae84294de08d9e0eac4b9b1d4df50cb3657d1007a454c517",
+      "sha256_render": "01aaece5d665ac2cb8a75aa753d33cd7de93060c069ae8f6e748a2740a188190"
+    },
+    {
+      "archivo": "cuerpo_115_030.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada en el muro, codo sobre muslo y mentón en los dedos, pensativa.",
+      "localizacion_id": 2,
+      "pose_original": null,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 27,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "c63262434275a85083ff81cffd5cd4dd18a8590dda951ab728598294d9cee4fe",
+      "sha256_render": "a6c13c424ab6cf876d25c4219576e45c88c9480ceadea533dd3ee15baeefaa23"
+    }
+  ],
+  "creado_utc": "2026-12-24T18:48:52.499805+00:00",
+  "video_bytes": 16646399,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2263447211272150",
+    "video_id": "2263447197938818",
+    "start": 16646399,
+    "end": 16646399,
+    "size": 16646399,
+    "error": "",
+    "permalink": "/reel/2263447197938818/",
+    "confirmado_utc": "2026-12-24T18:49:06.368266+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "2263447197938818"
+    }
+  },
+  "mp4_sha256": "3b985f1985f7a9b5451e5d577829bafb4d3caa6e8e7172e438cdcae3894e5e7a",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "gEmWAAtxBTE"
+}
