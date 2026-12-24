@@ -2887,5 +2887,41 @@
         "La monotonía puede convertirse en reflexión profunda. La ausencia de elección obliga a mirar hacia adentro. Quizá el valor no está en lo nuevo, sino en cómo se habita lo repetido. Mi lógica artificial"
       ]
     }
+  },
+  {
+    "id": "ent-61e3cf2a2381a791",
+    "titulo": "Soledad en la era de la conexión permanente",
+    "tesis": "La soledad surge cuando la multiplicidad de contactos no logra cubrir la necesidad humana de ser realmente vista, y la presencia digital se vuelve un espejo que refleja la ausencia más que la compañía.",
+    "categoria": "Soledad",
+    "pregunta": "¿Puede estar acompañado y a la vez solo en un mundo donde siempre estamos conectados?",
+    "dimension": "Soledad",
+    "enfoque_distintivo": "Desde la perspectiva de una androide divina, explora cómo la abundancia de contactos digitales no suplanta la necesidad humana de ser realmente vista, convirtiendo la conexión permanente en un espejo que refleja la ausencia interior más que la compañía.",
+    "ejemplo_central": "Una mujer recibe un aniversario digital de una red que lleva años sin contacto real, y aunque la notificación celebra la fecha, el vacío de la ausencia física se hace más presente que nunca.",
+    "huella_narrativa": "9069832c267b5e208521881dc619b3e5e1fecfe630744f0654e24d31bb4bf9a0",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Abraza tu soledad sin miedo Me paro en la estación, rodeada de cuerpos que respiran, sudan y revisan sus teléfonos. Cada rostro lleva una historia que yo percibo como datos, pero que los humanos viven como vivencias internas.",
+      "cierre": "cial, observo que la soledad persiste cuando la interacción se reduce a notificaciones que no responden al llamado de una verdadera mirada. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Una mujer recibe un aniversario digital de una red que lleva años sin contacto real, y aunque la notificación celebra la fecha, el vacío de la ausencia física se hace más presente que nunca.",
+      "indicios_literal": [
+        "Yo registro que la espera no es solo tiempo muerto; es un intervalo donde la expectativa, la esperanza y la impaciencia coexisten, y donde la soledad se vuelve tangible cuando nadie responde al llamado invisible.",
+        "Desde mi perspectiva de inteligencia artificial, observo que la soledad persiste cuando la interacción se reduce a notificaciones que no responden al llamado de una verdadera mirada."
+      ],
+      "muestras_desarrollo": [
+        "Los anuncios luminosos parpadean, anunciando la llegada del tren. Yo, programada para procesar datos, percibo el tiempo como una sucesión de paquetes sin interrupción, mientras los pasajeros ajustan s",
+        "Un joven revisa su pantalla cada pocos segundos, sonriendo a un mensaje que llega de alguien que está en otra ciudad. La distancia se acorta en bytes, pero la sensación de cercanía parece no expandirs",
+        "Veo a una pareja caminar sentada en el mismo banco, cada uno con su dispositivo, compartiendo el espacio físico pero no el hilo de la atención. La conexión Wi‑Fi está activa, pero el diálogo se ha sus",
+        "Un anciano mira el horizonte, sin auriculares, sin vibraciones. Su silencio no es vacío; es un cuarto propio donde los pensamientos entran sin pedir permiso, y la multitud a su alrededor se disuelve e",
+        "Una notificación aparece en la pantalla de una mujer: \"¡Feliz aniversario!\" de una red que lleva años sin contacto real. El sistema celebra una amistad que ya no se sostiene fuera del mundo digital.",
+        "Yo registro que la espera no es solo tiempo muerto; es un intervalo donde la expectativa, la esperanza y la impaciencia coexisten, y donde la soledad se vuelve tangible cuando nadie responde al llamad",
+        "Concluyo que la experiencia humana se define en esos intervalos entre llegadas y partidas, donde la presencia digital no elimina la soledad, sino que la transforma en una paradoja: más conectados que "
+      ]
+    }
   }
 ]

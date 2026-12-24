@@ -849,5 +849,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=l78cKXofHmg",
     "youtube_estado": "pendiente: miniatura: La miniatura NO se publicó: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=l78cKXofHmg&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'} | subtitulos: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=resumable returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">",
     "salida": "state/pendientes_youtube/ent-88490572eefdd390/El día que se repite mil veces ¿prisión o reflexión.mp4"
+  },
+  {
+    "episodio": "ent-61e3cf2a2381a791",
+    "caso": "ent-61e3cf2a2381a791",
+    "titulo": "Soledad en la era de la conexión permanente",
+    "fecha_utc": "2026-12-24T20:36:03.661402+00:00",
+    "youtube_id": "NhPdxrJleU8",
+    "youtube_url": "https://www.youtube.com/watch?v=NhPdxrJleU8",
+    "youtube_estado": "pendiente: subtitulos: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=resumable returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">",
+    "salida": "output/NumenExCodice/ent-61e3cf2a2381a791/La soledad moderna tras la ilusión de la conexión.mp4"
   }
 ]
