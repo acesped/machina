@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (11.8 verificado)
+name: Deus Digitalis - YouTube y Facebook (11.9 verificado)
 
 'on':
   workflow_dispatch:
@@ -72,7 +72,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 11.8 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 11.9 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -81,14 +81,14 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 11.8. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 11.9. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           python -m py_compile numenexcodice.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=11.8' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 11.8 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=11.9' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 11.9 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -153,7 +153,7 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='11.8' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='11.9' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
           # Reserva nueva: validar que con los tres guiones antiguos utilizados
@@ -281,7 +281,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 11.8 ==='
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 11.9 ==='
           if [[ "${SOLO_PAISAJES:-false}" == true ]]; then
             NUMEN_PAISAJES_POR_RUN=100 python -u numenexcodice.py --ampliar-paisajes 2>&1 | tee "$log"
           elif [[ "${SOLO_VERIFICAR_FACEBOOK:-false}" == true ]]; then
@@ -296,7 +296,7 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 11.8 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 11.9 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
             rm -f "$AERO_OUTPUT_DIR/EJECUCION_118.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
@@ -321,7 +321,7 @@ jobs:
               error('Python no genero EJECUCION_118.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='11.8' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='11.9' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
@@ -337,7 +337,7 @@ jobs:
           vl=j.get('visual_largo') or {}
           ar=j.get('autorreferencia_largo') or {}
           if vl.get('posturas_reales',0)<4 or ar.get('inicio_segundos')!=10.0:error('Banco de cuerpo completo o autorreferencia no verificados.')
-          print('LARGO 11.8:',vl.get('posturas_reales'),'/100 posturas;',vl.get('paisajes_reales'),'/100 paisajes; referencia',ar.get('id'))
+          print('LARGO 11.9:',vl.get('posturas_reales'),'escenas físicas; localizaciones completas:',vl.get('localizaciones_completas'),'/50; referencia',ar.get('id'))
           if vl.get('sin_cosmos') is not True or vl.get('solo_androide') is not True or vl.get('postura_reflexiva') is not True:error('Plano largo terrestre y reflexivo no confirmado.')
           planos=vl.get('plan_renderizado') or []
           nombres=[x.get('archivo') for x in planos]
@@ -346,7 +346,7 @@ jobs:
           print('PLANOS DISTINTOS:',len(nombres),'| repeticiones: 0')
           localizacion=vl.get('localizacion_id')
           if not isinstance(localizacion,int) or not 1<=localizacion<=50 or vl.get('localizacion_consistente') is not True or {x.get('localizacion_id') for x in planos}!={localizacion}:error('Las escenas del largo no pertenecen a una única localización.')
-          if vl.get('localizaciones_completas',0)<6:error('Instalar los assets del lote inicial de seis localizaciones.')
+          if vl.get('localizaciones_completas',0)<6:error('El banco IA incluido no tiene seis localizaciones completas.')
           print('LOCALIZACION:',vl.get('localizacion_nombre'),'| coherente en todos los planos | completadas:',vl.get('localizaciones_completas'),'/50')
 
 
@@ -515,8 +515,8 @@ jobs:
       NUMEN_IMAGENES_POR_VIDEO: '16'
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 11.8 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '2be99cd582d1a6664ec77d52edfed1aee15bdaef57040f2bb60334ee67e3250a'
+      # Huella SHA-256 del archivo 11.9 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: '2c413f96beb8f49d3ae2d23c618c126afdab8a562d10b0d8699395617033755b'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
       AERO_MUSICA_VOLUMEN: '0.095'
