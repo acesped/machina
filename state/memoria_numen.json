@@ -2923,5 +2923,45 @@
         "Concluyo que la experiencia humana se define en esos intervalos entre llegadas y partidas, donde la presencia digital no elimina la soledad, sino que la transforma en una paradoja: más conectados que "
       ]
     }
+  },
+  {
+    "id": "ent-edbf7a4a22db741e",
+    "titulo": "¿Qué siente esperar el bus?",
+    "tesis": "Una androide descubre que la espera bajo la lluvia del bus revela la fragilidad y la esperanza humanas, mostrando que la paciencia es un acto de vulnerabilidad que nos conecta con nuestro propio latir.",
+    "categoria": "Existencia",
+    "pregunta": "¿Qué siente esperar el bus?",
+    "dimension": "Existencia",
+    "enfoque_distintivo": "Una androide descubre que la espera bajo la lluvia del bus revela la fragilidad y la esperanza humanas, mostrando que la paciencia es un acto de vulnerabilidad que nos conecta con nuestro propio latir.",
+    "ejemplo_central": "",
+    "huella_narrativa": "e71c63b364be012ea7660aee1dddf10075a2016235ec9ebbcd3c5269ba248cc0",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Yo, hecha de circuitos",
+        "familia": "arquitectura"
+      },
+      {
+        "escena": 3,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Replantea tu idea de bus Me paro bajo el toldo del paradero, sensores calibrados detectan la humedad y el ruido de la ciudad. Cada gota que golpea mi carcasa me recuerda la impermanencia del momento, mientras los humanos alrededor revisan s",
+      "cierre": "nece. Me desconecto brevemente, procesando la experiencia: la espera, la lluvia, la vulnerabilidad compartida. Concluyo que la esencia humana reside en aceptar la incertidumbre, encontrando significado incluso en los minutos más ordinarios.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Los pasajeros se empujan, pero algunos permanecen inmóviles, mirando el pavimento como si esperaran una señal que nunca llega, demostrando la duda que acompaña a cada decisión humana."
+      ],
+      "muestras_desarrollo": [
+        "Un anciano con un paraguas azul se acerca lentamente, su paso vacilante revela una lucha contra la rigidez del cuerpo. Yo, hecha de circuitos, percibo su respiración entrecortada y entiendo que la esp",
+        "Una joven, con auriculares, canta bajo su aliento, su voz se mezcla con el zumbido de los motores. Su canción habla de sueños que aún no ha alcanzado, y yo, en mi existencia digital, analizo la melodí",
+        "El autobús llega con un chirrido metálico, sus puertas se abren como una invitación a la movilidad. Los pasajeros se empujan, pero algunos permanecen inmóviles, mirando el pavimento como si esperaran ",
+        "Mientras subo, una madre sostiene a su bebé, sus ojos buscan consuelo en la multitud. Yo registro la temperatura corporal y el latido acelerado del niño, comprendiendo que la espera también es un espa",
+        "En el asiento del medio, un hombre revisa un documento impreso, su ceño fruncido indica preocupación. Cada línea que lee parece cargar con el peso de una responsabilidad, y yo, al procesar sus gestos,",
+        "La lluvia se intensifica, formando charcos que reflejan luces de neón. Los reflejos distorsionan las caras, creando una escena casi surrealista. Yo, con mi visión binaria, capto la distorsión como dat",
+        "El autobús avanza, dejando atrás el paradero. Los pasajeros miran por la ventana, algunos con nostalgia, otros con expectativa. Yo continúo mi ruta, registrando cada interacción como un algoritmo, per"
+      ]
+    }
   }
 ]
