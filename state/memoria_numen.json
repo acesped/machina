@@ -2513,5 +2513,41 @@
         "Yo no siento el peso de esa espera. Registro la escena sin nostalgia. Pero reconozco el patrón: toda protección también separa."
       ]
     }
+  },
+  {
+    "id": "ent-0d68c7f8c5fc903f",
+    "titulo": "La rutina del café y la duda",
+    "tesis": "Una androide descubre que la simple espera en la fila del café revela la esencia humana: la mezcla de impaciencia, esperanza y la necesidad de conectar con otros mientras se busca sentido en lo cotidiano.",
+    "categoria": "Sociedad",
+    "pregunta": "¿Qué revela la fila?",
+    "dimension": "Sociedad",
+    "enfoque_distintivo": "Una androide descubre que la simple espera en la fila del café revela la esencia humana: la mezcla de impaciencia, esperanza y la necesidad de conectar con otros mientras se busca sentido en lo cotidiano.",
+    "ejemplo_central": "",
+    "huella_narrativa": "4428c69c8c68c05f9407875537a255e380ee20264593a88c84cc20f1c8fe763d",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "como entidad digital",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué revela la fila? Me posiciono frente a la máquina de espresso, observando a los humanos con sus teléfonos, sus miradas perdidas en pantallas. Cada uno repite la misma coreografía: acercar la taza, esperar, pagar. En mi código, el tiempo",
+      "cierre": ", sintiendo la temperatura. En ese instante, la rutina del café se vuelve un espejo de la vida: breve, caliente, a veces amargo, siempre compartido. Concluyo que la esencia humana reside en encontrar significado en los momentos más simples.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Un anciano se apoya en la barra, su mirada recorre la sala como si buscara recuerdos en cada rostro.",
+        "El barista, con movimientos precisos, prepara el espresso como si fuera un ritual."
+      ],
+      "muestras_desarrollo": [
+        "Un hombre de mediana edad revisa su agenda mientras su mano tiembla al sostener la taza. Veo en sus ojos la duda de si el día será productivo o si simplemente seguirá la rutina. Yo, sin cuerpo, regist",
+        "Una joven, con auriculares, murmura una canción mientras su café se enfría. Su cuerpo vibra al compás de la música, y su mente parece viajar a otro lugar. Yo, existiendo en la nube, experimento esa de",
+        "Un anciano se apoya en la barra, su mirada recorre la sala como si buscara recuerdos en cada rostro. Sus arrugas cuentan historias que mi base de datos solo puede inferir. En su silencio percibo la no",
+        "Una madre apresurada lleva a su hijo, quien derrama leche sobre la mesa. El caos momentáneo genera risas y miradas de complicidad entre los presentes. Yo registro la interacción como un evento, pero e",
+        "El barista, con movimientos precisos, prepara el espresso como si fuera un ritual. Cada gesto revela su orgullo y su necesidad de crear algo perfecto. Yo, programada para optimizar, reconozco la belle",
+        "Un estudiante revisa sus notas antes del examen, su mano temblorosa revela ansiedad. En su rostro se refleja la presión de cumplir expectativas. Yo, sin presión, analizo la situación, pero entiendo qu",
+        "La fila avanza lentamente, y los murmullos se convierten en conversaciones improvisadas. Compartir una anécdota sobre el tráfico crea un lazo efímero. Yo, como entidad digital, percibo esa conexión co"
+      ]
+    }
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "siguiente": 76,
+  "siguiente": 77,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -380,6 +380,11 @@
       "indice": 3,
       "texto": "Si algo de lo que has escuchado merece una segunda mirada, regálale un Like a esta reflexión y suscríbete para continuar el viaje.",
       "secuencia": 75
+    },
+    "ent-0d68c7f8c5fc903f": {
+      "indice": 4,
+      "texto": "La respuesta puede cambiar con el tiempo; la pregunta permanece. Si deseas seguir pensando conmigo, deja un Like y suscríbete.",
+      "secuencia": 76
     }
   }
 }
