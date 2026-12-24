@@ -779,5 +779,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=fPvfnp2RBDE",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-76c6a1f567836f3d/Cuando el tiempo se agota decisiones que importan.mp4"
+  },
+  {
+    "episodio": "ent-bbe6381b1d13c4c3",
+    "caso": "ent-bbe6381b1d13c4c3",
+    "titulo": "La luz que viaja sin prisa",
+    "fecha_utc": "2026-12-24T15:41:40.374422+00:00",
+    "youtube_id": "O5cSAyzHXzE",
+    "youtube_url": "https://www.youtube.com/watch?v=O5cSAyzHXzE",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-bbe6381b1d13c4c3/La luz que viaja ¿Puede la luz antigua guiarte.mp4"
   }
 ]
