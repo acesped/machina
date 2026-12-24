@@ -829,5 +829,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=QQirB692j2s",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-fe41e1216408e496/La androide y el pulso de la espera en el metro.mp4"
+  },
+  {
+    "episodio": "ent-9f1870a4500a4d07",
+    "caso": "ent-9f1870a4500a4d07",
+    "titulo": "El propósito en la pausa inesperada",
+    "fecha_utc": "2026-12-24T19:39:18.346560+00:00",
+    "youtube_id": "kX3WOViuFew",
+    "youtube_url": "https://www.youtube.com/watch?v=kX3WOViuFew",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-9f1870a4500a4d07/El valor oculto de parar cuando la rutina se rompe.mp4"
   }
 ]
