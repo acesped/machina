@@ -799,5 +799,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=rwFnGQ5AYgU",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-ca00b13a605578f7/¿Pensar sin sentir es conciencia El límite del cálculo.mp4"
+  },
+  {
+    "episodio": "ent-67cc8671e4912998",
+    "caso": "ent-67cc8671e4912998",
+    "titulo": "Los objetos que guardamos sin usar",
+    "fecha_utc": "2026-12-24T17:03:22.317588+00:00",
+    "youtube_id": "Uvgfu6_qHB0",
+    "youtube_url": "https://www.youtube.com/watch?v=Uvgfu6_qHB0",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-67cc8671e4912998/Los objetos que guardamos sin usar.mp4"
   }
 ]
