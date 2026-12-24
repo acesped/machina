@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 12.3 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 12.4 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=12.3', flush=True)
+        print('NUMEN_VERSION=12.4', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -46970,6 +46970,8 @@ def _ent_main():
     _v101_fase('empaque_editorial',eid)
     empaque=_v10_empaque(d,carpeta)
     gancho=_v122_inicio(d,empaque,carpeta)
+    subtitulo=_v124_subtitulo_largo(d,gancho,empaque,carpeta)
+    d['mini_subtitulo']=subtitulo
     _cola_json(carpeta/'EMPAQUE_10.json',empaque)
     _cola_json(carpeta/'REFLEXION.json',d)
     print('Miniatura | acción breve exacta:',gancho,'| palabras:',len(gancho.split()),'| caracteres:',len(gancho),'| subtítulo temático:',subtitulo,flush=True)
@@ -46988,6 +46990,7 @@ def _ent_main():
     caso['_portada_103']=str(carpeta/'portada_video_110.jpg')
     _V101_RUN['miniatura_largo']=_ent_read(carpeta/'PORTADAS_102.json',{}).get('candidatos',[{}])[0]
     _V101_RUN['miniatura_largo']['editorial']=_ent_read(carpeta/'PREGUNTA_LARGO_122.json',{})
+    _V101_RUN['miniatura_largo']['subtitulo_editorial']=_ent_read(carpeta/'SUBTITULO_LARGO_124.json',{})
     _v101_fase('validacion_creditos_y_metadatos',eid)
     # Validar la descripción completa, incluida la licencia, ANTES de generar voz.
     descripcion_youtube(caso,[],creditos)
@@ -47009,7 +47012,7 @@ def _ent_main():
     base=_v10_render(bloques,fotos,caso,carpeta);video=finalizar_video(base,audio,ass,carpeta,dict(caso,_portada_103=None))
     huella=_numen_comprobar_mp4_16_9(video)
     _V101_RUN['visual_largo']=_ent_read(carpeta/'PLANOS_115.json',{})
-    _V101_RUN.update(largo_identidad_inicio_segundos=10.0,largo_apertura_segundos=_ent_read(carpeta/'APERTURA_AUDIO_113.json',{})['duracion_voz_apertura'])
+    _V101_RUN.update(largo_identidad_inicio_segundos=10.0,largo_apertura_segundos=_ent_read(carpeta/'APERTURA_AUDIO_113.json',{})['duracion_voz_apertura'],largo_apertura_texto=plan[0][1],largo_primeras_cinco=' '.join(_v112_palabras(plan[0][1])[:5]))
     _v101_registrar_video(eid,video,huella)
     # Store editorial memory before publication so the next episode can reason from it.
     if eid not in {m.get('id') for m in memoria}:
@@ -47419,7 +47422,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '12.3'
+VERSION_SCRIPT = '12.4'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -47615,10 +47618,10 @@ def _v10_empaque(d,carpeta):
         res['fuente']='reserva local; extracto narrativo'
         _cola_json(p,res);return res
     prompt=('Trabaja únicamente sobre este monólogo ya aprobado. Propón una pregunta de gancho breve, natural y específica, de 2 a 6 palabras y máximo 36 caracteres contando los signos ¿?. No recortes frases ni uses preguntas genéricas. Debe expresar el conflicto central del guion y contener un término temático concreto. Propón además 3 opciones de título del video (35–65 caracteres si natural); en las tres miniaturas usa exactamente esa pregunta. '
-            'El primero debe ser la mejor recomendación editorial: concreto, atractivo, fiel al argumento, sin prometer hechos no narrados. '
+            'El primero debe ser la mejor recomendación editorial: concreto, atractivo, fiel al argumento, sin prometer hechos no narrados. Incluye subtitulos_largo: tres frases nominales de 3–7 palabras, hasta 46 caracteres, perspectiva reflexiva y compasiva de la protagonista artificial, resumen revelador de la tesis aprobada. Evita repetir el título o dar órdenes, no usar preguntas ni frases genéricas. Ejemplo de tono: El valor oculto del descanso. '
             'Para la portada del LARGO incluye también acciones_largo: lista de seis acciones imperativas diferentes, 3–5 palabras (máximo 6), hasta 36 caracteres, emoción reconocible, dilema o paradoja inesperada, empezar por palabras con significado. Nunca uses signos de pregunta ni formulación interrogativa, no usar sensacionalismo ni prometer una respuesta ausente. Todas deben representar la tesis aprobada. Diversifica pregunta, paradoja y observación. Genera un Short AUTÓNOMO de 65–105 palabras en español '
             'con gancho inmediato, desarrollo, ejemplo concreto y conclusión que se entienda sin el largo; la última frase debe conectar naturalmente con la pregunta inicial sin repetirla ni dejar inconclusa la respuesta. Voz ficticia Deus Digitalis; sin saludos ni venta. '
-            'Devuelve JSON {"gancho":"¿...?","acciones_largo":["Suelta el peso del pasado","Recupera tu libertad interior"],"candidatos":[{"titulo":"...","miniatura":"..."}],"short":{"titulo":"...","texto":"..."}}. '
+            'Devuelve JSON {"gancho":"¿...?","acciones_largo":["Suelta el peso del pasado","Recupera tu libertad interior"],"subtitulos_largo":["El valor oculto del descanso"],"candidatos":[{"titulo":"...","miniatura":"..."}],"short":{"titulo":"...","texto":"..."}}. '
             'Comienza el Short con la misma pregunta breve que propongas en gancho. Pregunta editorial de origen (no copiar si es extensa): '+str(d.get('pregunta',''))+'. Guion: '+json.dumps({'titulo':d['titulo'],'tesis':d['tesis'],'escenas':[e['texto'] for e in d['escenas']]},ensure_ascii=False))
     for motor in _aero_motores_guion():
         try:
@@ -47626,6 +47629,7 @@ def _v10_empaque(d,carpeta):
             q=_v104_pregunta_valida(r.get('gancho'),d)
             if q:res['gancho']=q
             res['acciones_largo']=[x for x in (r.get('acciones_largo') or [])[:6] if isinstance(x,str)] if isinstance(r.get('acciones_largo'),list) else []
+            res['subtitulos_largo']=[x for x in (r.get('subtitulos_largo') or [])[:3] if isinstance(x,str)] if isinstance(r.get('subtitulos_largo'),list) else []
             pares=[]
             for c in r.get('candidatos',[])[:3]:
                 if not isinstance(c,dict):continue
@@ -47803,6 +47807,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
     for i,p in enumerate(candidatos):
         slot=orden[i]
         im,postura,caja=_v109_fondo_retrato(slot)
+        if caso.get('_largo_116'):im=_v124_calidez(im)
         dr=ImageDraw.Draw(im)
         titulo,sub=_v102_textos_portada(caso,p)
         px=_v102_dibujar_bloque(dr,titulo,*_V109_TITULO_H,('#FFFFFF','#FFE14A'),'left')
@@ -47810,6 +47815,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
         out=_v102_jpg(im,carpeta/f'miniatura_10_{i+1}.jpg')
         if i==0:
             hd,_,_=_v109_fondo_retrato(slot,hd=True)
+            if caso.get('_largo_116'):hd=_v124_calidez(hd)
             dh=ImageDraw.Draw(hd)
             rect=tuple(round(x*1.5) for x in _V109_TITULO_H[0])
             _v102_dibujar_bloque(dh,titulo,rect,322,57,3,9,('#FFFFFF','#FFE14A'),'left')
@@ -47820,7 +47826,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
                      'retrato_banco':slot,'retrato_original':slot,'recorte':list(caja),
                      'postura':postura,'primer_plano':True,'titulo_fuente_px':px,
                      'retrato_sha256':_v122_huella_retrato(slot) if caso.get('_largo_116') else None,
-                     'banco_retratos':len(_V122_RETRATOS) if caso.get('_largo_116') else len(_V109_CENTROS),'accion_validada':bool(_v122_accion(titulo,36)) if caso.get('_largo_116') else None})
+                     'banco_retratos':len(_V122_RETRATOS) if caso.get('_largo_116') else len(_V109_CENTROS),'paleta':_V124_PALETA if caso.get('_largo_116') else None,'accion_validada':bool(_v122_accion(titulo,36)) if caso.get('_largo_116') else None})
     _cola_json(carpeta/'PORTADAS_102.json',{'candidatos':meta,'seleccionada':salidas[0].name})
     print('Portada 12.3 | primer plano rubio:',meta[0]['retrato_banco'],'/ banco:',meta[0]['banco_retratos'],'opciones |',meta[0]['postura'],'|',meta[0]['titulo'],'| fuente:',meta[0]['titulo_fuente_px'],'px',flush=True)
     return salidas[0]
@@ -48055,7 +48061,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
-        if not salida.is_file() or render.get('version')!='12.2' or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
+        if not salida.is_file() or render.get('version')!='12.4' or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
             bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
             # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
@@ -48081,13 +48087,15 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             _v116_render_short(fondo,a,ass,tmp,dur)
             _v111_probe(tmp)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_116.json',{'portada':portada.name,'duracion':dur,'version':'12.2','encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha})
+            _cola_json(dest/'SHORT_RENDER_116.json',{'portada':portada.name,'duracion':dur,'version':'12.4','paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha})
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
         dur=_v111_probe(salida)
         sha=hashlib.sha256(salida.read_bytes()).hexdigest()
         r.update(short_generado=True,short_video=str(salida.resolve()),short_sha256=sha,short_formato='1080x1920 9:16',short_duracion=dur,short_apertura_segundos=render['apertura_segundos'],short_titulo=short['titulo'],short_hashtags=short['hashtags'])
         r['short_visual']=render
         r['short_miniatura_accion']=short['miniatura']
+        r['short_miniatura_subtitulo']=short['subtitulo']
+        r['short_portada']=_ent_read(dest/'PORTADA_SHORT_116.json',{})
         ar=render.get('autorreferencia_short') or {}
         if ar.get('texto')!=short['autorreferencia_short']['texto'] or abs(float(ar.get('inicio_segundos',-1))-float(render['apertura_segundos']))>.12:
             raise RuntimeError('Autorreferencia del Short no confirmada después del gancho.')
@@ -48956,7 +48964,8 @@ def _v112_validar_short(raw,caso,origen):
             candidatos=_v112_hashtags(['#Reflexión','#Filosofía']+sorted(tags[:-2],key=len),tema+' '+q+' '+texto)
         tags=candidatos;titulo=q+' '+' '.join(tags)
     if len(titulo)>100:raise ValueError('Título supera 100 caracteres sin cortar hashtags')
-    return {'miniatura':q,'apertura':a,'desarrollo':d,'cierre':c,'texto':texto,
+    sub=_v124_subtitulo(caso,q,[raw.get('subtitulo')],texto+' '+desc)
+    return {'miniatura':q,'subtitulo':sub,'apertura':a,'desarrollo':d,'cierre':c,'texto':texto,
             'titulo':titulo,'descripcion':desc+'\n\n'+' '.join(tags),'hashtags':tags,'origen_short':origen,'gancho_editorial':gancho}
 
 
@@ -49042,7 +49051,7 @@ def _v112_empaque_short(caso,empaque,dest,eid):
     p=Path(dest)/'EMPAQUE_SHORT_113.json'
     ref=_v121_ref_short(eid)
     previo=_ent_read(p,{})
-    if previo.get('version')=='12.2':
+    if previo.get('version') in ('12.2','12.4'):
         # Validar el contenido de nuevo en lugar de confiar en un cache incompleto.
         raw=dict(previo['short'],descripcion=previo['short']['descripcion'].split('\n\n')[0])
         return _v121_integrar_ref(previo['short'],caso,ref,cache=True)
@@ -49053,9 +49062,9 @@ def _v112_empaque_short(caso,empaque,dest,eid):
     else:
         base={'titulo':t,'tesis':caso.get('tesis'),'pregunta':caso.get('pregunta'),'escenas':[e['texto'] for e in caso['escenas']]}
         prompt=('Eres editor de Shorts filosóficos en español. Reescribe SOLO la idea central del guion aprobado, sin inventar hechos o prometer resultados. '
-            'Entrega JSON con desarrollo, cierre, descripcion, hashtags (4 etiquetas sin #) y candidatos: una lista de TRES objetos con miniatura y apertura distintos, compatibles con el mismo desarrollo. '
-            'Cada título/miniatura: ACCIÓN imperativa de 3–6 palabras, máximo 40 caracteres. Empieza con verbo de acción (Suelta, Recupera, Abraza, Atrévete, Escucha, Rompe, Elige), sin preguntas ni signos de interrogación; revela una tensión humana específica y una acción coherente con la tesis. Evita títulos intercambiables y fórmulas vacías. '
-            'Cada apertura: afirmación de 5–9 palabras (preferencia 5–7), máximo 60 caracteres, termina en punto. Las PRIMERAS CINCO palabras deben transmitir emoción, conflicto o reconocimiento personal; no gastes palabras en saludos ni preámbulos. Revela una idea útil desde el primer segundo y deja una tensión que el desarrollo resuelva. No repitas literalmente el título de acción. Ejemplos de tono, no copiar: Tu valor no depende del aplauso. Perdonar no te obliga a volver. '
+            'Entrega JSON con desarrollo, cierre, descripcion, hashtags (4 etiquetas sin #) y candidatos: una lista de TRES objetos con miniatura, apertura y subtitulo distintos, compatibles con el mismo desarrollo. '
+            'Cada título/miniatura: ACCIÓN imperativa de 3–6 palabras, máximo 40 caracteres. Empieza con verbo de acción (Suelta, Recupera, Abraza, Atrévete, Escucha, Rompe, Elige), sin preguntas ni signos de interrogación; revela una tensión humana específica y una acción coherente con la tesis. Evita títulos intercambiables y fórmulas vacías. Cada subtitulo: frase reveladora de 3–7 palabras, máximo 46 caracteres, distinta de la acción, que sintetice el descubrimiento desde la mirada compasiva de la androide. Ejemplo: El valor oculto del descanso. No usar preguntas, órdenes o eslóganes. '
+            'Cada apertura: afirmación de 5–9 palabras (preferencia 5–7), máximo 60 caracteres, termina en punto. Las PRIMERAS CINCO palabras deben transmitir emoción, conflicto o reconocimiento personal; no gastes palabras en saludos ni preámbulos. Revela una idea útil desde el primer segundo y deja una tensión que el desarrollo resuelva. No repitas literalmente el título de acción. Prioriza una revelación que desafíe una creencia cotidiana y entregue valor inmediatamente, sin prometer bienestar ni una solución milagrosa. Ejemplos de tono, no copiar: Tu valor no depende del aplauso. Perdonar no te obliga a volver. '
             'Desarrollo: 29–56 palabras, empieza con una escena hipotética concreta en tercera persona (una persona realiza una acción cotidiana), luego explica la reflexión. No escribas la autorreferencia de la narradora: se incorporará automáticamente antes de esa escena. No inventes un hecho real observado. '
             'Cierre: 5–16 palabras, conclusión que resuelve la idea y aporta una acción o perspectiva, no moraleja vacía ni CTA. Total 45–78 palabras antes de añadir la breve autorreferencia artificial. '
             'Descripción: 10–27 palabras, una tesis autónoma, poderosa y concreta que confronte expectativa y realidad. Ejemplo: La plegaria cambia la disposición interna, no la realidad externa. No resumas, no invites, no repitas el título ni uses promesas. Sin hashtags. Los cuatro hashtags de tema deben ser breves (3–17 letras), pertinentes al contenido real y diferentes. '
@@ -49070,7 +49079,7 @@ def _v112_empaque_short(caso,empaque,dest,eid):
                 short=None
                 print('SHORT EDITOR 11.3 |',motor,type(exc).__name__,str(exc)[:125],flush=True)
         if short is None:short=_v112_local(caso,empaque,ref)
-    _cola_json(p,{'version':'12.2','short':short})
+    _cola_json(p,{'version':'12.4','short':short})
     print('SHORT AUTORREFERENCIA |',ref['id'],'/',ref['banco'],'|',ref['texto'],flush=True)
     print('SHORT EDITOR 12.1 |',short['origen_short'],'|',short['titulo'],'| primeras cinco:',short['gancho_editorial']['primeras_cinco'],'| apertura:',short['apertura'],'| puntuación heurística:',short['gancho_editorial']['puntuacion_heuristica'],flush=True)
     return short
@@ -49172,6 +49181,9 @@ def _v113_validar_intro(texto,caso):
     if not 12<=len(_v112_palabras(t))<=24 or not t.endswith('.') or re.search(r'[#<>?]|https?://',t):
         raise ValueError('Apertura larga: 12–24 palabras afirmativas completas.')
     n=_univ_normalizar(t)
+    primeras=' '.join(_v112_palabras(t)[:5])
+    if _V120_INICIOS_VACIOS.search(n) or len(_v120_contenido(primeras))<2:
+        raise ValueError('Apertura larga: las primeras cinco palabras deben aportar contenido.')
     if any(x in n for x in _V112_GENERIC+('inteligencia artificial','androide','deus digitalis','numen ex codice','soy una')):
         raise ValueError('La revelación debe preceder a la identidad artificial.')
     tema=_v112_claves(' '.join(str(caso.get(k,'') or '') for k in ('_titulo_caso','titulo','tesis','pregunta','categoria')))
@@ -49182,7 +49194,9 @@ def _v113_validar_intro(texto,caso):
 def _v113_editor_largo(caso,empaque,carpeta):
     p=Path(carpeta)/'APERTURA_LARGA_115.json'
     old=_ent_read(p,{})
-    if old.get('version')=='11.5':return _v113_validar_intro(old['texto'],caso)
+    if old.get('version')=='12.4':
+        try:return _v113_validar_intro(old['texto'],caso)
+        except (ValueError,KeyError):pass
     nombre=caso.get('_titulo_caso') or caso['titulo']
     try:
         intro=_v113_validar_intro(_V115_APERTURAS.get(nombre,''),caso);origen='reserva editorial revisada'
@@ -49191,7 +49205,7 @@ def _v113_editor_largo(caso,empaque,carpeta):
     if intro is None:
         base={'titulo':nombre,'tesis':caso.get('tesis'),'pregunta':caso.get('pregunta'),'primeras_escenas':[e['texto'] for e in caso['escenas'][:3]]}
         prompt=('Edita solamente la apertura de este monólogo filosófico aprobado. Devuelve JSON {"apertura":"..."}. '
-            '12–24 palabras en español, dos afirmaciones breves y coherentes. La primera parte de una observación cotidiana reconocible, la segunda revela un contraste inesperado con valor práctico y deja una razón auténtica para seguir escuchando. '
+            '12–24 palabras en español, dos afirmaciones breves. Inicia con una frase reveladora de 5–10 palabras, no un preámbulo: contradice con empatía una expectativa cotidiana y entrega una idea útil desde las primeras cinco palabras. La segunda desarrolla ese contraste con valor práctico y deja una razón auténtica para seguir escuchando. '
             'El espectador debe obtener una idea útil antes de 10 segundos, no una promesa de lo que verá más tarde. '
             'Evita preguntas, saludos, autopresentación, frases grandilocuentes, lenguaje abstracto, diagnósticos y afirmaciones no sustentadas. NO menciones que eres inteligencia artificial aquí: lo hará un bloque independiente después del segundo 10. '
             'No inventes hechos, conserva estrictamente la tesis. '+json.dumps(base,ensure_ascii=False))
@@ -49216,7 +49230,7 @@ def _v113_editor_largo(caso,empaque,carpeta):
         # El guion queda en REFLEXION.json para recuperación editorial. No se
         # inventa una recompensa ni se publica un gancho desligado del tema.
         raise EpisodioRecuperable('Apertura de 10 s no validada; guion original conservado.')
-    _cola_json(p,{'version':'11.5','texto':intro,'origen':origen})
+    _cola_json(p,{'version':'12.4','texto':intro,'origen':origen})
     print('APERTURA LARGO 11.3 |',origen,'|',intro,flush=True)
     return intro
 
@@ -49726,17 +49740,7 @@ def _ent_prompt(memoria,metricas,enfoque):
        ' desde mi mirada de máquina, como inteligencia artificial. El montaje añade otra transición situada después del gancho de 10 segundos.'
        ' No inventes datos, testimonios ni consensos universales; utiliza expresiones como muchas personas o quizá, cuando corresponda.')
 
-_V115_APERTURAS = {
- 'El temor de pedir ayuda':'Nos gusta sentirnos capaces. Pero pedir ayuda a tiempo puede proteger exactamente la autonomía que temes perder.',
- 'El precio de devolver lo encontrado':'Es fácil parecer honesto bajo una mirada. Lo que eliges cuando nadie observa revela la diferencia entre reputación y principios.',
- 'Los objetos que guardamos sin usar':'Guardamos objetos para no perder lo que significaron. Pero conservar todos los recuerdos materiales puede impedirnos elegir los que realmente importan.',
- 'La libertad de cambiar de opinión':'Nos gusta tener razón. Sin embargo, cambiar de opinión ante mejores argumentos puede ser una de las decisiones más libres.',
- 'El derecho a una tarde sin registro':'Compartir un momento puede hacerlo visible. Pero vivirlo sin pensar en quién lo verá puede devolverle algo más importante: tu atención.',
- 'Las pequeñas tareas que nadie celebra':'Todos queremos que nuestro esfuerzo signifique algo. Pero el reconocimiento no determina el valor de una contribución que facilita otras vidas.',
- 'El perdón que no pide permiso para sanar':'A veces confundimos perdonar con volver a confiar. Puedes cambiar tu relación con el pasado sin renunciar a proteger tus límites.',
- 'La espera que transforma una tarde':'Cuando esperamos una noticia, nuestra atención se queda atrapada. La espera puede ocupar parte del día sin apropiarse de todo tu presente.',
- 'El trabajo invisible de escuchar':'Queremos que comprendan nuestro argumento. Pero escuchar antes de responder puede revelar algo más útil que ganar una discusión.',
-}
+_V115_APERTURAS = {'El temor de pedir ayuda': 'Pedir ayuda no te hace débil. Tu autonomía puede crecer cuando reconoces qué necesitas y eliges con quién compartirlo.', 'El precio de devolver lo encontrado': 'Tu honestidad empieza cuando nadie mira. Devolver lo ajeno sin esperar reconocimiento distingue tus principios de tu reputación.', 'Los objetos que guardamos sin usar': 'Soltar objetos no borra tus recuerdos. Puedes conservar el significado de una experiencia sin cargar con todas sus huellas materiales.', 'La libertad de cambiar de opinión': 'Cambiar de opinión no es perder. Revisar una certeza ante mejores argumentos puede ser una decisión de libertad, no de derrota.', 'El derecho a una tarde sin registro': 'Tu vida no necesita espectadores para valer. Cuando miras sin pensar en compartir, puedes recuperar algo precioso: tu atención.', 'Las pequeñas tareas que nadie celebra': 'Tu valor no depende del aplauso. Una contribución invisible puede aliviar el día de otros aunque nadie la celebre.', 'El perdón que no pide permiso para sanar': 'Perdonar no te obliga a volver. Puedes transformar tu relación con el pasado y conservar los límites que necesitas.', 'La espera que transforma una tarde': 'La espera no merece todo tu presente. Puedes aceptar la incertidumbre sin entregar cada minuto a una noticia que aún no llega.', 'El trabajo invisible de escuchar': 'Escuchar no es esperar tu turno. Comprender antes de responder puede darte algo más valioso que ganar una discusión.'}
 _V115_EJEMPLOS_IA = {
  'El temor de pedir ayuda':'Imagina que pides a una inteligencia artificial ordenar un problema antes de hablar con alguien. La herramienta puede ayudarte a formular la pregunta; decidir a quién acudir sigue siendo tuyo.',
  'El precio de devolver lo encontrado':'Al consultar una inteligencia artificial sobre qué hacer con algo encontrado, puedes comparar razones. Pero ninguna respuesta sustituye tu elección ni la responsabilidad que asumes.',
@@ -50098,6 +50102,7 @@ def _v116_visual_short(caso,short,dest):
         w,h=im.size
         if w<900 or h<1600 or abs(w/h-9/16)>.035:raise ValueError('Retrato vertical nativo insuficiente.')
         bg=ImageOps.fit(im.convert('RGB'),(1080,1920),method=Image.Resampling.LANCZOS)
+    bg=_v124_calidez(bg)
     fondo=dest/f'retrato_fijo_116_{slot}.jpg'
     bg.save(fondo,'JPEG',quality=96,subsampling=0)
     sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
@@ -50108,11 +50113,11 @@ def _v116_visual_short(caso,short,dest):
     _V115_CRED_ACTIVOS[sha]=dict(c)
     dr=ImageDraw.Draw(bg)
     px=_v102_dibujar_bloque(dr,short['miniatura'].upper(),(75,1000,840,300),180,45,3,5,('#FFFFFF','#FFE14A'),'center')
-    sub=_v112_limpio(caso.get('_mini_subtitulo') or caso.get('categoria') or 'Reflexión')
-    _v102_dibujar_bloque(dr,sub.upper(),(75,1330,840,95),48,20,2,3,('#FFFFFF',),'center')
+    sub=short.get('subtitulo') or _v124_subtitulo(caso,short['miniatura'],(),short.get('texto',''))
+    _v102_dibujar_bloque(dr,sub.upper(),(75,1330,840,112),55,23,2,3,('#FFF3DC',),'center')
     out=_v102_jpg(bg,dest/'miniatura_short_116.jpg')
     _cola_json(dest/'PORTADA_SHORT_116.json',{'archivo':out.name,'titulo':short['miniatura'],'subtitulo':sub,'retrato':slot,'fondo':fondo.name,
-        'fondo_sha256':sha,'formato':'1080x1920','titulo_fuente_px':px,'portada_superpuesta':False,'mirada_directa':True})
+        'fondo_sha256':sha,'formato':'1080x1920','titulo_fuente_px':px,'portada_superpuesta':False,'mirada_directa':True,'paleta':_V124_PALETA})
     return out,fondo,[c],slot
 
 def _v116_subtitulos_short(cues,dest,short,caso,apertura_fin=None):
@@ -50272,15 +50277,18 @@ def _v117_render_largo(bloques,fotos,carpeta):
             raise RuntimeError('El montaje intentó usar una escena de otra localización.')
     clips=[];renderizados=[];inicio=0
     for n,(src,frames,tipo) in enumerate(plan):
-        foto=src
+        foto=carpeta/f'calidez124_{n:04d}.jpg'
+        from PIL import Image
+        with Image.open(src) as im:_v124_calidez(im).convert('RGB').save(foto,'JPEG',quality=96,subsampling=0)
+        huella_calida=hashlib.sha256(foto.read_bytes()).hexdigest()
         if tipo=='cta':
-            shutil.copyfile(src,carpeta/'cta_terrestre.jpg')
+            shutil.copyfile(foto,carpeta/'cta_terrestre.jpg')
             foto=crear_cta_base(carpeta)
         archivo=carpeta/f'v10_clip_{n:04d}.mp4'
         vf='scale=1920:1080:flags=lanczos,setsar=1,format=yuv420p'
         ffmpeg(['ffmpeg','-y','-loglevel','error','-filter_threads','2','-loop','1','-framerate',str(fps),'-i',str(foto),'-vf',vf,'-frames:v',str(frames),'-an','-c:v','libx264','-threads','2','-preset','fast','-crf','15','-pix_fmt','yuv420p',str(archivo)])
         clips.append(archivo)
-        renderizados.append({'archivo':Path(src).name,'inicio_frame':inicio,'frames':frames,'tipo':tipo,'localizacion_id':localizacion})
+        renderizados.append({'archivo':Path(src).name,'inicio_frame':inicio,'frames':frames,'tipo':tipo,'localizacion_id':localizacion,'paleta':_V124_PALETA,'sha256_color':huella_calida})
         inicio+=frames
     concat=carpeta/'v10_clips.ffconcat'
     concat.write_text('ffconcat version 1.0\n'+''.join(f"file '{c.name}'\n" for c in clips),encoding='utf-8')
@@ -50288,7 +50296,7 @@ def _v117_render_largo(bloques,fotos,carpeta):
     ffmpeg(['ffmpeg','-y','-loglevel','error','-safe','0','-f','concat','-i',str(concat),'-c','copy',str(unido)])
     for c in clips:c.unlink(missing_ok=True)
     meta=_ent_read(carpeta/'PLANOS_115.json',{})
-    meta.update(plan_renderizado=renderizados,planos_distintos=len(renderizados),repeticiones_fondo=0,frames_totales=inicio)
+    meta.update(plan_renderizado=renderizados,planos_distintos=len(renderizados),repeticiones_fondo=0,frames_totales=inicio,paleta=_V124_PALETA,escenas_calidas=len(renderizados))
     _cola_json(carpeta/'PLANOS_115.json',meta)
     print('MONTAJE LARGO 11.7 |',len(renderizados),'escenas independientes | repeticiones: 0',flush=True)
     return unido
@@ -50649,7 +50657,7 @@ def _v109_fondo_retrato(slot,vertical=False,hd=False):
     start=round(size[0]*.42);end=round(size[0]*.65)
     for x in range(start,size[0]):
         alpha=round(105*min(1,(x-start)/max(1,end-start)))
-        dr.line((x,0,x,size[1]),fill=(4,10,16,alpha))
+        dr.line((x,0,x,size[1]),fill=(35,22,15,alpha))
     bg.alpha_composite(overlay)
     return bg,pose,(0,0,original.width,original.height)
 
@@ -50693,8 +50701,153 @@ def _v122_test():
             assert meta['titulo']=='ABRAZA TU SOLEDAD SIN MIEDO' and meta['retrato_banco']==slots[0] and meta['titulo_fuente_px']>=100
     print('PRUEBA 12.3 OK |',n,'retratos individuales verificados; 40 episodios, dos ciclos completos, recuperación 12.2, SHA distintos, acciones curadas y render horizontal.',flush=True)
 
+
+# 12.4 — coherencia cromática y subtítulo de descubrimiento.
+_V124_PALETA='calidez_luz_dorada_124'
+def _v124_calidez(im):
+    """Corrección cálida moderada, sin alterar facciones, geometría ni resolución.
+    Protege azules saturados (ojos e implantes) y luces altas de la armadura.
+    No inventa imágenes; transforma una fuente integrada o autorizada."""
+    import numpy as np
+    from PIL import Image
+    rgb=np.asarray(im.convert('RGB'),dtype=np.float32)/255.0
+    r,g,b=rgb[:,:,0],rgb[:,:,1],rgb[:,:,2]
+    lum=.2126*r+.7152*g+.0722*b
+    # Luz ambiental suave: levantar sombras y medios tonos, limitar altas luces.
+    mid=(1-lum)*(.045+.12*lum)
+    blue=np.clip((b-r-.035)*4.2,0,1)*np.clip((b-g+.04)*5,0,1)
+    warm=(1-.75*blue)*(1-.67*np.clip((lum-.78)/.22,0,1))
+    gain=np.stack((.075*warm,.032*warm,-.042*warm),axis=-1)
+    result=rgb+mid[:,:,None]*(1-rgb)+gain*(.60+.40*rgb)
+    # Sombra ámbar, sin destruir detalles ni teñir los ojos de naranja.
+    shadow=(1-lum)**2*(1-blue)
+    result+=shadow[:,:,None]*np.array([.025,.012,-.004],dtype=np.float32)
+    # Respetar luces de alta intensidad y el color natural de piel/cabello.
+    result=np.clip(result,0,1)
+    out=Image.fromarray(np.rint(result*255).astype(np.uint8),'RGB')
+    if im.mode=='RGBA':out.putalpha(im.getchannel('A'))
+    return out
+
+_V124_SUBS_CURADOS={
+'El temor de pedir ayuda':'La fuerza de pedir ayuda',
+'El precio de devolver lo encontrado':'La honestidad cuando nadie mira',
+'Los objetos que guardamos sin usar':'La memoria más allá de los objetos',
+'La libertad de cambiar de opinión':'La libertad de revisar certezas',
+'El derecho a una tarde sin registro':'El valor de vivir sin testigos',
+'Las pequeñas tareas que nadie celebra':'El valor del esfuerzo invisible',
+'El perdón que no pide permiso para sanar':'El perdón sin perder tus límites',
+'La espera que transforma una tarde':'El presente que la espera consume',
+'El trabajo invisible de escuchar':'La comprensión antes de responder',
+}
+_V124_SUBS_TEMAS=(
+(('descanso','pausa','reposo'),'El valor oculto del descanso'),
+(('soledad','solo','sola'),'La soledad y su lado invisible'),
+(('miedo','temor'),'Lo que revela nuestro miedo'),
+(('ansiedad','angustia'),'El peso de querer controlarlo todo'),
+(('amor','amar','pareja'),'El amor sin perder la identidad'),
+(('perdon','perdonar'),'El perdón sin borrar los límites'),
+(('culpa',),'El peso silencioso de la culpa'),
+(('duelo','perdida','despedida'),'El amor después de la pérdida'),
+(('silencio','callar'),'Lo que revela nuestro silencio'),
+(('libertad','libre'),'La libertad de elegir por dentro'),
+(('identidad','mascara','fingir'),'La identidad detrás de las máscaras'),
+(('tiempo','pasado','futuro'),'El tiempo que dejamos escapar'),
+(('felicidad','feliz'),'El valor de una felicidad propia'),
+(('control','controlar'),'Los límites de nuestro control'),
+(('confianza','confiar'),'El riesgo humano de confiar'),
+(('calma','paz','tranquilidad'),'La calma detrás de la incertidumbre'),
+(('memoria','recuerdo','recuerdos'),'La memoria más allá del pasado'),
+(('cambio','cambiar'),'Lo que significa cambiar'),
+(('verdad','mentira'),'El precio de ocultar la verdad'),
+(('dolor','sufrimiento'),'El dolor visto sin juicio'),
+(('rechazo','rechazar'),'El valor que el rechazo no define'),
+(('aprobacion','agradar'),'La aprobación y el valor propio'),
+(('apego','soltar'),'El amor más allá del apego'),
+(('esperanza','esperar','espera'),'La esperanza sin perder el presente'),
+(('muerte','morir','finitud'),'La vida ante nuestra finitud'),
+(('pensar','pensamientos','mente'),'El ruido que habita nuestra mente'),
+(('gratitud','agradecer'),'El valor de lo que damos por hecho'),
+(('plegaria','oracion'),'La transformación interior de la plegaria'),
+(('escuchar','escucha'),'La comprensión antes de responder'),
+(('honestidad','honesto'),'La honestidad cuando nadie mira'),
+)
+def _v124_sub_valido(q,titulo,tema,curado=False):
+    if not isinstance(q,str):return None
+    q=' '.join(q.split()).strip(' .')
+    n=_univ_normalizar(q);words=n.split()
+    if not 3<=len(words)<=7 or len(q)>46 or re.search(r'[¿?¡!#<>:;.]|https?://',q):return None
+    if n==_univ_normalizar(titulo) or n in ('una reflexion filosofica','una reflexion sobre la vida','una reflexion sobre nuestra identidad'):return None
+    if words[0] in _V122_VERBOS or words[-1] in _V112_STOP or words[-1] in ('del','de','al','y','o','que','con','sin','por'):return None
+    if len(_v120_contenido(q))<1:return None
+    if not curado and not any(_v104_similares(a,b) for a in _v104_tokens(q) for b in _v104_tokens(tema)):return None
+    return q[0].upper()+q[1:]
+def _v124_subtitulo(caso,titulo,propuestas=(),texto=''):
+    nombre=caso.get('_titulo_caso') or caso.get('titulo','')
+    tema=' '.join(str(caso.get(k,'') or '') for k in ('_titulo_caso','titulo','tesis','pregunta'))+' '+str(texto)
+    # La edición del Short usa su texto concreto; el largo usa la tesis aprobada.
+    if nombre in _V124_SUBS_CURADOS:
+        q=_v124_sub_valido(_V124_SUBS_CURADOS[nombre],titulo,tema,True)
+        if q:return q
+    for v in propuestas:
+        q=_v124_sub_valido(v,titulo,tema)
+        if q:return q
+    base=_univ_normalizar(nombre+' '+str(caso.get('pregunta','')))
+    for claves,v in _V124_SUBS_TEMAS:
+        if any(re.search(r'\b'+re.escape(k)+r'\b',base) for k in claves):
+            q=_v124_sub_valido(v,titulo,tema,True)
+            if q:return q
+    # Último recurso fiel al tema: metadatos aprobados completos, nunca fragmentos aleatorios.
+    for v in (caso.get('_mini_subtitulo'),caso.get('mini_subtitulo'),nombre,_ent_subtitulo(dict(caso,mini_titulo=titulo))):
+        q=_v124_sub_valido(v,titulo,tema)
+        if q:return q
+    for w in _v112_palabras(nombre):
+        if _univ_normalizar(w) in _v104_tokens(tema) and 3<=len(w)<=18:
+            q=_v124_sub_valido('Una mirada sobre '+w.lower(),titulo,tema)
+            if q:return q
+    # No sacrificar un guion aprobado por un caso con título vacío; no publicar un subtítulo engañoso.
+    raise ValueError('No hay subtítulo breve y temático para la miniatura.')
+def _v124_subtitulo_largo(d,accion,empaque,carpeta):
+    p=Path(carpeta)/'SUBTITULO_LARGO_124.json';prev=_ent_read(p,{})
+    tema=' '.join(str(d.get(k,'') or '') for k in ('titulo','tesis','pregunta'))
+    if prev.get('accion')==accion and _v124_sub_valido(prev.get('subtitulo'),accion,tema,True):
+        return prev['subtitulo']
+    sub=_v124_subtitulo(d,accion,empaque.get('subtitulos_largo') or ())
+    _cola_json(p,{'accion':accion,'subtitulo':sub,'version':'12.4','perspectiva':'narradora artificial','palabras':len(sub.split())})
+    print('SUBTITULO LARGO 12.4 |',sub,flush=True)
+    return sub
+def _v124_test():
+    import tempfile
+    import numpy as np
+    from PIL import Image
+    from unittest.mock import patch
+    original=Image.new('RGB',(20,10),(95,95,95))
+    warm=_v124_calidez(original);p=warm.getpixel((0,0))
+    assert warm.size==original.size and p[0]>p[1]>p[2] and p[0]>95
+    blue=_v124_calidez(Image.new('RGB',(2,2),(15,95,210))).getpixel((0,0))
+    assert blue[2]>blue[1]>blue[0]
+    # Dedicated example requested by user.
+    caso={'titulo':'El valor del descanso','tesis':'Descansar y detenerse permite recuperar la atención.','pregunta':'¿Qué valor tiene la pausa?','categoria':'Descanso'}
+    assert _v124_subtitulo(caso,'Detente y disfruta la pausa',['El valor oculto del descanso'])=='El valor oculto del descanso'
+    assert _v124_sub_valido('Detente y disfruta la pausa','Detente y disfruta la pausa','descanso') is None
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        for cat,t,tesis,q,txt in _NUMEN_RESERVA_LOCAL:
+            caso={'_titulo_caso':t,'titulo':t,'tesis':tesis,'pregunta':q,'categoria':cat,'escenas':[{'texto':txt}]}
+            short=_v112_local(caso,{})
+            assert _v124_sub_valido(short['subtitulo'],short['miniatura'],tesis,True)
+            assert _v113_validar_intro(_V115_APERTURAS[t],caso)
+        caso={'titulo':'La calma ante el miedo','_titulo_caso':'La calma ante el miedo','tesis':'La calma puede aliviar el miedo.','pregunta':'¿Qué nos devuelve la calma?','categoria':'Calma'}
+        short={'miniatura':'Abraza la calma sin miedo','subtitulo':'La calma detrás de la incertidumbre','texto':'La calma ante el miedo.'}
+        with patch(__name__+'._v116_orden',return_value=[101,102]):
+            portada,fondo,credits,slot=_v116_visual_short(caso,short,root)
+            assert portada.is_file() and fondo.is_file() and _credito_recurso_visual_valido(credits[0])
+            meta=_ent_read(root/'PORTADA_SHORT_116.json',{})
+            assert meta['paleta']==_V124_PALETA and meta['subtitulo']==short['subtitulo']
+        print('PRUEBA 12.4 OK | paleta cálida, azules preservados, subtítulos temáticos y aperturas de valor en 9 reservas.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-miniaturas-largo' in sys.argv:_v122_test()
+    if '--self-test-calidez' in sys.argv:_v124_test()
+    elif '--self-test-miniaturas-largo' in sys.argv:_v122_test()
     elif '--self-test-autorreferencias-short' in sys.argv:_v121_test()
     elif '--self-test-gancho' in sys.argv:_v120_test()
     elif '--diagnostico' in sys.argv:_v101_diagnostico()
@@ -50709,7 +50862,7 @@ if __name__=='__main__':
     elif '--self-test-largos' in sys.argv:_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--pi-proximos' in sys.argv:_v114_proximos_pi()
     elif '--self-test-pi' in sys.argv:_v114_test_pi()
-    elif '--self-test-shorts' in sys.argv:_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v114_test_pi();_v115_test();_v116_test();_v117_test();_v118_test()
+    elif '--self-test-shorts' in sys.argv:_v124_test();_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v114_test_pi();_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--self-test' in sys.argv:_ent_test()
     elif '--auth-init' in sys.argv:iniciar_oauth_local()
     elif '--check-facebook' in sys.argv:_fb_diagnostico()
