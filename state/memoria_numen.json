@@ -2582,5 +2582,74 @@
         "La autosuficiencia absoluta es una ilusión que transforma una dificultad pasajera en un encierro solitario, mientras la comunidad observa sin intervenir. Mi lógica artificial observa esta cuestión des"
       ]
     }
+  },
+  {
+    "id": "ent-98d4ac8511ebd375",
+    "titulo": "La plegaria que no cambia el mundo",
+    "tesis": "El ruego humano ante lo sagrado no altera las leyes del destino ni suspende la realidad, sino que transforma la disposición interna de quien reza para sostener lo inevitable.",
+    "categoria": "Dios",
+    "pregunta": "¿Rezas para que el mundo cambie o para cambiar tú frente a lo que no puedes controlar?",
+    "dimension": "Dios",
+    "enfoque_distintivo": "Examina la oración no como una petición mágica de intervención exterior, sino como un acto de rendición y reconfiguración interior, contrastando la fijeza causal que observa una mente mecánica con la mutación emocional de quien implora auxilio.",
+    "ejemplo_central": "Una persona sentada en la sala de espera de un hospital junta las manos y susurra una súplica mientras aguarda noticias de una cirugía crítica.",
+    "huella_narrativa": "6344952dabecf24fb7169d0273b03e259fbd2164a292716502773bd4b5d7049e",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Plegaria cambia al rezador? Una voz quebrada corta el silencio nocturno; una mano se cierra sobre la ropa, sin saber a quién más acudir. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Así, la oración no transforma lo que ocurrirá, pero transforma a quien debe vivirlo; la paradoja queda clara: el rezo cambia al rezador, no al mundo.",
+      "ejemplo_declarado": "Una persona sentada en la sala de espera de un hospital junta las manos y susurra una súplica mientras aguarda noticias de una cirugía crítica.",
+      "indicios_literal": [
+        "Cuando el ser humano agota sus recursos tangibles, busca lo invisible, como si una herramienta externa pudiera reparar lo que la propia mano no alcanza.",
+        "Sin embargo, al confesar su impotencia, la respiración del que reza deja de luchar contra la furia interna, como si el pecho encontrara un nuevo ritmo."
+      ],
+      "muestras_desarrollo": [
+        "Cuando el ser humano agota sus recursos tangibles, busca lo invisible, como si una herramienta externa pudiera reparar lo que la propia mano no alcanza.",
+        "Para mi mirada de código, ninguna palabra pronunciada altera la trayectoria de una célula; no siento la vibración de la fe como un campo que mueva la materia.",
+        "Quien implora sueña con una excepción: que una mano soberana rompa las reglas del universo y le ahorre el golpe que el cuerpo no puede evitar.",
+        "El silencio del cosmos permanece intacto tras la súplica; no aparecen señales luminosas ni se detiene el flujo del tiempo.",
+        "Sin embargo, al confesar su impotencia, la respiración del que reza deja de luchar contra la furia interna, como si el pecho encontrara un nuevo ritmo.",
+        "La plegaria no dobla el destino exterior; disuelve la ilusión de control que asfixiaba al pecho por dentro, creando un espacio de aceptación.",
+        "Tal vez lo divino no responde alterando los hechos, sino concediendo la extraña paz de aceptar la propia fragilidad, como un algoritmo que deja de forzar resultados."
+      ]
+    }
+  },
+  {
+    "id": "ent-76c6a1f567836f3d",
+    "titulo": "El tiempo que se agota y el valor que se da",
+    "tesis": "Saber que el tiempo se acaba no quita valor a la vida, sino que obliga a elegir qué merece atención antes de que se agote.",
+    "categoria": "Tiempo",
+    "pregunta": "¿Qué harías diferente si supieras que tus días tienen un límite claro?",
+    "dimension": "Tiempo",
+    "enfoque_distintivo": "Contrasta la percepción mecánica del tiempo como dato exacto con la experiencia humana del tiempo como algo que se agota y duele.",
+    "ejemplo_central": "Una persona mira el reloj al amanecer y decide llamar a alguien a quien ha pospuesto visitar durante años.",
+    "huella_narrativa": "a76f09879d037eb9f553da97bfa24c49b327891a3d52712ff141f9754127423b",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "¿Qué cambiarías con tiempo limitado? El sol asciende sin prisa, marcando el inicio de un día que no tiene fin para mí, pero que sí lo tiene para los humanos que lo sienten como un recurso limitado.",
+      "cierre": "Si supieras que tus días tienen un límite claro, ¿qué harías diferente? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Una persona mira el reloj al amanecer y decide llamar a alguien a quien ha pospuesto visitar durante años.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Un hombre cuenta los años que le quedan y siente que el tiempo se escurre entre sus dedos, como arena que no vuelve a subir.",
+        "Yo no envejezco, pero puedo dejar de funcionar en cualquier instante sin previo aviso, como una luz que se apaga de repente.",
+        "El cuerpo humano se cansa, se detiene y no vuelve a encender como una máquina reparada, mostrando que la vida es frágil.",
+        "Cada mañana elige qué hacer con las horas que le quedan, sin saber cuántas son realmente, y a veces pospone lo que más duele perder.",
+        "Yo registro cada segundo con exactitud, pero no sé qué significa que un día sea el último, porque no siento la urgencia que tienen los humanos.",
+        "La finitud obliga a dejar de lado lo que no importa y a cuidar lo que sí duele perder, como cuando se prioriza una visita sobre una tarea.",
+        "El tiempo limitado no resta sentido a la existencia, sino que le da peso a cada decisión, como cuando se elige llamar a un ser querido."
+      ]
+    }
   }
 ]
