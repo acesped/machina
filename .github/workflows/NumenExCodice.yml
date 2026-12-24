@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (11.0 verificado)
+name: Deus Digitalis - YouTube y Facebook (11.2 verificado)
 
 'on':
   workflow_dispatch:
@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 11.0 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 11.2 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -77,14 +77,14 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 11.0. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 11.2. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           python -m py_compile numenexcodice.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=11.0' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 11.0 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=11.2' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 11.2 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -140,6 +140,7 @@ jobs:
         run: |
           set -euo pipefail
           python -u numenexcodice.py --diagnostico
+          python -u numenexcodice.py --self-test-shorts
           # Prueba real de banco rubio, miniatura, FFmpeg 30 FPS y contrato de salida.
           # No llama a IA remota, no publica ni modifica memoria/cola de produccion.
           python -u - <<'PYTHON'
@@ -148,7 +149,7 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='11.0' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='11.2' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
           # Reserva nueva: validar que con los tres guiones antiguos utilizados
@@ -275,7 +276,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 11.0 ==='
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 11.2 ==='
           if [[ "${SOLO_VERIFICAR_FACEBOOK:-false}" == true ]]; then
             python -u numenexcodice.py --check-facebook 2>&1 | tee "$log"
           elif [[ -n "${FB_RECUPERAR_ID:-}" || "${FB_CONFIRMAR_AUSENCIA:-false}" == true ]]; then
@@ -288,10 +289,10 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 11.0 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 11.2 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
-            rm -f "$AERO_OUTPUT_DIR/EJECUCION_110.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
+            rm -f "$AERO_OUTPUT_DIR/EJECUCION_112.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
             # Capturar codigo real de Python aunque exista tee; conservar siempre el log.
             set +e
             python -u numenexcodice.py 2>&1 | tee "$log"
@@ -305,17 +306,17 @@ jobs:
           import hashlib, json, os, sys
           from pathlib import Path
           py_rc=int(sys.argv[1])
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_110.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_112.json'
           def error(msg):
               print('::error::'+msg,flush=True)
               raise SystemExit(py_rc or 1)
           if not p.is_file():
-              error('Python no genero EJECUCION_110.json; punto de entrada incorrecto, interrupcion o error inicial.')
+              error('Python no genero EJECUCION_112.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='11.0' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='11.2' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
-          print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','exit_code')},ensure_ascii=False),flush=True)
+          print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
               error('Python termino con codigo '+str(py_rc)+'. Consultar la fase y el log conservado; no reintentar una subida incierta a ciegas.')
           if os.environ.get('AERO_IA_DRY_RUN')=='true':
@@ -343,6 +344,30 @@ jobs:
               fb=d.get('facebook') or {}
               if fb.get('estado')!='publicado' or not fb.get('video_id'):error('Falta confirmacion/ID de Facebook.')
               print('PUBLICACION CONFIRMADA FACEBOOK: '+str(fb['video_id']))
+          # Validar el mismo MP4 vertical y los destinos solicitados.
+          if os.environ.get('NUMEN_SHORT','').lower()=='true':
+              if j.get('short_generado') is not True:error('MP4 vertical no generado. Consultar short_error.')
+              sv=Path(j.get('short_video') or '')
+              if not sv.is_file():error('Archivo short no disponible.')
+              sh=hashlib.sha256()
+              with sv.open('rb') as f:
+                  for chunk in iter(lambda:f.read(1024*1024),b''):sh.update(chunk)
+              if sh.hexdigest()!=j.get('short_sha256') or j.get('short_formato')!='1080x1920 9:16':
+                  error('Huella o formato vertical incorrectos.')
+              if not 0 < float(j.get('short_apertura_segundos',0)) <= 5:error('Apertura Short no confirmada dentro de 5 segundos.')
+              tags=j.get('short_hashtags') or []
+              if len(tags)<6 or tags[-2:]!=['#short','#video'] or not str(j.get('short_titulo','')).endswith(' '.join(tags)):error('Hashtags Short no conformes.')
+              print('SHORT APERTURA:',j['short_apertura_segundos'],'s |',j['short_titulo'])
+              pendientes=[]
+              if os.environ.get('PUBLICAR_EN_YOUTUBE')=='true' and os.environ.get('NUMEN_PUBLICAR_SHORT','').lower()=='true':
+                  if j.get('short_youtube_estado')!='subido' or not j.get('short_youtube_id'):
+                      pendientes.append('YouTube Short: '+str(j.get('short_youtube_estado')))
+                  else:print('SHORT CONFIRMADO YOUTUBE: https://www.youtube.com/shorts/'+str(j['short_youtube_id']))
+              if os.environ.get('PUBLICAR_EN_FACEBOOK')=='true' and os.environ.get('NUMEN_PUBLICAR_REEL_FACEBOOK','').lower()=='true':
+                  if j.get('facebook_reel_estado')!='publicado' or not j.get('facebook_reel_id'):
+                      pendientes.append('Facebook Reel: '+str(j.get('facebook_reel_estado')))
+                  else:print('REEL CONFIRMADO FACEBOOK: '+str(j['facebook_reel_id']))
+              if pendientes:error('Video principal conservado; corto no confirmado: '+' | '.join(pendientes)+'. Revisar JSON y no repetir subidas inciertas.')
           print('PRODUCCION CONFIRMADA: '+str(v))
           PYTHON
           fi
@@ -350,14 +375,14 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_110.json" ]]; then
+          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_112.json" ]]; then
             echo 'Informe de ejecucion existente (sin valores de credenciales):'
             python - <<'PYTHON'
           import json, os
           from pathlib import Path
-          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_110.json'
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_112.json'
           j=json.loads(p.read_text())
-          for k in ('version','run_id','estado','fase','episodio','video_generado','video_bytes','youtube_estado','facebook_estado','facebook_miniatura','exit_code'):
+          for k in ('version','run_id','estado','fase','episodio','video_generado','video_bytes','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code'):
               print(f'{k}: {j.get(k)}')
           PYTHON
           else
@@ -423,6 +448,8 @@ jobs:
             output/NumenExCodice/**/*.txt
             state/pendientes_youtube/**
             state/*.json
+            state/numen_shorts/*.json
+            state/numen_reels/*.json
           retention-days: 14
           if-no-files-found: ignore
     env:
@@ -448,12 +475,13 @@ jobs:
       NUMEN_TENDENCIAS_YOUTUBE: 'true'
       NUMEN_SHORT: 'true'
       NUMEN_PUBLICAR_SHORT: ${{ vars.NUMEN_PUBLICAR_SHORT || 'true' }}
+      NUMEN_PUBLICAR_REEL_FACEBOOK: ${{ vars.NUMEN_PUBLICAR_REEL_FACEBOOK || 'true' }}
       NUMEN_GENERAR_IMAGEN_NUEVA: 'false'
       NUMEN_IMAGENES_POR_VIDEO: '16'
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 11.0 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '5f0578f8cd3af46d7aeff5863d1152e628e5812f6edaae1dd910e11248237ad0'
+      # Huella SHA-256 del archivo 11.2 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: 'b0e136fe8a8bad46efebe86307572b2d1f5db36dfb904787efd67f7c133be867'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
       AERO_MUSICA_VOLUMEN: '0.095'
