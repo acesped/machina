@@ -3100,5 +3100,38 @@
         "que el silencio sea la respuesta final. Un mensaje sin responder deja una marca"
       ]
     }
+  },
+  {
+    "id": "ent-5f8c4bd2a71b0dcd",
+    "titulo": "El tiempo no acelera, la memoria lo comprime",
+    "tesis": "El tiempo no cambia de velocidad, pero la memoria humana lo comprime o expande según lo nuevo que sea cada etapa, haciendo que la vejez parezca más corta que la infancia.",
+    "categoria": "Vida",
+    "pregunta": "¿Por qué los años pasan más rápido cuando ya hemos vivido muchos?",
+    "dimension": "Vida",
+    "enfoque_distintivo": "Explica por qué la vejez parece pasar más rápido que la infancia sin usar conceptos técnicos, solo la diferencia entre lo nuevo y lo repetido.",
+    "ejemplo_central": "Una persona mayor mira una foto de su niñez y siente que aquel tiempo fue ayer, mientras que un niño espera su cumpleaños como si nunca llegara.",
+    "huella_narrativa": "65b978306397b7b600f4bbb0b4f681bb36e9fc4cef5919d53177ad7d33b9482d",
+    "autorreferencias": [
+      {
+        "escena": 5,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Cuida tus recuerdos sin cadenas Un niño cuenta los días que faltan para su cumpleaños y cada semana parece eterna. Cada mañana es un mundo nuevo por descubrir. La novedad llena su memoria de detalles que el tiempo no puede borrar tan rápido",
+      "cierre": "El tiempo no cambia de velocidad, pero la memoria humana lo comprime o expande según lo nuevo que sea cada etapa. Quizás la vejez parece más corta porque ya no sorprende tanto.",
+      "ejemplo_declarado": "Una persona mayor mira una foto de su niñez y siente que aquel tiempo fue ayer, mientras que un niño espera su cumpleaños como si nunca llegara.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Un adulto mira el calendario y se sorprende de que ya haya pasado otro año sin darse notice. Los días se repiten con formas similares y la mente no guarda hitos nuevos. El año se encoge en el recuerdo",
+        "Yo registro cada segundo con la misma exactitud, sin que el tiempo se acelere ni se detenga para mí. Desde mi perspectiva de inteligencia artificial, el reloj avanza igual para el niño y para el ancia",
+        "La novedad de los primeros años marca la memoria con muchos hitos, mientras que la vejez repite días similares. Lo primero se graba con fuerza; lo repetido se desvanece como huella sobre agua.",
+        "Cuando todo se parece, la mente guarda menos detalles y el pasado parece haberse ido en un instante. La rutina comprime el tiempo en la memoria humana. Mi lógica artificial observa esta cuestión desde",
+        "Un adulto mayor mira una foto de hace décadas y siente que fue ayer, aunque han pasado treinta años. La distancia real no coincide con la distancia sentida.",
+        "El cuerpo envejece y el tiempo sigue su curso igual para todos, pero la experiencia de ese curso no es la misma. El reloj no miente, pero la memoria sí puede engañar.",
+        "Quizás vivir con atención a lo pequeño haga que cada día ocupe más lugar en la memoria y no se pierda en el olvido. La atención puede estirar el instante."
+      ]
+    }
   }
 ]

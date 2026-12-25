@@ -879,5 +879,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=kz-Zr5O0IsM",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-dbd26b272d656494/El mensaje que no responde.mp4"
+  },
+  {
+    "episodio": "ent-5f8c4bd2a71b0dcd",
+    "caso": "ent-5f8c4bd2a71b0dcd",
+    "titulo": "El tiempo no acelera, la memoria lo comprime",
+    "fecha_utc": "2026-12-25T19:10:38.238479+00:00",
+    "youtube_id": "MeQFOE408oQ",
+    "youtube_url": "https://www.youtube.com/watch?v=MeQFOE408oQ",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-5f8c4bd2a71b0dcd/El tiempo no acelera, la memoria lo comprime.mp4"
   }
 ]
