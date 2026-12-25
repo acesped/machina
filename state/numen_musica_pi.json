@@ -362,5 +362,31 @@
     "verificacion_numerica": true,
     "verificacion_musical": "no realizada; la interpretación es declarada por el proveedor",
     "motivo": "No hay pista autorizada con exactamente este tramo, sus dígitos y huella válidos."
+  },
+  "ent-3da7dc99d877caf3": {
+    "episodio": "ent-3da7dc99d877caf3",
+    "formato": "largo",
+    "inicio_decimal": 2465,
+    "fin_decimal": 2592,
+    "decimales": "86230577456498035593634568174324112515076069479451096596094025228879710893145669136867228748940560101503308617928680920874760917",
+    "sha256_decimales": "a88812b60eb63c15b202076f7229c500f30ab10b0aaaf07a13a352a7afa31e6d",
+    "criterio": "decimales consecutivos de pi; posición 1 = primer decimal",
+    "estado": "solo voz",
+    "verificacion_numerica": true,
+    "verificacion_musical": "no realizada; la interpretación es declarada por el proveedor",
+    "motivo": "No hay pista autorizada con exactamente este tramo, sus dígitos y huella válidos."
+  },
+  "ent-3da7dc99d877caf3-short": {
+    "episodio": "ent-3da7dc99d877caf3-short",
+    "formato": "short",
+    "inicio_decimal": 2593,
+    "fin_decimal": 2640,
+    "decimales": "824938589009714909675985261365549781893129784821",
+    "sha256_decimales": "23450014905aaa4b0d4e02cfeb1482b3fd48fc66f3554a2a4dd039a7d528bf02",
+    "criterio": "decimales consecutivos de pi; posición 1 = primer decimal",
+    "estado": "solo voz",
+    "verificacion_numerica": true,
+    "verificacion_musical": "no realizada; la interpretación es declarada por el proveedor",
+    "motivo": "No hay pista autorizada con exactamente este tramo, sus dígitos y huella válidos."
   }
 }

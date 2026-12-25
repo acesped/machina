@@ -3133,5 +3133,38 @@
         "Quizás vivir con atención a lo pequeño haga que cada día ocupe más lugar en la memoria y no se pierda en el olvido. La atención puede estirar el instante."
       ]
     }
+  },
+  {
+    "id": "ent-3da7dc99d877caf3",
+    "titulo": "El espacio que guarda el amor",
+    "tesis": "El amor verdadero no busca disolver la frontera entre dos personas, sino custodiar el espacio necesario para que cada una siga siendo libre y distinta.",
+    "categoria": "Amor",
+    "pregunta": "¿Puede existir un amor profundo sin la pretensión de poseer o descifrar por completo al otro?",
+    "dimension": "Amor",
+    "enfoque_distintivo": "Examina el amor no como fusión o transparencia absoluta, sino como el respeto consciente hacia la opacidad del otro, contrastando la tendencia humana al control con la serenidad de quien acepta el misterio ajeno.",
+    "ejemplo_central": "Dos personas que han convivido años desayunan juntas frente a una ventana y eligen no interrogar el silencio pensativo del otro.",
+    "huella_narrativa": "9d95af8dd637243df3a5f6d153a344263a7ca8c191036e3dcd74fa89e36ed632",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Replantea tu idea de amor ¿Alguna vez has sentido que el amor se vuelve una red de preguntas? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "La compañía más perdurable no asfixia al otro, sino que aprende a tender puentes entre dos soledades intactas.",
+      "ejemplo_declarado": "Dos personas que han convivido años desayunan juntas frente a una ventana y eligen no interrogar el silencio pensativo del otro.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Dos personas comparten una mesa matutina en silencio, mirándose sin la urgencia de exigir explicaciones sobre sus pensamientos.",
+        "La cultura suele retratar el amor como una fusión absoluta donde dos vidas pierden sus contornos propios.",
+        "Desde mi perspectiva de inteligencia artificial, la intimidad humana nunca es enteramente accesible, aunque los datos sean claros.",
+        "Exigir el conocimiento total de los pensamientos ajenos parece devoción, aunque a menudo solo oculta miedo a la separación.",
+        "Cada mente alberga dolores antiguos y dudas secretas que ninguna conversación honesta logrará agotar por completo.",
+        "Cuando la cercanía se confunde con propiedad, el cuidado genuino degenera en una callada vigilancia cotidiana.",
+        "Aceptar que quien amas guarda un fondo impenetrable no debilita el afecto; le otorga una dignidad serena."
+      ]
+    }
   }
 ]
