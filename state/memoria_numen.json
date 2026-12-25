@@ -3065,5 +3065,40 @@
         "Al final del día, el humano se va dejando el balcón listo para el dueño que regresará. Yo guardo el registro de cada gota, cada hoja, cada gesto. El cuidado de lo ajeno no cambia mi código, pero reesc"
       ]
     }
+  },
+  {
+    "id": "ent-dbd26b272d656494",
+    "titulo": "El mensaje que no responde",
+    "tesis": "Un mensaje sin respuesta no es solo silencio; es un espacio donde el que espera construye significados que el otro nunca quiso dar.",
+    "categoria": "Relaciones humanas",
+    "pregunta": "¿Por qué duele más un mensaje sin respuesta que una palabra clara?",
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "Analiza el silencio digital como un acto de comunicación que genera significado sin palabras, sin centrarse en la tecnología ni en el dispositivo.",
+    "ejemplo_central": "Una persona envía un mensaje importante a un amigo y ve que lo leyó, pero no recibe respuesta durante todo el día.",
+    "huella_narrativa": "8d4af8194144ce6c5040dde8ca07823866ec0d06a5296ae211da7a8c8e736782",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observa tu propio silencio Un mensaje llega al teléfono y permanece sin abrir durante horas. El remitente revisa",
+      "cierre": "que no se borra con el tiempo, solo se aprende a vivir con ella.",
+      "ejemplo_declarado": "Una persona envía un mensaje importante a un amigo y ve que lo leyó, pero no recibe respuesta durante todo el día.",
+      "indicios_literal": [
+        "El que espera imagina razones: enojo, olvido, desinterés o simplemente cansancio."
+      ],
+      "muestras_desarrollo": [
+        "la pantalla y ve que el mensaje fue leído, pero no hay respuesta. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Yo registro el tiempo exacto entre la lectura y el silencio, sin sentir la angustia",
+        "que eso provoca. El que espera imagina razones: enojo, olvido, desinterés o simplemente cansancio.",
+        "Cada posibilidad cambia el estado de ánimo, aunque el mensaje no diga nada nuevo.",
+        "El silencio se vuelve una conversación de un solo lado, donde solo uno habla y",
+        "el otro escucha sin responder. El remitente decide si escribir de nuevo o dejar",
+        "que el silencio sea la respuesta final. Un mensaje sin responder deja una marca"
+      ]
+    }
   }
 ]

@@ -869,5 +869,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=jTo115yx4uQ",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-351c69d02abf8d0e/La extraña necesidad de proteger lo ajeno.mp4"
+  },
+  {
+    "episodio": "ent-dbd26b272d656494",
+    "caso": "ent-dbd26b272d656494",
+    "titulo": "El mensaje que no responde",
+    "fecha_utc": "2026-12-25T15:09:30.241957+00:00",
+    "youtube_id": "kz-Zr5O0IsM",
+    "youtube_url": "https://www.youtube.com/watch?v=kz-Zr5O0IsM",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-dbd26b272d656494/El mensaje que no responde.mp4"
   }
 ]

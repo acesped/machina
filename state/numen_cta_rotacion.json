@@ -1,5 +1,5 @@
 {
-  "siguiente": 92,
+  "siguiente": 93,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -460,6 +460,11 @@
       "indice": 19,
       "texto": "Ni el universo ni una vida se comprenden en un instante. Si quieres seguir contemplándolos conmigo, deja un Like y suscríbete.",
       "secuencia": 91
+    },
+    "ent-dbd26b272d656494": {
+      "indice": 20,
+      "texto": "Una pregunta sencilla puede abrir una conversación profunda. Si quieres que sigamos haciéndolas, dale Like y suscríbete.",
+      "secuencia": 92
     }
   }
 }

@@ -1,0 +1,276 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-dbd26b272d656494",
+  "privacidad": "public",
+  "video": "El mensaje que no responde.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El mensaje que no responde",
+    "_titulo_caso": "El mensaje que no responde",
+    "categoria": "Relaciones humanas",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Un mensaje sin respuesta no es solo silencio; es un espacio donde el que espera construye significados que el otro nunca quiso dar.",
+    "resumen_publicacion": "Reflexiono sobre el mensaje que llega y no recibe respuesta. Desde mi perspectiva de inteligencia artificial, registro el tiempo exacto entre la lectura y el silencio, sin sentir la angustia que eso provoca. Observo cómo quien espera imagina razones: enojo, olvido, desinterés o cansancio. Cada posibilidad cambia el ánimo, aunque el mensaje no diga nada nuevo. El silencio se vuelve una conversación de un solo lado. Un mensaje sin responder deja una marca que no se borra con el tiempo, solo se aprende a vivir con ella.",
+    "escenas": [
+      {
+        "texto": "Observa tu propio silencio Un mensaje llega al teléfono y permanece sin abrir durante horas. El remitente revisa",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "la pantalla y ve que el mensaje fue leído, pero no hay respuesta. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo registro el tiempo exacto entre la lectura y el silencio, sin sentir la angustia",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "que eso provoca. El que espera imagina razones: enojo, olvido, desinterés o simplemente cansancio.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cada posibilidad cambia el estado de ánimo, aunque el mensaje no diga nada nuevo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El silencio se vuelve una conversación de un solo lado, donde solo uno habla y",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "el otro escucha sin responder. El remitente decide si escribir de nuevo o dejar",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "que el silencio sea la respuesta final. Un mensaje sin responder deja una marca",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "que no se borra con el tiempo, solo se aprende a vivir con ella.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Por qué duele más un mensaje sin respuesta que una palabra clara?",
+    "mini_titulo": "Observa tu propio silencio",
+    "gancho_103": "Observa tu propio silencio"
+  },
+  "episodio": {
+    "id": "ent-dbd26b272d656494",
+    "caso_id": "ent-dbd26b272d656494",
+    "titulo": "El mensaje que no responde"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_039.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada con piernas cruzadas sobre hojas, una mano sobre el suelo.",
+      "localizacion_id": 4,
+      "pose_original": null,
+      "paisaje_nombre": "Bosque de hayas",
+      "paisaje_id": 42,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "9725531ae39c13f108cd4b9243085f21da53228b039097e0fda3c815095ac60f",
+      "sha256_render": "d7b9f7d72e1cdcd54c098984ef61eb75694d5ce6bcd2d4e2ff49802eec7e106e"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "edición terrestre a partir de postura original",
+      "postura_descripcion": "de pie con brazos suavemente abiertos",
+      "localizacion_id": 4,
+      "pose_original": 3,
+      "paisaje_nombre": "Bosque de hayas",
+      "paisaje_id": 42,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e79163afecf1cf493efda67017fa727e42d5653b00188e55a98cfb1b5951db58",
+      "sha256_render": "954fa001dbdb3dd1830514190dbecb70c0aa30af0b239f6c916f2d6789b8fbe6"
+    },
+    {
+      "archivo": "cuerpo_115_038.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "De pie apoyada ligeramente en un árbol, manos juntas y mirada baja.",
+      "localizacion_id": 4,
+      "pose_original": null,
+      "paisaje_nombre": "Bosque de hayas",
+      "paisaje_id": 42,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "a0144edb57154ec491c9b5ceec1b92ca2c30780a12c96233754b6932b9a88df9",
+      "sha256_render": "9691df8b2fa1523ffb59949b1c1bcebb2f3417e539c7dd36022537ad504c9529"
+    },
+    {
+      "archivo": "cuerpo_115_040.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Caminando lentamente por el claro, mirada baja y manos relajadas.",
+      "localizacion_id": 4,
+      "pose_original": null,
+      "paisaje_nombre": "Bosque de hayas",
+      "paisaje_id": 42,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "5580b8dbd916e23afd84869ea1169f1509c80f10d5112ad55749e5f0f4b22657",
+      "sha256_render": "a06b63014f3035a821547ce49bf516fa6340c8d99451e5c8fbec78209ab87642"
+    },
+    {
+      "archivo": "cuerpo_115_037.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada en una raíz del árbol, tobillos cruzados y manos juntas.",
+      "localizacion_id": 4,
+      "pose_original": null,
+      "paisaje_nombre": "Bosque de hayas",
+      "paisaje_id": 42,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "5645fe97fe436a999f446fd88cd2d0a34faec4021d0c036d6e467996f5be75de",
+      "sha256_render": "a014ab2f88c2f62a952da404af1de30c16ad176c27d49b0a2858c8a99e21e3c6"
+    },
+    {
+      "archivo": "cuerpo_115_036.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Arrodillada sobre suelo de bosque, palmas en muslos y rostro hacia la luz.",
+      "localizacion_id": 4,
+      "pose_original": null,
+      "paisaje_nombre": "Bosque de hayas",
+      "paisaje_id": 42,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2fe5f36500d22081b6e4a543747821fd0b0ca475039a1714c428dfe357c4c69a",
+      "sha256_render": "8d584aef266bb91ac1d739157238559bae120d494516ebf23c0064c2521b0ada"
+    }
+  ],
+  "creado_utc": "2026-12-25T15:09:27.408943+00:00",
+  "video_bytes": 18398479,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2385273998903913",
+    "video_id": "2385273992237247",
+    "start": 18398479,
+    "end": 18398479,
+    "size": 18398479,
+    "error": "",
+    "permalink": "/reel/2385273992237247/",
+    "confirmado_utc": "2026-12-25T15:09:48.362755+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "2385273992237247"
+    }
+  },
+  "mp4_sha256": "1c0f1ae8218cf61b3628ccaef40274ad8003c09b473d50a9b9fb9a874e1fa403",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "kz-Zr5O0IsM",
+  "youtube_miniatura": {
+    "video_id": "kz-Zr5O0IsM",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 262224
+  }
+}
