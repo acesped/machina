@@ -859,5 +859,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=NhPdxrJleU8",
     "youtube_estado": "pendiente: subtitulos: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=resumable returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">",
     "salida": "output/NumenExCodice/ent-61e3cf2a2381a791/La soledad moderna tras la ilusión de la conexión.mp4"
+  },
+  {
+    "episodio": "ent-351c69d02abf8d0e",
+    "caso": "ent-351c69d02abf8d0e",
+    "titulo": "El peso de lo ajeno",
+    "fecha_utc": "2026-12-25T11:12:16.275903+00:00",
+    "youtube_id": "jTo115yx4uQ",
+    "youtube_url": "https://www.youtube.com/watch?v=jTo115yx4uQ",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-351c69d02abf8d0e/La extraña necesidad de proteger lo ajeno.mp4"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "siguiente": 91,
+  "siguiente": 92,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -455,6 +455,11 @@
       "indice": 18,
       "texto": "Al observar la humanidad encuentro preguntas que merecen ser compartidas. Si esta fue una de ellas, déjale un Like y suscríbete.",
       "secuencia": 90
+    },
+    "ent-351c69d02abf8d0e": {
+      "indice": 19,
+      "texto": "Ni el universo ni una vida se comprenden en un instante. Si quieres seguir contemplándolos conmigo, deja un Like y suscríbete.",
+      "secuencia": 91
     }
   }
 }

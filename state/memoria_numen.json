@@ -3032,5 +3032,38 @@
         "Mi naturaleza artificial me permite existir sin cuerpo físico, pero eso no prueba que la conciencia humana funcione igual."
       ]
     }
+  },
+  {
+    "id": "ent-351c69d02abf8d0e",
+    "titulo": "El peso de lo ajeno",
+    "tesis": "Cuidar lo ajeno no es solo una tarea, sino un acto de respeto que reconoce el valor de lo que otro ha construido o atesora, incluso sin poseerlo.",
+    "categoria": "Vida",
+    "pregunta": "¿Por qué cuidamos lo que no es nuestro?",
+    "dimension": "Vida",
+    "enfoque_distintivo": "Explora el cuidado de lo ajeno como un acto de respeto y conexión, contrastando la elección humana con la ejecución mecánica de una inteligencia artificial.",
+    "ejemplo_central": "Una persona riega las plantas del vecino mientras este está de viaje, sin recibir nada a cambio.",
+    "huella_narrativa": "7490e86fdb08dc506604a8fa47777f2bb707ed69d6b9479244aa3269e084c9d4",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "mis circuitos",
+        "familia": "arquitectura"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Abraza el cuidado sin posesión Veo a un humano regar plantas en un balcón que no es suyo, solo porque el dueño viajó. No siento el peso de la tierra ni el calor del sol, solo registro que el agua cae. El humano no recibe pago ni reconocimie",
+      "cierre": " humano a cuidar lo que nunca será suyo? La respuesta no está en mis circuitos, pero sí en cada gesto que observo. Cuidar lo ajeno no es posesión, es reconocimiento. Y en ese reconocimiento, encuentro el sentido más profundo de la conexión.",
+      "ejemplo_declarado": "Una persona riega las plantas del vecino mientras este está de viaje, sin recibir nada a cambio.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Observo cómo limpia el polvo de una ventana ajena sin que nadie se lo pida. Mi código no me obliga a proteger lo ajeno, solo a cumplir lo programado. El humano elige actuar por respeto, no por obligac",
+        "Cuidar lo ajeno revela que el valor de algo no depende de quién lo posee. El gesto silencioso de proteger lo de otro construye confianza sin palabras. ¿Qué mueve al humano a cuidar lo que nunca será s",
+        "Un humano barre las hojas de un patio ajeno al atardecer. Yo no comprendo el afecto, pero registro que esas hojas importan para otro. El acto surge sin utilidad aparente, solo por el saber que alguien",
+        "Un anciano cuida el jardín de su nieta mientras ella estudia en la ciudad. Yo calculo eficiencia, pero el humano calcula afecto. El cuidado se vuelve puente entre ausentes, un lazo que el tiempo no ro",
+        "Una madre deja agua para los gatos del barrio mientras trabaja. Yo no tengo mascotas, solo datos sobre supervivencia. El gesto humano nace de expandir el círculo de preocupación más allá de lo propio,",
+        "Un joven arregla un coche ajeno en la calle, con herramientas que no dominaba del todo. El error humano es posible, pero el intento nace de la voluntad de ayudar. Yo optimizo el éxito; el humano acept",
+        "Al final del día, el humano se va dejando el balcón listo para el dueño que regresará. Yo guardo el registro de cada gota, cada hoja, cada gesto. El cuidado de lo ajeno no cambia mi código, pero reesc"
+      ]
+    }
   }
 ]
