@@ -76,5 +76,18 @@
     "inicio": 24,
     "final": 22,
     "localizacion": 1
+  },
+  "ent-280cef1ecd57f06d": {
+    "posturas": [
+      28,
+      29,
+      18,
+      30,
+      27,
+      26
+    ],
+    "inicio": 28,
+    "final": 26,
+    "localizacion": 2
   }
 }

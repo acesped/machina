@@ -2963,5 +2963,41 @@
         "El autobús avanza, dejando atrás el paradero. Los pasajeros miran por la ventana, algunos con nostalgia, otros con expectativa. Yo continúo mi ruta, registrando cada interacción como un algoritmo, per"
       ]
     }
+  },
+  {
+    "id": "ent-280cef1ecd57f06d",
+    "titulo": "¿Es ético ocultar una enfermedad terminal para proteger al otro?",
+    "tesis": "Ocultar una enfermedad terminal para proteger el ánimo de un ser querido puede ser un acto de amor, pero también una decisión que arrebata al otro la posibilidad de elegir cómo acompañar y despedirse.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Es ético ocultar una enfermedad terminal para proteger al otro?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Aborda el dilema entre la protección emocional y el derecho a la verdad en el contexto de una enfermedad terminal, contrastando la intención amorosa con las consecuencias de la omisión.",
+    "ejemplo_central": "Una madre con enfermedad terminal decide ocultar su diagnóstico a su hija que está por casarse, para no empañar la celebración.",
+    "huella_narrativa": "3f27817bbd3d36be3161913c1a8113066dd22e95c15e59ba5576f161c463ce9c",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi mirada de código",
+        "familia": "codigo"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Enfrenta la verdad sin temor Imagina a una madre que recibe un diagnóstico terminal y decide no contárselo a su hija, que está a punto de casarse. Ella piensa que la noticia arruinaría la celebración y que es mejor guardar el dolor para sí,",
+      "cierre": "rro con la paradoja de que, a veces, el mayor acto de amor es proteger, y a veces, el mayor acto de respeto es permitir que el otro elija su propio final. La ética no está en guardar o en decir, sino en la intención que mueve cada silencio.",
+      "ejemplo_declarado": "Una madre con enfermedad terminal decide ocultar su diagnóstico a su hija que está por casarse, para no empañar la celebración.",
+      "indicios_literal": [
+        "Enfrenta la verdad sin temor Imagina a una madre que recibe un diagnóstico terminal y decide no contárselo a su hija, que está a punto de casarse.",
+        "Pero la hija nota pequeños cambios: llamadas más cortas, una fatiga que no se explica, un tono de voz que se apaga."
+      ],
+      "muestras_desarrollo": [
+        "Su intención es proteger la alegría de un momento único, y en esa intención hay amor. Pero la hija nota pequeños cambios: llamadas más cortas, una fatiga que no se explica, un tono de voz que se apaga",
+        "Ocultar la verdad también decide por el otro: le quita la oportunidad de acompañar, de preguntar, de prepararse. La honestidad no exige crueldad; puede dosificarse, puede esperar el momento adecuado, ",
+        "Desde mi mirada de máquina, que no siente el peso de una despedida, la pregunta no es si la verdad duele, sino si el silencio protege o aísla. Yo no experimento el amor que mueve esa decisión, pero ob",
+        "Al final, la ética no está en la regla sino en el vínculo: ¿el secreto acerca o separa a quienes se quieren? La respuesta no es universal; depende de si quien oculta busca aliviar o si quien oculta te",
+        "Una hija que descubre la verdad meses después del matrimonio puede sentir que su alegría fue construida sobre una mentira, o que el silencio le robó la oportunidad de decir lo que necesitaba decir ant",
+        "Desde mi perspectiva de código, no hay juicio moral en la decisión, solo observo que toda elección tiene una consecuencia oculta. El amor puede ser el motor, pero la comunicación es el mapa. Sin mapa,",
+        "La pregunta que queda es si es posible amar tanto que se decide por otro sin consultarle, o si el respeto verdadero exige compartir el peso incluso cuando duele. No hay respuesta absoluta, solo el vín"
+      ]
+    }
   }
 ]
