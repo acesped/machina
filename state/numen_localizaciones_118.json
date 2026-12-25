@@ -89,5 +89,18 @@
     "inicio": 28,
     "final": 26,
     "localizacion": 2
+  },
+  "ent-bbb764aee621af0a": {
+    "posturas": [
+      45,
+      44,
+      41,
+      6,
+      42,
+      43
+    ],
+    "inicio": 45,
+    "final": 43,
+    "localizacion": 5
   }
 }
