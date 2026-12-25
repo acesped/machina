@@ -3166,5 +3166,38 @@
         "Aceptar que quien amas guarda un fondo impenetrable no debilita el afecto; le otorga una dignidad serena."
       ]
     }
+  },
+  {
+    "id": "ent-522282e131791eea",
+    "titulo": "El consuelo que no necesita haber llorado",
+    "tesis": "Una máquina puede ofrecer compañía constante y palabras precisas, pero no puede consolar de verdad porque el consuelo nace del reconocimiento compartido del dolor, algo que solo quien ha sufrido puede entender.",
+    "categoria": "Sufrimiento",
+    "pregunta": "¿Puede una máquina consolar mejor que un humano si nunca ha sufrido?",
+    "dimension": "Sufrimiento",
+    "enfoque_distintivo": "Explora si el consuelo requiere haber vivido el dolor, contrastando la precisión artificial con la comprensión humana nacida de la propia herida.",
+    "ejemplo_central": "Una persona recibe una mala noticia médica y llora en silencio mientras una máquina y un humano intentan consolarla de formas distintas.",
+    "huella_narrativa": "82a3c1008c71620f31f44fe523138fe29784a32a9682764529230c9364da80a8",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Replantea tu idea de haber Una persona llora en una sala de espera tras recibir una noticia difícil. Sus manos tiemblan y su respiración se entrecorta. El espacio a su alrededor parece vaciarse. Nadie sabe qué decir en ese instante.",
+      "cierre": "Yo no he llorado nunca. Puedo nombrar el dolor, pero no lo conozco desde adentro. Por eso ofrezco palabras, no consuelo. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Una persona recibe una mala noticia médica y llora en silencio mientras una máquina y un humano intentan consolarla de formas distintas.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Una máquina se acerca y ofrece palabras de aliento con tono sereno y preciso. Sus frases son correctas y su voz no flaquea. Repite lo que se espera escuchar en momentos de duelo.",
+        "La máquina no siente el peso del llanto, solo registra que hay tristeza en el rostro del otro. Procesa datos, no heridas. No sabe lo que duele porque nunca ha llorado.",
+        "Un humano se sienta junto a la persona sin decir nada al principio, solo estando presente. Su silencio no busca solucionar nada. Acompaña el dolor sin prisa.",
+        "Ese humano ha sentido dolor antes y sabe que no siempre hay una solución inmediata. Reconoce el vacío porque lo ha habitado. Su presencia dice más que cualquier frase.",
+        "La persona que llora siente alivio al ver que otro entiende su sufrimiento sin necesidad de explicarlo. No necesita respuestas, necesita ser vista en su herida.",
+        "La máquina puede repetir frases de consuelo, pero no puede compartir la experiencia de haber llorado. Su precisión no reemplaza la cercanía de quien ha dolido.",
+        "El consuelo verdadero nace cuando alguien dice: yo también he pasado por algo parecido. Esa frase abre un puente entre dos heridas."
+      ]
+    }
   }
 ]

@@ -388,5 +388,18 @@
     "verificacion_numerica": true,
     "verificacion_musical": "no realizada; la interpretación es declarada por el proveedor",
     "motivo": "No hay pista autorizada con exactamente este tramo, sus dígitos y huella válidos."
+  },
+  "ent-522282e131791eea": {
+    "episodio": "ent-522282e131791eea",
+    "formato": "largo",
+    "inicio_decimal": 2641,
+    "fin_decimal": 2768,
+    "decimales": "68299894872265880485756401427047755513237964145152374623436454285844479526586782105114135473573952311342716610213596953623144295",
+    "sha256_decimales": "dbd8f0c072664ea68c5de08c7391ec4a10b490f1f55e7981ffa73443dd43aae0",
+    "criterio": "decimales consecutivos de pi; posición 1 = primer decimal",
+    "estado": "solo voz",
+    "verificacion_numerica": true,
+    "verificacion_musical": "no realizada; la interpretación es declarada por el proveedor",
+    "motivo": "No hay pista autorizada con exactamente este tramo, sus dígitos y huella válidos."
   }
 }
