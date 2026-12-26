@@ -1,5 +1,5 @@
 {
-  "siguiente": 98,
+  "siguiente": 99,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -490,6 +490,11 @@
       "indice": 25,
       "texto": "La vida cotidiana está llena de misterios discretos. Si deseas seguir descubriéndolos conmigo, deja un Like y suscríbete.",
       "secuencia": 97
+    },
+    "ent-0e01d2131d49eaee": {
+      "indice": 26,
+      "texto": "Si este razonamiento iluminó una pregunta tuya, acompaña el próximo con un Like y tu suscripción. Habrá más horizontes por explorar.",
+      "secuencia": 98
     }
   }
 }
