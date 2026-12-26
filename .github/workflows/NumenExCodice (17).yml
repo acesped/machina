@@ -1,0 +1,593 @@
+name: Deus Digitalis - YouTube y Facebook (12.8 verificado)
+
+'on':
+  workflow_dispatch:
+    inputs:
+      verificar_facebook:
+        description: 'Solo verificar identidad del token de Facebook, sin publicar'
+        type: boolean
+        default: false
+      recuperar_facebook_id:
+        description: 'ID anterior Facebook a recuperar (vacío = normal)'
+        type: string
+        default: ''
+      confirmar_ausencia_facebook:
+        description: 'Confirmo que el video anterior NO aparece en Business Suite; acepto riesgo residual de duplicado'
+        type: boolean
+        default: false
+      restaurar_run_id:
+        description: 'ID de ejecución anterior para priorizar restauración de MP4 (opcional)'
+        type: string
+        default: ''
+      recuperar_miniaturas:
+        description: 'ID episodio ent-... para recuperar solo la portada larga desde restaurar_run_id; no genera videos'
+        type: string
+        default: ''
+      solo_cola:
+        description: 'Publicar videos pendientes sin generar una nueva reflexion'
+        type: boolean
+        default: false
+      ampliar_paisajes:
+        description: 'Solo ampliar banco de paisajes Commons, sin publicar'
+        type: boolean
+        default: false
+      solo_guion:
+        description: 'Generar o recuperar reflexion sin publicar'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 15 * * *' # Una vez al dia, 15:00 UTC
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: numenexcodice-produccion
+  cancel-in-progress: false
+
+jobs:
+  producir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Verificar rama de produccion
+        shell: bash
+        env:
+          NUMEN_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          echo "Rama solicitada: $GITHUB_REF_NAME | Rama de produccion: $NUMEN_DEFAULT_BRANCH"
+          if [[ "$GITHUB_REF_TYPE" != branch || "$GITHUB_REF_NAME" != "$NUMEN_DEFAULT_BRANCH" ]]; then
+            echo '::error::Ejecutar este workflow desde la rama predeterminada, donde deben estar el PY y el YAML actualizados.'
+            exit 1
+          fi
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validar archivo Python exacto
+        id: validar_py
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '=== DEUS DIGITALIS / WORKFLOW 12.8 ==='
+          printf 'Commit ejecutado: '; git rev-parse HEAD
+          printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
+          pwd
+          git ls-files --error-unmatch numenexcodice.py
+          ls -lh numenexcodice.py
+          actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
+          echo "SHA256 script: $actual"
+          if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 12.8. Reemplazar el archivo en la rama predeterminada.'
+            exit 1
+          fi
+          git ls-files --error-unmatch numen_nocturnos.py
+          actual_banco="$(sha256sum numen_nocturnos.py | awk '{print $1}')"
+          [[ "$actual_banco" == "$NUMEN_BANCO_NOCTURNO_SHA256" ]] || { echo "::error::Banco nocturno no coincide con esta entrega."; exit 1; }
+          python -m py_compile numenexcodice.py numen_nocturnos.py
+          version="$(python -u numenexcodice.py --version)"
+          printf '%s\n' "$version"
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=12.8' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 12.8 confirmada.'
+      - name: Recuperar FFmpeg precompilado
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/numen-ffmpeg
+          key: numen-ffmpeg-static-linux-x64-v1
+      - name: Verificar dependencias del sistema
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=()
+          for pkg in fonts-dejavu-core libcairo2 libffi-dev pkg-config; do
+            if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -qx 'install ok installed'; then
+              echo "OK: $pkg"
+            else
+              missing+=("$pkg")
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            sudo timeout 180s apt-get -o Acquire::Retries=3 update
+            sudo env DEBIAN_FRONTEND=noninteractive timeout 300s apt-get -o Acquire::Retries=3 install -y --no-install-recommends "${missing[@]}"
+          fi
+          bin="$HOME/.cache/numen-ffmpeg/bin"
+          if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null && ffmpeg -version >/dev/null && ffprobe -version >/dev/null; then
+            echo 'OK: FFmpeg del runner'
+          else
+            if ! "$bin/ffmpeg" -version >/dev/null 2>&1 || ! "$bin/ffprobe" -version >/dev/null 2>&1; then
+              tmp=$(mktemp -d)
+              trap 'rm -rf "$tmp"' EXIT
+              url='https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz'
+              echo 'Descargando FFmpeg y FFprobe precompilados (sin APT)'
+              curl --fail --location --show-error --retry 3 --retry-all-errors --connect-timeout 25 --max-time 240 --retry-max-time 480 -o "$tmp/ffmpeg.tar.xz" "$url"
+              tar -xJf "$tmp/ffmpeg.tar.xz" -C "$tmp"
+              src=$(find "$tmp" -type f -path '*/bin/ffmpeg' -print -quit)
+              test -n "$src"
+              mkdir -p "$bin"
+              install -m 755 "$src" "$bin/ffmpeg"
+              install -m 755 "$(dirname "$src")/ffprobe" "$bin/ffprobe"
+            fi
+            export PATH="$bin:$PATH"
+            echo "$bin" >> "$GITHUB_PATH"
+          fi
+          ffmpeg -version
+          ffprobe -version
+          # Comprobar los codecs y filtros necesarios para render y voz.
+          ffmpeg -hide_banner -loglevel error -f lavfi -i color=s=128x72:r=25 -f lavfi -i sine=frequency=440 -t 0.3 -af aecho=0.8:0.9:37:0.08 -c:v libx264 -c:a aac -f null -
+      - name: Instalar dependencias de Python
+        timeout-minutes: 8
+        run: |
+          python -m pip install --disable-pip-version-check --timeout 30 --retries 2 'Pillow>=10,<13' 'requests>=2.31,<3' 'edge-tts>=6.1,<8' 'numpy>=1.24,<3' 'CairoSVG>=2.7,<3' 'pypdf>=4,<7' 'beautifulsoup4>=4.12,<5' 'json-repair>=0.30,<1' 'google-api-python-client>=2,<3' 'google-auth>=2,<3' 'google-auth-oauthlib>=1,<2' 'rembg[cpu]>=2.0.67,<3'
+      - name: Pruebas locales adaptativas y diagnostico
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u numenexcodice.py --diagnostico
+          python -u numenexcodice.py --self-test-shorts
+          # Prueba real de banco rubio, miniatura, FFmpeg 30 FPS y contrato de salida.
+          # No llama a IA remota, no publica ni modifica memoria/cola de produccion.
+          python -u - <<'PYTHON'
+          import base64, importlib.util, json, subprocess, tempfile
+          from pathlib import Path
+          from PIL import Image
+          spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
+          m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+          assert m.VERSION_SCRIPT=='12.8' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
+          assert len(m.NUMEN_POSES_103)==100
+          # Reserva nueva: validar que con los tres guiones antiguos utilizados
+          # aún se elige una reflexión original y se conserva un Short local.
+          assert len(m._NUMEN_RESERVA_LOCAL)==9
+          memoria=[{'titulo':t,'tesis':s,'pregunta':q,'categoria':cat}
+                   for cat,t,s,q,_ in m._NUMEN_RESERVA_LOCAL[-3:]]
+          reserva,_=m._ent_reserva_local(memoria,None,['prueba local sin red'])
+          assert reserva and reserva['revision_tematica']['origen_guion']=='reserva_local_original'
+          assert m._v106_short_local(reserva)
+          siguiente,_=m._ent_reserva_local(memoria+[reserva],None,[])
+          assert siguiente and siguiente['titulo']!=reserva['titulo']
+          caso_gancho={'titulo':'La soledad acompañada','pregunta':'¿Por qué nos sentimos solos incluso cuando estamos rodeados de personas que queremos?','escenas':[{'texto':'La soledad tiene muchas formas.'}]}
+          q=m._v103_inicio(caso_gancho)
+          assert 2<=len(q.split())<=6 and len(q)<=36 and caso_gancho['escenas'][0]['texto'].startswith(q)
+          banco=m._v103_banco()
+          assert len(banco)==6+len(m.NUMEN_META_107)
+          assert all(m._v110_fuente_valida(base64.b64decode(m.NUMEN_ARTE_103[i]),m.NUMEN_META_107[i]) for i in banco if i>6)
+          assert not m._v110_fuente_valida(base64.b64decode(m.NUMEN_ARTE_103[next(iter(m.NUMEN_META_107))]),dict(m.NUMEN_META_107[next(iter(m.NUMEN_META_107))],resolucion_nativa=[553,310]))
+          # Regresión 11.0: créditos de las ilustraciones admitidas y metadatos.
+          with tempfile.TemporaryDirectory() as directorio_creditos:
+              root=Path(directorio_creditos)
+              creditos=[]
+              for slot,datos in banco.items():
+                  nombre=f'plano_rubio_{m.NUMEN_RUBIA[slot-1]}.jpg' if slot<=6 else f'plano_103_{slot:03d}.jpg'
+                  ruta=root/nombre
+                  ruta.write_bytes(datos)
+                  c=m._v108_credito_banco(ruta,slot)
+                  assert m._credito_recurso_visual_valido(c),slot
+                  creditos.append(c)
+              nuevos=[x for x in creditos if x['numen_pose_103']>6]
+              assert len(nuevos)==len(banco)-6
+              assert nuevos
+              prueba=nuevos[0]
+              assert not m._credito_recurso_visual_valido(dict(prueba,url_original='https://example.org/externa.jpg'))
+              assert not m._credito_recurso_visual_valido(dict(prueba,sha256_nativo='0'*64))
+              assert not m._credito_recurso_visual_valido(dict(prueba,numen_pose_103=101))
+              caso_creditos={'titulo':'La sospecha ante la calma','categoria':'Miedo','estado':'Prueba local',
+                  'tesis':'La serenidad también puede despertar sospechas.'}
+              m.guardar_metadatos(caso_creditos,[{'texto':'Prueba narrativa'}],[],creditos,root)
+              assert (root/'TITULO_Y_DESCRIPCION.txt').is_file()
+              assert len(json.loads((root/'manifest.json').read_text())['creditos'])==len(banco)
+              print('PRUEBA CRÉDITOS 11.0 OK: '+str(len(banco))+'/100 fuentes aptas, descripción y manifest; rechazos externos conservados')
+          with tempfile.TemporaryDirectory() as tmp:
+              p=Path(tmp)
+              m.NUMEN_REGISTRO_PORTADAS=p/'registro_portadas.json'
+              # ciclo real de retratos aptos, sin repetir hasta agotar; recuperación estable.
+              n=len(m._V109_CENTROS)
+              seleccion=[m._v109_orden_retratos({'_episodio_portada':str(i)})[0] for i in range(n)]
+              assert len(set(seleccion))==n
+              assert m._v109_orden_retratos({'_episodio_portada':'0'})[0]==seleccion[0]
+              assert m._v109_orden_retratos({'_episodio_portada':str(n)})[0]!=seleccion[-1]
+              fotos=[]
+              for idx in m.NUMEN_RUBIA:
+                  f=p/f'foto_{idx}.jpg'; f.write_bytes(base64.b64decode(m._NUMEN_ARTE[idx]))
+                  with Image.open(f) as im:
+                      assert im.size==(1920,1080)
+                      im.verify()
+                  fotos.append(f)
+              caso={'titulo':'Prueba local','mini_titulo':'PRUEBA LOCAL','categoria':'Identidad','_mini_subtitulo':'EL VALOR DE LA IDENTIDAD'}
+              empaque={'candidatos':[{'titulo':'Prueba local','miniatura':'PRUEBA LOCAL'}]}
+              thumb=m._v10_thumb(caso,fotos,p,empaque)
+              short=m._v102_portada_short(caso,fotos,p,empaque)
+              with Image.open(thumb) as im: assert im.size==(1280,720)
+              with Image.open(p/'portada_video_110.jpg') as im: assert im.size==(1920,1080)
+              with Image.open(short) as im: assert im.size==(1080,1920)
+              assert json.loads((p/'PORTADAS_102.json').read_text())['candidatos'][0]['subtitulo']=='EL VALOR DE LA IDENTIDAD'
+              horizontal=json.loads((p/'PORTADAS_102.json').read_text())['candidatos'][0]
+              vertical=json.loads((p/'PORTADA_SHORT_102.json').read_text())
+              assert horizontal['primer_plano'] and vertical['primer_plano']
+              assert horizontal['retrato_banco']==vertical['retrato_banco'] in m._V109_CENTROS
+              assert horizontal['titulo_fuente_px']>110 and vertical['titulo_fuente_px']>126
+              # Una foto arbitraria del video no puede convertirse en portada.
+              prev=thumb.read_bytes()
+              assert m._v10_thumb(caso,[],p,empaque).read_bytes()==prev
+              v=m._v10_render([{'inicio':0,'duracion':0.4,'tipo':'gancho','texto':'Prueba'}],fotos,caso,p)
+              j=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(v)]))
+              stream=next(x for x in j['streams'] if x['codec_type']=='video')
+              assert (stream['width'],stream['height'],stream['r_frame_rate'])==(1920,1080,'30/1')
+          print('PRUEBA ADAPTATIVA OK: fuentes de alta definición, portadas horizontal/vertical con subtitulo y render 1080p 30 FPS')
+          PYTHON
+      - name: Restaurar archivos pendientes de publicacion
+        uses: actions/cache/restore@v4
+        with:
+          path: state/pendientes_youtube
+          key: numenexcodice-cola-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            numenexcodice-cola-
+      - name: Recuperar cache visual historica
+        uses: actions/cache/restore@v4
+        with:
+          path: state/visuales_numen
+          key: numen-visuales-v14-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            numen-visuales-v14-
+      - name: Verificar recortes originales (modelo local sin API de pago)
+        timeout-minutes: 12
+        run: python -u numenexcodice.py --self-test-recorte-nocturno
+      - name: Recuperar estado confirmado del repositorio
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p state/pendientes_youtube
+          # Los JSON confirmados en Git tienen prioridad sobre una cache antigua.
+          if git ls-files -- ':(glob)state/pendientes_youtube/**/*.json' | grep -q .; then
+            git restore --source=HEAD --worktree -- ':(glob)state/pendientes_youtube/**/*.json'
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Descargar artefacto de miniatura anterior
+        if: ${{ inputs.recuperar_miniaturas != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.restaurar_run_id }}
+          github-token: ${{ github.token }}
+          pattern: numenexcodice-${{ inputs.restaurar_run_id }}-*
+          path: restauracion_miniaturas
+      - name: Restaurar medios faltantes desde artefactos
+        if: ${{ !inputs.verificar_facebook && !inputs.solo_guion && !inputs.ampliar_paisajes && !inputs.recuperar_miniaturas }}
+        timeout-minutes: 18
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMEN_RESTORE_RUN_ID: ${{ inputs.restaurar_run_id }}
+        run: python -u numenexcodice.py --restore-media
+      - name: Generar y publicar reflexion
+        id: producir
+        timeout-minutes: 75
+        shell: bash
+        env:
+          FB_RECUPERAR_ID: ${{ inputs.recuperar_facebook_id }}
+          FB_CONFIRMAR_AUSENCIA: ${{ inputs.confirmar_ausencia_facebook && 'true' || 'false' }}
+          SOLO_VERIFICAR_FACEBOOK: ${{ inputs.verificar_facebook && 'true' || 'false' }}
+          NUMEN_MINIATURAS_EPISODIO: ${{ inputs.recuperar_miniaturas }}
+          NUMEN_MINIATURAS_RUN_ID: ${{ inputs.restaurar_run_id }}
+          SOLO_PAISAJES: ${{ inputs.ampliar_paisajes && 'true' || 'false' }}
+          SOLO_COLA: ${{ inputs.solo_cola && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$AERO_OUTPUT_DIR"
+          log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 12.8 ==='
+          if [[ -n "${NUMEN_MINIATURAS_EPISODIO:-}" ]]; then
+            [[ "${NUMEN_MINIATURAS_RUN_ID:-}" =~ ^[0-9]+$ ]] || { echo 'Indicar restaurar_run_id de la ejecución original'; exit 1; }
+            python -u numenexcodice.py --recuperar-miniatura 2>&1 | tee "$log"
+          elif [[ "${SOLO_PAISAJES:-false}" == true ]]; then
+            NUMEN_PAISAJES_POR_RUN=100 python -u numenexcodice.py --ampliar-paisajes 2>&1 | tee "$log"
+          elif [[ "${SOLO_VERIFICAR_FACEBOOK:-false}" == true ]]; then
+            python -u numenexcodice.py --check-facebook 2>&1 | tee "$log"
+          elif [[ -n "${FB_RECUPERAR_ID:-}" || "${FB_CONFIRMAR_AUSENCIA:-false}" == true ]]; then
+            if [[ "$AERO_IA_DRY_RUN" == true ]]; then
+              echo 'No combinar recuperacion con solo_guion'; exit 1
+            fi
+            python -u numenexcodice.py --recover-facebook 2>&1 | tee "$log"
+          elif [[ "${SOLO_COLA:-false}" == true ]]; then
+            if [[ "$AERO_IA_DRY_RUN" == true ]]; then
+              echo 'No combinar solo_cola con solo_guion'; exit 1
+            fi
+            python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
+            echo 'Modo cola solicitado; la version 12.8 mantiene el modo solo episodios nuevos.'
+          else
+            # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
+            rm -f "$AERO_OUTPUT_DIR/EJECUCION_118.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
+            # Capturar codigo real de Python aunque exista tee; conservar siempre el log.
+            set +e
+            python -u numenexcodice.py 2>&1 | tee "$log"
+            codes=("${PIPESTATUS[@]}")
+            set -e
+            echo "Codigo Python: ${codes[0]} | Codigo tee: ${codes[1]}"
+            if [[ "${codes[1]}" != 0 ]]; then exit "${codes[1]}"; fi
+            # No basta con exit 0: debe haber resultado de esta ejecucion,
+            # MP4 confirmado y, en modo produccion, IDs de ambas plataformas.
+            python -u - "${codes[0]}" <<'PYTHON'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          py_rc=int(sys.argv[1])
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_118.json'
+          def error(msg):
+              print('::error::'+msg,flush=True)
+              raise SystemExit(py_rc or 1)
+          if not p.is_file():
+              error('Python no genero EJECUCION_118.json; punto de entrada incorrecto, interrupcion o error inicial.')
+          j=json.loads(p.read_text(encoding='utf-8'))
+          run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
+          if j.get('version')!='12.8' or not str(j.get('run_id','')).startswith(run):
+              error('Informe de otra version o ejecucion.')
+          print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
+          if py_rc:
+              error('Python termino con codigo '+str(py_rc)+'. Consultar la fase y el log conservado; no reintentar una subida incierta a ciegas.')
+          if os.environ.get('AERO_IA_DRY_RUN')=='true':
+              if j.get('estado')!='solo_guion' or not Path(j.get('guion','')).is_file():error('Guion no confirmado.')
+              print('SOLO GUION CONFIRMADO: no se requiere publicacion.')
+              sys.exit(0)
+          if j.get('video_generado') is not True or j.get('estado')!='publicado':
+              error('No hay video nuevo publicado y confirmado.')
+          if j.get('largo_identidad_inicio_segundos')!=10.0 or not 7<=j.get('largo_apertura_segundos',0)<=10:
+              error('Apertura del largo o identidad no verificada.')
+          nov=j.get('novedad_editorial') or {}
+          if nov.get('verificada') is not True or nov.get('version')!='12.8':error('Originalidad editorial no confirmada antes de publicar.')
+          portada=j.get('miniatura_largo') or {}
+          if portada.get('accion_validada') is not True or portada.get('banco_retratos',0)!=20 or not portada.get('retrato_sha256') or not 3<=len(str(portada.get('titulo','')).split())<=6 or any(c in str(portada.get('titulo','')) for c in '¿?'):error('Portada larga: acción o retrato no confirmado.')
+          if portada.get('estilo_tipografico')!='deus_condensada_blanco_amarillo_127' or portada.get('calidad_tipografica_verificada') is not True:error('Estilo tipográfico largo no confirmado.')
+          sub=portada.get('subtitulo_editorial') or {}
+          if portada.get('paleta')!='calidez_luz_dorada_124' or not 3<=len(str(sub.get('subtitulo','')).split())<=7 or len(sub.get('subtitulo',''))>46:error('Paleta cálida o subtítulo revelador largo no confirmados.')
+          if len(str(j.get('largo_primeras_cinco','')).split())!=5:error('Apertura de valor larga no registrada.')
+          if portada.get('titulo_piezas_completas') is not True or portada.get('titulo_fuente_min_px',0)<68:error('Título largo ilegible o incompleto.')
+          print('PORTADA LARGA:',portada['titulo'],'| retrato',portada['retrato_banco'],'/',portada['banco_retratos'])
+          vl=j.get('visual_largo') or {}
+          ar=j.get('autorreferencia_largo') or {}
+          if vl.get('posturas_reales',0)<4 or ar.get('inicio_segundos')!=10.0:error('Banco de cuerpo completo o autorreferencia no verificados.')
+          print('LARGO 12.8:',vl.get('posturas_reales'),'escenas físicas; localizaciones completas:',vl.get('localizaciones_completas'),'/50; referencia',ar.get('id'))
+          if vl.get('sin_cosmos') is not True or vl.get('solo_androide') is not True or vl.get('postura_reflexiva') is not True:error('Plano largo terrestre y reflexivo no confirmado.')
+          planos=vl.get('plan_renderizado') or []
+          if vl.get('paleta')!='calidez_luz_dorada_124' or vl.get('escenas_calidas')!=len(planos) or any(x.get('paleta')!='calidez_luz_dorada_124' or not x.get('sha256_color') for x in planos):error('No todas las escenas del largo tienen corrección cálida.')
+          nombres=[x.get('archivo') for x in planos]
+          if vl.get('montaje_sin_repeticion') is not True or vl.get('repeticiones_fondo')!=0 or not nombres or len(set(nombres))!=len(nombres) or len(nombres)!=vl.get('planos_distintos'):error('Montaje largo con imágenes repetidas o no verificado.')
+          if sum(x.get('frames',0) for x in planos)!=vl.get('frames_totales'):error('Duración de planos inconsistente.')
+          print('PLANOS DISTINTOS:',len(nombres),'| repeticiones: 0')
+          localizacion=vl.get('localizacion_id')
+          if not isinstance(localizacion,int) or not 1<=localizacion<=50 or vl.get('localizacion_consistente') is not True or {x.get('localizacion_id') for x in planos}!={localizacion}:error('Las escenas del largo no pertenecen a una única localización.')
+          if not 6<=vl.get('localizaciones_completas',0)<=50:error('Banco nocturno real insuficiente.')
+          fijo=vl.get('fondo_fijo_sha256')
+          if not fijo or vl.get('paisaje_nocturno') is not True or vl.get('fondos_distintos_en_video')!=1 or any(x.get('fondo_fijo_sha256')!=fijo or x.get('paisaje_nocturno') is not True for x in planos):error('No se verificó un solo paisaje nocturno fijo.')
+          print('LOCALIZACION:',vl.get('localizacion_nombre'),'| coherente en todos los planos | completadas:',vl.get('localizaciones_completas'),'/50')
+
+
+          pi=j.get('pi_largo') or {}
+          if pi.get('verificacion_numerica') is not True or pi.get('episodio')!=j['episodio']:error('Tramo de pi del largo no verificado.')
+          print('PI LARGO:',pi.get('inicio_decimal'),pi.get('fin_decimal'),pi.get('estado'))
+          v=Path(j.get('video',''))
+          if not v.is_file() or v.stat().st_size!=j.get('video_bytes') or v.stat().st_size<1024:
+              error('MP4 maestro no valido.')
+          h=hashlib.sha256()
+          with v.open('rb') as f:
+              for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+          if h.hexdigest()!=j.get('sha256'):error('Huella del MP4 no coincide.')
+          q=Path(os.environ['AERO_COLA_DIR'])/j['episodio']/'pendiente.json'
+          if not q.is_file():error('Falta manifiesto de publicacion.')
+          d=json.loads(q.read_text(encoding='utf-8'))
+          if d.get('episodio',{}).get('id')!=j['episodio']:error('Manifiesto de otro episodio.')
+          if os.environ.get('PUBLICAR_EN_YOUTUBE')=='true':
+              yt=d.get('youtube_id')
+              if d.get('estado')!='publicado' or not yt:error('Falta confirmacion/ID de YouTube.')
+              print('PUBLICACION CONFIRMADA YOUTUBE: https://www.youtube.com/watch?v='+str(yt))
+              if (d.get('youtube_miniatura') or {}).get('estado')!='correcto':print('::warning:: Video publicado; miniatura YouTube pendiente. Recuperar sin subir el MP4.')
+          if os.environ.get('PUBLICAR_EN_FACEBOOK')=='true':
+              fb=d.get('facebook') or {}
+              if fb.get('estado')!='publicado' or not fb.get('video_id'):error('Falta confirmacion/ID de Facebook.')
+              print('PUBLICACION CONFIRMADA FACEBOOK: '+str(fb['video_id']))
+          # Validar el mismo MP4 vertical y los destinos solicitados.
+          if os.environ.get('NUMEN_SHORT','').lower()=='true':
+              if j.get('short_generado') is not True:error('MP4 vertical no generado. Consultar short_error.')
+              sv=Path(j.get('short_video') or '')
+              if not sv.is_file():error('Archivo short no disponible.')
+              sh=hashlib.sha256()
+              with sv.open('rb') as f:
+                  for chunk in iter(lambda:f.read(1024*1024),b''):sh.update(chunk)
+              if sh.hexdigest()!=j.get('short_sha256') or j.get('short_formato')!='1080x1920 9:16':
+                  error('Huella o formato vertical incorrectos.')
+              if not 0 < float(j.get('short_apertura_segundos',0)) <= 5:error('Apertura Short no confirmada dentro de 5 segundos.')
+              vis=j.get('short_visual') or {}
+              sp=j.get('short_portada') or {}
+              if sp.get('estilo_tipografico')!='deus_condensada_blanco_amarillo_127' or sp.get('calidad_tipografica_verificada') is not True or vis.get('portada_sha256')!=sp.get('portada_sha256'):error('Estilo tipográfico Short o huella de portada no confirmado.')
+              if sp.get('titulo_piezas_completas') is not True or sp.get('titulo_fuente_min_px',0)<76:error('Título Short ilegible o incompleto.')
+              ss=j.get('short_miniatura_subtitulo','')
+              if vis.get('paleta')!='calidez_luz_dorada_124' or sp.get('paleta')!='calidez_luz_dorada_124' or not 3<=len(ss.split())<=7 or len(ss)>46 or sp.get('subtitulo')!=ss:error('Paleta o subtítulo Short no confirmados.')
+              if sp.get('portada_superpuesta') is not True or not vis.get('fotograma_respaldo_s'):error('No se confirmó el fotograma de portada incluido en el Short.')
+              if (j.get('short_youtube_miniatura') or {}).get('estado')!='correcto':print('::warning:: Miniatura Short no confirmada por API; elegir fotograma final en la app YouTube.')
+              if vis.get('gancho_desde_frame_cero') is not True or len(str(vis.get('primeras_cinco','')).split())!=5:error('Gancho inicial de cinco palabras no confirmado.')
+              ar=vis.get('autorreferencia_short') or {}
+              if not 1<=ar.get('id',0)<=30 or ar.get('banco')!=30 or ar.get('posicion')!='inicio_desarrollo' or not ar.get('texto') or abs(float(ar.get('inicio_segundos',-1))-float(j['short_apertura_segundos']))>.12:error('Autorreferencia del Short no verificada tras el gancho.')
+              print('SHORT IDENTIDAD:',ar['id'],'/30 |',ar['inicio_segundos'],'s |',ar['texto'])
+              if vis.get('imagenes_fondo')!=1 or vis.get('estatico') is not True or vis.get('subtitulos')!='centro' or vis.get('palabras_clave')!='amarillo':error('Retrato fijo y subtitulos del Short no verificados.')
+              ps=j.get('pi_short') or {}
+              if ps.get('verificacion_numerica') is not True or ps.get('episodio')!=j['episodio']+'-short':error('Tramo de pi del Short no verificado.')
+              if pi['inicio_decimal']<=ps['fin_decimal'] and ps['inicio_decimal']<=pi['fin_decimal']:error('Tramos de pi repetidos.')
+              print('PI SHORT:',ps.get('inicio_decimal'),ps.get('fin_decimal'),ps.get('estado'))
+              tags=j.get('short_hashtags') or []
+              if len(tags)<6 or tags[-2:]!=['#short','#video'] or not str(j.get('short_titulo','')).endswith(' '.join(tags)):error('Hashtags Short no conformes.')
+              accion=str(j.get('short_miniatura_accion',''))
+              if not 3<=len(accion.split())<=6 or any(c in accion for c in '¿?') or not j['short_titulo'].startswith(accion+' '):error('Título Short no es una acción breve.')
+              print('SHORT APERTURA:',j['short_apertura_segundos'],'s |',j['short_titulo'])
+              pendientes=[]
+              if os.environ.get('PUBLICAR_EN_YOUTUBE')=='true' and os.environ.get('NUMEN_PUBLICAR_SHORT','').lower()=='true':
+                  if j.get('short_youtube_estado')!='subido' or not j.get('short_youtube_id'):
+                      pendientes.append('YouTube Short: '+str(j.get('short_youtube_estado')))
+                  else:print('SHORT CONFIRMADO YOUTUBE: https://www.youtube.com/shorts/'+str(j['short_youtube_id']))
+              if os.environ.get('PUBLICAR_EN_FACEBOOK')=='true' and os.environ.get('NUMEN_PUBLICAR_REEL_FACEBOOK','').lower()=='true':
+                  if j.get('facebook_reel_estado')!='publicado' or not j.get('facebook_reel_id'):
+                      pendientes.append('Facebook Reel: '+str(j.get('facebook_reel_estado')))
+                  else:print('REEL CONFIRMADO FACEBOOK: '+str(j['facebook_reel_id']))
+              if pendientes:error('Video principal conservado; corto no confirmado: '+' | '.join(pendientes)+'. Revisar JSON y no repetir subidas inciertas.')
+          print('PRODUCCION CONFIRMADA: '+str(v))
+          PYTHON
+          fi
+      - name: Mostrar resultado de produccion
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f "$AERO_OUTPUT_DIR/EJECUCION_118.json" ]]; then
+            echo 'Informe de ejecucion existente (sin valores de credenciales):'
+            python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ['AERO_OUTPUT_DIR'])/'EJECUCION_118.json'
+          j=json.loads(p.read_text())
+          for k in ('version','run_id','estado','fase','episodio','video_generado','video_bytes','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code'):
+              print(f'{k}: {j.get(k)}')
+          PYTHON
+          else
+            echo 'No existe informe de produccion; revisar los pasos anteriores o el modo especial seleccionado.'
+          fi
+      - name: Conservar cola de publicaciones
+        if: ${{ always() && steps.validar_py.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: state/pendientes_youtube
+          key: numenexcodice-cola-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Persistir memoria e historial
+        if: ${{ always() && steps.validar_py.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p state
+          # Solo JSON de estado; nunca tokens, MP4 ni fotografias.
+          if find state -type f -name '*.json' -print -quit | grep -q . || git ls-files -- ':(glob)state/**/*.json' | grep -q .; then
+            git add -A -- ':(glob)state/**/*.json'
+          fi
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'NumenExCodice: actualizar memoria e historial [skip ci]'
+            branch='${{ github.event.repository.default_branch }}'
+            # Reaplicar exclusivamente el commit de estado sobre cambios recientes.
+            # Nunca usar force-push ni resolver silenciosamente conflictos de JSON.
+            for intento in 1 2 3 4 5; do
+              git fetch origin "$branch"
+              if ! git rebase "origin/$branch"; then
+                git rebase --abort
+                echo '::error::Conflicto de estado. Se conserva el respaldo en los artefactos y la cache; revisar antes de republicar.'
+                exit 1
+              fi
+              if git push origin "HEAD:refs/heads/$branch"; then
+                echo 'Estado sincronizado correctamente.'
+                exit 0
+              fi
+              sleep "$((intento * 3))"
+            done
+            echo '::error::No se pudo sincronizar el estado tras cinco intentos. Recuperar el respaldo antes de volver a publicar.'
+            exit 1
+          fi
+      - name: Conservar cache visual historica
+        if: ${{ always() && steps.validar_py.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: state/visuales_numen
+          key: numen-visuales-v14-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Guardar respaldo de produccion y diagnosticos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: numenexcodice-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            output/NumenExCodice/**/*.mp4
+            !output/NumenExCodice/**/clip_*.mp4
+            !output/NumenExCodice/**/v10_clip_*.mp4
+            !output/NumenExCodice/**/v10_visual.mp4
+            !output/NumenExCodice/**/video_sin_*.mp4
+            output/NumenExCodice/**/*.jpg
+            output/NumenExCodice/**/fondo_nocturno_fijo.png
+            output/NumenExCodice/**/*.srt
+            output/NumenExCodice/**/*.json
+            output/NumenExCodice/**/*.txt
+            state/pendientes_youtube/**
+            state/*.json
+            state/numen_shorts/*.json
+            state/numen_reels/*.json
+            state/visuales_numen/paisajes_115/**
+          retention-days: 14
+          if-no-files-found: ignore
+    env:
+      PYTHONUNBUFFERED: '1'
+      PUBLICAR_EN_YOUTUBE: 'true'
+      PUBLICAR_EN_FACEBOOK: 'true'
+      NUMEN_MAX_PENDIENTES: ${{ vars.NUMEN_MAX_PENDIENTES || '20' }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+      FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v27.0' }}
+      YOUTUBE_PRIVACY: public
+      ALLOW_UNREVIEWED_PUBLICATION: 'true'
+      NUMEN_YOUTUBE_HANDLE: ${{ vars.NUMEN_YOUTUBE_HANDLE || '@NumenExCodice' }}
+      AERO_HISTORIAL: state/historial_numen.json
+      AERO_OUTPUT_DIR: output/NumenExCodice
+      AERO_COLA_DIR: state/pendientes_youtube
+      AERO_VIDEOS_POR_EJECUCION: '1'
+      AERO_IA_MODO: auto
+      AERO_IA_TIMEOUT: '100'
+      AERO_IMAGENES_MINIMAS: '4'
+      AERO_VELOCIDAD_VOZ: ${{ vars.AERO_VELOCIDAD_VOZ || '-3%' }}
+      NUMEN_ADAPTATIVO: 'true'
+      NUMEN_TENDENCIAS_YOUTUBE: 'true'
+      NUMEN_SHORT: 'true'
+      NUMEN_PUBLICAR_SHORT: ${{ vars.NUMEN_PUBLICAR_SHORT || 'true' }}
+      NUMEN_PUBLICAR_REEL_FACEBOOK: ${{ vars.NUMEN_PUBLICAR_REEL_FACEBOOK || 'true' }}
+      NUMEN_GENERAR_IMAGEN_NUEVA: 'false'
+      NUMEN_IMAGENES_POR_VIDEO: '16'
+      NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
+      NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
+      # Huella SHA-256 del archivo 12.8 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: '3d2c7b46cff3a2d8ae6bd0ea05e7bd26a9e7ae5c9543bc6c033761e148048697'
+      NUMEN_BANCO_NOCTURNO_SHA256: 'e2feee44f1cbeda8e07b95f93a967f93c83857e070f83a8a3c7f9bc132e8c9b2'
+      AERO_TONO_VOZ: '-6Hz'
+      AERO_SUBTITULOS_ADELANTO: '0.28'
+      AERO_MUSICA_VOLUMEN: '0.095'
+      NUMEN_PAISAJES_AUTO: 'false'
+      NUMEN_PAISAJES_POR_RUN: '3'
+      NUMEN_PI_LONGITUD_LARGO: '128'
+      NUMEN_PI_LONGITUD_SHORT: '48'
+      NUMEN_MUSICA_PI_MANIFEST: assets/numen_musica_pi/manifest.json
+      AERO_OPENROUTER_WEB_SEARCH: 'false'
+      AERO_OPENROUTER_RAZONAMIENTO: none
+      GEMINI_MODELO: ${{ vars.GEMINI_MODELO || 'gemini-3.8-flash' }}
+      GROQ_MODELO: ${{ vars.GROQ_MODELO || 'openai/gpt-oss-120b' }}
+      GROQ_MODELO_ALTERNATIVO: ${{ vars.GROQ_MODELO_ALTERNATIVO || 'openai/gpt-oss-20b' }}
+      OPENROUTER_MODELO: ${{ vars.OPENROUTER_MODELO || 'openrouter/free' }}
+      AERO_IA_DRY_RUN: ${{ inputs.solo_guion && 'true' || 'false' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_ANALYTICS_REFRESH_TOKEN: ${{ secrets.YT_ANALYTICS_REFRESH_TOKEN }}
