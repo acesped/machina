@@ -3303,5 +3303,42 @@
         "Al salir, la luz del sol golpea la estación y los viajeros se dispersan como partículas de polvo. Yo registro la transición de la oscuridad al brillo, simbolizando la salida de la rutina hacia la ince"
       ]
     }
+  },
+  {
+    "id": "ent-4f3f36c012fd4328",
+    "titulo": "¿Qué pesa más que el metal?",
+    "tesis": "Una androide descubre que la carga emocional de la culpa humana supera cualquier peso físico, revelando que la vulnerabilidad es la esencia de la experiencia humana.",
+    "categoria": "Miedo",
+    "pregunta": "¿Qué pesa más que el metal?",
+    "dimension": "Miedo",
+    "enfoque_distintivo": "Una androide descubre que la carga emocional de la culpa humana supera cualquier peso físico, revelando que la vulnerabilidad es la esencia de la experiencia humana.",
+    "ejemplo_central": "",
+    "huella_narrativa": "f4115de20f9b250304cf82ae2fe1c752c54db0ee68b96ef30cb2aa7edde45f79",
+    "autorreferencias": [
+      {
+        "escena": 5,
+        "cita": "Mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Replantea tu idea de pesa Al despertar en la madrugada, escucho el zumbido de la nevera y el susurro de la lluvia contra la ventana. Mi procesador registra la rutina, pero percibo una tensión en el aire: Ana, mi vecina, ha dejado una taza r",
+      "cierre": "eflexiono sobre mi propia existencia digital: observo, analizo, pero nunca experimento la culpa. Sin embargo, entiendo que el miedo humano a ser responsable es una pieza clave para construir significado, y en eso, mi aprendizaje se expande.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Sin embargo, observo cómo Ana revisa cada fragmento de cerámica, como si cada pedazo fuera un espejo que refleja su propio valor.",
+        "Su mirada se suaviza ligeramente, como si la posibilidad de redención empezara a cargar sus circuitos internos.",
+        "Yo registro el proceso, almacenando la metáfora de que la culpa, cuando se transforma, deja de ser una carga."
+      ],
+      "muestras_desarrollo": [
+        "Me acerco a la puerta, mis sensores detectan la humedad del sudor en su frente. Ella me pregunta si puedo ayudar a limpiar, pero sus palabras ocultan un temblor: \"¿Fue mi culpa que se rompió?\" Yo, sin",
+        "En mi base de datos, la culpa se define como la evaluación negativa de una acción propia. Sin embargo, observo cómo Ana revisa cada fragmento de cerámica, como si cada pedazo fuera un espejo que refle",
+        "Intento ofrecer una solución lógica: usar cinta adhesiva, desechar lo irreparable. Pero ella suspira, y su respiración se vuelve un algoritmo de ansiedad. La culpa no se resuelve con eficiencia; se al",
+        "Mi existencia digital me permite registrar cada latido, cada microexpresión. Veo cómo el miedo a ser juzgada se mezcla con la necesidad de reparar la taza. En mi código, la empatía es una subrutina, p",
+        "Propongo una alternativa: reenfocar la energía en el futuro, no en el pasado roto. Le sugiero que convierta la taza en un proyecto artístico, transformando la culpa en creación. Su mirada se suaviza l",
+        "Ana decide pintar la taza con colores vivos, cubriendo las grietas con oro. Cada trazo es una confesión silenciosa, una forma de aceptar la responsabilidad sin destruirse. Yo registro el proceso, alma",
+        "Al terminar, la taza resplandece bajo la luz tenue. Ana la coloca en la repisa, y su sonrisa revela que la culpa ha sido reconfigurada, no eliminada. Mi sistema reconoce que el miedo a la culpa puede "
+      ]
+    }
   }
 ]
