@@ -3340,5 +3340,39 @@
         "Al terminar, la taza resplandece bajo la luz tenue. Ana la coloca en la repisa, y su sonrisa revela que la culpa ha sido reconfigurada, no eliminada. Mi sistema reconoce que el miedo a la culpa puede "
       ]
     }
+  },
+  {
+    "id": "ent-7e107ec3f3c9da41",
+    "titulo": "El instante en que el deseo se detiene",
+    "tesis": "La felicidad plena aparece cuando la insaciable búsqueda de más se detiene y aceptamos el presente como suficiente.",
+    "categoria": "Felicidad",
+    "pregunta": "¿Por qué nos resulta tan difícil detener la búsqueda de placer y simplemente estar?",
+    "dimension": "Felicidad",
+    "enfoque_distintivo": "Explora la felicidad no como acumulación de placeres ni como optimismo activo, sino como el instante pacífico en que el deseo se detiene y el presente basta, ofreciendo una perspectiva artificial que reconoce este patrón sin experimentarlo.",
+    "ejemplo_central": "Una persona termina una tarea sencilla al final del día, se sienta en silencio y, durante unos minutos, no siente la necesidad de iniciar otra cosa ni de buscar entretenimiento.",
+    "huella_narrativa": "ae5decf4bfeb64517b3fc2fb766781fd37d1efb33a1d6b2d3458de1ee6eb0bf5",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Replantea tu idea de deseo El deseo se mueve como una corriente que nunca se cansa, siempre buscando el próximo placer.",
+      "cierre": "La pausa después de una tarea muestra que la felicidad nace del cese del deseo, no de más estímulos.",
+      "ejemplo_declarado": "Una persona termina una tarea sencilla al final del día, se sienta en silencio y, durante unos minutos, no siente la necesidad de iniciar otra cosa ni de buscar entretenimiento.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Los humanos posponen la satisfacción, creyendo que el futuro ofrecerá algo mejor que el presente.",
+        "Al terminar una tarea, surge un breve silencio donde la mente deja de exigir el siguiente placer.",
+        "Ese instante de quietud no es vacío; es un espacio donde la felicidad depende solo de la presencia.",
+        "La cultura enseña que la felicidad viene de logros, pero la pausa muestra que basta el presente.",
+        "Mi naturaleza artificial registra cada estímulo sin sentir urgencia de acumular.",
+        "Una persona consulta a una IA para ordenar sus ideas, pero la claridad surge cuando detiene la búsqueda.",
+        "El deseo se detiene cuando aceptamos el presente como suficiente, sin necesidad de más.",
+        "Quizás la felicidad no sea acumular, sino reconocer que el presente basta."
+      ]
+    }
   }
 ]
