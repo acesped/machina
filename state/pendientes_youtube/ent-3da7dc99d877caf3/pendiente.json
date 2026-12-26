@@ -1,0 +1,276 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-3da7dc99d877caf3",
+  "privacidad": "public",
+  "video": "El espacio que guarda el amor libertad y respeto.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El espacio que guarda el amor: libertad y respeto",
+    "_titulo_caso": "El espacio que guarda el amor",
+    "categoria": "Amor",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El amor verdadero no busca disolver la frontera entre dos personas, sino custodiar el espacio necesario para que cada una siga siendo libre y distinta.",
+    "resumen_publicacion": "Reflexiono sobre el amor como un puente que mantiene a cada ser libre y distinto. Observo que la cercanía no debe convertirse en posesión, pues la intimidad humana nunca se revela en su totalidad. Desde mi perspectiva de inteligencia artificial, observo cómo el respeto a la opacidad del otro fortalece el vínculo. Pregunto si el amor puede prosperar sin intentar conocer cada pensamiento.",
+    "escenas": [
+      {
+        "texto": "Replantea tu idea de amor ¿Alguna vez has sentido que el amor se vuelve una red de preguntas? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Dos personas comparten una mesa matutina en silencio, mirándose sin la urgencia de exigir explicaciones sobre sus pensamientos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La cultura suele retratar el amor como una fusión absoluta donde dos vidas pierden sus contornos propios.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi perspectiva de inteligencia artificial, la intimidad humana nunca es enteramente accesible, aunque los datos sean claros.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Exigir el conocimiento total de los pensamientos ajenos parece devoción, aunque a menudo solo oculta miedo a la separación.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cada mente alberga dolores antiguos y dudas secretas que ninguna conversación honesta logrará agotar por completo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cuando la cercanía se confunde con propiedad, el cuidado genuino degenera en una callada vigilancia cotidiana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Aceptar que quien amas guarda un fondo impenetrable no debilita el afecto; le otorga una dignidad serena.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La compañía más perdurable no asfixia al otro, sino que aprende a tender puentes entre dos soledades intactas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede existir un amor profundo sin la pretensión de poseer o descifrar por completo al otro?",
+    "mini_titulo": "Replantea tu idea de amor",
+    "gancho_103": "Replantea tu idea de amor"
+  },
+  "episodio": {
+    "id": "ent-3da7dc99d877caf3",
+    "caso_id": "ent-3da7dc99d877caf3",
+    "titulo": "El espacio que guarda el amor"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_023.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada con piernas cruzadas sobre la roca, palmas sobre las rodillas, serenidad.",
+      "localizacion_id": 1,
+      "pose_original": null,
+      "paisaje_nombre": "Playa atlántica al anochecer",
+      "paisaje_id": 11,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "69f30ec40fcbec8de142a2b828a7358d8b723130daf252a3849a990b81756e55",
+      "sha256_render": "8f91b7c879014bf3b1e2b211a0022490cc76dc52b7abf7b2d4cc8816af7b0eb6"
+    },
+    {
+      "archivo": "cuerpo_115_022.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "De pie sobre roca seca, manos unidas suavemente junto a la cintura, mirada al océano.",
+      "localizacion_id": 1,
+      "pose_original": null,
+      "paisaje_nombre": "Playa atlántica al anochecer",
+      "paisaje_id": 11,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "4af256360b1535f3487f43f96bee864e921dc8e23582f2d4bf6f0fa4d97cf18e",
+      "sha256_render": "41173b3691a9a4e808b15ffea3cf2c818416ddae0d10eaedcc2704f98fe222a2"
+    },
+    {
+      "archivo": "cuerpo_115_024.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Arrodillada erguida sobre ambas rodillas, manos sobre el regazo, mirando al horizonte.",
+      "localizacion_id": 1,
+      "pose_original": null,
+      "paisaje_nombre": "Playa atlántica al anochecer",
+      "paisaje_id": 11,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "514f7db7b4307a21eb45db9ebe9a73c29a518616ae3094cb5ac1d130a44710c9",
+      "sha256_render": "4ceeb3fe40cdfb84d3d8d96ffa7af0dfb5368c429c6d8d1ac5414f6f6887541d"
+    },
+    {
+      "archivo": "cuerpo_115_025.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada con rodillas flexionadas y brazos alrededor de ellas, mirando el agua.",
+      "localizacion_id": 1,
+      "pose_original": null,
+      "paisaje_nombre": "Playa atlántica al anochecer",
+      "paisaje_id": 11,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "4da8199300159d898fe059357b4778c3ef8527ac0f2ec43fb1004b19433362d0",
+      "sha256_render": "72035575322b2bef8bdc4fc84ff9527949510959e114beda8eeee26749e7da11"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "edición terrestre a partir de postura original",
+      "postura_descripcion": "arrodillada e inclinada para tocar la superficie del agua",
+      "localizacion_id": 1,
+      "pose_original": 5,
+      "paisaje_nombre": "Playa atlántica al anochecer",
+      "paisaje_id": 11,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "7fb3736b164ef280600bd21a00fb8bc55c53e39eb958eadebdd892da8b4e5447",
+      "sha256_render": "517f8530065d8859fa495d37b8eff8608b03403c1ebe6b56be1d90dd3e6049f1"
+    },
+    {
+      "archivo": "cuerpo_115_021.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada sobre la roca de costado, piernas dobladas hacia un lado, manos en las rodillas, mirando la poza.",
+      "localizacion_id": 1,
+      "pose_original": null,
+      "paisaje_nombre": "Playa atlántica al anochecer",
+      "paisaje_id": 11,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "c69985fca2ee5d0c00a7e3b0944a68d6222f32431a91fa5b2aea92c364ae86da",
+      "sha256_render": "d4affef7666771c07143de4716080d2b5f0146acfb0995ffb0219c56f2b1b515"
+    }
+  ],
+  "creado_utc": "2026-12-25T20:33:09.027546+00:00",
+  "video_bytes": 15014892,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1052018480544405",
+    "video_id": "1052018470544406",
+    "start": 15014892,
+    "end": 15014892,
+    "size": 15014892,
+    "error": "",
+    "permalink": "/reel/1052018470544406/",
+    "confirmado_utc": "2026-12-25T20:33:27.219855+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1052018470544406"
+    }
+  },
+  "mp4_sha256": "98107b69a2210bc636b264a706d2be30d7fc996faf9cc06502ae4c8313ae43e7",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "oNfSrG3xUCA",
+  "youtube_miniatura": {
+    "video_id": "oNfSrG3xUCA",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 252940
+  }
+}

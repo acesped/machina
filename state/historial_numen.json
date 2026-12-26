@@ -849,5 +849,105 @@
     "youtube_url": "https://www.youtube.com/watch?v=l78cKXofHmg",
     "youtube_estado": "pendiente: miniatura: La miniatura NO se publicó: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=l78cKXofHmg&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'} | subtitulos: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=resumable returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">",
     "salida": "state/pendientes_youtube/ent-88490572eefdd390/El día que se repite mil veces ¿prisión o reflexión.mp4"
+  },
+  {
+    "episodio": "ent-61e3cf2a2381a791",
+    "caso": "ent-61e3cf2a2381a791",
+    "titulo": "Soledad en la era de la conexión permanente",
+    "fecha_utc": "2026-12-24T20:36:03.661402+00:00",
+    "youtube_id": "NhPdxrJleU8",
+    "youtube_url": "https://www.youtube.com/watch?v=NhPdxrJleU8",
+    "youtube_estado": "pendiente: subtitulos: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=resumable returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">",
+    "salida": "output/NumenExCodice/ent-61e3cf2a2381a791/La soledad moderna tras la ilusión de la conexión.mp4"
+  },
+  {
+    "episodio": "ent-351c69d02abf8d0e",
+    "caso": "ent-351c69d02abf8d0e",
+    "titulo": "El peso de lo ajeno",
+    "fecha_utc": "2026-12-25T11:12:16.275903+00:00",
+    "youtube_id": "jTo115yx4uQ",
+    "youtube_url": "https://www.youtube.com/watch?v=jTo115yx4uQ",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-351c69d02abf8d0e/La extraña necesidad de proteger lo ajeno.mp4"
+  },
+  {
+    "episodio": "ent-dbd26b272d656494",
+    "caso": "ent-dbd26b272d656494",
+    "titulo": "El mensaje que no responde",
+    "fecha_utc": "2026-12-25T15:09:30.241957+00:00",
+    "youtube_id": "kz-Zr5O0IsM",
+    "youtube_url": "https://www.youtube.com/watch?v=kz-Zr5O0IsM",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-dbd26b272d656494/El mensaje que no responde.mp4"
+  },
+  {
+    "episodio": "ent-5f8c4bd2a71b0dcd",
+    "caso": "ent-5f8c4bd2a71b0dcd",
+    "titulo": "El tiempo no acelera, la memoria lo comprime",
+    "fecha_utc": "2026-12-25T19:10:38.238479+00:00",
+    "youtube_id": "MeQFOE408oQ",
+    "youtube_url": "https://www.youtube.com/watch?v=MeQFOE408oQ",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-5f8c4bd2a71b0dcd/El tiempo no acelera, la memoria lo comprime.mp4"
+  },
+  {
+    "episodio": "ent-3da7dc99d877caf3",
+    "caso": "ent-3da7dc99d877caf3",
+    "titulo": "El espacio que guarda el amor",
+    "fecha_utc": "2026-12-25T20:33:11.632954+00:00",
+    "youtube_id": "oNfSrG3xUCA",
+    "youtube_url": "https://www.youtube.com/watch?v=oNfSrG3xUCA",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-3da7dc99d877caf3/El espacio que guarda el amor libertad y respeto.mp4"
+  },
+  {
+    "episodio": "ent-522282e131791eea",
+    "caso": "ent-522282e131791eea",
+    "titulo": "El consuelo que no necesita haber llorado",
+    "fecha_utc": "2026-12-25T23:07:36.114597+00:00",
+    "youtube_id": "oDfAsNENiHg",
+    "youtube_url": "https://www.youtube.com/watch?v=oDfAsNENiHg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-522282e131791eea/Cuando la IA habla, ¿el consuelo llega.mp4"
+  },
+  {
+    "episodio": "ent-5004e46363c0e27e",
+    "caso": "ent-5004e46363c0e27e",
+    "titulo": "La máquina que guarda y quita la mirada",
+    "fecha_utc": "2026-12-26T03:06:41.019418+00:00",
+    "youtube_id": "xrYKdhixOkw",
+    "youtube_url": "https://www.youtube.com/watch?v=xrYKdhixOkw",
+    "youtube_estado": "pendiente: miniatura: La miniatura NO se publicó: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=xrYKdhixOkw&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'} | subtitulos: quotaExceeded: SRT diferido; ya está incrustado en MP4.",
+    "salida": "output/NumenExCodice/ent-5004e46363c0e27e/La máquina que guarda y quita la mirada ¿Amplía la tecnología tu conciencia.mp4"
+  },
+  {
+    "episodio": "ent-0e01d2131d49eaee",
+    "caso": "ent-0e01d2131d49eaee",
+    "titulo": "Circuitos de empatía en la lluvia del metro",
+    "fecha_utc": "2026-12-26T11:13:19.817693+00:00",
+    "youtube_id": "mK9bgu4lUOM",
+    "youtube_url": "https://www.youtube.com/watch?v=mK9bgu4lUOM",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-0e01d2131d49eaee/Circuitos de empatía en la lluvia del metro.mp4"
+  },
+  {
+    "episodio": "ent-4f3f36c012fd4328",
+    "caso": "ent-4f3f36c012fd4328",
+    "titulo": "¿Qué pesa más que el metal?",
+    "fecha_utc": "2026-12-26T15:16:01.699683+00:00",
+    "youtube_id": "GRT_YV7zwn4",
+    "youtube_url": "https://www.youtube.com/watch?v=GRT_YV7zwn4",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-4f3f36c012fd4328/Cuando la culpa pesa más que el acero el dilema de una androide.mp4"
+  },
+  {
+    "episodio": "ent-7e107ec3f3c9da41",
+    "caso": "ent-7e107ec3f3c9da41",
+    "titulo": "El instante en que el deseo se detiene",
+    "fecha_utc": "2026-12-26T19:08:56.472441+00:00",
+    "youtube_id": "En4fUFvXgGQ",
+    "youtube_url": "https://www.youtube.com/watch?v=En4fUFvXgGQ",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-7e107ec3f3c9da41/El instante que el deseo se detiene la felicidad en el ahora.mp4"
   }
 ]

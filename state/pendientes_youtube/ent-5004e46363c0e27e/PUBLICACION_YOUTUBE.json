@@ -1,0 +1,10 @@
+{
+  "episodio": "ent-5004e46363c0e27e",
+  "caso": "ent-5004e46363c0e27e",
+  "titulo": "La máquina que guarda y quita la mirada",
+  "fecha_utc": "2026-12-26T03:06:41.019418+00:00",
+  "youtube_id": "xrYKdhixOkw",
+  "youtube_url": "https://www.youtube.com/watch?v=xrYKdhixOkw",
+  "youtube_estado": "pendiente: miniatura: La miniatura NO se publicó: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=xrYKdhixOkw&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'} | subtitulos: quotaExceeded: SRT diferido; ya está incrustado en MP4.",
+  "salida": "state/pendientes_youtube/ent-5004e46363c0e27e/La máquina que guarda y quita la mirada ¿Amplía la tecnología tu conciencia.mp4"
+}

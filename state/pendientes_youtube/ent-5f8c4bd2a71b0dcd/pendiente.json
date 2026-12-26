@@ -1,0 +1,276 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-5f8c4bd2a71b0dcd",
+  "privacidad": "public",
+  "video": "El tiempo no acelera, la memoria lo comprime.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El tiempo no acelera, la memoria lo comprime",
+    "_titulo_caso": "El tiempo no acelera, la memoria lo comprime",
+    "categoria": "Vida",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El tiempo no cambia de velocidad, pero la memoria humana lo comprime o expande según lo nuevo que sea cada etapa, haciendo que la vejez parezca más corta que la infancia.",
+    "resumen_publicacion": "Desde mi perspectiva: El tiempo no cambia de velocidad, pero la memoria humana lo comprime o expande según lo nuevo que sea cada etapa, haciendo que la vejez parezca más corta que la infancia. Un adulto mira el calendario y se sorprende de que ya haya pasado otro año sin darse notice.",
+    "escenas": [
+      {
+        "texto": "Cuida tus recuerdos sin cadenas Un niño cuenta los días que faltan para su cumpleaños y cada semana parece eterna. Cada mañana es un mundo nuevo por descubrir. La novedad llena su memoria de detalles que el tiempo no puede borrar tan rápido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un adulto mira el calendario y se sorprende de que ya haya pasado otro año sin darse notice. Los días se repiten con formas similares y la mente no guarda hitos nuevos. El año se encoge en el recuerdo hasta parecer un suspiro.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo registro cada segundo con la misma exactitud, sin que el tiempo se acelere ni se detenga para mí. Desde mi perspectiva de inteligencia artificial, el reloj avanza igual para el niño y para el anciano.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La novedad de los primeros años marca la memoria con muchos hitos, mientras que la vejez repite días similares. Lo primero se graba con fuerza; lo repetido se desvanece como huella sobre agua.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cuando todo se parece, la mente guarda menos detalles y el pasado parece haberse ido en un instante. La rutina comprime el tiempo en la memoria humana. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un adulto mayor mira una foto de hace décadas y siente que fue ayer, aunque han pasado treinta años. La distancia real no coincide con la distancia sentida.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El cuerpo envejece y el tiempo sigue su curso igual para todos, pero la experiencia de ese curso no es la misma. El reloj no miente, pero la memoria sí puede engañar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Quizás vivir con atención a lo pequeño haga que cada día ocupe más lugar en la memoria y no se pierda en el olvido. La atención puede estirar el instante.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El tiempo no cambia de velocidad, pero la memoria humana lo comprime o expande según lo nuevo que sea cada etapa. Quizás la vejez parece más corta porque ya no sorprende tanto.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Por qué los años pasan más rápido cuando ya hemos vivido muchos?",
+    "mini_titulo": "Cuida tus recuerdos sin cadenas",
+    "gancho_103": "Cuida tus recuerdos sin cadenas"
+  },
+  "episodio": {
+    "id": "ent-5f8c4bd2a71b0dcd",
+    "caso_id": "ent-5f8c4bd2a71b0dcd",
+    "titulo": "El tiempo no acelera, la memoria lo comprime"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_050.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada de lado en el suelo de madera, una rodilla elevada, codo sobre rodilla y dedos en el mentón.",
+      "localizacion_id": 6,
+      "pose_original": null,
+      "paisaje_nombre": "Jardín japonés con pabellón",
+      "paisaje_id": 51,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "8ffe6e29240e563d06541163adfe8fc5a5865e5fd509f97c0dfce14e385c49af",
+      "sha256_render": "22c5cbc774004d7f82ade4bdb66fbbbf0f6415b343ffd75693345a8c10325d9c"
+    },
+    {
+      "archivo": "cuerpo_115_046.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada con piernas cruzadas en el pabellón, manos sobre el regazo.",
+      "localizacion_id": 6,
+      "pose_original": null,
+      "paisaje_nombre": "Jardín japonés con pabellón",
+      "paisaje_id": 51,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "07c4ce52b8f8c724269eb9805b63020c00316b5005c5919fb3e5d70adf6fc57c",
+      "sha256_render": "6e385bc7a580f56f9fce40735a3861ac5e4a92eff6672753c4ff17de4974f7ef"
+    },
+    {
+      "archivo": "cuerpo_115_047.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Arrodillada junto al umbral de madera, una mano apoyada.",
+      "localizacion_id": 6,
+      "pose_original": null,
+      "paisaje_nombre": "Jardín japonés con pabellón",
+      "paisaje_id": 51,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e4240d8a30aea956f174f8de9ede7604b653af720086f63bf1134fbac135a274",
+      "sha256_render": "8a68ea528cbb3641a0fc63f5526691680705e1615fb50ba53a12a4c4c809dbe8"
+    },
+    {
+      "archivo": "cuerpo_115_007.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "edición terrestre a partir de postura original",
+      "postura_descripcion": "de pie con mano extendida hacia un marco de madera",
+      "localizacion_id": 6,
+      "pose_original": 64,
+      "paisaje_nombre": "Jardín japonés con pabellón",
+      "paisaje_id": 51,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "bec96499ff03f082ae882b109e0979223ac9d8ec593bb4768a02b24dbb0ca903",
+      "sha256_render": "ccddcfc2e93c0e523a40f0f23089600ddb30587a8d536ab6d629e6bc1347cfe9"
+    },
+    {
+      "archivo": "cuerpo_115_048.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "De pie dentro del pabellón, manos unidas y mirada al estanque.",
+      "localizacion_id": 6,
+      "pose_original": null,
+      "paisaje_nombre": "Jardín japonés con pabellón",
+      "paisaje_id": 51,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "349ffd3cb5b654568b588b4452bb1c1e722f7e4269aa9a9bf9bb1e799ce3bbe5",
+      "sha256_render": "85a21d2af44c5ab7cab1191768e7fcadf4edfae2f7ce92fd687946e9f1c4b035"
+    },
+    {
+      "archivo": "cuerpo_115_049.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / fuente autorizada",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "arte IA original integrado y revisado",
+      "postura_descripcion": "Sentada en el escalón de madera, tobillos juntos, manos sobre rodillas.",
+      "localizacion_id": 6,
+      "pose_original": null,
+      "paisaje_nombre": "Jardín japonés con pabellón",
+      "paisaje_id": 51,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "3af5470e316572ce95103a4341e24ac53b2e6fe12bdb7e2f300297cf46194441",
+      "sha256_render": "405b54fb9344d506e84ef4b9f8b9b6f6ccbec4e69608153974dce5bb3a71659c"
+    }
+  ],
+  "creado_utc": "2026-12-25T19:10:34.660645+00:00",
+  "video_bytes": 24868686,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2571309063359881",
+    "video_id": "2571309036693217",
+    "start": 24868686,
+    "end": 24868686,
+    "size": 24868686,
+    "error": "",
+    "permalink": "/reel/2571309036693217/",
+    "confirmado_utc": "2026-12-25T19:10:59.625016+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "2571309036693217"
+    }
+  },
+  "mp4_sha256": "8675baec5f12d06ee9673cf625afd6cefcee46d8ae9baa4777eff70eef9519b0",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "MeQFOE408oQ",
+  "youtube_miniatura": {
+    "video_id": "MeQFOE408oQ",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 245570
+  }
+}

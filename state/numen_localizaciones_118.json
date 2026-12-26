@@ -63,5 +63,174 @@
     "inicio": 49,
     "final": 7,
     "localizacion": 6
+  },
+  "ent-edbf7a4a22db741e": {
+    "posturas": [
+      24,
+      25,
+      23,
+      4,
+      21,
+      22
+    ],
+    "inicio": 24,
+    "final": 22,
+    "localizacion": 1
+  },
+  "ent-280cef1ecd57f06d": {
+    "posturas": [
+      28,
+      29,
+      18,
+      30,
+      27,
+      26
+    ],
+    "inicio": 28,
+    "final": 26,
+    "localizacion": 2
+  },
+  "ent-bbb764aee621af0a": {
+    "posturas": [
+      45,
+      44,
+      41,
+      6,
+      42,
+      43
+    ],
+    "inicio": 45,
+    "final": 43,
+    "localizacion": 5
+  },
+  "ent-351c69d02abf8d0e": {
+    "posturas": [
+      35,
+      33,
+      31,
+      34,
+      32,
+      1
+    ],
+    "inicio": 35,
+    "final": 1,
+    "localizacion": 3
+  },
+  "ent-dbd26b272d656494": {
+    "posturas": [
+      39,
+      3,
+      38,
+      40,
+      37,
+      36
+    ],
+    "inicio": 39,
+    "final": 36,
+    "localizacion": 4
+  },
+  "ent-5f8c4bd2a71b0dcd": {
+    "posturas": [
+      50,
+      46,
+      47,
+      7,
+      48,
+      49
+    ],
+    "inicio": 50,
+    "final": 49,
+    "localizacion": 6
+  },
+  "ent-3da7dc99d877caf3": {
+    "posturas": [
+      23,
+      22,
+      24,
+      25,
+      4,
+      21
+    ],
+    "inicio": 23,
+    "final": 21,
+    "localizacion": 1
+  },
+  "ent-522282e131791eea": {
+    "posturas": [
+      29,
+      18,
+      30,
+      26,
+      27,
+      28
+    ],
+    "inicio": 29,
+    "final": 28,
+    "localizacion": 2
+  },
+  "ent-5004e46363c0e27e": {
+    "posturas": [
+      41,
+      43,
+      45,
+      42,
+      6,
+      44
+    ],
+    "inicio": 41,
+    "final": 44,
+    "localizacion": 5
+  },
+  "ent-802fb1c821634598": {
+    "posturas": [
+      33,
+      32,
+      34,
+      1,
+      31,
+      35
+    ],
+    "inicio": 33,
+    "final": 35,
+    "localizacion": 3
+  },
+  "ent-0e01d2131d49eaee": {
+    "posturas": [
+      38,
+      36,
+      3,
+      39,
+      40,
+      37
+    ],
+    "inicio": 38,
+    "final": 37,
+    "localizacion": 4
+  },
+  "ent-4f3f36c012fd4328": {
+    "posturas": [
+      47,
+      7,
+      50,
+      46,
+      49,
+      48
+    ],
+    "inicio": 47,
+    "final": 48,
+    "localizacion": 6
+  },
+  "ent-7e107ec3f3c9da41": {
+    "posturas": [
+      22,
+      4,
+      21,
+      24,
+      23,
+      25
+    ],
+    "inicio": 22,
+    "final": 25,
+    "localizacion": 1
   }
 }
