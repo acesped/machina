@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 12.6 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 12.8 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=12.6', flush=True)
+        print('NUMEN_VERSION=12.8', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -6154,8 +6154,7 @@ def _ent_validar_aprovechable(d, memoria):
     for m in memoria:
         if m.get('huella_narrativa')==huella:
             raise ValueError('Reflexión demasiado cercana al historial: texto narrativo idéntico')
-    try:_ent_originalidad_local(d,memoria)
-    except ValueError as exc:print(f'Editorial {VERSION_SCRIPT} | aviso de similitud (no bloqueante): {exc}',flush=True)
+    _ent_originalidad_local(d,memoria)
     print(f'Editorial {VERSION_SCRIPT} | contenido recuperado: {n} palabras, {len(d["escenas"])} escenas',flush=True)
     return d
 
@@ -6601,6 +6600,11 @@ def _ent_validar_coherencia(fn, enfoque, d, memoria=None):
                 'true o false sin comillas para estas claves: '+', '.join(campos)+'. '
                 'Decide cada valor según la evidencia y conserva las citas verificables.')
             continue
+        if memoria is not None and r.get('original') is False:
+            clave=_univ_normalizar(str(r.get('coincidencia') or ''))
+            if len(clave)>=10:
+                match=next((str(x.get('titulo','')) for x in _v127_pares(memoria) if clave in _univ_normalizar(str(x.get('titulo','')))),None)
+                if match:raise ValueError('Reflexión demasiado cercana al historial (revisión semántica): '+match[:140])
         refs=r.get('autorreferencias')
         if isinstance(refs,list):
             resueltas=[]
@@ -6682,7 +6686,7 @@ def _ent_validar_coherencia(fn, enfoque, d, memoria=None):
             coincidencia=str(r.get('coincidencia') or '').strip()
             # El título o la pregunta coincidente se exige en la evidencia de
             # duplicidad; un reproche de estilo no prueba una repetición.
-            fuentes=[str(x.get('titulo','')).strip() for x in memoria if isinstance(x,dict)]
+            fuentes=[str(x.get('titulo','')).strip() for x in _v127_pares(memoria) if isinstance(x,dict)]
             clave=_univ_normalizar(coincidencia)
             antecedente=next((x for x in fuentes if clave and len(clave)>=10 and (_univ_normalizar(x)==clave or clave in _univ_normalizar(x))),None)
             if antecedente:
@@ -7134,7 +7138,7 @@ def _ent_generar(memoria, metricas):
                 pendiente=_ent_validar(_ent_repartir_escenas(_ent_normalizar_borrador(copy.deepcopy(previo['borrador']),enfoque)),memoria,flexible=True)
                 print(f'Editorial {VERSION_SCRIPT} | borrador recuperado para revisión',flush=True)
             except ValueError as exc:
-                errores.append(str(exc));pendiente=None
+                errores.append(str(exc));pendiente=None;enfoque=None
     def guardar():
         _ent_checkpoint(enfoque,pendiente,'revision_pendiente' if pendiente is not None else 'generacion','',descartes)
     def terminar(d):
@@ -7174,7 +7178,10 @@ def _ent_generar(memoria, metricas):
                 msg=str(exc)
                 errores.append(f'{motor}: {type(exc).__name__}: {msg[:300]}')
                 print(f'Editorial {VERSION_SCRIPT} | revisión no confirmada: {errores[-1]}',flush=True)
-                # La revisión remota es orientativa. Conservar el candidato original.
+                # Nunca convertir un dictamen explícito de duplicidad en aprobación local.
+                if 'demasiado cercana al historial' in msg.lower():
+                    descartes.append(enfoque or {});pendiente=None;enfoque=None;guardar();continue
+                # Fallos técnicos o de estilo conservan el borrador; el filtro local sigue obligatorio.
                 break
             return terminar(d)
         except requests.exceptions.RequestException as exc:
@@ -46945,6 +46952,7 @@ def _ent_main():
         raise ValueError('NumenExCodice solo admite modelos gratuitos en OpenRouter.')
     print('Deus Digitalis | motor reflexivo autónomo',VERSION_SCRIPT,flush=True)
     historial=ruta_historial(); memoria=_ent_read(MEMORIA,[])
+    _v127_cargar_antecedentes(historial)
     if not isinstance(memoria,list):raise ValueError('Memoria inválida: no sobrescribir.')
     cobertura=_ent_cobertura(memoria)
     print(f'Editorial {VERSION_SCRIPT} | {len(memoria)} registros históricos / objetivo {NUMEN_META_EDITORIAL}+ | dimensión prioritaria: {_ent_elegir_dimension(memoria)} | cobertura clasificada: {sum(cobertura.values())}',flush=True)
@@ -46987,6 +46995,7 @@ def _ent_main():
             if d['id'] in existentes:raise AplazamientoEditorial('ID narrativo ya registrado; no se publica un duplicado.')
         _cola_json(BORRADOR,d)
         PROGRESO_EDITORIAL.unlink(missing_ok=True)
+    _v127_confirmar_novedad(d,memoria)
     subtitulo=_ent_subtitulo(d)
     if d.get('mini_subtitulo')!=subtitulo:
         d['mini_subtitulo']=subtitulo;_cola_json(BORRADOR,d)
@@ -47013,9 +47022,9 @@ def _ent_main():
     caso['_intro_113']=True
     caso['_largo_116']=True
     if NUMEN_ADAPTATIVO and empaque.get('candidatos'):
-        caso['titulo']=empaque['candidatos'][0]['titulo']
+        caso['titulo']=gancho[0].upper()+gancho[1:]+': '+subtitulo[0].lower()+subtitulo[1:]
     _v101_fase('imagenes_rubias_y_miniaturas',eid)
-    fotos,creditos,mapa,paisajes=_v115_visual(d,carpeta)
+    fotos,creditos,mapa,paisajes=_v128_visual(d,carpeta)
     caso['_mapa_visual']=mapa
     caso['_paisajes_115']=paisajes
     thumb=_v10_thumb(caso,fotos,carpeta,empaque)
@@ -47454,7 +47463,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '12.6'
+VERSION_SCRIPT = '12.8'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -47590,7 +47599,7 @@ def _ent_enfoque(fn,memoria,descartes=None):
             'Usa datos históricos y tendencias aportadas solo si existen; explora categorías nuevas. '
             'No inventes estadísticas. Devuelve JSON {"candidatos":[...]}. Categorías: '+json.dumps(list(NUMEN_DIMENSIONES),ensure_ascii=False)
             +'\nContexto: '+json.dumps(ctx,ensure_ascii=False)
-            +'\nEvita: '+json.dumps([m.get('titulo') for m in memoria[-60:] if isinstance(m,dict)]+[x.get('tema') for x in (descartes or []) if isinstance(x,dict)],ensure_ascii=False))
+            +'\nEvita repetir tesis aunque cambies el título, protagonista, lugar o pregunta. Diversifica conflictos, decisiones y consecuencias, no solo palabras. Prioriza ámbitos poco tratados.\nEvita: '+json.dumps([m.get('titulo') for m in memoria[-30:] if isinstance(m,dict)]+[x.get('tema') for x in (descartes or []) if isinstance(x,dict)],ensure_ascii=False)+_v127_contexto_novedad(memoria))
     try:
         raw=fn(prompt); candidatos=[]
         def num(x):
@@ -47602,7 +47611,10 @@ def _ent_enfoque(fn,memoria,descartes=None):
             if not 12<=len(tema)<=95 or dim not in NUMEN_DIMENSIONES:continue
             try:_ent_originalidad_local({'titulo':tema,'tema':tema,'pregunta':tema,'dimension':dim},memoria)
             except ValueError:continue
-            score=.30*num(c.get('relevancia'))+.30*num(c.get('curiosidad'))+.25*num(c.get('originalidad'))+.15*num(c.get('claridad'))
+            cuentas=_ent_cobertura(memoria)
+            score=.24*num(c.get('relevancia'))+.24*num(c.get('curiosidad'))+.32*num(c.get('originalidad'))+.20*num(c.get('claridad'))
+            score+=2/(1+cuentas.get(dim,0)-min(cuentas.values()))
+            score-=1.4*sum(_ent_dimension(m)==dim for m in memoria[-4:])
             # Explotación moderada de señales reales; no penaliza dimensiones sin datos.
             perf=[x['porcentaje_visto'] for x in ctx['resultados_con_muestra_minima'] if x.get('dimension')==dim and isinstance(x.get('porcentaje_visto'),(int,float))]
             if len(perf)>=2:score+=max(-1,min(1,(sum(perf)/len(perf)-50)/25))
@@ -47651,7 +47663,7 @@ def _v10_empaque(d,carpeta):
         _cola_json(p,res);return res
     prompt=('Trabaja únicamente sobre este monólogo ya aprobado. Propón una pregunta de gancho breve, natural y específica, de 2 a 6 palabras y máximo 36 caracteres contando los signos ¿?. No recortes frases ni uses preguntas genéricas. Debe expresar el conflicto central del guion y contener un término temático concreto. Propón además 3 opciones de título del video (35–65 caracteres si natural); en las tres miniaturas usa exactamente esa pregunta. '
             'El primero debe ser la mejor recomendación editorial: concreto, atractivo, fiel al argumento, sin prometer hechos no narrados. Incluye subtitulos_largo: tres frases nominales de 3–7 palabras, hasta 46 caracteres, perspectiva reflexiva y compasiva de la protagonista artificial, resumen revelador de la tesis aprobada. Evita repetir el título o dar órdenes, no usar preguntas ni frases genéricas. Ejemplo de tono: El valor oculto del descanso. '
-            'Para la portada del LARGO incluye también acciones_largo: lista de seis acciones imperativas diferentes, 3–5 palabras (máximo 6), hasta 36 caracteres, emoción reconocible, dilema o paradoja inesperada, empezar por palabras con significado. Nunca uses signos de pregunta ni formulación interrogativa, no usar sensacionalismo ni prometer una respuesta ausente. Todas deben representar la tesis aprobada. Diversifica pregunta, paradoja y observación. Genera un Short AUTÓNOMO de 65–105 palabras en español '
+            'Para la portada del LARGO incluye también acciones_largo: lista de seis acciones imperativas completas y naturales, 3–5 palabras (máximo 6), hasta 36 caracteres. Verbo en imperativo + complemento con sentido completo. Nada de frases truncadas, conectores finales, sustantivos sueltos ni objetos genéricos. Ejemplos: Protege tu intimidad, Suelta el peso del pasado, Acepta la frustración, emoción reconocible, dilema o paradoja inesperada, empezar por palabras con significado. Nunca uses signos de pregunta ni formulación interrogativa, no usar sensacionalismo ni prometer una respuesta ausente. Todas deben representar la tesis aprobada. Diversifica pregunta, paradoja y observación. Genera un Short AUTÓNOMO de 65–105 palabras en español '
             'con gancho inmediato, desarrollo, ejemplo concreto y conclusión que se entienda sin el largo; la última frase debe conectar naturalmente con la pregunta inicial sin repetirla ni dejar inconclusa la respuesta. Voz ficticia Deus Digitalis; sin saludos ni venta. '
             'Devuelve JSON {"gancho":"¿...?","acciones_largo":["Suelta el peso del pasado","Recupera tu libertad interior"],"subtitulos_largo":["El valor oculto del descanso"],"candidatos":[{"titulo":"...","miniatura":"..."}],"short":{"titulo":"...","texto":"..."}}. '
             'Comienza el Short con la misma pregunta breve que propongas en gancho. Pregunta editorial de origen (no copiar si es extensa): '+str(d.get('pregunta',''))+'. Guion: '+json.dumps({'titulo':d['titulo'],'tesis':d['tesis'],'escenas':[e['texto'] for e in d['escenas']]},ensure_ascii=False))
@@ -47826,7 +47838,7 @@ def _v109_fondo_retrato(slot,vertical=False,hd=False):
     return bg,postura,caja
 
 
-# ==================== 12.6 | SISTEMA TIPOGRÁFICO DEUS DIGITALIS ====================
+# ==================== 12.8 | SISTEMA TIPOGRÁFICO DEUS DIGITALIS ====================
 # Fuente Montserrat Bold oficial integrada (SIL Open Font License 1.1), sin descargas.
 _V126_FONT_LICENSE = 'Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://openfontlicense.org\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded, \nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n"Font Software" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n"Reserved Font Name" refers to any names specified as such after the\ncopyright statement(s).\n\n"Original Version" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n"Modified Version" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n"Author" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.'
 _V126_FONT_B64 = (
@@ -49765,10 +49777,11 @@ _V126_FONT_B64 = (
     'SVd7F3sXU5P/B5Xhz7E='
 )
 _V126_FONT_SHA256 = '7fa93d7daa5c2f881a6727229c211782de6b76008fbd6346b3d7664e8fc83f43'
-_V126_ESTILO = 'deus_montserrat_oro_marfil_126'
-_V126_MARFIL = '#FFF5E2'
-_V126_ORO = '#FFC800'
+_V126_ESTILO = 'deus_condensada_blanco_amarillo_127'
+_V126_MARFIL = '#FFF9ED'
+_V126_ORO = '#FFD800'
 from functools import lru_cache as _v126_cache
+@_v126_cache(maxsize=1)
 @_v126_cache(maxsize=1)
 def _v126_font_bytes():
     import base64,zlib
@@ -49913,7 +49926,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
     for i,p in enumerate(candidatos):
         slot=orden[i]
         im,postura,caja=_v109_fondo_retrato(slot)
-        if caso.get('_largo_116'):im=_v124_calidez(im)
+        im=_v127_fondo_horizontal(im)
         dr=ImageDraw.Draw(im)
         titulo,sub=_v102_textos_portada(caso,p)
         subvisual=caso.get('_mini_subtitulo') or caso.get('mini_subtitulo') or sub
@@ -49923,7 +49936,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
         out=_v102_jpg(im,carpeta/f'miniatura_10_{i+1}.jpg')
         if i==0:
             hd,_,_=_v109_fondo_retrato(slot,hd=True)
-            if caso.get('_largo_116'):hd=_v124_calidez(hd)
+            hd=_v127_fondo_horizontal(hd)
             dh=ImageDraw.Draw(hd)
             _v126_portada_tipografia(hd,titulo,subvisual)
             hd.convert('RGB').save(carpeta/'portada_video_110.jpg','JPEG',quality=96,subsampling=0,optimize=True)
@@ -49934,7 +49947,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
                      'retrato_sha256':_v122_huella_retrato(slot) if caso.get('_largo_116') else None,
                      'banco_retratos':len(_V122_RETRATOS) if caso.get('_largo_116') else len(_V109_CENTROS),'paleta':_V124_PALETA if caso.get('_largo_116') else None,'accion_validada':bool(_v122_accion(titulo,36)) if caso.get('_largo_116') else None})
     _cola_json(carpeta/'PORTADAS_102.json',{'candidatos':meta,'seleccionada':salidas[0].name})
-    print('Portada 12.6 | Montserrat marfil/oro | primer plano rubio:',meta[0]['retrato_banco'],'/ banco:',meta[0]['banco_retratos'],'opciones |',meta[0]['postura'],'|',meta[0]['titulo'],'| fuente:',meta[0]['titulo_fuente_px'],'px',flush=True)
+    print('Portada 12.8 | Montserrat marfil/oro | primer plano rubio:',meta[0]['retrato_banco'],'/ banco:',meta[0]['banco_retratos'],'opciones |',meta[0]['postura'],'|',meta[0]['titulo'],'| fuente:',meta[0]['titulo_fuente_px'],'px',flush=True)
     return salidas[0]
 
 def _v102_portada_short(caso,fotos,dest,empaque):
@@ -50167,7 +50180,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
-        if not salida.is_file() or render.get('version')!='12.6' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
+        if not salida.is_file() or render.get('version')!='12.8' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
             bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
             # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
@@ -50194,7 +50207,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=round(dur+.25,3)))
             _v111_probe(tmp)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_116.json',{'portada':portada.name,'duracion':dur,'version':'12.6','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha})
+            _cola_json(dest/'SHORT_RENDER_116.json',{'portada':portada.name,'duracion':dur,'version':'12.8','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha})
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
         if render.get('portada_sha256')==hashlib.sha256(portada.read_bytes()).hexdigest():
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=render['fotograma_respaldo_s']))
@@ -50340,7 +50353,7 @@ def _v101_diagnostico():
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
     print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
-    print('NUMEN LARGOS 12.1 | 30 escenas IA integradas, sin archivos visuales externos obligatorios | objetivo 50 localizaciones | seis grupos iniciales.',flush=True)
+    print('NUMEN LARGOS 12.8 | fondos nocturnos IA:',len(_v128_banco()[1]),'/50 | un fondo fijo por episodio | posturas fuente:',len(_V128_POSES),'| sin API de imágenes',flush=True)
     print('NUMEN BANCO LEGADO 11.0 (no activo en largos) |',len(_v103_banco()),'/100 | generación de pago no activa en producción | ilustraciones individuales integradas:',len(NUMEN_META_107),flush=True)
     print('NUMEN NATIVO | originales 1920x1080:',len(NUMEN_RUBIA),'| nuevas fuentes:',{i:info['resolucion_nativa'] for i,info in NUMEN_META_107.items()},flush=True)
     print('NUMEN PORTADAS 12.3 |',len(_V122_RETRATOS),'retratos individuales de la androide rubia | 20 por ciclo sin repetición | 11 nuevos | Shorts independientes',flush=True)
@@ -51161,7 +51174,7 @@ def _v112_empaque_short(caso,empaque,dest,eid):
     p=Path(dest)/'EMPAQUE_SHORT_113.json'
     ref=_v121_ref_short(eid)
     previo=_ent_read(p,{})
-    if previo.get('version') in ('12.2','12.4','12.5','12.6'):
+    if previo.get('version') in ('12.2','12.4','12.5','12.6','12.7','12.8'):
         # Validar el contenido de nuevo en lugar de confiar en un cache incompleto.
         raw=dict(previo['short'],descripcion=previo['short']['descripcion'].split('\n\n')[0])
         return _v121_integrar_ref(previo['short'],caso,ref,cache=True)
@@ -51173,7 +51186,7 @@ def _v112_empaque_short(caso,empaque,dest,eid):
         base={'titulo':t,'tesis':caso.get('tesis'),'pregunta':caso.get('pregunta'),'escenas':[e['texto'] for e in caso['escenas']]}
         prompt=('Eres editor de Shorts filosóficos en español. Reescribe SOLO la idea central del guion aprobado, sin inventar hechos o prometer resultados. '
             'Entrega JSON con desarrollo, cierre, descripcion, hashtags (4 etiquetas sin #) y candidatos: una lista de TRES objetos con miniatura, apertura y subtitulo distintos, compatibles con el mismo desarrollo. '
-            'Cada título/miniatura: ACCIÓN imperativa de 3–6 palabras, máximo 40 caracteres. Empieza con verbo de acción (Suelta, Recupera, Abraza, Atrévete, Escucha, Rompe, Elige), sin preguntas ni signos de interrogación; revela una tensión humana específica y una acción coherente con la tesis. Evita títulos intercambiables y fórmulas vacías. Cada subtitulo: frase reveladora de 3–7 palabras, máximo 46 caracteres, distinta de la acción, que sintetice el descubrimiento desde la mirada compasiva de la androide. Ejemplo: El valor oculto del descanso. No usar preguntas, órdenes o eslóganes. '
+            'Cada título/miniatura: ACCIÓN imperativa completa de 3–6 palabras, máximo 40 caracteres. Verbo y complemento gramaticalmente completos, sin conectores finales, sin frases truncadas ni fórmulas abstractas. Empieza con verbo de acción (Suelta, Recupera, Abraza, Atrévete, Escucha, Rompe, Elige), sin preguntas ni signos de interrogación; revela una tensión humana específica y una acción coherente con la tesis. Evita títulos intercambiables y fórmulas vacías. Cada subtitulo: frase reveladora de 3–7 palabras, máximo 46 caracteres, distinta de la acción, que sintetice el descubrimiento desde la mirada compasiva de la androide. Ejemplo: El valor oculto del descanso. No usar preguntas, órdenes o eslóganes. '
             'Cada apertura: afirmación de 5–9 palabras (preferencia 5–7), máximo 60 caracteres, termina en punto. Las PRIMERAS CINCO palabras deben transmitir emoción, conflicto o reconocimiento personal; no gastes palabras en saludos ni preámbulos. Revela una idea útil desde el primer segundo y deja una tensión que el desarrollo resuelva. No repitas literalmente el título de acción. Prioriza una revelación que desafíe una creencia cotidiana y entregue valor inmediatamente, sin prometer bienestar ni una solución milagrosa. Ejemplos de tono, no copiar: Tu valor no depende del aplauso. Perdonar no te obliga a volver. '
             'Desarrollo: 29–56 palabras, empieza con una escena hipotética concreta en tercera persona (una persona realiza una acción cotidiana), luego explica la reflexión. No escribas la autorreferencia de la narradora: se incorporará automáticamente antes de esa escena. No inventes un hecho real observado. '
             'Cierre: 5–16 palabras, conclusión que resuelve la idea y aporta una acción o perspectiva, no moraleja vacía ni CTA. Total 45–78 palabras antes de añadir la breve autorreferencia artificial. '
@@ -51189,7 +51202,7 @@ def _v112_empaque_short(caso,empaque,dest,eid):
                 short=None
                 print('SHORT EDITOR 11.3 |',motor,type(exc).__name__,str(exc)[:125],flush=True)
         if short is None:short=_v112_local(caso,empaque,ref)
-    _cola_json(p,{'version':'12.6','short':short})
+    _cola_json(p,{'version':'12.8','short':short})
     print('SHORT AUTORREFERENCIA |',ref['id'],'/',ref['banco'],'|',ref['texto'],flush=True)
     print('SHORT EDITOR 12.1 |',short['origen_short'],'|',short['titulo'],'| primeras cinco:',short['gancho_editorial']['primeras_cinco'],'| apertura:',short['apertura'],'| puntuación heurística:',short['gancho_editorial']['puntuacion_heuristica'],flush=True)
     return short
@@ -52383,17 +52396,28 @@ def _v117_plan_cortes(bloques,fotos,fps):
 def _v117_render_largo(bloques,fotos,carpeta):
     carpeta=Path(carpeta);fps=FOTOGRAMAS_POR_SEGUNDO
     plan=_v117_plan_cortes(bloques,fotos,fps)
-    localizacion=_ent_read(carpeta/'PLANOS_115.json',{}).get('localizacion_id')
+    meta_pre=_ent_read(carpeta/'PLANOS_115.json',{})
+    localizacion=meta_pre.get('localizacion_id')
+    nocturno=meta_pre.get('paisaje_nocturno') is True
+    fijo=meta_pre.get('fondo_fijo_sha256') if nocturno else None
     if localizacion is not None:
         registro=_ent_read(carpeta/'creditos_imagenes.json',[])
         permitidos={c.get('archivo') for c in registro if c.get('localizacion_id')==localizacion}
+        if nocturno:
+            from PIL import Image
+            with Image.open(carpeta/meta_pre['fondo_archivo']) as bg:
+                if hashlib.sha256(bg.convert('RGB').tobytes()).hexdigest()!=fijo:raise RuntimeError('Fondo fijo alterado.')
+            for f,_,_ in plan:
+                if not any(c.get('archivo')==Path(f).name and c.get('fondo_fijo_sha256')==fijo and c.get('sha256_render')==hashlib.sha256(Path(f).read_bytes()).hexdigest() for c in registro):raise RuntimeError('Plano nocturno sin fondo fijo verificado.')
         if any(Path(f).name not in permitidos for f,_,_ in plan):
             raise RuntimeError('El montaje intentó usar una escena de otra localización.')
     clips=[];renderizados=[];inicio=0
     for n,(src,frames,tipo) in enumerate(plan):
         foto=carpeta/f'calidez124_{n:04d}.jpg'
         from PIL import Image
-        with Image.open(src) as im:_v124_calidez(im).convert('RGB').save(foto,'JPEG',quality=96,subsampling=0)
+        if nocturno:shutil.copyfile(src,foto)  # ya corregido por capas; no cambiar fondo
+        else:
+            with Image.open(src) as im:_v124_calidez(im).convert('RGB').save(foto,'JPEG',quality=96,subsampling=0)
         huella_calida=hashlib.sha256(foto.read_bytes()).hexdigest()
         if tipo=='cta':
             shutil.copyfile(foto,carpeta/'cta_terrestre.jpg')
@@ -52402,7 +52426,7 @@ def _v117_render_largo(bloques,fotos,carpeta):
         vf='scale=1920:1080:flags=lanczos,setsar=1,format=yuv420p'
         ffmpeg(['ffmpeg','-y','-loglevel','error','-filter_threads','2','-loop','1','-framerate',str(fps),'-i',str(foto),'-vf',vf,'-frames:v',str(frames),'-an','-c:v','libx264','-threads','2','-preset','fast','-crf','15','-pix_fmt','yuv420p',str(archivo)])
         clips.append(archivo)
-        renderizados.append({'archivo':Path(src).name,'inicio_frame':inicio,'frames':frames,'tipo':tipo,'localizacion_id':localizacion,'paleta':_V124_PALETA,'sha256_color':huella_calida})
+        renderizados.append({'archivo':Path(src).name,'inicio_frame':inicio,'frames':frames,'tipo':tipo,'localizacion_id':localizacion,'paleta':_V124_PALETA,'sha256_color':huella_calida,'fondo_fijo_sha256':fijo,'paisaje_nocturno':nocturno})
         inicio+=frames
     concat=carpeta/'v10_clips.ffconcat'
     concat.write_text('ffconcat version 1.0\n'+''.join(f"file '{c.name}'\n" for c in clips),encoding='utf-8')
@@ -52412,7 +52436,7 @@ def _v117_render_largo(bloques,fotos,carpeta):
     meta=_ent_read(carpeta/'PLANOS_115.json',{})
     meta.update(plan_renderizado=renderizados,planos_distintos=len(renderizados),repeticiones_fondo=0,frames_totales=inicio,paleta=_V124_PALETA,escenas_calidas=len(renderizados))
     _cola_json(carpeta/'PLANOS_115.json',meta)
-    print('MONTAJE LARGO 11.7 |',len(renderizados),'escenas independientes | repeticiones: 0',flush=True)
+    print('MONTAJE LARGO 12.8 |',len(renderizados),'poses distintas | fondo nocturno único:',bool(fijo),flush=True)
     return unido
 
 def _v117_test():
@@ -52608,7 +52632,7 @@ _V122_TEMAS=(
 (('silencio','callar'),('Rompe el silencio que pesa','Escucha lo que callas','Reconoce el peso del silencio')),
 (('libertad','libre'),('Defiende tu libertad de elegir','Recupera tu libertad interior','Abraza el valor de elegir')),
 (('identidad','mascara','fingir'),('Atrévete a vivir sin máscaras','Deja de esconder quién eres','Recupera tu identidad sin miedo')),
-(('tiempo','pasado','futuro'),('Deja de vivir en pasado','Recupera el tiempo que entregas','Vive antes de seguir esperando')),
+(('tiempo','pasado','futuro'),('Deja de vivir del pasado','Recupera el tiempo que entregas','Vive antes de seguir esperando')),
 (('felicidad','feliz'),('Deja de pedir permiso para vivir','Replantea tu idea de felicidad','Abraza la felicidad sin culpa')),
 (('control','controlar'),('Suelta la necesidad de control','Acepta lo que no controlas','Replantea tu deseo de controlar')),
 (('confianza','confiar'),('Abraza la valentía de confiar','Replantea tu forma de confiar','Cuida la confianza que entregas')),
@@ -52617,7 +52641,7 @@ _V122_TEMAS=(
 (('cambio','cambiar'),('Atrévete a cambiar sin culpa','Deja de temer el cambio','Abraza tu capacidad de cambiar')),
 (('verdad','mentira'),('Atrévete a mirar la verdad','Deja de esconder la verdad','Elige la verdad sin testigos')),
 (('dolor','sufrimiento'),('Escucha tu dolor sin juzgarlo','No dejes que el dolor decida','Reconoce tu dolor sin vergüenza')),
-(('rechazo','rechazar'),('No midas tu valor por rechazo','Deja de temer el rechazo','Separa tu valor del rechazo')),
+(('rechazo','rechazar'),('No confundas rechazo con fracaso','Deja de temer el rechazo','Separa tu valor del rechazo')),
 (('aprobacion','agradar'),('Deja de vivir para agradar','Reconoce tu valor sin aplausos','Libera tu vida de aprobación')),
 (('apego','soltar'),('Suelta sin dejar de amar','Rompe las cadenas del apego','Atrévete a soltar sin culpa')),
 (('esperanza','esperar','espera'),('Recupera tu vida mientras esperas','No entregues tu presente','Cultiva esperanza sin dejar de vivir')),
@@ -52643,13 +52667,11 @@ def _v122_acciones_locales(d):
     for claves,qs in _V122_TEMAS:
         if any(re.search(r'\b'+re.escape(k)+r'\b',base) for k in claves):ops.extend(qs)
     tema=_v104_tokens(nombre+' '+str(d.get('pregunta','')))
-    # Respaldo específico para temas no previstos: el sustantivo literal del título/pregunta
-    # se introduce como tema de reflexión, sin fingir que se conoce una solución universal.
-    palabras=_v112_palabras(nombre)
-    for w in palabras:
-        if _univ_normalizar(w) in tema and 3<=len(w)<=17:
-            ops.append('Replantea tu idea de '+w.lower())
-    return [q for q in ops if _v122_accion(q)]
+    # Nunca ensamblar una acción con una palabra aislada extraída del asunto.
+    # Las alternativas se componen a partir de locuciones nominales completas conocidas.
+    ops.extend(_v127_acciones_tematicas(d))
+    return [q for q in dict.fromkeys(ops) if _v122_accion(q)]
+
 _V122_AFFECT=set('miedo amor culpa dolor soledad angustia ansiedad orgullo paz calma esperanza libertad verdad valor deseo rechazo duelo perdon silencio recuerdos encadena atrapa hiere protege libera asusta roba decide limita pierde esconde pesa'.split())
 def _v122_puntuacion(q,d):
     words=_univ_normalizar(q).split()
@@ -52684,7 +52706,9 @@ def _v122_inicio(d,empaque,carpeta):
     usados={_univ_normalizar(v) for k,v in estado.items() if k!=eid}
     ranking=sorted(candidatos,key=lambda q:(_univ_normalizar(q) not in usados,_v122_puntuacion(q,d), -len(q)),reverse=True)
     # Restaurar el mismo título de un episodio recuperado aunque otro proveedor responda distinto.
-    q=prev or ranking[0]
+    nuevos=[x for x in ranking if _univ_normalizar(x) not in usados]
+    if not prev and not nuevos:raise EpisodioRecuperable('Sin acción nueva para portada; no se recicla un título.')
+    q=prev or nuevos[0]
     if not _v122_accion(q,36):raise RuntimeError('Acción larga guardada inválida.')
     if not prev:estado[eid]=q;_cola_json(path,estado)
     anteriores=[d.get('pregunta'),d.get('gancho_103'),d.get('gancho_104'),empaque.get('gancho')]
@@ -53032,10 +53056,434 @@ def _v126_test():
             v,_,_,_=_v116_visual_short(c,{'miniatura':'Recupera tus días','subtitulo':casos[-1][1]},root)
             d=_ent_read(root/'PORTADA_SHORT_116.json',{})
             assert d['estilo_tipografico']==_V126_ESTILO and d['portada_sha256']==hashlib.sha256(v.read_bytes()).hexdigest()
-        print('PRUEBA 12.6 OK | Montserrat integrada, marfil/oro, títulos sin cortes en 15 combinaciones, portadas del banco real.',flush=True)
+        print('PRUEBA 12.8 OK | Montserrat integrada, marfil/oro, títulos sin cortes en 15 combinaciones, portadas del banco real.',flush=True)
+
+# ==================== 12.8 | ESTILO CÁLIDO + NOVEDAD VINCULANTE ====================
+# Se reutiliza la fuente integrada con una composición condensada original.
+_V127_ANTECEDENTES=[]
+_V127_ORIGINALIDAD_ANTERIOR=_ent_originalidad_local
+_V127_ACCION_ANTERIOR=_v122_accion
+_V127_PROMPT_ANTERIOR=_ent_prompt
+_V127_CANDIDATOS_ANTERIOR=_ent_candidatos_historial
+# Registro de ideas ya tratadas en la serie (no pretende ser un inventario completo del canal).
+_V127_TEMAS_PUBLICADOS=(
+ ('Rutina repetida','Repetir el mismo día sin novedad transforma el tiempo en prisión'),
+ ('Luz antigua de estrellas','La luz de estrellas desaparecidas sigue llegando; el pasado ilumina el presente'),
+ ('Consuelo de una máquina','La inteligencia artificial puede consolar sin haber sufrido'),
+ ('Plegaria y rendición','La oración transforma al que reza, no las circunstancias externas'),
+ ('Pantalla y abrazo perdido','La voz o imagen digital de un fallecido no sustituye una presencia física'),
+ ('Voz de un fallecido','Recrear la voz con IA puede dificultar la aceptación del duelo'),
+ ('Conciencia sin cuerpo','Una mente puede pensar sin sentir; cuerpo y conciencia'),
+ ('Intimidad bajo vigilancia digital','La percepción de ser observado afecta la privacidad e intimidad'),
+ ('Juzgar el pasado digital','Un comentario antiguo no refleja necesariamente quién es hoy una persona'),
+ ('El logro vacío','Alcanzar una meta deja vacío y obliga a renovar el propósito'),
+ ('El descanso del deseo','La plenitud aparece al detener el deseo y descansar'),
+ ('La culpa del superviviente','Sobrevivir a una tragedia no es una falta ni un mérito'),
+ ('Confesar una infidelidad','Revelar una falta pasada puede aliviar la culpa propia y herir a la pareja'),
+ ('Pedir ayuda y orgullo','La autosuficiencia por temor a incomodar aísla; pedir ayuda permite solidaridad'),
+ ('La terquedad de lo roto','Conservar objetos inútiles por su significado emocional e identidad'),
+ ('El recuerdo sin fecha','La memoria humana conserva emoción aunque olvide la fecha exacta'),
+ ('Lo sagrado sin nombre','Una presencia espiritual puede sentirse sin nombrarla'),
+ ('Esperar a quien amas','La incertidumbre de esperar la llegada de un ser querido revela fragilidad'),
+ ('Decisiones ante la finitud','El tiempo limitado invita a priorizar lo esencial'),
+ ('Soledad digital','Conectividad superficial no elimina la soledad interior'),
+ ('Culpa emocional','La culpa pesa más que el metal y paraliza'),
+ ('Vulnerabilidad y autenticidad','La imperfección y los errores humanos revelan resiliencia'),
+ ('Libertad en era digital','Las agendas y mensajes externos limitan la autonomía cotidiana'),
+ ('Atención y tecnología','La tecnología amplía memoria pero fragmenta atención y conciencia'),
+ ('El ruido cotidiano','La rutina ruidosa y las notificaciones prueban resiliencia'),
+ ('Espera del tren','La espera cotidiana revela deseo, impaciencia y esperanza'),
+ ('Empatía en transporte público','Compartir espacio limitado en el metro revela identidad colectiva'),
+ ('Frustración y nostalgia','La vulnerabilidad y los fallos cotidianos permiten conexión'),
+)
+# Grupos de expresiones equivalentes para ideas específicas, no categorías generales.
+_V127_GRUPOS=(
+ ('luz_estelar',r'estrell\w*|astro\w*',r'luz|brill\w*',r'pasad\w*|antigu\w*|muert\w*|desaparec\w*|viaj\w*|extingu\w*|ausen\w*'),
+ ('oracion_interior',r'oracion|plegaria|rez\w*',r'interior\w*|cambi\w*|acept\w*|rend\w*|control\w*|transform\w*'),
+ ('rutina_ciclica',r'rutina|ciclo|dias? iguales|mismo dia|repet\w*',r'prision|inercia|estanc\w*|novedad|monoton\w*|atrap\w*|repet\w*'),
+ ('privacidad_vigilada',r'intimidad|privacidad|privad\w*',r'vigil\w*|observ\w*|datos|registro|algoritm\w*|camara\w*|digital'),
+ ('conciencia_corporal',r'conciencia|mente|pens\w*',r'cuerpo|carne|sentidos|sensacion\w*|biolog\w*',r'sent\w*|pens\w*|conciencia'),
+ ('voz_duelo',r'voz|grabacion|pantalla|imagen|recre\w*|simul\w*',r'duelo|fallec\w*|muert\w*|ausen\w*|perdid\w*',r'ia|inteligencia|digital|tecnolog\w*|maquina\w*|sustitu\w*|abrazo'),
+ ('logro_vacio',r'logr\w*|meta\w*|exito|objetivo\w*',r'vacio|silencio|insatisf\w*|plenitud|proposito|sentido'),
+ ('perdon_superviviente',r'culpa|culpab\w*',r'sobreviv\w*|superviv\w*|tragedia|catastrofe'),
+ ('verdad_infidelidad',r'infidelidad|engano|traicion',r'confes\w*|revel\w*|verdad|sinceridad',r'culpa|dolor|her\w*|pareja|alivi\w*'),
+ ('ayuda_orgullo',r'ayuda|auxilio|apoyo',r'orgullo|autosuficiencia|ped\w*|solic\w*|incomod\w*'),
+ ('objetos_memoria',r'objet\w*|roto\w*|inutil\w*|fragment\w*',r'recuerd\w*|memoria|signific\w*|conserv\w*|aferr\w*'),
+ ('memoria_fecha',r'recuerd\w*|memoria',r'fecha\w*|cuando|exact\w*|precis\w*',r'olvid\w*|emocion\w*|sentim\w*|signific\w*'),
+ ('soledad_conectada',r'soledad|aislam\w*|solo\w*',r'mensaj\w*|conect\w*|digital|redes|pantalla\w*',r'superfic\w*|silencio|vacio|compania'),
+ ('pasado_juzgado',r'pasado|antigu\w*',r'juzg\w*|juicio|conden\w*|veredicto',r'digital|redes|comentario|registro'),
+)
+def _v127_texto(m):
+    return ' '.join(str(m.get(k,'') or '') for k in ('titulo','tema','pregunta','tesis','enfoque_distintivo','conclusion'))
+def _v127_grupos(m):
+    t=_univ_normalizar(_v127_texto(m))
+    return {row[0] for row in _V127_GRUPOS if all(re.search(r'\b(?:'+p+r')\b',t) for p in row[1:])}
+_V127_STOP=set('humano humana humanos humanas androide inteligencia artificial maquina maquinas digital reflexion reflexiona vida persona personas experiencia dia dias cotidiana cotidiano puede pueden podria como porque cuando donde cual quien aunque mientras sobre entre desde mismo misma cada todo toda nada algo incluso siempre nunca tambien hacer hace ser tener solo solamente trata tema manera forma propio propia mas menos'.split())
+def _v127_raices(t):
+    palabras=_ent_tokens(t)-_V127_STOP
+    out=set()
+    for w in palabras:
+        if len(w)<4:continue
+        w=re.sub(r'(aciones|acion|imientos|imiento|mente|idades|idad|ciones|cion|ando|iendo|ados|adas|ado|ada|idos|idas|ido|ida|es|os|as|s)$','',w)
+        if len(w)>=3:out.add(w)
+    return out
+def _v127_solape(a,b):
+    if not a or not b:return 0.
+    n=len(a&b)
+    return 2*n/(len(a)+len(b)) if n>=3 else 0.
+def _v127_cargar_antecedentes(historial):
+    global _V127_ANTECEDENTES
+    _V127_ANTECEDENTES=[{'titulo':t,'tesis':a,'origen':'catalogo editorial previo'} for t,a in _V127_TEMAS_PUBLICADOS]
+    for m in leer_historial(historial):
+        if isinstance(m,dict) and m.get('titulo'):
+            _V127_ANTECEDENTES.append(dict(m))
+def _v127_pares(memoria):
+    return [m for m in list(memoria)+_V127_ANTECEDENTES if isinstance(m,dict)]
+def _ent_candidatos_historial(d,memoria,limite=24):
+    return _V127_CANDIDATOS_ANTERIOR(d,_v127_pares(memoria),limite)
+def _v127_comparar(d,memoria):
+    g=_v127_grupos(d); campos=('titulo','tema','pregunta','tesis','enfoque_distintivo','conclusion')
+    a=[_v127_raices(str(d.get(k,'') or '')) for k in campos]
+    todos=set().union(*a)
+    mejor=(0.,'')
+    for m in _v127_pares(memoria):
+        # Identidad semántica por conflicto específico con variantes de vocabulario.
+        comun=g&_v127_grupos(m)
+        if comun:
+            return 1.,str(m.get('titulo') or m.get('tema') or '?')+' ['+','.join(sorted(comun))+']'
+        b=[_v127_raices(str(m.get(k,'') or '')) for k in campos]
+        score=max([_v127_solape(x,y) for x in a for y in b]+[_v127_solape(todos,set().union(*b))])
+        if score>mejor[0]:mejor=(score,str(m.get('titulo') or m.get('tema') or '?'))
+    return mejor
+def _ent_originalidad_local(d,memoria):
+    _V127_ORIGINALIDAD_ANTERIOR(d,_v127_pares(memoria))
+    score,antecedente=_v127_comparar(d,memoria)
+    if score>=.78:
+        raise ValueError('Reflexión demasiado cercana al historial: '+antecedente[:130]+f' (novedad 12.8: {score:.2f})')
+def _v127_contexto_novedad(memoria,enfoque=None):
+    # Contexto reducido; la comparación local sí usa el historial completo.
+    filas=_v127_pares(memoria)
+    cercanos=sorted(filas,key=lambda m:_ent_similitud(enfoque,m),reverse=True)[:6] if enfoque else filas[-10:]
+    titulos=[str(m.get('titulo') or m.get('tema') or '')[:100] for m in cercanos]
+    return '\nNo reutilices el mismo dilema, conclusión o ejemplo aunque cambies las palabras. Busca una situación nueva con una consecuencia y tesis propias. Ideas cercanas o recientes que debes evitar: '+json.dumps(titulos,ensure_ascii=False)
+def _ent_prompt(memoria,metricas,enfoque):
+    return _V127_PROMPT_ANTERIOR(memoria,metricas,enfoque)+_v127_contexto_novedad(memoria,enfoque)
+def _v127_confirmar_novedad(d,memoria):
+    try:_ent_originalidad_local(d,memoria)
+    except ValueError as e:raise AplazamientoEditorial(str(e)) from e
+    score,anterior=_v127_comparar(d,memoria)
+    informe={'version':'12.8','verificada':True,'registros_comparados':len(_v127_pares(memoria)),'max_similitud_local':round(score,3),'antecedente_mas_cercano':anterior,'grupos':sorted(_v127_grupos(d)),'revision_remota_confirmada':bool((d.get('revision_tematica') or {}).get('revision_remota_confirmada'))}
+    _V101_RUN['novedad_editorial']=informe
+    d['novedad_editorial']=informe
+    print('NOVEDAD EDITORIAL 12.8 |',json.dumps(informe,ensure_ascii=False),flush=True)
+def _v122_accion(q,limite=40):
+    q=_V127_ACCION_ANTERIOR(q,limite)
+    if not q:return None
+    palabras=_univ_normalizar(q).split()
+    if palabras[-1] in set('a al de del el la los las un una unos unas tu tus su sus mi mis con sin por para en entre sobre hacia hasta que y o ni pero aunque cuando donde como si es son se lo le les este esta estos estas aquel aquella mas menos muy tan no'.split()):return None
+    if re.search(r'\b(?:del a|de el|a el|el la|la el|de de|tu tu|la la|el el)\b',' '.join(palabras)):return None
+    if palabras[0]=='atrevete' and (len(palabras)<4 or palabras[1]!='a'):return None
+    if len(set(palabras))==1:return None
+    if re.match(r'^(?:descubre|comprende|replantea|reconoce|observa|explora|mira|acepta) (?:lo|esto|algo|todo) (?:que|cambia|importante)$',' '.join(palabras)):return None
+    return q
+_V127_ACCIONES=(
+ (r'intimidad|privacidad',('Protege tu intimidad','Defiende tu espacio privado','Cuida tu privacidad digital')),
+ (r'frustracion|frustrad\w*',('Acepta la frustración','Aprende de tus tropiezos','Reconoce tu propia frustración')),
+ (r'vulnerabilidad|imperfeccion',('Abraza tu imperfección','Reconoce tu vulnerabilidad','Acepta tus propios límites')),
+ (r'plegaria|oracion|rezar',('Descubre el poder de orar','Encuentra paz en la oración','Replantea tu forma de rezar')),
+ (r'conciencia|sentidos|pensamiento',('Atrévete a cuestionar tus certezas','Explora tu propia conciencia','Observa cómo nace el pensamiento')),
+ (r'estrellas|luz antigua',('Sigue la luz del pasado','Mira más allá del presente','Descubre la luz que perdura')),
+ (r'logro|meta|exito',('Ve más allá del éxito','Recupera un propósito propio','Redefine el valor del éxito')),
+ (r'rutina|monotonia|repite',('Rompe el ciclo diario','Recupera tus días','Transforma tu rutina diaria')),
+ (r'descanso|pausa',('Detente y disfruta la pausa','Recupera tu derecho al descanso','Abraza el valor del descanso')),
+ (r'ruido|notificaciones',('Protege tu atención','Libera tu mente del ruido','Recupera tu silencio interior')),
+ (r'ayuda|auxilio|solidaridad',('Atrévete a pedir ayuda','Deja de cargar todo solo','Reconoce cuándo necesitas ayuda')),
+ (r'sagrado|espiritualidad',('Siente lo sagrado','Abraza el misterio de existir','Contempla lo que no nombras')),
+ (r'empatía|empatia|compasion',('Escucha antes de juzgar','Cultiva la empatía cotidiana','Reconoce el dolor ajeno')),
+ (r'recuerdo|memoria|nostalgia',('Honra tus propios recuerdos','Cuida el sentido del recuerdo','Recuerda sin quedar atrapado')),
+ (r'consuelo|abrazo',('Reconoce el valor del abrazo','Cuida a quien necesita consuelo','Escucha antes de dar respuestas')),
+ (r'infidelidad|confesion',('Mide el peso de la verdad','Reflexiona antes de confesar','Examina por qué quieres confesar')),
+)
+_V122_VERBOS.update('explora redefine mide reflexiona detente contempla honra transforma aprende disfruta'.split())
+def _v127_acciones_tematicas(d):
+    t=_univ_normalizar(_v127_texto(d))
+    return [q for r,qs in _V127_ACCIONES if re.search(r'\b(?:'+r+r')\b',t) for q in qs]
+def _v127_fondo_horizontal(im):
+    from PIL import Image,ImageOps,ImageDraw
+    # Existing native compositions have the face on the left. Mirror only the
+    # artwork, not letters: make a continuous warm scene with the portrait at right.
+    out=ImageOps.mirror(_v124_calidez(im).convert('RGB')).convert('RGBA')
+    w,h=out.size
+    grad=Image.new('RGBA',out.size);d=ImageDraw.Draw(grad)
+    for x in range(w):
+        f=max(0,min(1,(.63-x/w)/.15))
+        d.line((x,0,x,h),fill=(25,13,7,round(118*f)))
+    return Image.alpha_composite(out,grad)
+def _v127_mask(line,px,condensed):
+    from PIL import Image,ImageDraw
+    font=_v126_font(px); stroke=max(1,round(px*.033)) if condensed else 0
+    box=font.getbbox(line,stroke_width=stroke)
+    mask=Image.new('L',(box[2]-box[0],box[3]-box[1]))
+    ImageDraw.Draw(mask).text((-box[0],-box[1]),line,font=font,fill=255,stroke_width=stroke,stroke_fill=255)
+    if condensed:mask=mask.resize((max(1,round(mask.width*.58)),mask.height),Image.Resampling.LANCZOS)
+    return mask
+def _v127_layout(im,text,rect,title,center=False):
+    from itertools import combinations
+    from PIL import ImageDraw
+    x,y,w,h=rect;words=' '.join(str(text or '').split()).split()
+    if not words or len(words)>12:raise ValueError('Texto de portada vacío o demasiado largo.')
+    best=None
+    for n in range(2 if title and len(words)>1 else 1,min(3 if title else 2,len(words))+1):
+        for cuts in combinations(range(1,len(words)),n-1):
+            ix=(0,)+cuts+(len(words),)
+            lines=[' '.join(words[ix[i]:ix[i+1]]) for i in range(n)]
+            # Keep articles/prepositions with the following word when possible.
+            penalty=sum(_univ_normalizar(z).split()[-1] in {'de','del','a','la','el','los','las','tu','tus','y','en','por','para','con','sin'} for z in lines[:-1])
+            for px in range(round(w*(.39 if title else .085)),max(15,round(w*(.095 if title else .03)))-1,-3):
+                # Fast geometric measure before rasterization.
+                sizes=[round(px*(1.10 if title and j==n-1 else 1)) for j in range(n)]
+                dims=[]
+                for line,size in zip(lines,sizes):
+                    f=_v126_font(size);b=f.getbbox(line,stroke_width=max(1,round(size*.033)) if title else 0)
+                    dims.append((round((b[2]-b[0])*(.58 if title else 1)),b[3]-b[1]))
+                gap=max(6,round(px*.07 if title else px*.20))
+                if max(a for a,b in dims)+5>w or sum(b for a,b in dims)+(n-1)*gap+5>h:continue
+                fullness=sum(a/w for a,b in dims)/n
+                score=px/w+.05*fullness-.06*penalty+.025*(n==2)-.026*(n==3)
+                if best is None or score>best[0]:best=(score,lines,sizes,gap)
+                break
+    if best is None:raise ValueError('Texto entero no cabe en zona segura: '+str(text))
+    _,lines,sizes,gap=best
+    masks=[_v127_mask(line,px,title) for line,px in zip(lines,sizes)]
+    total=sum(m.height for m in masks)+(len(masks)-1)*gap
+    yy=y+(h-total)//2;result=[]
+    for i,(line,px,m) in enumerate(zip(lines,sizes,masks)):
+        xx=x+(w-m.width)//2 if center else x
+        color=_V126_ORO if title and i==len(lines)-1 else _V126_MARFIL
+        assert xx>=x and yy>=y and xx+m.width+3<=x+w and yy+m.height+3<=y+h
+        im.paste('#21160D',(xx+3,yy+3),m)
+        im.paste(color,(xx,yy),m)
+        result.append({'texto':line,'fuente_px':px,'color':color,'caja':[xx,yy,xx+m.width,yy+m.height]})
+        yy+=m.height+gap
+    return result
+def _v126_portada_tipografia(im,titulo,subtitulo,vertical=False):
+    w,h=im.size
+    if vertical:
+        base=(1080,1920);a=(80,1045,900,405);b=(90,1460,880,130)
+    else:
+        base=(1280,720);a=(38,86,595,430);b=(38,526,595,105)
+    scale=lambda r:tuple(round(v*(w/base[0] if i%2==0 else h/base[1])) for i,v in enumerate(r))
+    a,b=scale(a),scale(b)
+    t=' '.join(str(titulo).upper().split());sub=_v126_subtitulo_visual(subtitulo)
+    title=_v127_layout(im,t,a,True,vertical)
+    small=_v127_layout(im,sub,b,False,vertical)
+    minpx=min(i['fuente_px'] for i in title)
+    if minpx<round((76 if vertical else 68)*w/base[0]):raise ValueError('Título demasiado largo para una miniatura legible.')
+    assert ' '.join(i['texto'] for i in title)==t and ' '.join(i['texto'] for i in small)==sub
+    return {'estilo_tipografico':_V126_ESTILO,'familia_fuente':'Montserrat Bold condensada 58%', 'titulo_fuente_px':max(i['fuente_px'] for i in title),'titulo_fuente_min_px':minpx,'titulo_lineas':title,'subtitulo_lineas':small,'subtitulo_visual':sub,'paleta_texto':{'marfil':_V126_MARFIL,'oro':_V126_ORO},'zona_titulo':list(a),'zona_subtitulo':list(b),'calidad_tipografica_verificada':True,'titulo_piezas_completas':True}
+def _v127_test():
+    from PIL import Image
+    assert _v122_accion('Protege tu intimidad') and _v122_accion('Acepta la frustración')
+    assert not _v122_accion('Atrévete a') and not _v122_accion('Cuida el valor de') and not _v122_accion('El valor del a intimidad')
+    prev=[{'titulo':'La luz de estrellas muertas','tesis':'La luz antigua de estrellas desaparecidas ilumina el presente'}]
+    for d in ({'titulo':'El brillo de astros extinguidos','tesis':'La luz de astros del pasado todavía viaja hacia nosotros'}, {'titulo':'La luz de estrellas muertas'}):
+        try:_ent_originalidad_local(d,prev)
+        except ValueError:pass
+        else:raise AssertionError('Idea repetida aceptada')
+    _ent_originalidad_local({'titulo':'La responsabilidad de cuidar mascotas','tesis':'Adoptar implica comprometer tiempo y recursos'},prev)
+    for size,vertical in (((1280,720),False),((1080,1920),True)):
+        for title in ('PROTEGE TU INTIMIDAD','ACEPTA LA FRUSTRACIÓN','DETENTE Y DISFRUTA LA PAUSA'):
+            im=Image.new('RGB',size,'#38271A')
+            d=_v126_portada_tipografia(im,title,'El valor de lo invisible',vertical)
+            assert d['titulo_piezas_completas'] and len(d['titulo_lineas'])>=2 and d['titulo_lineas'][-1]['color']==_V126_ORO
+    print('PRUEBA 12.8 OK | ideas equivalentes rechazadas, tema distinto permitido, acciones completas, cajas y colores verificados.',flush=True)
+
+
+
+# ==================== 12.8 | PAISAJE NOCTURNO FIJO ====================
+_V128_STATE=Path('state/numen_nocturnos_128.json')
+_V128_CACHE=Path('state/visuales_numen/recortes_128')
+# Posturas físicas originales; excluye poses que necesitan una columna, silla o árbol.
+_V128_POSES=(22,23,24,25,28,29,32,35,36,39,40,42,45,46,50)
+_V128_DE_PIE={22,28,29,32,35,40,42}
+_V128_SESSION=None
+
+def _v128_banco():
+    import io,base64
+    from PIL import Image
+    from numen_nocturnos import CATALOGO,FONDOS
+    if set(CATALOGO)!=set(range(1,51)):raise ValueError('Catálogo nocturno incompleto.')
+    out={};vistos=set()
+    for i,(sha,dim,enc) in FONDOS.items():
+        raw=base64.b85decode(enc)
+        if i not in CATALOGO or sha in vistos or hashlib.sha256(raw).hexdigest()!=sha:
+            raise RuntimeError('Integridad del fondo nocturno '+str(i))
+        with Image.open(io.BytesIO(raw)) as im:
+            if im.size!=tuple(dim) or im.width<1600 or im.height<900 or abs(im.width/im.height-16/9)>.02:
+                raise RuntimeError('Fondo nocturno: resolución o formato no válido.')
+            im.verify()
+        out[i]=(raw,sha,dim);vistos.add(sha)
+    if not out:raise FondoHDNoDisponible('Instalar el módulo numen_nocturnos.py.')
+    return CATALOGO,out
+
+def _v128_orden(ids,eid,estado,campo):
+    # Menos usos primero; desempate estable por episodio y exclusión inmediata si es posible.
+    ids=list(ids);usos={i:0 for i in ids}
+    previos=[v for k,v in estado.items() if k!=eid and isinstance(v,dict)]
+    anterior=previos[-1].get(campo,[]) if previos else []
+    for v in previos:
+        for i in v.get(campo,[]):
+            if i in usos:usos[i]+=1
+    return sorted(ids,key=lambda i:(usos[i],i in anterior,hashlib.sha256(f'{eid}-{campo}-{i}'.encode()).hexdigest()))
+
+def _v128_recorte(i):
+    import io,base64
+    import numpy as np
+    from PIL import Image
+    global _V128_SESSION
+    info,enc=_V119_IMAGENES[i];raw=base64.b85decode(enc);sha=hashlib.sha256(raw).hexdigest()
+    if sha!=info['sha256']:raise RuntimeError('Fuente de postura alterada.')
+    _V128_CACHE.mkdir(parents=True,exist_ok=True)
+    path=_V128_CACHE/f'{i}-{sha[:20]}-isnet.png'
+    def validar(im):
+        if im.mode!='RGBA':raise ValueError('Máscara sin alfa.')
+        a=np.asarray(im.getchannel('A'))
+        mask=a>=48;fraccion=float(mask.mean())
+        box=Image.fromarray((mask*255).astype('uint8')).getbbox()
+        if not box or not .035<fraccion<.58 or box[3]-box[1]<im.height*.25 or box[2]-box[0]>im.width*.88:
+            raise ValueError('Recorte de androide no fiable: '+str(i))
+        # Limita el borde a la silueta y descarta motas aisladas de alfa casi transparente.
+        return im.crop(box)
+    if path.exists():
+        try:
+            with Image.open(path) as f: return validar(f.copy()),sha,info
+        except (OSError,ValueError):path.unlink()
+    from rembg import new_session,remove
+    if _V128_SESSION is None:
+        os.environ.setdefault('U2NET_HOME',str(_V128_CACHE.resolve()/'modelos'))
+        os.environ.setdefault('OMP_NUM_THREADS','2')
+        _V128_SESSION=new_session('isnet-general-use')
+    with Image.open(io.BytesIO(raw)) as src:
+        result=remove(src.convert('RGB'),session=_V128_SESSION,alpha_matting=False)
+    cropped=validar(result)
+    tmp=path.with_suffix('.tmp');result.save(tmp,'PNG');tmp.replace(path)
+    return cropped,sha,info
+
+def _v128_componer(fondo,recorte,i):
+    from PIL import Image,ImageOps,ImageDraw,ImageFilter,ImageEnhance
+    # Una sola cámara y un mismo encuadre: la capa de fondo nunca se desplaza.
+    w,h=fondo.size
+    max_h=round(h*(.76 if i in _V128_DE_PIE else .59))
+    max_w=round(w*.54)
+    personaje=ImageOps.contain(recorte,(max_w,max_h),method=Image.Resampling.LANCZOS)
+    personaje=_v124_calidez(personaje)
+    alfa=personaje.getchannel('A')
+    # Luz del cuerpo moderada para parecer integrado en la noche.
+    personaje=ImageEnhance.Brightness(personaje.convert('RGB')).enhance(.88).convert('RGBA');personaje.putalpha(alfa)
+    x=(w-personaje.width)//2;y=round(h*.90)-personaje.height
+    base=fondo.convert('RGBA')
+    # Sombra de contacto subordinada al personaje; no se cambia el paisaje.
+    sombra=Image.new('RGBA',(w,h));d=ImageDraw.Draw(sombra)
+    hw=max(30,round(personaje.width*.34));cy=round(h*.90)
+    d.ellipse((w//2-hw,cy-9,w//2+hw,cy+14),fill=(0,0,0,105))
+    base=Image.alpha_composite(base,sombra.filter(ImageFilter.GaussianBlur(12)))
+    base.alpha_composite(personaje,(x,y))
+    return base.convert('RGB')
+
+def _v128_visual(d,carpeta):
+    import io
+    from PIL import Image,ImageOps
+    carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
+    catalogo,banco=_v128_banco()
+    estado=_ent_read(_V128_STATE,{})
+    if not isinstance(estado,dict):raise ValueError('Estado nocturno inválido.')
+    eid=d['id'];reg=estado.get(eid,{})
+    g=reg.get('fondos',[None])[0] if reg.get('fondos') else None
+    if g not in banco:g=_v128_orden(banco,eid,estado,'fondos')[0]
+    orden=reg.get('posturas') or _v128_orden(_V128_POSES,eid,estado,'posturas')
+    raw,sha,dim=banco[g]
+    with Image.open(io.BytesIO(raw)) as src:
+        fondo=ImageOps.fit(src.convert('RGB'),(1920,1080),method=Image.Resampling.LANCZOS)
+    # Corrección de color única, no adaptativa por escena; conserva noche profunda.
+    fondo=Image.blend(fondo,_v124_calidez(fondo),.26)
+    fondo_path=carpeta/'fondo_nocturno_fijo.png';fondo.save(fondo_path,'PNG')
+    fijo=hashlib.sha256(fondo.tobytes()).hexdigest()
+    fotos=[];creditos=[];slots=[];fallos=[]
+    for i in orden:
+        try:recorte,pose_sha,info=_v128_recorte(i)
+        except (ValueError,OSError) as e:
+            fallos.append(f'{i}: {e}');continue
+        escena=_v128_componer(fondo,recorte,i)
+        p=carpeta/f'cuerpo_115_{i:03}.jpg';escena.save(p,'JPEG',quality=96,subsampling=0)
+        c={'archivo':p.name,'titulo':'Deus Digitalis: androide rubia de cuerpo completo en paisaje nocturno','pagina':'','url_original':'',
+           'licencia':'Arte propio o autorizado para Deus Digitalis','licencia_url':'','autor':'Deus Digitalis / arte IA original',
+           'tipo_recurso':'escena_fotorealista_ia','consulta_origen':'banco largo 115','atribucion':'Fondo original IA integrado y postura original recortada localmente',
+           'postura_descripcion':info['postura_descripcion'],'localizacion_id':g,'pose_original':i,'paisaje_nombre':catalogo[g],
+           'paisaje_id':g,'sin_cosmos_revisado':True,'resolucion_nativa':dim,'sha256_nativo':pose_sha,
+           'sha256_render':hashlib.sha256(p.read_bytes()).hexdigest(),'paisaje_nocturno':True,'fondo_fijo_sha256':fijo,'fondo_original_sha256':sha}
+        _V115_CRED_ACTIVOS[c['sha256_render']]=dict(c)
+        slots.append(i);fotos.append(p);creditos.append(c)
+        if len(slots)==6:break
+    if len(slots)!=6:
+        raise FondoHDNoDisponible('No se obtuvieron seis recortes originales fiables: '+str(fallos))
+    estado[eid]={'fondos':[g],'posturas':slots,'fondo_original_sha256':sha}
+    _cola_json(_V128_STATE,estado)
+    shutil.copyfile(fotos[-1],carpeta/'cta_terrestre.jpg')
+    _cola_json(carpeta/'creditos_imagenes.json',creditos)
+    _cola_json(carpeta/'PLANOS_115.json',{'version_nocturnos':'12.8','posturas':slots,'posturas_reales':len(slots),
+        'posturas_fuente_elegibles':len(_V128_POSES),'objetivo_posturas':100,'paisajes_reales':len(banco),'objetivo_paisajes':50,
+        'paisajes':[],'paisajes_integrados':[g],'posturas_originales':slots,'escenarios_seleccionados':[catalogo[g]],
+        'sin_cosmos':True,'solo_androide':True,'postura_reflexiva':True,'montaje_sin_repeticion':True,'localizacion_id':g,
+        'localizacion_nombre':catalogo[g],'localizacion_consistente':True,'localizaciones_completas':len(banco),
+        'paisaje_nocturno':True,'fondo_fijo_sha256':fijo,'fondo_original_sha256':sha,'fondo_archivo':fondo_path.name,
+        'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA,'recortes_descartados':fallos})
+    print(f'BANCO NOCTURNO 12.8 | {len(banco)}/50 fondos reales | {catalogo[g]} | un fondo fijo {fijo[:16]} | seis posturas originales',flush=True)
+    return fotos,creditos,[str(fotos[i%len(fotos)]) for i in range(len(d['escenas']))],[]
+
+def _v128_catalogo():
+    catalogo,banco=_v128_banco()
+    return [{'id':i,'nombre':nombre,'disponible':i in banco,'origen':'IA original ChatGPT' if i in banco else 'pendiente de generación IA'} for i,nombre in catalogo.items()]
+
+def _v128_test():
+    import tempfile
+    from unittest.mock import patch
+    from PIL import Image,ImageDraw
+    catalogo,banco=_v128_banco();assert len(catalogo)==50 and len(banco)>=6
+    estado={};seq=[]
+    for n in range(len(banco)+1):
+        e=str(n);g=_v128_orden(banco,e,estado,'fondos')[0];seq.append(g);estado[e]={'fondos':[g]}
+    assert len(set(seq[:-1]))==len(banco) and seq[-1]!=seq[-2]
+    # Test de capas con máscara sintética; la segmentación real se prueba por separado.
+    def fake(i):
+        im=Image.new('RGBA',(170,500),(0,0,0,0));dr=ImageDraw.Draw(im)
+        dr.ellipse((20+i%12,10,150,480),fill=(200,190,180,255))
+        return im,'a'*64,{'postura_descripcion':f'Prueba {i}'}
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        with patch(__name__+'._V128_STATE',root/'estado.json'),patch(__name__+'._v128_recorte',fake):
+            fotos,c,_,_=_v128_visual({'id':'test','escenas':[{}]},root)
+            m=_ent_read(root/'PLANOS_115.json',{})
+            assert len(fotos)==len(set(fotos))==6 and len({x['sha256_render'] for x in c})==6
+            assert {x['fondo_fijo_sha256'] for x in c}=={m['fondo_fijo_sha256']}
+            assert all(_credito_recurso_visual_valido(x) for x in c)
+            with Image.open(root/m['fondo_archivo']) as bg:
+                assert hashlib.sha256(bg.convert('RGB').tobytes()).hexdigest()==m['fondo_fijo_sha256']
+                assert bg.size==(1920,1080)
+    print('PRUEBA 12.8 OK | fondos IA reales, rotación sin repetición, seis posturas, una capa fija, créditos.',flush=True)
+
+def _v128_test_recorte_real():
+    # Preflight de GitHub: modelo local gratuito, sin publicación.
+    for i in (22,23):
+        im,sha,info=_v128_recorte(i)
+        assert im.mode=='RGBA' and im.width>40 and im.height>100 and len(sha)==64
+    print('PRUEBA RECORTE REAL 12.8 OK | dos posturas originales verificadas.',flush=True)
 
 if __name__=='__main__':
-    if '--self-test-126' in sys.argv:_v126_test()
+    if '--self-test-nocturnos' in sys.argv:_v128_test()
+    elif '--self-test-recorte-nocturno' in sys.argv:_v128_test_recorte_real()
+    elif '--catalogo-nocturno' in sys.argv:print(json.dumps(_v128_catalogo(),ensure_ascii=False,indent=2))
+    elif '--self-test-127' in sys.argv:_v127_test()
+    elif '--self-test-126' in sys.argv:_v126_test()
     elif '--recuperar-miniatura' in sys.argv:_v125_recuperar_miniatura()
     elif '--self-test-125' in sys.argv:_v125_test()
     elif '--self-test-calidez' in sys.argv:_v124_test()
@@ -53051,10 +53499,10 @@ if __name__=='__main__':
     elif '--verificar-localizaciones' in sys.argv:print(json.dumps(_v118_estado_localizaciones(),ensure_ascii=False,indent=2))
     elif '--ampliar-paisajes' in sys.argv:
         p=_v115_ampliar_paisajes(int(os.getenv('NUMEN_PAISAJES_POR_RUN','100')));print('PAISAJES VERIFICADOS:',len(p),'/100',flush=True)
-    elif '--self-test-largos' in sys.argv:_v115_test();_v116_test();_v117_test();_v118_test()
+    elif '--self-test-largos' in sys.argv:_v128_test();_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--pi-proximos' in sys.argv:_v114_proximos_pi()
     elif '--self-test-pi' in sys.argv:_v114_test_pi()
-    elif '--self-test-shorts' in sys.argv:_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v114_test_pi();_v115_test();_v116_test();_v117_test();_v118_test()
+    elif '--self-test-shorts' in sys.argv:_v128_test();_v127_test();_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v114_test_pi();_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--self-test' in sys.argv:_ent_test()
     elif '--auth-init' in sys.argv:iniciar_oauth_local()
     elif '--check-facebook' in sys.argv:_fb_diagnostico()
