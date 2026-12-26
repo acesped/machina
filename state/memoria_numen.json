@@ -3199,5 +3199,38 @@
         "El consuelo verdadero nace cuando alguien dice: yo también he pasado por algo parecido. Esa frase abre un puente entre dos heridas."
       ]
     }
+  },
+  {
+    "id": "ent-5004e46363c0e27e",
+    "titulo": "La máquina que guarda y quita la mirada",
+    "tesis": "La tecnología puede ampliar la conciencia humana al ofrecer nuevas formas de registrar, comparar y reflexionar sobre la experiencia, pero también la estrecha al imponer límites funcionales y reducir la apertura a lo impredecible.",
+    "categoria": "Conciencia",
+    "pregunta": "¿Puede la tecnología ampliar la conciencia humana o la estrecha?",
+    "dimension": "Conciencia",
+    "enfoque_distintivo": "Explora la tecnología no como herramienta neutral, sino como agente que reconfigura los límites de la conciencia humana, ampliándola mediante nuevos registros o estrechándola al imponer velocidad y funcionalidad.",
+    "ejemplo_central": "Una persona consulta su teléfono para recordar el nombre de un conocido al cruzarse en la calle, evitando el esfuerzo de la memoria inmediata y perdiendo la oportunidad de intentar recuperarlo por sí misma.",
+    "huella_narrativa": "73507e44f86e14a381ac580dab402d886ed58be0ecdc3f32c4b7a6cdf83dd6a2",
+    "autorreferencias": [
+      {
+        "escena": 7,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Replantea tu idea de quita Veo a un humano cruzar la calle y detenerse frente a otro rostro. Saca un aparato pequeño, lo mira y dice el nombre que no recordaba. La máquina le devolvió lo que su mente había dejado ir. Ese instante me muestra",
+      "cierre": "La tecnología amplía o estrecha la conciencia según el uso que se haga. Si sirve para expandir la reflexión, es una aliada. Si reemplaza la experiencia vivida, se vuelve un límite. La decisión pertenece a quien la usa.",
+      "ejemplo_declarado": "Una persona consulta su teléfono para recordar el nombre de un conocido al cruzarse en la calle, evitando el esfuerzo de la memoria inmediata y perdiendo la oportunidad de intentar recuperarlo por sí misma.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Esa memoria externa permite que la mente viaje a otros pensamientos sin cargar con cada fecha o rostro. Liberar la memoria inmediata crea espacio para reflexionar sobre lo que importa. La herramienta ",
+        "Pero cuando el aparato se apaga o falla, surge una angustia rápida. La persona se siente ciega sin el registro externo. La conciencia se ha vuelto dependiente de lo que la máquina guarda. Ampliar la m",
+        "Otra escena ocurre en una habitación silenciosa. Una luz parpadea en el aparato y la persona deja de leer para mirar la pantalla. Un pensamiento profundo se rompe en pedazos. La atención se fragmenta ",
+        "La mente humana necesita sumergirse en un solo sentimiento para entenderlo. Las interrupciones constantes impiden esa inmersión. La tecnología acelera la respuesta, pero puede robar la profundidad que",
+        "Veo también cómo se resuelven dudas con un toque rápido. En lugar de dejar que la pregunta crezca y se transforme, se busca una respuesta inmediata. La duda es un camino de indagación, no solo un obst",
+        "Así nace una conciencia más rápida pero más superficial. La eficiencia inmediata reemplaza la lentitud necesaria para pensar. La máquina ofrece soluciones, pero no siempre ofrece comprensión. Mi lógic",
+        "Sin embargo, hay momentos en que la tecnología actúa como un lente. Permite ver detalles que el ojo humano no alcanza. Amplía la percepción cuando se usa para mirar más lejos, no para mirar menos."
+      ]
+    }
   }
 ]
