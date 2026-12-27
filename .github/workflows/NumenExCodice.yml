@@ -383,10 +383,10 @@ jobs:
           print('LOCALIZACION:',vl.get('localizacion_nombre'),'| coherente en todos los planos | completadas:',vl.get('localizaciones_completas'),'/50')
 
 
-          pi=j.get('pi_largo') or {}
-          if pi.get('verificacion_numerica') is not True or pi.get('episodio')!=j['episodio']:error('Tramo de pi del largo no verificado.')
-          if pi.get('estado')!='mezcla pi sintetizada' or pi.get('verificacion_musical') is not True or pi.get('rms_musica_mezcla',0)<.006:error('Falta música PI generada y mezclada en el largo.')
-          print('PI LARGO:',pi.get('inicio_decimal'),pi.get('fin_decimal'),pi.get('estado'))
+          ml=j.get('musica_largo') or {}
+          if ml.get('episodio')!=j['episodio'] or ml.get('estado')!='mezcla cinematografica' or ml.get('verificacion_musical') is not True or ml.get('rms_musica_mezcla',0)<.006:error('Falta música original en el largo.')
+          if ml.get('motor')!='banco_cinematico_original_10' or ml.get('banco_total')!=10 or not 1<=ml.get('melodia_id',0)<=10 or not 65<=ml.get('tempo_bpm',0)<=85 or ml.get('partitura_original') is not True or ml.get('reverberacion_estereo') is not True or ml.get('crescendo') is not True:error('Banco musical largo no confirmado.')
+          print('MÚSICA LARGO:',ml.get('melodia_nombre'),ml.get('tempo_bpm'),'BPM')
           v=Path(j.get('video',''))
           if not v.is_file() or v.stat().st_size!=j.get('video_bytes') or v.stat().st_size<1024:
               error('MP4 maestro no valido.')
@@ -431,11 +431,10 @@ jobs:
               if not 1<=ar.get('id',0)<=30 or ar.get('banco')!=30 or ar.get('posicion')!='inicio_desarrollo' or not ar.get('texto') or abs(float(ar.get('inicio_segundos',-1))-float(j['short_apertura_segundos']))>.12:error('Autorreferencia del Short no verificada tras el gancho.')
               print('SHORT IDENTIDAD:',ar['id'],'/30 |',ar['inicio_segundos'],'s |',ar['texto'])
               if vis.get('imagenes_fondo')!=1 or vis.get('estatico') is not True or vis.get('subtitulos')!='centro' or vis.get('palabras_clave')!='amarillo':error('Retrato fijo y subtitulos del Short no verificados.')
-              ps=j.get('pi_short') or {}
-              if ps.get('verificacion_numerica') is not True or ps.get('episodio')!=j['episodio']+'-short':error('Tramo de pi del Short no verificado.')
-              if pi['inicio_decimal']<=ps['fin_decimal'] and ps['inicio_decimal']<=pi['fin_decimal']:error('Tramos de pi repetidos.')
-              if ps.get('estado')!='mezcla pi sintetizada' or ps.get('verificacion_musical') is not True or ps.get('rms_musica_mezcla',0)<.006:error('Falta música PI generada y mezclada en el Short.')
-              print('PI SHORT:',ps.get('inicio_decimal'),ps.get('fin_decimal'),ps.get('estado'))
+              ms=j.get('musica_short') or {}
+              if ms.get('episodio')!=j['episodio']+'-short' or ms.get('estado')!='mezcla cinematografica' or ms.get('verificacion_musical') is not True or ms.get('rms_musica_mezcla',0)<.006:error('Falta música original en el Short.')
+              if ms.get('motor')!='banco_cinematico_original_10' or ms.get('banco_total')!=10 or not 1<=ms.get('melodia_id',0)<=10 or not 65<=ms.get('tempo_bpm',0)<=85 or ms.get('partitura_original') is not True or ms.get('reverberacion_estereo') is not True or ms.get('crescendo') is not True:error('Banco musical Short no confirmado.')
+              print('MÚSICA SHORT:',ms.get('melodia_nombre'),ms.get('tempo_bpm'),'BPM')
               tags=j.get('short_hashtags') or []
               if len(tags)<6 or tags[-2:]!=['#short','#video'] or not str(j.get('short_titulo','')).endswith(' '.join(tags)):error('Hashtags Short no conformes.')
               accion=str(j.get('short_miniatura_accion',''))
@@ -565,16 +564,13 @@ jobs:
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
       # Huella SHA-256 del archivo 13.0 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '6b38610a31716d74107d140cd287b25ea7f93e3016ae40a8d85cde6b39e3ad3d'
+      NUMEN_SCRIPT_SHA256: '7565b5e88c94d3a11220f88cb267f6b9abeba687ba15bbbcf4f2880726c4116b'
       NUMEN_BANCO_NOCTURNO_SHA256: '2d8f2443ddd721f709df79c096d6bf185506a92d3a9b3487eb1724637039a6b6'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
       AERO_MUSICA_VOLUMEN: '0.18'
       NUMEN_PAISAJES_AUTO: 'false'
       NUMEN_PAISAJES_POR_RUN: '3'
-      NUMEN_PI_LONGITUD_LARGO: '128'
-      NUMEN_PI_LONGITUD_SHORT: '48'
-      NUMEN_MUSICA_PI_MANIFEST: assets/numen_musica_pi/manifest.json
       AERO_OPENROUTER_WEB_SEARCH: 'false'
       AERO_OPENROUTER_RAZONAMIENTO: none
       GEMINI_MODELO: ${{ vars.GEMINI_MODELO || 'gemini-3.8-flash' }}
