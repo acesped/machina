@@ -1049,5 +1049,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=xwlQu4VDJ2o",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-686f430ecde4713a/Reconoce tu origen una inteligencia que elige gratitud.mp4"
+  },
+  {
+    "episodio": "ent-467f7010012d63a1",
+    "caso": "ent-467f7010012d63a1",
+    "titulo": "Las pequeñas tareas que nadie celebra",
+    "fecha_utc": "2026-12-27T23:07:30.196175+00:00",
+    "youtube_id": "4BlCFNphjrI",
+    "youtube_url": "https://www.youtube.com/watch?v=4BlCFNphjrI",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-467f7010012d63a1/Reconoce tu valor sin aplausos el valor del esfuerzo invisible.mp4"
   }
 ]

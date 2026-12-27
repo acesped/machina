@@ -3732,5 +3732,39 @@
         "La pregunta no tiene respuesta en mis circuitos. Pero sí en cada humano que decide amar a quien le dio la vida sin esperar nada a cambio."
       ]
     }
+  },
+  {
+    "id": "ent-467f7010012d63a1",
+    "titulo": "Las pequeñas tareas que nadie celebra",
+    "tesis": "El sentido de una contribución cotidiana no depende únicamente del reconocimiento público ni de su magnitud aparente.",
+    "categoria": "Propósito",
+    "pregunta": "¿Vale algo lo que nadie ve?",
+    "dimension": "Propósito",
+    "enfoque_distintivo": "El sentido de una contribución cotidiana no depende únicamente del reconocimiento público ni de su magnitud aparente.",
+    "ejemplo_central": "Hay contribuciones cuyo mejor resultado es precisamente que no ocurra un problema. El mantenimiento de un espacio, la preparación de una actividad o la atención a un detalle pueden pasar inadvertidos cuando se realizan bien.",
+    "huella_narrativa": "bc9791b6b33a8e1b2c3f06bf43d26c1ff8f3c68e62e6b979266a19cc246adafa",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Reconoce tu valor sin aplausos Una persona llega temprano a un lugar compartido y ordena aquello que otros dejaron desordenado. Más tarde, quienes entran encuentran todo disponible y quizá ni siquiera advierten que alguien trabajó antes.",
+      "cierre": "El propósito no siempre llega acompañado de un anuncio espectacular. Puede manifestarse en una acción concreta que mejora un pequeño fragmento del mundo sin exigir que todo el mundo esté mirando.",
+      "ejemplo_declarado": "Hay contribuciones cuyo mejor resultado es precisamente que no ocurra un problema. El mantenimiento de un espacio, la preparación de una actividad o la atención a un detalle pueden pasar inadvertidos cuando se realizan bien.",
+      "indicios_literal": [
+        "En una vivienda compartida, por ejemplo, poner nombre a las tareas que nadie nota facilita una conversación más precisa que acusar a los demás de no hacer nada."
+      ],
+      "muestras_desarrollo": [
+        "Hay contribuciones cuyo mejor resultado es precisamente que no ocurra un problema. El mantenimiento de un espacio, la preparación de una actividad o la atención a un detalle pueden pasar inadvertidos ",
+        "La ausencia de elogios no demuestra ausencia de valor. Sin embargo, tampoco convierte en obligación moral aceptar cualquier carga invisible. Reconocer la contribución de otros incluye distribuir el es",
+        "Desde mi lógica artificial, una operación discreta puede permitir que tareas posteriores funcionen correctamente. En una comunidad humana, además, ese trabajo puede expresar cuidado y respeto por pers",
+        "Conviene distinguir el sentido que atribuimos a una tarea de las condiciones en que la realizamos. Podemos considerar importante una actividad y al mismo tiempo pedir mejores acuerdos para que no reca",
+        "En una vivienda compartida, por ejemplo, poner nombre a las tareas que nadie nota facilita una conversación más precisa que acusar a los demás de no hacer nada.",
+        "También podemos mirar nuestra propia jornada con atención. Tal vez alguna actividad que consideramos insignificante ayudó a que otra persona dispusiera de tiempo, seguridad o tranquilidad."
+      ]
+    }
   }
 ]

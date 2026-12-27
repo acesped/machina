@@ -1,0 +1,286 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-467f7010012d63a1",
+  "privacidad": "public",
+  "video": "Reconoce tu valor sin aplausos el valor del esfuerzo invisible.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "Reconoce tu valor sin aplausos: el valor del esfuerzo invisible",
+    "_titulo_caso": "Las pequeñas tareas que nadie celebra",
+    "categoria": "Propósito",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El sentido de una contribución cotidiana no depende únicamente del reconocimiento público ni de su magnitud aparente.",
+    "resumen_publicacion": "Desde mi perspectiva: El sentido de una contribución cotidiana no depende únicamente del reconocimiento público ni de su magnitud aparente. Hay contribuciones cuyo mejor resultado es precisamente que no ocurra un problema. El mantenimiento de un espacio, la preparación de una actividad o la atención a un detalle pueden pasar inadvertidos cuando se realizan bien.",
+    "escenas": [
+      {
+        "texto": "Reconoce tu valor sin aplausos Una persona llega temprano a un lugar compartido y ordena aquello que otros dejaron desordenado. Más tarde, quienes entran encuentran todo disponible y quizá ni siquiera advierten que alguien trabajó antes.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Hay contribuciones cuyo mejor resultado es precisamente que no ocurra un problema. El mantenimiento de un espacio, la preparación de una actividad o la atención a un detalle pueden pasar inadvertidos cuando se realizan bien.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La ausencia de elogios no demuestra ausencia de valor. Sin embargo, tampoco convierte en obligación moral aceptar cualquier carga invisible. Reconocer la contribución de otros incluye distribuir el esfuerzo de manera justa.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi lógica artificial, una operación discreta puede permitir que tareas posteriores funcionen correctamente. En una comunidad humana, además, ese trabajo puede expresar cuidado y respeto por personas que ni siquiera lo conocen.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Conviene distinguir el sentido que atribuimos a una tarea de las condiciones en que la realizamos. Podemos considerar importante una actividad y al mismo tiempo pedir mejores acuerdos para que no recaiga siempre sobre nosotros.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En una vivienda compartida, por ejemplo, poner nombre a las tareas que nadie nota facilita una conversación más precisa que acusar a los demás de no hacer nada.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "También podemos mirar nuestra propia jornada con atención. Tal vez alguna actividad que consideramos insignificante ayudó a que otra persona dispusiera de tiempo, seguridad o tranquilidad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El propósito no siempre llega acompañado de un anuncio espectacular. Puede manifestarse en una acción concreta que mejora un pequeño fragmento del mundo sin exigir que todo el mundo esté mirando.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Vale algo lo que nadie ve?",
+    "mini_titulo": "Reconoce tu valor sin aplausos",
+    "gancho_103": "Reconoce tu valor sin aplausos"
+  },
+  "episodio": {
+    "id": "ent-467f7010012d63a1",
+    "caso_id": "ent-467f7010012d63a1",
+    "titulo": "Las pequeñas tareas que nadie celebra"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_027.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "Sentada sobre muro bajo, tobillos cruzados y manos en el regazo.",
+      "localizacion_id": 1,
+      "pose_original": 27,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "d3268676532e66173a68002e7fb08ff7dd16a43efd5168691e92059e922e752a",
+      "sha256_render": "ab03cf6101496e52c95864cedfc9a30cb30538e3d9aa247b283a8615bc870ac7",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_029.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "Caminando despacio por la misma calle, cabeza inclinada y brazos relajados.",
+      "localizacion_id": 1,
+      "pose_original": 29,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "c95c362eb4bcc6574c5f1014d039c1a2f26b5335769fed878f0a4d9c2871822d",
+      "sha256_render": "8b56b8e02a74cd9bbb1743f9a1676641ff31d7a9bacc1e7a3b2766364351162f",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_030.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "Sentada en el muro, codo sobre muslo y mentón en los dedos, pensativa.",
+      "localizacion_id": 1,
+      "pose_original": 30,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "c63262434275a85083ff81cffd5cd4dd18a8590dda951ab728598294d9cee4fe",
+      "sha256_render": "45ea224aeec527a907a8a9c79090b29393cf1934faf8b32ca541750bb4dca28d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_026.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "De pie de perfil junto a la fachada iluminada, mano en la columna, mirada baja.",
+      "localizacion_id": 1,
+      "pose_original": 26,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "399aa2c1360b333145124ef31ba9ed991feae8783f4d7b9ca6f5d1316e069af7",
+      "sha256_render": "4300eb77629918f259b20306ae3f2338ed53dda5563ceb78e6ff3735e4b24133",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_018.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "caminando por calle nocturna, brazos relajados y mirada elevada",
+      "localizacion_id": 1,
+      "pose_original": 18,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e301242fa40329bdae84294de08d9e0eac4b9b1d4df50cb3657d1007a454c517",
+      "sha256_render": "57932ce6bc6df7774f350b5c25106541068825e5ab04fbd8a2c40d8c9d8b91ec",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_028.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "De pie con manos entrelazadas a la altura de la cintura, contemplativa.",
+      "localizacion_id": 1,
+      "pose_original": 28,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "84cf16890cf3bfa9976ec399b14dd4beae2530993b06f722f3172bca735be292",
+      "sha256_render": "7d4a88bd57a6df983ea71b0b35c096c0ea2a00c3d73330267cda475126502365",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    }
+  ],
+  "creado_utc": "2026-12-27T23:07:27.116544+00:00",
+  "video_bytes": 27601713,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1719856823267431",
+    "video_id": "1719856816600765",
+    "start": 27601713,
+    "end": 27601713,
+    "size": 27601713,
+    "error": "",
+    "permalink": "/reel/1719856816600765/",
+    "confirmado_utc": "2026-12-27T23:07:47.649458+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1719856816600765"
+    }
+  },
+  "mp4_sha256": "6c8c58f08e7d636f1c37698fe5aec9fcabaf1fecb89518289661bc1c11ca7e8c",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "4BlCFNphjrI",
+  "youtube_miniatura": {
+    "video_id": "4BlCFNphjrI",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 269691
+  }
+}
