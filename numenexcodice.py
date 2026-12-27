@@ -4183,6 +4183,42 @@ def _youtube_estado_privacidad(servicio, video_id, deseada, corregir=False):
     return informe
 
 
+def _v130_playlist(servicio,video_id,carpeta):
+    """Solo añade el ID confirmado a una playlist propia con nombre exacto."""
+    nombre='Deus Digitalis'
+    registro=Path(carpeta)/'PLAYLIST_YOUTUBE.json'
+    r={'video_id':video_id,'playlist':nombre,'estado':'pendiente'}
+    try:
+        matches=[]; token=None
+        while True:
+            args={'part':'id,snippet','mine':True,'maxResults':50}
+            if token:args['pageToken']=token
+            page=servicio.playlists().list(**args).execute()
+            matches.extend(p['id'] for p in page.get('items',[])
+                           if p.get('snippet',{}).get('title','').strip().casefold()==nombre.casefold()
+                           and p.get('snippet',{}).get('channelId')==YT_CANAL_ESPERADO)
+            token=page.get('nextPageToken')
+            if not token:break
+        if len(matches)!=1:
+            r['estado']='no_encontrada' if not matches else 'nombre_ambiguo'
+        else:
+            pid=matches[0]; r['playlist_id']=pid
+            page=servicio.playlistItems().list(part='id',playlistId=pid,videoId=video_id,maxResults=1).execute()
+            if page.get('items'):
+                r.update(estado='ya_incluido',playlist_item_id=page['items'][0].get('id'))
+            else:
+                item=servicio.playlistItems().insert(part='snippet',body={'snippet':{
+                    'playlistId':pid,'resourceId':{'kind':'youtube#video','videoId':video_id}}}).execute()
+                r.update(estado='agregado' if item.get('id') else 'no_confirmado',playlist_item_id=item.get('id'))
+    except Exception as exc:
+        # Never retry an uncertain insertion blindly; never re-upload the video.
+        r.update(estado='pendiente',error_tipo=type(exc).__name__,error=str(exc)[:400])
+    try:_cola_json(registro,r)
+    except Exception as exc:print('AVISO PLAYLIST | no se guardó el registro:',type(exc).__name__,flush=True)
+    print('PLAYLIST YOUTUBE |',nombre,'|',video_id,'|',r['estado'],flush=True)
+    return r
+
+
 def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,historial,canal_esperado=None):
     from googleapiclient.http import MediaFileUpload
     if YOUTUBE_PRIVACY not in ('private','unlisted','public'):
@@ -4234,6 +4270,7 @@ def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,
     except Exception as e:
         errores.append('miniatura: '+str(e)[:500])
         print('ERROR: video existente, pero falta miniatura:',e,flush=True)
+    _v130_playlist(servicio,video_id,carpeta)
     try:
         # SRT como pista propia; los subtítulos ya están incrustados en el MP4 salvo en CTA.
         if any('quotaExceeded' in e for e in errores):raise RuntimeError('quotaExceeded: SRT diferido; ya está incrustado en MP4.')
@@ -50161,6 +50198,7 @@ def _v111_youtube_short(path,short,caso,creditos,episodio,marker,sha,portada,des
     if r.get('youtube_id'):
         try:r['miniatura']=_v102_short_api(servicio,r['youtube_id'],portada,dest)
         except Exception as exc:r['miniatura']={'estado':'no_confirmada','error_tipo':type(exc).__name__}
+        r['playlist']=_v130_playlist(servicio,r['youtube_id'],dest)
         _cola_json(marker,r)
     return r
 
@@ -50180,7 +50218,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
-        if not salida.is_file() or render.get('version')!='13.0' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
+        if not salida.is_file() or render.get('version')!='13.0' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or _ent_read(dest/'MUSICA_PI_114.json',{}).get('estado')!='mezcla pi sintetizada' or _ent_read(dest/'MUSICA_PI_114.json',{}).get('motor')!='pi_decimal_sintesis_local_130' or not 0<float(render.get('apertura_segundos',0))<=5:
             bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
             # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
@@ -51531,40 +51569,112 @@ def _v114_candidata_pi(registro,meta):
         return pista,sha
     return None
 
+# Synthesizer for the exact pi sequence, with no samples, external recordings,
+# additional pitches, rearrangements, or paid API. 0, 8, 9 are rests.
+_V130_PI_NOTAS={'1':('DO4',60),'2':('RE4',62),'3':('MI4',64),
+                '4':('FA4',65),'5':('SOL4',67),'6':('LA4',69),'7':('SI4',71)}
+_V130_PI_MOTOR='pi_decimal_sintesis_local_130'
+def _v130_pi_sintetizar(decimales,duracion,dest):
+    import numpy as np
+    sr=44100
+    frames=round(float(duracion)*sr)
+    if not decimales or any(d not in '0123456789' for d in decimales) or frames<len(decimales)*100:
+        raise ValueError('Tramo o duración de música PI inválidos.')
+    eventos=[];energia=0.0;maximo=0;sonoras=0
+    with wave.open(str(dest),'wb') as f:
+        f.setparams((2,2,sr,0,'NONE','not compressed'))
+        for i,d in enumerate(decimales):
+            a=i*frames//len(decimales);b=(i+1)*frames//len(decimales);n=b-a
+            nota=_V130_PI_NOTAS.get(d)
+            if nota:
+                nombre,midi=nota;hz=440.0*2**((midi-69)/12)
+                t=np.arange(n,dtype=np.float64)/sr
+                # Warm electric-piano timbre: one fundamental and its own harmonics.
+                # Smooth attacks/releases; every digit owns precisely one time slot.
+                fase=2*np.pi*hz*t
+                ataque=min(.045,n/(sr*5));salida=min(.24,n/(sr*3))
+                env=np.minimum(1,t/max(ataque,1/sr)) * np.minimum(1,(n-1-np.arange(n))/max(salida*sr,1))
+                env=np.maximum(0,env)*(.65+.35*np.exp(-t/1.0))
+                señal=.78*(np.sin(fase)+.16*np.sin(2*fase)+.045*np.sin(3*fase))/1.205*env
+                pcm=np.rint(señal*32767).astype('<i2')
+                sonoras+=1
+            else:
+                nombre='SILENCIO';hz=None;pcm=np.zeros(n,dtype='<i2')
+            energia+=float(np.sum(np.square(pcm,dtype=np.float64)))
+            maximo=max(maximo,int(np.max(np.abs(pcm.astype(np.int32)))))
+            f.writeframesraw(np.repeat(pcm[:,None],2,axis=1).tobytes())
+            eventos.append({'decimal':d,'nota':nombre,'frecuencia_hz':round(hz,6) if hz else None,
+                            'inicio_muestra':a,'fin_muestra':b})
+    rms=(energia/frames)**.5/32768
+    if not sonoras or rms<.015 or maximo==0:raise RuntimeError('La melodía PI quedó silenciosa.')
+    return {'motor':_V130_PI_MOTOR,'frecuencia_muestreo':sr,'muestras':frames,
+            'eventos':eventos,'notas_sonoras':sonoras,'silencios':len(decimales)-sonoras,
+            'rms_pista':rms,'pico_pista':maximo/32768,
+            'sha256_secuencia':hashlib.sha256(' '.join(x['nota'] for x in eventos).encode()).hexdigest()}
+
 def _v113_audio_largo(voz,carpeta,eid):
-    """Reserva dígitos exactos; mezcla sólo grabaciones autorizadas existentes."""
+    """Genera y mezcla una melodía original a partir del tramo PI reservado."""
+    import numpy as np
+    carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
     registro,meta=_v114_reservar_pi(eid)
-    salida_meta=Path(carpeta)/'MUSICA_PI_114.json'
-    meta.update(estado='solo voz',verificacion_numerica=True,
-                verificacion_musical='no realizada; la interpretación es declarada por el proveedor')
-    try:candidata=_v114_candidata_pi(registro,meta)
-    except (ValueError,OSError) as exc:
-        print('MÚSICA PI | manifiesto no utilizable:',type(exc).__name__,flush=True);candidata=None
-    print('PI RESERVADO |',eid,'| posiciones',meta['inicio_decimal'],'a',meta['fin_decimal'],
-          '| SHA256 decimales:',meta['sha256_decimales'],flush=True)
-    if candidata:
-        pista,sha=candidata
-        # Registrar la pista ANTES de mezclar: no reutilizar tras interrupciones.
-        meta.update(sha256=sha,archivo=pista.name,estado='pista reservada')
-        registro[eid]=meta;_cola_json(NUMEN_MUSICA_PI_ESTADO,registro)
-        salida=Path(carpeta)/'voz_pista_autorizada_114.wav'
-        dur=tiempo_medio_audio(voz)
+    salida_meta=carpeta/'MUSICA_PI_114.json'
+    pista=carpeta/'musica_pi_original.wav'
+    salida=carpeta/'voz_musica_pi.wav'
+    dur=tiempo_medio_audio(voz)
+    ganancia=MUSICA_VOLUMEN
+    if ganancia<.05:raise ValueError('AERO_MUSICA_VOLUMEN debe ser >=0.05 para evitar videos sin música.')
+    try:
+        info=_v130_pi_sintetizar(meta['decimales'],dur,pista)
+        sha=hashlib.sha256(pista.read_bytes()).hexdigest()
+        if any(k!=eid and r.get('sha256_secuencia')==info['sha256_secuencia'] for k,r in registro.items()):
+            raise RuntimeError('Secuencia musical ya utilizada; revisar el estado PI.')
+        if any(k!=eid and r.get('sha256')==sha for k,r in registro.items()):
+            raise RuntimeError('Pista musical repetida; revisar el estado PI.')
+        previo=meta.get('sha256')
+        if previo and previo!=sha:meta['sha256_anterior']=previo
+        meta.update(sha256=sha,archivo=pista.name,estado='pista sintetizada',
+                    verificacion_numerica=True,verificacion_musical=True,**info)
+        meta.pop('motivo',None)
+        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_PI_ESTADO,registro)
+        # Same sample rate and stereo layout; preserve the narration duration.
+        ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-i',str(pista),'-filter_complex',
+                f'[0:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=1[v];'
+                f'[1:a]volume={ganancia}[m];[v][m]amix=inputs=2:duration=first:normalize=0,'
+                'alimiter=limit=0.95:latency=1[a]',
+                '-map','[a]','-t',f'{dur:.8f}','-ar','44100','-ac','2','-c:a','pcm_s16le',str(salida)])
+        if abs(tiempo_medio_audio(salida)-dur)>.05:raise RuntimeError('Duración de mezcla incompatible.')
+        # Confirm the final mix is not silent and that the original voice alone
+        # is different; this catches accidental loss of the soundtrack.
+        ref=carpeta/'voz_pi_referencia.tmp.wav'
         try:
-            ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-i',str(pista),'-filter_complex',
-                    f'[0:a]volume=1[v];[1:a]volume={MUSICA_VOLUMEN},afade=t=in:d=0.6[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:latency=1[a]',
-                    '-map','[a]','-t',str(dur),'-c:a','pcm_s16le',str(salida)])
-            if abs(tiempo_medio_audio(salida)-dur)>.05:raise RuntimeError('Duración de mezcla incompatible.')
-            meta.pop('motivo',None)
-            meta.update(estado='mezcla autorizada',volumen=MUSICA_VOLUMEN)
-            print('MÚSICA PI | grabación autorizada mezclada; correspondencia de notas no evaluada',flush=True)
-            voz=salida
-        except (RuntimeError,OSError,subprocess.SubprocessError) as exc:
-            meta.update(estado='solo voz',motivo='Error de mezcla: '+type(exc).__name__)
-    else:
-        meta['motivo']='No hay pista autorizada con exactamente este tramo, sus dígitos y huella válidos.'
-    registro[eid]=meta;_cola_json(NUMEN_MUSICA_PI_ESTADO,registro);_cola_json(salida_meta,meta)
-    if meta['estado']=='solo voz':print('MÚSICA PI | solo voz |',meta['motivo'],flush=True)
-    return voz
+            ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-ar','44100','-ac','2','-c:a','pcm_s16le',str(ref)])
+            with wave.open(str(ref),'rb') as v,wave.open(str(salida),'rb') as m:
+                sum_sq=0.;n=0
+                while True:
+                    a=np.frombuffer(v.readframes(44100),dtype='<i2').astype(np.float64)
+                    b=np.frombuffer(m.readframes(44100),dtype='<i2').astype(np.float64)
+                    k=min(a.size,b.size)
+                    if k==0:break
+                    delta=(b[:k]-a[:k])/32768
+                    sum_sq+=float(np.sum(delta*delta));n+=k
+                diferencia=(sum_sq/max(1,n))**.5
+        finally:ref.unlink(missing_ok=True)
+        if diferencia<.006 or info['rms_pista']*ganancia<.006:
+            raise RuntimeError('Mezcla PI demasiado baja o ausente.')
+        meta.update(estado='mezcla pi sintetizada',volumen=ganancia,
+                    rms_musica_mezcla=round(info['rms_pista']*ganancia,6),
+                    rms_diferencia_voz=round(diferencia,6),duracion_segundos=dur,
+                    sha256_mezcla=hashlib.sha256(salida.read_bytes()).hexdigest())
+        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_PI_ESTADO,registro);_cola_json(salida_meta,meta)
+        print('MÚSICA PI | mezcla pi sintetizada |',eid,'| posiciones',meta['inicio_decimal'],'a',
+              meta['fin_decimal'],'| notas:',info['notas_sonoras'],'| silencios:',info['silencios'],
+              '| RMS música:',meta['rms_musica_mezcla'],'| volumen:',ganancia,flush=True)
+        return salida
+    except Exception as exc:
+        meta.update(estado='error musical',motivo=str(exc)[:350])
+        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_PI_ESTADO,registro);_cola_json(salida_meta,meta)
+        # Do not publish a new video without the required music.
+        raise RuntimeError('No se publicará este video sin música PI: '+str(exc)) from exc
 
 def _v114_proximos_pi():
     registro=_v114_leer_registro_pi()
@@ -51586,8 +51696,16 @@ def _v114_test_pi():
             r,a=_v114_reservar_pi('ep1');r,b=_v114_reservar_pi('ep1-short')
             assert (a['inicio_decimal'],a['fin_decimal'],b['inicio_decimal'],b['fin_decimal'])==(1,128,129,176)
             assert _v114_reservar_pi('ep1')[1]['decimales']==a['decimales']
-            assert _v113_audio_largo(root/'voz.wav',root,'ep1')==root/'voz.wav'
-            assert _ent_read(root/'MUSICA_PI_114.json',{})['estado']=='solo voz'
+            with wave.open(str(root/'voz.wav'),'wb') as w:
+                w.setparams((1,2,24000,0,'NONE','not compressed'));w.writeframes(b'\0\0'*24000*24)
+            assert _v113_audio_largo(root/'voz.wav',root,'ep1')==root/'voz_musica_pi.wav'
+            musica=_ent_read(root/'MUSICA_PI_114.json',{})
+            assert musica['estado']=='mezcla pi sintetizada' and musica['verificacion_musical'] is True
+            assert ''.join(x['decimal'] for x in musica['eventos'])==a['decimales']
+            assert all(x['nota']==_V130_PI_NOTAS.get(x['decimal'],('SILENCIO',None))[0] for x in musica['eventos'])
+            assert musica['rms_musica_mezcla']>.006
+            # The manifest test below checks legacy selection only.
+            r=_v114_leer_registro_pi();r['ep1'].pop('sha256',None);_cola_json(estado,r)
             # Archivo simulado no musical: comprobar solamente selección, sin reproducirlo.
             f=root/'pista.wav';f.write_bytes(b'fixture no musical')
             sha=hashlib.sha256(f.read_bytes()).hexdigest()
@@ -51608,7 +51726,7 @@ def _v114_test_pi():
             # Estado antiguo válido migrado sin reasignar.
             _cola_json(estado,{'antiguo':{'inicio_decimal':20,'fin_decimal':30,'sha256':sha}})
             assert _v114_reservar_pi('nuevo')[1]['inicio_decimal']==31
-    print('PRUEBA PI 11.4 OK | dígitos, tramos consecutivos, recuperación, no reutilización, manifiesto y modo solo voz.',flush=True)
+    print('PRUEBA PI 11.4 OK | dígitos, tramos consecutivos, recuperación, no reutilización, manifiesto legado y síntesis PI audible.',flush=True)
 
 def _v113_test():
     import tempfile
@@ -51634,11 +51752,11 @@ def _v113_test():
         assert bloques[1]['inicio']==10.0 and bloques[1]['texto']==_V113_IDENTIDAD
         assert cues[1][0]>=10.0 and abs(tiempo_medio_audio(v)-16)<.05
         with patch(__name__+'.NUMEN_MUSICA_PI_MANIFEST',root/'ausente.json'),patch(__name__+'.NUMEN_MUSICA_PI_ESTADO',root/'estado.json'):
-            assert _v113_audio_largo(v,root,'test')==v
+            assert _v113_audio_largo(v,root,'test')==root/'voz_musica_pi.wav'
         with patch(__name__+'.NUMEN_REGISTRO_PORTADAS',root/'portadas.json'):
             fotos,creditos,mapa=_v113_visual({'id':'test','titulo':'Prueba','escenas':[{}]},root)
             assert len(fotos)>=3 and len(creditos)==len(fotos) and all(_credito_recurso_visual_valido(c) for c in creditos)
-    print('PRUEBA 11.3 OK | nueve aperturas, identidad al segundo 10, audio autorizado opcional, retratos y créditos',flush=True)
+    print('PRUEBA 11.3 OK | nueve aperturas, identidad al segundo 10, música PI sintetizada, retratos y créditos',flush=True)
 
 
 # =============== 11.5 | LARGOS: CUERPO COMPLETO Y PERSPECTIVA ARTIFICIAL ===============
@@ -53266,21 +53384,82 @@ def _v127_layout(im,text,rect,title,center=False):
         result.append({'texto':line,'fuente_px':px,'color':color,'caja':[xx,yy,xx+m.width,yy+m.height]})
         yy+=m.height+gap
     return result
+def _v130_titulo_grande(im,text,rect,center=False):
+    """Maximiza el alto visible de cada línea, sin cortar palabras ni tildes."""
+    from itertools import combinations
+    x,y,w,h=rect
+    words=text.split()
+    if not words or len(words)>12:raise ValueError('Título vacío o demasiado largo.')
+    from functools import lru_cache
+    @lru_cache(maxsize=2048)
+    def dims(line,px):
+        f=_v126_font(px)
+        b=f.getbbox(line,stroke_width=max(1,round(px*.033)))
+        return round((b[2]-b[0])*.58),b[3]-b[1]
+    def maximo(line):
+        lo,hi=12,round(h*.83)
+        while lo<=hi:
+            mid=(lo+hi)//2
+            if dims(line,mid)[0]<=w-10:lo=mid+1
+            else:hi=mid-1
+        return hi
+    cache={}
+    best=None
+    for n in range(2 if len(words)>1 else 1,min(4,len(words))+1):
+        for cuts in combinations(range(1,len(words)),n-1):
+            ix=(0,)+cuts+(len(words),)
+            lines=[' '.join(words[ix[j]:ix[j+1]]) for j in range(n)]
+            for line in lines:
+                if line not in cache:cache[line]=maximo(line)
+            sizes=[cache[line] for line in lines]
+            # Cada línea se adapta al ancho. Las palabras breves no dominan
+            # desproporcionadamente las largas.
+            cap=min(sizes)*1.52
+            sizes=[min(p,round(cap)) for p in sizes]
+            while min(sizes)>12:
+                boxes=[dims(line,p) for line,p in zip(lines,sizes)]
+                gap=max(7,round(min(sizes)*.075))
+                total=sum(b for a,b in boxes)+gap*(n-1)
+                if total<=h-12:break
+                sizes=[max(12,min(p-1,int(p*(h-12)/total))) for p in sizes]
+            if total>h-12:continue
+            widths=[a/w for a,b in boxes]; heights=[b for a,b in boxes]
+            penalty=sum(_univ_normalizar(line).split()[-1] in {'de','del','a','la','el','los','las','tu','tus','y','en','por','para','con','sin'} for line in lines[:-1])
+            # Favorece tinta visible, ocupación del espacio y cortes naturales.
+            score=(2.8*min(heights)/h + .24*sum(widths)/n + .17*total/h
+                   -.025*penalty-.015*max(0,n-2))
+            if best is None or score>best[0]:best=(score,lines,sizes,gap)
+    if best is None:raise ValueError('No cabe el título íntegro: '+text)
+    _,lines,sizes,gap=best
+    masks=[_v127_mask(line,p,True) for line,p in zip(lines,sizes)]
+    total=sum(m.height for m in masks)+gap*(len(masks)-1)
+    yy=y+(h-total)//2; result=[]
+    for j,(line,p,m) in enumerate(zip(lines,sizes,masks)):
+        xx=x+(w-m.width)//2 if center else x
+        color=_V126_ORO if j==len(lines)-1 else _V126_MARFIL
+        assert x<=xx and yy>=y and xx+m.width+5<=x+w and yy+m.height+5<=y+h
+        im.paste('#21160D',(xx+4,yy+4),m)
+        im.paste(color,(xx,yy),m)
+        result.append({'texto':line,'fuente_px':p,'color':color,
+                       'caja':[xx,yy,xx+m.width,yy+m.height],'alto_visible_px':m.height})
+        yy+=m.height+gap
+    return result
+
 def _v126_portada_tipografia(im,titulo,subtitulo,vertical=False):
     w,h=im.size
     if vertical:
-        base=(1080,1920);a=(80,1045,900,405);b=(90,1460,880,130)
+        base=(1080,1920);a=(52,995,976,495);b=(66,1500,948,137)
     else:
-        base=(1280,720);a=(38,86,595,430);b=(38,526,595,105)
+        base=(1280,720);a=(35,48,640,500);b=(38,552,637,104)
     scale=lambda r:tuple(round(v*(w/base[0] if i%2==0 else h/base[1])) for i,v in enumerate(r))
     a,b=scale(a),scale(b)
     t=' '.join(str(titulo).upper().split());sub=_v126_subtitulo_visual(subtitulo)
-    title=_v127_layout(im,t,a,True,vertical)
+    title=_v130_titulo_grande(im,t,a,vertical)
     small=_v127_layout(im,sub,b,False,vertical)
     minpx=min(i['fuente_px'] for i in title)
-    if minpx<round((76 if vertical else 68)*w/base[0]):raise ValueError('Título demasiado largo para una miniatura legible.')
+    if minpx<round((110 if vertical else 85)*w/base[0]):raise ValueError('Título demasiado largo para una miniatura legible.')
     assert ' '.join(i['texto'] for i in title)==t and ' '.join(i['texto'] for i in small)==sub
-    return {'estilo_tipografico':_V126_ESTILO,'familia_fuente':'Montserrat Bold condensada 58%', 'titulo_fuente_px':max(i['fuente_px'] for i in title),'titulo_fuente_min_px':minpx,'titulo_lineas':title,'subtitulo_lineas':small,'subtitulo_visual':sub,'paleta_texto':{'marfil':_V126_MARFIL,'oro':_V126_ORO},'zona_titulo':list(a),'zona_subtitulo':list(b),'calidad_tipografica_verificada':True,'titulo_piezas_completas':True}
+    return {'estilo_tipografico':_V126_ESTILO,'familia_fuente':'Montserrat Bold condensada 58%', 'titulo_fuente_px':max(i['fuente_px'] for i in title),'titulo_fuente_min_px':minpx,'titulo_alto_visible_min_px':min(i['alto_visible_px'] for i in title),'titulo_modo':'maximo_visible_130','titulo_lineas':title,'subtitulo_lineas':small,'subtitulo_visual':sub,'paleta_texto':{'marfil':_V126_MARFIL,'oro':_V126_ORO},'zona_titulo':list(a),'zona_subtitulo':list(b),'calidad_tipografica_verificada':True,'titulo_piezas_completas':True}
 def _v127_test():
     from PIL import Image
     assert _v122_accion('Protege tu intimidad') and _v122_accion('Acepta la frustración')
