@@ -949,5 +949,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=En4fUFvXgGQ",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-7e107ec3f3c9da41/El instante que el deseo se detiene la felicidad en el ahora.mp4"
+  },
+  {
+    "episodio": "ent-b416b9c6b449b6ef",
+    "caso": "ent-b416b9c6b449b6ef",
+    "titulo": "El peso de los silencios",
+    "fecha_utc": "2026-12-27T00:04:53.800335+00:00",
+    "youtube_id": "GjUd0ehnRhg",
+    "youtube_url": "https://www.youtube.com/watch?v=GjUd0ehnRhg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-b416b9c6b449b6ef/Observa el silencio interno reflexión sintética sobre la soledad.mp4"
   }
 ]
