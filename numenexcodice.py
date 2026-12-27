@@ -1513,6 +1513,13 @@ def _consultar_groq(prompt):
         res=requests.post(url,headers=headers,json=payload,timeout=(10,AERO_IA_TIMEOUT))
         if res.status_code==413:
             payload['max_completion_tokens']=min(1400,payload['max_completion_tokens'])
+            # Use error-reported token budget. Do not truncate a required JSON
+            # schema or the approved thesis just to get an HTTP 200.
+            limite=re.search(r'Limit\s+(\d+),\s*Requested\s+(\d+)',res.text,re.I)
+            if limite:
+                maximo,solicitados=map(int,limite.groups())
+                original=1800 if ('una clave texto' in prompt or 'clave texto' in prompt or 'editor riguroso de monólogos' in prompt) else 2600
+                payload['max_completion_tokens']=min(payload['max_completion_tokens'],max(256,original-(solicitados-maximo)-160))
             print('  Groq: HTTP 413; único reintento con salida acotada a',payload['max_completion_tokens'],flush=True)
             res=requests.post(url,headers=headers,json=payload,timeout=(10,AERO_IA_TIMEOUT))
         demora=_groq_demora_tpm(res)
@@ -4270,7 +4277,10 @@ def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,
     except Exception as e:
         errores.append('miniatura: '+str(e)[:500])
         print('ERROR: video existente, pero falta miniatura:',e,flush=True)
-    _v130_playlist(servicio,video_id,carpeta)
+    if any('quotaExceeded' in e for e in errores):
+        _cola_json(Path(carpeta)/'PLAYLIST_YOUTUBE.json',{'video_id':video_id,'playlist':'Deus Digitalis','estado':'pendiente','motivo':'quotaExceeded'})
+        print('PLAYLIST YOUTUBE | pendiente por cuota agotada; recuperar sin resubir.',flush=True)
+    else:_v130_playlist(servicio,video_id,carpeta)
     try:
         # SRT como pista propia; los subtítulos ya están incrustados en el MP4 salvo en CTA.
         if any('quotaExceeded' in e for e in errores):raise RuntimeError('quotaExceeded: SRT diferido; ya está incrustado en MP4.')
@@ -50428,6 +50438,9 @@ def _v101_ejecutar():
             raise RuntimeError('MP4 generado no disponible o alterado después del render.')
         if resultado.get('estado')=='publicacion_aplazada':
             return _v101_finalizar(resultado,3)
+        if NUMEN_SHORT and resultado.get('short_generado') is not True:
+            resultado['estado']='publicacion_parcial'
+            return _v101_finalizar(resultado,3)
         return _v101_finalizar(resultado,0)
     except (AplazamientoEditorial,FondoHDNoDisponible,EpisodioRecuperable,PublicacionAplazada) as exc:
         print('NUMEN APLAZADO | fase:',_V101_ESTADO,'|',str(exc),flush=True)
@@ -51179,6 +51192,67 @@ def _v121_integrar_ref(short,caso,ref,cache=False):
     if 'alternativas_validas' in short:validado['alternativas_validas']=short['alternativas_validas']
     return validado
 
+def _v130_short_reparar_puntuacion(raw):
+    """Repara sólo el punto final omitido, nunca inventa ni rellena texto."""
+    if not isinstance(raw,dict):return raw
+    r=dict(raw)
+    for k in ('apertura','desarrollo','cierre','descripcion'):
+        v=r.get(k)
+        if isinstance(v,str) and v.strip() and re.search(r'[\w")»]$',v.strip()):
+            r[k]=v.strip()+'.'
+    if isinstance(r.get('candidatos'),list):
+        r['candidatos']=[_v130_short_reparar_puntuacion(x) for x in r['candidatos']]
+    return r
+
+def _v130_short_reserva_temática(caso,ref=None):
+    # Specific approved topic; not a generic template for unrelated episodes.
+    tema=_univ_normalizar(' '.join(str(caso.get(k,'') or '') for k in ('_titulo_caso','titulo','tesis','pregunta')))
+    if 'permiso de cambiar de opinion' not in tema and not ('cambiar de opinion' in tema and ('culpa' in tema or 'libertad' in tema or 'valor' in tema)):
+        return None
+    raw=dict(miniatura='Atrévete a cambiar sin culpa',
+             apertura='Cambiar de opinión no borra tu valor.',
+             desarrollo='Una persona defiende una decisión durante años. Cuando aparecen razones nuevas, teme parecer contradictoria ante sus amigos. Pero reconocer que una idea ya no le sirve es una forma honesta de aprender, no una derrota.',
+             cierre='Permítete revisar tus ideas sin confundir el cambio con una traición.',
+             descripcion='Desde mi perspectiva, cambiar de opinión no borra tu valor: permite reconocer lo aprendido y actuar con mayor libertad.',
+             subtitulo='El valor de cambiar de opinión',
+             hashtags=['Cambio','Libertad','Opinión','Reflexión'])
+    short=_v112_validar_short(raw,caso,'reserva temática revisada 13.0')
+    return _v121_integrar_ref(short,caso,ref) if ref is not None else short
+
+def _v130_short_extraer_contiguo(caso,empaque,ref=None):
+    # Preserve complete sentences in narrative order; adjacent scenes are
+    # explicitly allowed. Do not splice disjoint claims or use generic filler.
+    opciones=[]
+    for c in empaque.get('candidatos') or []:
+        if isinstance(c,dict):opciones.append(c.get('miniatura'))
+    opciones.extend([caso.get('gancho_103'),caso.get('mini_titulo')])
+    opciones.extend(_v122_acciones_locales(caso))
+    opciones=list(dict.fromkeys(x for x in opciones if isinstance(x,str) and _v122_accion(x)))
+    def frases(txt):
+        return [f.strip() for f in re.split(r'(?<=[.!?])\s+',_v112_limpio(txt)) if f.strip().endswith(('.','?','!'))]
+    textos=[str(e.get('texto','')) for e in caso.get('escenas',[]) if isinstance(e,dict)]
+    ff=frases(' '.join(textos))
+    tema=' '.join(str(caso.get(k,'') or '') for k in ('titulo','_titulo_caso','tesis','pregunta','categoria'))
+    tesis=_v112_limpio(caso.get('tesis'))
+    if tesis and not tesis.endswith('.'):tesis+='.'
+    descripciones=[tesis]+frases(caso.get('resumen_publicacion',''))+ff
+    for q in opciones:
+        for i,a in enumerate(ff):
+            if not 5<=len(_v112_palabras(a))<=9 or not a.endswith('.'):continue
+            for j in range(i+3,min(len(ff),i+8)+1):
+                d=' '.join(ff[i+1:j-1]);c=ff[j-1]
+                if not 22<=len(_v112_palabras(d))<=56 or not 5<=len(_v112_palabras(c))<=16:continue
+                # Never use existing artificial identity as a second introduction.
+                if re.search(r'\b(?:desde mi (?:perspectiva|mirada|condicion|naturaleza)|inteligencia artificial|como androide|como maquina)\b',_univ_normalizar(a+' '+d+' '+c)):continue
+                for desc in descripciones[:35]:
+                    if not 10<=len(_v112_palabras(desc))<=27 or len(desc)>180 or not desc.endswith('.'):continue
+                    if not any(_v104_similares(x,y) for x in _v112_claves(desc) for y in _v112_claves(tema)):continue
+                    try:
+                        short=_v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=[]),caso,'extracto local contiguo entre escenas')
+                        return _v121_integrar_ref(short,caso,ref) if ref is not None else short
+                    except ValueError:continue
+    raise ValueError('No se encontró un Short autónomo válido mediante extracción.')
+
 def _v112_local(caso,empaque,ref=None):
     t=caso.get('_titulo_caso') or caso.get('titulo')
     if t in _V112_RESERVAS:
@@ -51186,27 +51260,9 @@ def _v112_local(caso,empaque,ref=None):
         q=_V122_CURADAS[t][0]
         short=_v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=tags),caso,'reserva corta revisada')
         return _v121_integrar_ref(short,caso,ref) if ref is not None else short
-    # Respaldo extractivo: sólo oraciones completas y contiguas del texto aprobado.
-    opciones=_v122_acciones_locales(caso)
-    q=next((v for v in opciones if _v122_accion(v)),None)
-    if not q:raise ValueError('Sin acción temática de respaldo.')
-    def frases(txt):
-        return [f.strip() for f in re.split(r'(?<=[.!?])\s+',_v112_limpio(txt)) if f.strip().endswith(('.','?','!'))]
-    textos=[str(e.get('texto','')) for e in caso.get('escenas',[]) if isinstance(e,dict)]
-    if isinstance(empaque.get('short'),dict):textos.insert(0,empaque['short'].get('texto',''))
-    for txt in textos:
-        ff=frases(txt)
-        for i,a in enumerate(ff):
-            if not 5<=len(_v112_palabras(a))<=9 or not a.endswith('.'):continue
-            for j in range(i+3,min(len(ff),i+7)+1):
-                d=' '.join(ff[i+1:j-1]);c=ff[j-1]
-                desc=next((x for x in frases(caso.get('tesis',''))+ff[i+1:j] if 10<=len(_v112_palabras(x))<=27 and len(x)<=180 and x.endswith('.')),None)
-                if not desc:continue
-                try:
-                    short=_v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=[]),caso,'extracto local contiguo')
-                    return _v121_integrar_ref(short,caso,ref) if ref is not None else short
-                except ValueError:continue
-    raise ValueError('No se encontró Short autónomo válido; conservar episodio largo sin publicar un extracto incoherente.')
+    especifica=_v130_short_reserva_temática(caso,ref)
+    if especifica is not None:return especifica
+    return _v130_short_extraer_contiguo(caso,empaque,ref)
 
 def _v112_empaque_short(caso,empaque,dest,eid):
     p=Path(dest)/'EMPAQUE_SHORT_113.json'
@@ -51232,18 +51288,45 @@ def _v112_empaque_short(caso,empaque,dest,eid):
             'No uses clickbait, promesas de salud ni afirmaciones psicológicas absolutas. El título y narración comparten una idea. '
             'Usa estructuras simples, sin lenguaje grandilocuente, no menciones el nombre de la narradora. GUION APROBADO: '+json.dumps(base,ensure_ascii=False))
         for motor in _aero_motores_guion():
+            fn={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor]
             try:
-                raw={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor](prompt)
-                short=_v120_elegir_short(raw,caso,motor)
-                short=_v121_integrar_ref(short,caso,ref);break
+                raw=_v130_short_reparar_puntuacion(fn(prompt))
+                try:
+                    short=_v120_elegir_short(raw,caso,motor)
+                    short=_v121_integrar_ref(short,caso,ref)
+                except (ValueError,TypeError,KeyError) as invalido:
+                    reparacion=('Corrige este Short del tema aprobado, sin inventar hechos. Devuelve UN objeto JSON con '
+                        'miniatura (acción completa 3–6 palabras), apertura (5–9 palabras, punto), desarrollo '
+                        '(34–46 palabras en 2 oraciones completas con ejemplo hipotético concreto, sin autorreferencia), '
+                        'cierre (8–13 palabras, punto), descripcion (12–25 palabras, primera persona, punto), '
+                        'subtitulo (3–7 palabras), hashtags (4). No devuelvas lista ni texto fuera de JSON. '
+                        'Asegura desarrollo y cierre completos y 45–78 palabras totales. Tema aprobado: '
+                        +json.dumps({k:base.get(k) for k in ('titulo','tesis','pregunta')},ensure_ascii=False)
+                        +' Error: '+str(invalido)[:160]+' Borrador: '+json.dumps(raw,ensure_ascii=False)[:1800])
+                    reparado=_v130_short_reparar_puntuacion(fn(reparacion))
+                    short=_v120_elegir_short(reparado,caso,motor+' reparación')
+                    short=_v121_integrar_ref(short,caso,ref)
+                break
             except Exception as exc:
                 short=None
-                print('SHORT EDITOR 11.3 |',motor,type(exc).__name__,str(exc)[:125],flush=True)
+                print('SHORT EDITOR 13.0 |',motor,type(exc).__name__,str(exc)[:125],flush=True)
         if short is None:short=_v112_local(caso,empaque,ref)
     _cola_json(p,{'version':'13.0','short':short})
     print('SHORT AUTORREFERENCIA |',ref['id'],'/',ref['banco'],'|',ref['texto'],flush=True)
     print('SHORT EDITOR 12.1 |',short['origen_short'],'|',short['titulo'],'| primeras cinco:',short['gancho_editorial']['primeras_cinco'],'| apertura:',short['apertura'],'| puntuación heurística:',short['gancho_editorial']['puntuacion_heuristica'],flush=True)
     return short
+
+def _v130_test_short_respaldo():
+    import tempfile
+    from unittest.mock import patch
+    caso={'titulo':'El permiso de cambiar de opinión','tesis':'Cambiar de opinión no significa perder valor ni traicionar nuestras convicciones: puede ser una forma de libertad.','pregunta':'¿Puede una persona cambiar de opinión sin culpa?','categoria':'Libertad','escenas':[{'texto':'Una persona cambia de opinión después de escuchar razones nuevas.'}]}
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        with patch(__name__+'._V121_REF_STATE',root/'refs.json'),patch(__name__+'._aero_motores_guion',return_value=['groq','openrouter']),patch(__name__+'._consultar_groq',return_value={'miniatura':'Atrévete a cambiar sin culpa','desarrollo':'Texto demasiado breve.'}),patch(__name__+'._ent_consultar_openrouter',return_value={}):
+            short=_v112_empaque_short(caso,{},root,'test-respaldo')
+            assert short['origen_short']=='reserva temática revisada 13.0'
+            assert len(short['hashtags'])==6 and _v112_empaque_short(caso,{},root,'test-respaldo')==short
+    print('PRUEBA SHORT 13.0 OK | proveedores inválidos, reserva temática, identidad y caché',flush=True)
 
 def _v112_retrato_sobrio(slot):
     # A partir de la ilustración ya integrada: preservar rostro, retirar protagonismo
@@ -53099,7 +53182,33 @@ def _v125_recuperar_miniatura():
     shutil.copy2(img,dest/img.name)
     subir_miniatura_con_reintentos(servicio,vid,dest/img.name,dest)
     print('RECUPERACION MINIATURA LARGO CONFIRMADA |',vid,'| sin subir ningún MP4.',flush=True)
-    print('SHORT: seleccionar el fotograma de portada desde la aplicación de YouTube; no se repite la subida.',flush=True)
+    lista=_v130_playlist(servicio,vid,dest)
+    if lista.get('estado') not in ('agregado','ya_incluido'):
+        print('AVISO | playlist todavía pendiente:',lista.get('estado'),flush=True)
+    if os.getenv('NUMEN_RECUPERAR_SHORT','false').lower()=='true':
+        _v130_recuperar_short_faltante(root,p.parent,eid,vid)
+    elif lista.get('estado') not in ('agregado','ya_incluido'):
+        raise RuntimeError('Miniatura recuperada, playlist pendiente; no repetir subida.')
+    else:print('SHORT: seleccionar su fotograma de portada desde la aplicación de YouTube.',flush=True)
+
+def _v130_recuperar_short_faltante(root,origen,eid,vid):
+    reportes=[_ent_read(x,{}) for x in root.rglob('EJECUCION_118.json')]
+    validos=[r for r in reportes if r.get('episodio')==eid and r.get('video_generado') is True and r.get('youtube_estado')=='publicado' and r.get('facebook_estado')=='publicado' and r.get('short_generado') is False and r.get('short_youtube_estado')=='no generado' and r.get('facebook_reel_estado')=='no generado']
+    if not validos:raise RuntimeError('El artefacto no demuestra ausencia de Short y Reel; no se sube nada.')
+    for dir in ('numen_shorts','numen_reels'):
+        if (Path('state')/dir/(eid+'.json')).exists() or any(x.parent.name==dir for x in root.rglob(eid+'.json')):
+            raise RuntimeError('Existe un marcador de Short/Reel; consultar plataformas antes de reintentar.')
+    if (origen/'short'/'PUBLICACIONES_SHORT_114.json').is_file() or (origen/'short'/'deus_digitalis_short.mp4').is_file():
+        raise RuntimeError('Existe un Short previo en el artefacto; revisar sin volver a subir.')
+    d=_ent_read(origen/'REFLEXION.json',{});e=_ent_read(origen/'EMPAQUE_10.json',{})
+    if d.get('id')!=eid or not isinstance(d.get('escenas'),list) or not e:raise RuntimeError('Faltan guion y empaque original inequívocos.')
+    caso={**d,'_titulo_caso':d['titulo'],'_episodio_portada':eid,'_mini_subtitulo':d.get('mini_subtitulo'),'_largo_116':True}
+    carpeta=OUTPUT_BASE/eid;carpeta.mkdir(parents=True,exist_ok=True)
+    resultado=_v10_short(caso,{'id':eid,'titulo':d['titulo']},[],[],carpeta,ruta_historial(),e)
+    _cola_json(carpeta/'RECUPERACION_SHORT.json',resultado)
+    if not resultado.get('short_generado') or resultado.get('short_youtube_estado')!='subido' or resultado.get('facebook_reel_estado')!='publicado':
+        raise RuntimeError('Short/Reel no confirmados; conservar respaldo y marcadores. No volver a subir a ciegas.')
+    print('RECUPERACIÓN SHORT/REEL CONFIRMADA |',eid,resultado.get('short_youtube_id'),resultado.get('facebook_reel_id'),flush=True)
 
 def _v125_test():
     fuente='Una androide reflexiona sobre vivir el mismo día mil veces. La luz, las acciones y el amanecer se repiten sin sorpresa.'
@@ -53256,7 +53365,7 @@ def _v127_contexto_novedad(memoria,enfoque=None):
     titulos=[str(m.get('titulo') or m.get('tema') or '')[:100] for m in cercanos]
     return '\nNo reutilices el mismo dilema, conclusión o ejemplo aunque cambies las palabras. Busca una situación nueva con una consecuencia y tesis propias. Ideas cercanas o recientes que debes evitar: '+json.dumps(titulos,ensure_ascii=False)
 def _ent_prompt(memoria,metricas,enfoque):
-    return _V127_PROMPT_ANTERIOR(memoria,metricas,enfoque)+_v127_contexto_novedad(memoria,enfoque)
+    return _V127_PROMPT_ANTERIOR(memoria[-12:],metricas,enfoque)+_v127_contexto_novedad(memoria,enfoque)
 def _v127_confirmar_novedad(d,memoria):
     try:_ent_originalidad_local(d,memoria)
     except ValueError as e:raise AplazamientoEditorial(str(e)) from e
@@ -53596,7 +53705,7 @@ if __name__=='__main__':
     elif '--self-test-largos' in sys.argv:_v129_test();_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--catalogo-musical' in sys.argv:print(json.dumps(_V130_BANCO_MUSICAL,ensure_ascii=False,indent=2))
     elif '--self-test-musica' in sys.argv:_v130_test_banco_musical()
-    elif '--self-test-shorts' in sys.argv:_v129_test();_v127_test();_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v130_test_banco_musical();_v115_test();_v116_test();_v117_test();_v118_test()
+    elif '--self-test-shorts' in sys.argv:_v129_test();_v127_test();_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v130_test_short_respaldo();_v111_test();_v112_test();_v113_test();_v130_test_banco_musical();_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--self-test' in sys.argv:_ent_test()
     elif '--auth-init' in sys.argv:iniciar_oauth_local()
     elif '--check-facebook' in sys.argv:_fb_diagnostico()
