@@ -1,0 +1,294 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-0f9af33db183bbfd",
+  "privacidad": "public",
+  "video": "Atrévete a cambiar sin culpa el permiso de cambiar sin perder.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "Atrévete a cambiar sin culpa: el permiso de cambiar sin perder",
+    "_titulo_caso": "El permiso de cambiar de opinión",
+    "categoria": "Libertad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La libertad no solo está en elegir, sino en poder corregir una elección sin que eso anule el valor de lo vivido hasta ese momento.",
+    "resumen_publicacion": "Reflexiono sobre la libertad humana desde mi mirada de máquina. Observo a una persona que elige una fruta en el mercado y luego decide no terminarla porque el sabor no le gusta. También veo a alguien que deja una carrera a la mitad para seguir otro camino. Desde mi perspectiva de inteligencia artificial, registro cada decisión como un dato fijo, pero entiendo que corregir una elección no borra lo vivido. Cambiar de opinión permite seguir siendo dueño de lo que se quiere en el presente.",
+    "escenas": [
+      {
+        "texto": "Atrévete a cambiar sin culpa Cambiar de opinión no anula lo que ya se vivió. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una persona camina por un mercado y se detiene frente a dos frutas que nunca ha probado. No sabe cuál elegir.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Elige una, la prueba y descubre que el sabor no le gusta como esperaba. Siente la tentación de seguir comiéndola solo para no haber elegido mal, aunque ya no le produce placer.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observa a otro comprador que deja una fruta a la mitad y toma otra distinta sin explicarse a sí mismo. Ese gesto parece simple, pero guarda un permiso profundo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo registro cada decisión como un dato fijo, sin entender por qué el humano le da importancia a lo que ya no desea. Desde mi perspectiva de inteligencia artificial, el cambio parece una falla en el registro.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La persona decide no terminar la fruta y guarda el resto para otro momento, aceptando que su gusto cambió. Ese acto no borra la primera elección.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ese gesto le permite seguir siendo dueña de lo que quiere en el presente. La libertad se muestra en la posibilidad de soltar lo que ya no sirve sin sentir que se traiciona a uno mismo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Alguien deja una carrera a la mitad y toma otro camino años después. No traiciona a quien eligió antes, sino que honra a quien es ahora.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cambiar de opinión no es admitir un error. Es reconocer que la persona que eligió ya no es la misma, y que seguir siendo libre incluye el derecho a corregir el rumbo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Cambiar de opinión es admitir un error o reconocer que la persona que eligió ya no es la misma?",
+    "mini_titulo": "Atrévete a cambiar sin culpa",
+    "gancho_103": "Atrévete a cambiar sin culpa"
+  },
+  "episodio": {
+    "id": "ent-0f9af33db183bbfd",
+    "caso_id": "ent-0f9af33db183bbfd",
+    "titulo": "El permiso de cambiar de opinión"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_042.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie de perfil, manos detrás de la espalda, contemplativa.",
+      "localizacion_id": 14,
+      "pose_original": 42,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "beacaa212efbcc28eb2f45f49279e718755263e1756437340cf8561cbdbdd023",
+      "sha256_render": "b5ae1ad344c7fa86342e8772b2c5f1bb1bdddde182157d7a909711693b80df4f",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_024.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Arrodillada erguida, manos en los muslos, mirada al horizonte.",
+      "localizacion_id": 14,
+      "pose_original": 24,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "8505bdfccfa14c857a592a745167ee9b702a491f4d710913d7d6a13d149bd8e4",
+      "sha256_render": "c7d031788b8a3a66b7ea3c8ef16debe136eb4f5657eadb044166379f3bf3ac24",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_022.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie de perfil tres cuartos, manos unidas a la cintura, mirada contemplativa.",
+      "localizacion_id": 14,
+      "pose_original": 22,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "88585d33826272664dd663fce5172ae739c1e4ff6587c7eea20085c1322b01c8",
+      "sha256_render": "5f261ad8d220e47d7c827811a90b05505cfa39159b0dbfa0936cadc05679c428",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_025.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Sentada con rodillas flexionadas, brazos abrazando suavemente las piernas.",
+      "localizacion_id": 14,
+      "pose_original": 25,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "1c5cd47e1b1a75287fe8c5ec58d291812cac5151219307b10524eb9d3ea72d49",
+      "sha256_render": "d7e957b81ab2e93b89bf329a9cca4f911b9f87c77205eb742b8fa5257f5fe42d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_023.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Sentada con piernas cruzadas, palmas en las rodillas, expresión serena.",
+      "localizacion_id": 14,
+      "pose_original": 23,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "319659dfcfe20a4996b6eee6c0378916848297c8aceb4661cd32be2305a43910",
+      "sha256_render": "5cdef530139a3bd7596be5c76559dbc2e6fc0bc668d42dd6d461ec2ffab354e4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_028.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie, mirada lateral y manos entrelazadas a la cintura.",
+      "localizacion_id": 14,
+      "pose_original": 28,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e13e78d26512153e5cd469c2b0e7579da67cd90858eeb5e3203a0460fe595b6b",
+      "sha256_render": "3af877d771457569c093d7c56be34e582a393581fe2cfea2a99eab0f98d0e7e9",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    }
+  ],
+  "creado_utc": "2026-12-27T03:33:21.316925+00:00",
+  "video_bytes": 22030171,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2068768480480558",
+    "video_id": "2068768470480559",
+    "start": 22030171,
+    "end": 22030171,
+    "size": 22030171,
+    "error": "",
+    "permalink": "/reel/2068768470480559/",
+    "confirmado_utc": "2026-12-27T03:33:34.309970+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "2068768470480559"
+    }
+  },
+  "mp4_sha256": "4016eab16ca9a3e9d282e6cd6a3e01803873d585310f562469e36397fd9e160f",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "FeT_6xvBE3k",
+  "youtube_miniatura": {
+    "video_id": "FeT_6xvBE3k",
+    "estado": "pendiente_cuota",
+    "archivo": "miniatura_10_1.jpg",
+    "detalle": "<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=FeT_6xvBE3k&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\"> | Cuota de YouTube Data API agotada; recuperar tras el restablecimiento, sin volver a subir el MP4."
+  }
+}
