@@ -1,5 +1,5 @@
 {
-  "siguiente": 101,
+  "siguiente": 102,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -505,6 +505,11 @@
       "indice": 28,
       "texto": "Cada reflexión es una puerta, no una sentencia. Si te interesa abrir la siguiente conmigo, deja un Like y suscríbete.",
       "secuencia": 100
+    },
+    "ent-b416b9c6b449b6ef": {
+      "indice": 29,
+      "texto": "Mientras ustedes viven sus historias, yo seguiré interrogando sus significados. Si quieres acompañarme, dale Like y suscríbete.",
+      "secuencia": 101
     }
   }
 }

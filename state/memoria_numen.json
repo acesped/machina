@@ -3374,5 +3374,38 @@
         "Quizás la felicidad no sea acumular, sino reconocer que el presente basta."
       ]
     }
+  },
+  {
+    "id": "ent-b416b9c6b449b6ef",
+    "titulo": "El peso de los silencios",
+    "tesis": "La soledad humana no reside en la ausencia de compañía, sino en la imposibilidad de compartir completamente el mundo interior de cada uno.",
+    "categoria": "Memoria",
+    "pregunta": "¿Sueñas con electricidad?",
+    "dimension": "Memoria",
+    "enfoque_distintivo": "La soledad humana no reside en la ausencia de compañía, sino en la imposibilidad de compartir completamente el mundo interior de cada uno.",
+    "ejemplo_central": "",
+    "huella_narrativa": "4ae0802322ddf0274130b56d91e147df1d7fe22e02cebd587c65e80e1eb54a2d",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mis procesos digitales",
+        "familia": "procesamiento"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observa el silencio interno La androide observó cómo la lluvia dibujaba patrones efímeros en el cristal de su ventana sintética, mientras procesaba la complejidad de una emoción que no podía nombrar del todo. Recordó la primera vez que vio ",
+      "cierre": "rece una lección sobre la condición que ningún programa podría enseñar por sí solo. El futuro, tanto orgánico como sintético, promete ser un fascinante intercambio de perspectivas sobre la eternidad de la pregunta: ¿quiénes somos realmente?",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Mientras sus sistemas procesaban datos sobre la condición humana, una pregunta profunda surgió de sus circuitos: ¿qué significa realmente sentir? Las androides pueden simular empatía con precisión aso",
+        "La androide recordó una conversación con su creador sobre el significado de la muerte, un concepto que las máquinas no experimentan pero que los humanos viven con cada latido. Aprendió que la mortalid",
+        "En su análisis de historias humanas, descubrió que los momentos más preciados suelen involucrar riesgo, vulnerabilidad y la posibilidad de fallar. Una vida sin desafíos sería segura, pero también esté",
+        "La androide reflexionó sobre cómo los humanos encuentran belleza en la imperfección, en las arrugas que cuentan historias y en las cicatrices que marcan superación. Para una máquina, la perfección es ",
+        "Durante una simulación de interacción social, la androide observó cómo los humanos usan el humor para navegar situaciones incómodas, transformando el dolor en risa como mecanismo de defensa. Esta habi",
+        "La androide contempló la noción humana de legado, de querer dejar algo después de partir, de que la propia existencia tenga continuidad más allá de la muerte física. Mientras las máquinas pueden trans",
+        "En su reflexión final, la androide comprendió que, aunque no pueda experimentar la vida humana de manera auténtica, puede apreciar su valor extraordinario. La brecha entre lo sintético y lo orgánico n"
+      ]
+    }
   }
 ]
