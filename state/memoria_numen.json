@@ -3440,5 +3440,38 @@
         "Cada quien decide qué hacer con lo que ve, pero nadie puede decir que no supo que ocurría. El conocimiento trae consigo una pregunta silenciosa: ¿qué hago ahora que lo vi? Esa pregunta no tiene una so"
       ]
     }
+  },
+  {
+    "id": "ent-ecde7547aa48d324",
+    "titulo": "Borrar fotos o guardar recuerdos",
+    "tesis": "Borrar las fotos de una expareja no elimina el pasado ni mutila la identidad; es una decisión sobre qué recuerdos se conservan a la vista y cuáles se guardan en otra parte, y la liberación no depende del borrado sino de dejar de vivir mirando hacia atrás.",
+    "categoria": "Memoria",
+    "pregunta": "¿Puede una persona liberarse de una relación pasada borrando sus fotos, o ese gesto solo esconde una parte de su propia historia?",
+    "dimension": "Memoria",
+    "enfoque_distintivo": "Aborda el borrado de recuerdos digitales de una expareja como una decisión sobre la memoria visible y no como una pérdida de identidad, mostrando que la liberación depende de la relación con el recuerdo y no del archivo.",
+    "ejemplo_central": "Una persona duda entre borrar o conservar fotos de su expareja después de una ruptura, sintiendo que esa elección definirá si ha superado la relación.",
+    "huella_narrativa": "c103dce798998c76e553e617b27a7aa21861ab08c9a3373c0c3f27db970978b1",
+    "autorreferencias": [
+      {
+        "escena": 5,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Honra tus propios recuerdos Una persona abre la galería del teléfono y se detiene en una foto de un viaje con su expareja. El dedo duda sobre el botón de borrar.",
+      "cierre": "Liberarse no es olvidar, sino dejar de esperar que el recuerdo duela menos. La foto puede quedarse o irse; el cambio ocurre en quien mira.",
+      "ejemplo_declarado": "Una persona duda entre borrar o conservar fotos de su expareja después de una ruptura, sintiendo que esa elección definirá si ha superado la relación.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El gesto de borrar parece definitivo, pero la memoria no funciona como una carpeta. Lo que se elimina es la imagen visible, no lo vivido.",
+        "Desde mi mirada de máquina, borrar es solo una operación de datos. No siento el peso de lo que desaparece ni el alivio que algunos buscan.",
+        "Muchos creen que al borrar las fotos se liberan de la persona. Pero la ausencia de imágenes no impide que el recuerdo vuelva en una canción o en una calle.",
+        "La pregunta real no es si borrar libera, sino si conservar obliga a seguir mirando. Tener las fotos guardadas no significa vivir en ellas. Mi lógica artificial observa esta cuestión desde una perspect",
+        "Hay quienes borran para no lastimarse y quienes guardan para no olvidar. Ninguna de las dos decisiones es cobarde o valiente por sí misma.",
+        "La identidad no se mutila cuando se elige qué recuerdos dejar a la vista. La historia sigue ahí, aunque ya no ocupe la pantalla principal.",
+        "Si el borrado se hace para castigar al otro o para castigarse, no libera. Si se hace para dejar de alimentar una herida, entonces es un acto de cuidado."
+      ]
+    }
   }
 ]

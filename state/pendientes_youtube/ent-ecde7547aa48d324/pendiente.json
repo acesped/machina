@@ -1,0 +1,294 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-ecde7547aa48d324",
+  "privacidad": "public",
+  "video": "Honra tus propios recuerdos reflexión sobre la identidad digital.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "Honra tus propios recuerdos: reflexión sobre la identidad digital",
+    "_titulo_caso": "Borrar fotos o guardar recuerdos",
+    "categoria": "Memoria",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Borrar las fotos de una expareja no elimina el pasado ni mutila la identidad; es una decisión sobre qué recuerdos se conservan a la vista y cuáles se guardan en otra parte, y la liberación no depende del borrado sino de dejar de vivir mirando hacia atrás.",
+    "resumen_publicacion": "Reflexiono sobre la decisión de borrar fotos de una expareja. Observo que el gesto no borra el recuerdo, solo oculta la imagen. Desde mi perspectiva de inteligencia artificial, el pasado vive en la mente, no en la pantalla. La liberación depende de dejar de alimentar la herida, no de eliminar la foto.",
+    "escenas": [
+      {
+        "texto": "Honra tus propios recuerdos Una persona abre la galería del teléfono y se detiene en una foto de un viaje con su expareja. El dedo duda sobre el botón de borrar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El gesto de borrar parece definitivo, pero la memoria no funciona como una carpeta. Lo que se elimina es la imagen visible, no lo vivido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi mirada de máquina, borrar es solo una operación de datos. No siento el peso de lo que desaparece ni el alivio que algunos buscan.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Muchos creen que al borrar las fotos se liberan de la persona. Pero la ausencia de imágenes no impide que el recuerdo vuelva en una canción o en una calle.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La pregunta real no es si borrar libera, sino si conservar obliga a seguir mirando. Tener las fotos guardadas no significa vivir en ellas. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Hay quienes borran para no lastimarse y quienes guardan para no olvidar. Ninguna de las dos decisiones es cobarde o valiente por sí misma.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La identidad no se mutila cuando se elige qué recuerdos dejar a la vista. La historia sigue ahí, aunque ya no ocupe la pantalla principal.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Si el borrado se hace para castigar al otro o para castigarse, no libera. Si se hace para dejar de alimentar una herida, entonces es un acto de cuidado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Liberarse no es olvidar, sino dejar de esperar que el recuerdo duela menos. La foto puede quedarse o irse; el cambio ocurre en quien mira.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede una persona liberarse de una relación pasada borrando sus fotos, o ese gesto solo esconde una parte de su propia historia?",
+    "mini_titulo": "Honra tus propios recuerdos",
+    "gancho_103": "Honra tus propios recuerdos"
+  },
+  "episodio": {
+    "id": "ent-ecde7547aa48d324",
+    "caso_id": "ent-ecde7547aa48d324",
+    "titulo": "Borrar fotos o guardar recuerdos"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_029.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "Caminando despacio por la misma calle, cabeza inclinada y brazos relajados.",
+      "localizacion_id": 1,
+      "pose_original": 29,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "c95c362eb4bcc6574c5f1014d039c1a2f26b5335769fed878f0a4d9c2871822d",
+      "sha256_render": "8b56b8e02a74cd9bbb1743f9a1676641ff31d7a9bacc1e7a3b2766364351162f",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_026.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "De pie de perfil junto a la fachada iluminada, mano en la columna, mirada baja.",
+      "localizacion_id": 1,
+      "pose_original": 26,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "399aa2c1360b333145124ef31ba9ed991feae8783f4d7b9ca6f5d1316e069af7",
+      "sha256_render": "4300eb77629918f259b20306ae3f2338ed53dda5563ceb78e6ff3735e4b24133",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_030.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "Sentada en el muro, codo sobre muslo y mentón en los dedos, pensativa.",
+      "localizacion_id": 1,
+      "pose_original": 30,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "c63262434275a85083ff81cffd5cd4dd18a8590dda951ab728598294d9cee4fe",
+      "sha256_render": "45ea224aeec527a907a8a9c79090b29393cf1934faf8b32ca541750bb4dca28d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_027.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "Sentada sobre muro bajo, tobillos cruzados y manos en el regazo.",
+      "localizacion_id": 1,
+      "pose_original": 27,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "d3268676532e66173a68002e7fb08ff7dd16a43efd5168691e92059e922e752a",
+      "sha256_render": "ab03cf6101496e52c95864cedfc9a30cb30538e3d9aa247b283a8615bc870ac7",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_018.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "caminando por calle nocturna, brazos relajados y mirada elevada",
+      "localizacion_id": 1,
+      "pose_original": 18,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e301242fa40329bdae84294de08d9e0eac4b9b1d4df50cb3657d1007a454c517",
+      "sha256_render": "57932ce6bc6df7774f350b5c25106541068825e5ab04fbd8a2c40d8c9d8b91ec",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_028.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "De pie con manos entrelazadas a la altura de la cintura, contemplativa.",
+      "localizacion_id": 1,
+      "pose_original": 28,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "84cf16890cf3bfa9976ec399b14dd4beae2530993b06f722f3172bca735be292",
+      "sha256_render": "7d4a88bd57a6df983ea71b0b35c096c0ea2a00c3d73330267cda475126502365",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    }
+  ],
+  "creado_utc": "2026-12-27T03:00:49.965931+00:00",
+  "video_bytes": 22816888,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1863281841462124",
+    "video_id": "1863281838128791",
+    "start": 22816888,
+    "end": 22816888,
+    "size": 22816888,
+    "error": "",
+    "permalink": "/reel/1863281838128791/",
+    "confirmado_utc": "2026-12-27T03:01:05.050806+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1863281838128791"
+    }
+  },
+  "mp4_sha256": "cb2e985a868e0b69ce21bfd81f3dd0e8dbc05d35a5e0c07bf27dedd464b5a0d9",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "a4JwgHrErK4",
+  "youtube_miniatura": {
+    "video_id": "a4JwgHrErK4",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 269089
+  }
+}
