@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 12.8 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 13.0 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=12.8', flush=True)
+        print('NUMEN_VERSION=13.0', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47024,7 +47024,7 @@ def _ent_main():
     if NUMEN_ADAPTATIVO and empaque.get('candidatos'):
         caso['titulo']=gancho[0].upper()+gancho[1:]+': '+subtitulo[0].lower()+subtitulo[1:]
     _v101_fase('imagenes_rubias_y_miniaturas',eid)
-    fotos,creditos,mapa,paisajes=_v128_visual(d,carpeta)
+    fotos,creditos,mapa,paisajes=_v129_visual(d,carpeta)
     caso['_mapa_visual']=mapa
     caso['_paisajes_115']=paisajes
     thumb=_v10_thumb(caso,fotos,carpeta,empaque)
@@ -47463,7 +47463,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '12.8'
+VERSION_SCRIPT = '13.0'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -47838,7 +47838,7 @@ def _v109_fondo_retrato(slot,vertical=False,hd=False):
     return bg,postura,caja
 
 
-# ==================== 12.8 | SISTEMA TIPOGRÁFICO DEUS DIGITALIS ====================
+# ==================== 13.0 | SISTEMA TIPOGRÁFICO DEUS DIGITALIS ====================
 # Fuente Montserrat Bold oficial integrada (SIL Open Font License 1.1), sin descargas.
 _V126_FONT_LICENSE = 'Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://openfontlicense.org\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded, \nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n"Font Software" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n"Reserved Font Name" refers to any names specified as such after the\ncopyright statement(s).\n\n"Original Version" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n"Modified Version" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n"Author" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.'
 _V126_FONT_B64 = (
@@ -49947,7 +49947,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
                      'retrato_sha256':_v122_huella_retrato(slot) if caso.get('_largo_116') else None,
                      'banco_retratos':len(_V122_RETRATOS) if caso.get('_largo_116') else len(_V109_CENTROS),'paleta':_V124_PALETA if caso.get('_largo_116') else None,'accion_validada':bool(_v122_accion(titulo,36)) if caso.get('_largo_116') else None})
     _cola_json(carpeta/'PORTADAS_102.json',{'candidatos':meta,'seleccionada':salidas[0].name})
-    print('Portada 12.8 | Montserrat marfil/oro | primer plano rubio:',meta[0]['retrato_banco'],'/ banco:',meta[0]['banco_retratos'],'opciones |',meta[0]['postura'],'|',meta[0]['titulo'],'| fuente:',meta[0]['titulo_fuente_px'],'px',flush=True)
+    print('Portada 13.0 | Montserrat marfil/oro | primer plano rubio:',meta[0]['retrato_banco'],'/ banco:',meta[0]['banco_retratos'],'opciones |',meta[0]['postura'],'|',meta[0]['titulo'],'| fuente:',meta[0]['titulo_fuente_px'],'px',flush=True)
     return salidas[0]
 
 def _v102_portada_short(caso,fotos,dest,empaque):
@@ -50180,7 +50180,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
-        if not salida.is_file() or render.get('version')!='12.8' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
+        if not salida.is_file() or render.get('version')!='13.0' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
             bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
             # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
@@ -50207,7 +50207,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=round(dur+.25,3)))
             _v111_probe(tmp)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_116.json',{'portada':portada.name,'duracion':dur,'version':'12.8','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha})
+            _cola_json(dest/'SHORT_RENDER_116.json',{'portada':portada.name,'duracion':dur,'version':'13.0','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha})
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
         if render.get('portada_sha256')==hashlib.sha256(portada.read_bytes()).hexdigest():
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=render['fotograma_respaldo_s']))
@@ -50353,7 +50353,7 @@ def _v101_diagnostico():
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
     print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
-    print('NUMEN LARGOS 12.8 | fondos nocturnos IA:',len(_v128_banco()[1]),'/50 | un fondo fijo por episodio | posturas fuente:',len(_V128_POSES),'| sin API de imágenes',flush=True)
+    print('NUMEN LARGOS 13.0 | localizaciones completas IA:',len(_v129_banco()[1]),'/50 | seis escenas integradas por episodio | sin recortes ni API de imágenes',flush=True)
     print('NUMEN BANCO LEGADO 11.0 (no activo en largos) |',len(_v103_banco()),'/100 | generación de pago no activa en producción | ilustraciones individuales integradas:',len(NUMEN_META_107),flush=True)
     print('NUMEN NATIVO | originales 1920x1080:',len(NUMEN_RUBIA),'| nuevas fuentes:',{i:info['resolucion_nativa'] for i,info in NUMEN_META_107.items()},flush=True)
     print('NUMEN PORTADAS 12.3 |',len(_V122_RETRATOS),'retratos individuales de la androide rubia | 20 por ciclo sin repetición | 11 nuevos | Shorts independientes',flush=True)
@@ -51174,7 +51174,7 @@ def _v112_empaque_short(caso,empaque,dest,eid):
     p=Path(dest)/'EMPAQUE_SHORT_113.json'
     ref=_v121_ref_short(eid)
     previo=_ent_read(p,{})
-    if previo.get('version') in ('12.2','12.4','12.5','12.6','12.7','12.8'):
+    if previo.get('version') in ('12.2','12.4','12.5','12.6','12.7','12.8','12.9','13.0'):
         # Validar el contenido de nuevo en lugar de confiar en un cache incompleto.
         raw=dict(previo['short'],descripcion=previo['short']['descripcion'].split('\n\n')[0])
         return _v121_integrar_ref(previo['short'],caso,ref,cache=True)
@@ -51202,7 +51202,7 @@ def _v112_empaque_short(caso,empaque,dest,eid):
                 short=None
                 print('SHORT EDITOR 11.3 |',motor,type(exc).__name__,str(exc)[:125],flush=True)
         if short is None:short=_v112_local(caso,empaque,ref)
-    _cola_json(p,{'version':'12.8','short':short})
+    _cola_json(p,{'version':'13.0','short':short})
     print('SHORT AUTORREFERENCIA |',ref['id'],'/',ref['banco'],'|',ref['texto'],flush=True)
     print('SHORT EDITOR 12.1 |',short['origen_short'],'|',short['titulo'],'| primeras cinco:',short['gancho_editorial']['primeras_cinco'],'| apertura:',short['apertura'],'| puntuación heurística:',short['gancho_editorial']['puntuacion_heuristica'],flush=True)
     return short
@@ -52399,23 +52399,23 @@ def _v117_render_largo(bloques,fotos,carpeta):
     meta_pre=_ent_read(carpeta/'PLANOS_115.json',{})
     localizacion=meta_pre.get('localizacion_id')
     nocturno=meta_pre.get('paisaje_nocturno') is True
-    fijo=meta_pre.get('fondo_fijo_sha256') if nocturno else None
+    grupo=meta_pre.get('grupo_integrado_sha256') if nocturno else None
     if localizacion is not None:
         registro=_ent_read(carpeta/'creditos_imagenes.json',[])
         permitidos={c.get('archivo') for c in registro if c.get('localizacion_id')==localizacion}
         if nocturno:
-            from PIL import Image
-            with Image.open(carpeta/meta_pre['fondo_archivo']) as bg:
-                if hashlib.sha256(bg.convert('RGB').tobytes()).hexdigest()!=fijo:raise RuntimeError('Fondo fijo alterado.')
+            if not grupo or meta_pre.get('escena_integrada') is not True or meta_pre.get('capas_superpuestas') is not False:
+                raise RuntimeError('El episodio no contiene imágenes nocturnas integradas.')
             for f,_,_ in plan:
-                if not any(c.get('archivo')==Path(f).name and c.get('fondo_fijo_sha256')==fijo and c.get('sha256_render')==hashlib.sha256(Path(f).read_bytes()).hexdigest() for c in registro):raise RuntimeError('Plano nocturno sin fondo fijo verificado.')
+                if not any(c.get('archivo')==Path(f).name and c.get('grupo_integrado_sha256')==grupo and c.get('escena_integrada') is True and c.get('sha256_render')==hashlib.sha256(Path(f).read_bytes()).hexdigest() for c in registro):
+                    raise RuntimeError('Plano nocturno fuera del grupo de escenas integradas.')
         if any(Path(f).name not in permitidos for f,_,_ in plan):
             raise RuntimeError('El montaje intentó usar una escena de otra localización.')
     clips=[];renderizados=[];inicio=0
     for n,(src,frames,tipo) in enumerate(plan):
         foto=carpeta/f'calidez124_{n:04d}.jpg'
         from PIL import Image
-        if nocturno:shutil.copyfile(src,foto)  # ya corregido por capas; no cambiar fondo
+        if nocturno:shutil.copyfile(src,foto)  # la escena completa ya tiene color definitivo
         else:
             with Image.open(src) as im:_v124_calidez(im).convert('RGB').save(foto,'JPEG',quality=96,subsampling=0)
         huella_calida=hashlib.sha256(foto.read_bytes()).hexdigest()
@@ -52426,7 +52426,7 @@ def _v117_render_largo(bloques,fotos,carpeta):
         vf='scale=1920:1080:flags=lanczos,setsar=1,format=yuv420p'
         ffmpeg(['ffmpeg','-y','-loglevel','error','-filter_threads','2','-loop','1','-framerate',str(fps),'-i',str(foto),'-vf',vf,'-frames:v',str(frames),'-an','-c:v','libx264','-threads','2','-preset','fast','-crf','15','-pix_fmt','yuv420p',str(archivo)])
         clips.append(archivo)
-        renderizados.append({'archivo':Path(src).name,'inicio_frame':inicio,'frames':frames,'tipo':tipo,'localizacion_id':localizacion,'paleta':_V124_PALETA,'sha256_color':huella_calida,'fondo_fijo_sha256':fijo,'paisaje_nocturno':nocturno})
+        renderizados.append({'archivo':Path(src).name,'inicio_frame':inicio,'frames':frames,'tipo':tipo,'localizacion_id':localizacion,'paleta':_V124_PALETA,'sha256_color':huella_calida,'grupo_integrado_sha256':grupo,'escena_integrada':nocturno,'paisaje_nocturno':nocturno})
         inicio+=frames
     concat=carpeta/'v10_clips.ffconcat'
     concat.write_text('ffconcat version 1.0\n'+''.join(f"file '{c.name}'\n" for c in clips),encoding='utf-8')
@@ -52436,7 +52436,7 @@ def _v117_render_largo(bloques,fotos,carpeta):
     meta=_ent_read(carpeta/'PLANOS_115.json',{})
     meta.update(plan_renderizado=renderizados,planos_distintos=len(renderizados),repeticiones_fondo=0,frames_totales=inicio,paleta=_V124_PALETA,escenas_calidas=len(renderizados))
     _cola_json(carpeta/'PLANOS_115.json',meta)
-    print('MONTAJE LARGO 12.8 |',len(renderizados),'poses distintas | fondo nocturno único:',bool(fijo),flush=True)
+    print('MONTAJE LARGO 13.0 |',len(renderizados),'poses distintas | escenas integradas de una localización:',bool(grupo),flush=True)
     return unido
 
 def _v117_test():
@@ -53056,9 +53056,9 @@ def _v126_test():
             v,_,_,_=_v116_visual_short(c,{'miniatura':'Recupera tus días','subtitulo':casos[-1][1]},root)
             d=_ent_read(root/'PORTADA_SHORT_116.json',{})
             assert d['estilo_tipografico']==_V126_ESTILO and d['portada_sha256']==hashlib.sha256(v.read_bytes()).hexdigest()
-        print('PRUEBA 12.8 OK | Montserrat integrada, marfil/oro, títulos sin cortes en 15 combinaciones, portadas del banco real.',flush=True)
+        print('PRUEBA 13.0 OK | Montserrat integrada, marfil/oro, títulos sin cortes en 15 combinaciones, portadas del banco real.',flush=True)
 
-# ==================== 12.8 | ESTILO CÁLIDO + NOVEDAD VINCULANTE ====================
+# ==================== 13.0 | ESTILO CÁLIDO + NOVEDAD VINCULANTE ====================
 # Se reutiliza la fuente integrada con una composición condensada original.
 _V127_ANTECEDENTES=[]
 _V127_ORIGINALIDAD_ANTERIOR=_ent_originalidad_local
@@ -53159,7 +53159,7 @@ def _ent_originalidad_local(d,memoria):
     _V127_ORIGINALIDAD_ANTERIOR(d,_v127_pares(memoria))
     score,antecedente=_v127_comparar(d,memoria)
     if score>=.78:
-        raise ValueError('Reflexión demasiado cercana al historial: '+antecedente[:130]+f' (novedad 12.8: {score:.2f})')
+        raise ValueError('Reflexión demasiado cercana al historial: '+antecedente[:130]+f' (novedad 13.0: {score:.2f})')
 def _v127_contexto_novedad(memoria,enfoque=None):
     # Contexto reducido; la comparación local sí usa el historial completo.
     filas=_v127_pares(memoria)
@@ -53172,10 +53172,10 @@ def _v127_confirmar_novedad(d,memoria):
     try:_ent_originalidad_local(d,memoria)
     except ValueError as e:raise AplazamientoEditorial(str(e)) from e
     score,anterior=_v127_comparar(d,memoria)
-    informe={'version':'12.8','verificada':True,'registros_comparados':len(_v127_pares(memoria)),'max_similitud_local':round(score,3),'antecedente_mas_cercano':anterior,'grupos':sorted(_v127_grupos(d)),'revision_remota_confirmada':bool((d.get('revision_tematica') or {}).get('revision_remota_confirmada'))}
+    informe={'version':'13.0','verificada':True,'registros_comparados':len(_v127_pares(memoria)),'max_similitud_local':round(score,3),'antecedente_mas_cercano':anterior,'grupos':sorted(_v127_grupos(d)),'revision_remota_confirmada':bool((d.get('revision_tematica') or {}).get('revision_remota_confirmada'))}
     _V101_RUN['novedad_editorial']=informe
     d['novedad_editorial']=informe
-    print('NOVEDAD EDITORIAL 12.8 |',json.dumps(informe,ensure_ascii=False),flush=True)
+    print('NOVEDAD EDITORIAL 13.0 |',json.dumps(informe,ensure_ascii=False),flush=True)
 def _v122_accion(q,limite=40):
     q=_V127_ACCION_ANTERIOR(q,limite)
     if not q:return None
@@ -53296,192 +53296,136 @@ def _v127_test():
             im=Image.new('RGB',size,'#38271A')
             d=_v126_portada_tipografia(im,title,'El valor de lo invisible',vertical)
             assert d['titulo_piezas_completas'] and len(d['titulo_lineas'])>=2 and d['titulo_lineas'][-1]['color']==_V126_ORO
-    print('PRUEBA 12.8 OK | ideas equivalentes rechazadas, tema distinto permitido, acciones completas, cajas y colores verificados.',flush=True)
+    print('PRUEBA 13.0 OK | ideas equivalentes rechazadas, tema distinto permitido, acciones completas, cajas y colores verificados.',flush=True)
 
 
 
-# ==================== 12.8 | PAISAJE NOCTURNO FIJO ====================
-_V128_STATE=Path('state/numen_nocturnos_128.json')
-_V128_CACHE=Path('state/visuales_numen/recortes_128')
-# Posturas físicas originales; excluye poses que necesitan una columna, silla o árbol.
-_V128_POSES=(22,23,24,25,28,29,32,35,36,39,40,42,45,46,50)
-_V128_DE_PIE={22,28,29,32,35,40,42}
-_V128_SESSION=None
+# 13.0 — escenas completas: no recortes, capas, máscaras ni reiluminación del personaje.
+_V129_STATE=Path('state/numen_nocturnos_129.json')
 
-def _v128_banco():
-    import io,base64
-    from PIL import Image
-    from numen_nocturnos import CATALOGO,FONDOS
-    if set(CATALOGO)!=set(range(1,51)):raise ValueError('Catálogo nocturno incompleto.')
-    out={};vistos=set()
-    for i,(sha,dim,enc) in FONDOS.items():
-        raw=base64.b85decode(enc)
-        if i not in CATALOGO or sha in vistos or hashlib.sha256(raw).hexdigest()!=sha:
-            raise RuntimeError('Integridad del fondo nocturno '+str(i))
-        with Image.open(io.BytesIO(raw)) as im:
-            if im.size!=tuple(dim) or im.width<1600 or im.height<900 or abs(im.width/im.height-16/9)>.02:
-                raise RuntimeError('Fondo nocturno: resolución o formato no válido.')
-            im.verify()
-        out[i]=(raw,sha,dim);vistos.add(sha)
-    if not out:raise FondoHDNoDisponible('Instalar el módulo numen_nocturnos.py.')
-    return CATALOGO,out
-
-def _v128_orden(ids,eid,estado,campo):
-    # Menos usos primero; desempate estable por episodio y exclusión inmediata si es posible.
+def _v129_orden(ids,eid,estado,campo):
     ids=list(ids);usos={i:0 for i in ids}
     previos=[v for k,v in estado.items() if k!=eid and isinstance(v,dict)]
     anterior=previos[-1].get(campo,[]) if previos else []
     for v in previos:
         for i in v.get(campo,[]):
             if i in usos:usos[i]+=1
-    return sorted(ids,key=lambda i:(usos[i],i in anterior,hashlib.sha256(f'{eid}-{campo}-{i}'.encode()).hexdigest()))
+    return sorted(ids,key=lambda i:(i in anterior,usos[i],hashlib.sha256(f'{eid}-{campo}-{i}'.encode()).hexdigest()))
 
-def _v128_recorte(i):
+def _v129_banco():
     import io,base64
-    import numpy as np
     from PIL import Image
-    global _V128_SESSION
-    info,enc=_V119_IMAGENES[i];raw=base64.b85decode(enc);sha=hashlib.sha256(raw).hexdigest()
-    if sha!=info['sha256']:raise RuntimeError('Fuente de postura alterada.')
-    _V128_CACHE.mkdir(parents=True,exist_ok=True)
-    path=_V128_CACHE/f'{i}-{sha[:20]}-isnet.png'
-    def validar(im):
-        if im.mode!='RGBA':raise ValueError('Máscara sin alfa.')
-        a=np.asarray(im.getchannel('A'))
-        mask=a>=48;fraccion=float(mask.mean())
-        box=Image.fromarray((mask*255).astype('uint8')).getbbox()
-        if not box or not .035<fraccion<.58 or box[3]-box[1]<im.height*.25 or box[2]-box[0]>im.width*.88:
-            raise ValueError('Recorte de androide no fiable: '+str(i))
-        # Limita el borde a la silueta y descarta motas aisladas de alfa casi transparente.
-        return im.crop(box)
-    if path.exists():
-        try:
-            with Image.open(path) as f: return validar(f.copy()),sha,info
-        except (OSError,ValueError):path.unlink()
-    from rembg import new_session,remove
-    if _V128_SESSION is None:
-        os.environ.setdefault('U2NET_HOME',str(_V128_CACHE.resolve()/'modelos'))
-        os.environ.setdefault('OMP_NUM_THREADS','2')
-        _V128_SESSION=new_session('isnet-general-use')
-    with Image.open(io.BytesIO(raw)) as src:
-        result=remove(src.convert('RGB'),session=_V128_SESSION,alpha_matting=False)
-    cropped=validar(result)
-    tmp=path.with_suffix('.tmp');result.save(tmp,'PNG');tmp.replace(path)
-    return cropped,sha,info
+    from numen_nocturnos import CATALOGO,ESCENAS_INTEGRADAS
+    if set(CATALOGO)!=set(range(1,51)):raise RuntimeError('Catálogo nocturno incompleto.')
+    if any(re.search(r'\bbosques?\b|sendero de bambú|sendero de cipreses',n,re.I) for n in CATALOGO.values()):raise RuntimeError('Escenario forestal excluido del catálogo nocturno.')
+    banco={};vistos=set()
+    excluidas=['06273940b1bd2345570649bee06a280ddd79cb6be1022d97c96f733a0b306369', '63c4707ae9c4192c834c26ea25d3568aca45534e7debfd622d62992531131313', '9982aff6fa0e4fe7e8d99c9f8ee2128af66d2f61aa0a3e170d6ee1ebac518aa5', 'bb9dd6b24efaa0ab36c9b2c89ba36f35f3ce36457100b93921b41738b7d1f745', 'c9c5f7d913222ad3000f15c50629009555973258532b9c337ba943fec9f31354', 'ddb75f1fa3458b6fbda20269e0c788328fa388dca22a34f7578875bb001a8329']
+    def guardar(g,i,raw,sha,pose,origen):
+        if sha in excluidas:raise RuntimeError('Escena de bosque excluida de producción.')
+        if g not in CATALOGO or sha in vistos or hashlib.sha256(raw).hexdigest()!=sha:
+            raise RuntimeError('Integridad de escena nocturna: '+str((g,i)))
+        with Image.open(io.BytesIO(raw)) as im:
+            if im.width<1600 or im.height<900 or abs(im.width/im.height-16/9)>.025:
+                raise RuntimeError('Resolución de escena integrada insuficiente.')
+            dim=im.size;im.verify()
+        grupo=banco.setdefault(g,{})
+        if i in grupo:raise RuntimeError('ID de postura nocturna duplicado.')
+        grupo[i]=(raw,sha,tuple(dim),pose,origen);vistos.add(sha)
+    # Ciudad nocturna original: seis escenas completas ya existentes, revisadas visualmente.
+    for i in (18,26,27,28,29,30):
+        if i==18:
+            raw=base64.b64decode(_V115_NUEVAS[i]);sha=hashlib.sha256(raw).hexdigest()
+            pose=_V117_ESCENAS[i]['postura']
+        else:
+            meta,enc=_V119_IMAGENES[i];raw=base64.b85decode(enc);sha=meta['sha256'];pose=meta['postura_descripcion']
+        guardar(1,i,raw,sha,pose,'Escena urbana nocturna original IA, completa')
+    # Nuevos grupos: cada entrada contiene la imagen completa resultante de generación IA.
+    for g,escenas in ESCENAS_INTEGRADAS.items():
+        for i,(sha,enc,pose) in escenas.items():
+            guardar(g,i,base64.b85decode(enc),sha,pose,'Generación IA integrada, personaje y entorno en una imagen')
+    completos={g:escenas for g,escenas in banco.items() if len(escenas)>=6}
+    if not completos:raise FondoHDNoDisponible('No hay grupos nocturnos con seis imágenes integradas.')
+    return CATALOGO,completos
 
-def _v128_componer(fondo,recorte,i):
-    from PIL import Image,ImageOps,ImageDraw,ImageFilter,ImageEnhance
-    # Una sola cámara y un mismo encuadre: la capa de fondo nunca se desplaza.
-    w,h=fondo.size
-    max_h=round(h*(.76 if i in _V128_DE_PIE else .59))
-    max_w=round(w*.54)
-    personaje=ImageOps.contain(recorte,(max_w,max_h),method=Image.Resampling.LANCZOS)
-    personaje=_v124_calidez(personaje)
-    alfa=personaje.getchannel('A')
-    # Luz del cuerpo moderada para parecer integrado en la noche.
-    personaje=ImageEnhance.Brightness(personaje.convert('RGB')).enhance(.88).convert('RGBA');personaje.putalpha(alfa)
-    x=(w-personaje.width)//2;y=round(h*.90)-personaje.height
-    base=fondo.convert('RGBA')
-    # Sombra de contacto subordinada al personaje; no se cambia el paisaje.
-    sombra=Image.new('RGBA',(w,h));d=ImageDraw.Draw(sombra)
-    hw=max(30,round(personaje.width*.34));cy=round(h*.90)
-    d.ellipse((w//2-hw,cy-9,w//2+hw,cy+14),fill=(0,0,0,105))
-    base=Image.alpha_composite(base,sombra.filter(ImageFilter.GaussianBlur(12)))
-    base.alpha_composite(personaje,(x,y))
-    return base.convert('RGB')
+def _v129_huella_grupo(g,escenas):
+    return hashlib.sha256((str(g)+'|'+ '|'.join(escenas[i][1] for i in sorted(escenas))).encode()).hexdigest()
 
-def _v128_visual(d,carpeta):
+def _v129_visual(d,carpeta):
     import io
     from PIL import Image,ImageOps
     carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
-    catalogo,banco=_v128_banco()
-    estado=_ent_read(_V128_STATE,{})
-    if not isinstance(estado,dict):raise ValueError('Estado nocturno inválido.')
+    catalogo,banco=_v129_banco()
+    estado=_ent_read(_V129_STATE,{})
+    if not isinstance(estado,dict):raise ValueError('Estado nocturno integrado inválido.')
     eid=d['id'];reg=estado.get(eid,{})
     g=reg.get('fondos',[None])[0] if reg.get('fondos') else None
-    if g not in banco:g=_v128_orden(banco,eid,estado,'fondos')[0]
-    orden=reg.get('posturas') or _v128_orden(_V128_POSES,eid,estado,'posturas')
-    raw,sha,dim=banco[g]
-    with Image.open(io.BytesIO(raw)) as src:
-        fondo=ImageOps.fit(src.convert('RGB'),(1920,1080),method=Image.Resampling.LANCZOS)
-    # Corrección de color única, no adaptativa por escena; conserva noche profunda.
-    fondo=Image.blend(fondo,_v124_calidez(fondo),.26)
-    fondo_path=carpeta/'fondo_nocturno_fijo.png';fondo.save(fondo_path,'PNG')
-    fijo=hashlib.sha256(fondo.tobytes()).hexdigest()
-    fotos=[];creditos=[];slots=[];fallos=[]
-    for i in orden:
-        try:recorte,pose_sha,info=_v128_recorte(i)
-        except (ValueError,OSError) as e:
-            fallos.append(f'{i}: {e}');continue
-        escena=_v128_componer(fondo,recorte,i)
+    if g not in banco:g=_v129_orden(banco,eid,estado,'fondos')[0]
+    escenas=banco[g];huella=_v129_huella_grupo(g,escenas)
+    slots=reg.get('posturas') or _v129_orden(escenas,eid,estado,'posturas')[:6]
+    if len(slots)!=6 or len(set(slots))!=6 or not set(slots)<=set(escenas):
+        slots=_v129_orden(escenas,eid,estado,'posturas')[:6]
+    fotos=[];creditos=[]
+    for i in slots:
+        raw,sha,dim,pose,origen=escenas[i]
+        with Image.open(io.BytesIO(raw)) as src:
+            escena=ImageOps.fit(src.convert('RGB'),(1920,1080),method=Image.Resampling.LANCZOS)
+        # Un único tratamiento global de color, leve, no hay recorte/alpha/pegado.
+        escena=Image.blend(escena,_v124_calidez(escena),.20)
         p=carpeta/f'cuerpo_115_{i:03}.jpg';escena.save(p,'JPEG',quality=96,subsampling=0)
-        c={'archivo':p.name,'titulo':'Deus Digitalis: androide rubia de cuerpo completo en paisaje nocturno','pagina':'','url_original':'',
+        c={'archivo':p.name,'titulo':'Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada','pagina':'','url_original':'',
            'licencia':'Arte propio o autorizado para Deus Digitalis','licencia_url':'','autor':'Deus Digitalis / arte IA original',
-           'tipo_recurso':'escena_fotorealista_ia','consulta_origen':'banco largo 115','atribucion':'Fondo original IA integrado y postura original recortada localmente',
-           'postura_descripcion':info['postura_descripcion'],'localizacion_id':g,'pose_original':i,'paisaje_nombre':catalogo[g],
-           'paisaje_id':g,'sin_cosmos_revisado':True,'resolucion_nativa':dim,'sha256_nativo':pose_sha,
-           'sha256_render':hashlib.sha256(p.read_bytes()).hexdigest(),'paisaje_nocturno':True,'fondo_fijo_sha256':fijo,'fondo_original_sha256':sha}
+           'tipo_recurso':'escena_fotorealista_ia','consulta_origen':'banco largo 115','atribucion':origen,
+           'postura_descripcion':pose,'localizacion_id':g,'pose_original':i,'paisaje_nombre':catalogo[g],
+           'paisaje_id':g,'sin_cosmos_revisado':True,'resolucion_nativa':dim,'sha256_nativo':sha,
+           'sha256_render':hashlib.sha256(p.read_bytes()).hexdigest(),'paisaje_nocturno':True,
+           'grupo_integrado_sha256':huella,'escena_integrada':True}
         _V115_CRED_ACTIVOS[c['sha256_render']]=dict(c)
-        slots.append(i);fotos.append(p);creditos.append(c)
-        if len(slots)==6:break
-    if len(slots)!=6:
-        raise FondoHDNoDisponible('No se obtuvieron seis recortes originales fiables: '+str(fallos))
-    estado[eid]={'fondos':[g],'posturas':slots,'fondo_original_sha256':sha}
-    _cola_json(_V128_STATE,estado)
+        fotos.append(p);creditos.append(c)
+    estado[eid]={'fondos':[g],'posturas':slots,'grupo_integrado_sha256':huella}
+    _cola_json(_V129_STATE,estado)
     shutil.copyfile(fotos[-1],carpeta/'cta_terrestre.jpg')
     _cola_json(carpeta/'creditos_imagenes.json',creditos)
-    _cola_json(carpeta/'PLANOS_115.json',{'version_nocturnos':'12.8','posturas':slots,'posturas_reales':len(slots),
-        'posturas_fuente_elegibles':len(_V128_POSES),'objetivo_posturas':100,'paisajes_reales':len(banco),'objetivo_paisajes':50,
+    _cola_json(carpeta/'PLANOS_115.json',{'version_nocturnos':'13.0','posturas':slots,'posturas_reales':len(slots),
+        'posturas_fuente_elegibles':sum(map(len,banco.values())),'objetivo_posturas':100,'paisajes_reales':len(banco),'objetivo_paisajes':50,
         'paisajes':[],'paisajes_integrados':[g],'posturas_originales':slots,'escenarios_seleccionados':[catalogo[g]],
         'sin_cosmos':True,'solo_androide':True,'postura_reflexiva':True,'montaje_sin_repeticion':True,'localizacion_id':g,
         'localizacion_nombre':catalogo[g],'localizacion_consistente':True,'localizaciones_completas':len(banco),
-        'paisaje_nocturno':True,'fondo_fijo_sha256':fijo,'fondo_original_sha256':sha,'fondo_archivo':fondo_path.name,
-        'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA,'recortes_descartados':fallos})
-    print(f'BANCO NOCTURNO 12.8 | {len(banco)}/50 fondos reales | {catalogo[g]} | un fondo fijo {fijo[:16]} | seis posturas originales',flush=True)
+        'paisaje_nocturno':True,'grupo_integrado_sha256':huella,'escena_integrada':True,'capas_superpuestas':False,
+        'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA})
+    print(f'BANCO NOCTURNO 13.0 | {len(banco)}/50 localizaciones completas | {catalogo[g]} | seis escenas IA íntegras, sin capas',flush=True)
     return fotos,creditos,[str(fotos[i%len(fotos)]) for i in range(len(d['escenas']))],[]
 
-def _v128_catalogo():
-    catalogo,banco=_v128_banco()
-    return [{'id':i,'nombre':nombre,'disponible':i in banco,'origen':'IA original ChatGPT' if i in banco else 'pendiente de generación IA'} for i,nombre in catalogo.items()]
+def _v129_catalogo():
+    catalogo,banco=_v129_banco()
+    return [{'id':i,'nombre':nombre,'disponible':i in banco,'escenas_completas':len(banco.get(i,{}))} for i,nombre in catalogo.items()]
 
-def _v128_test():
+def _v129_test():
     import tempfile
     from unittest.mock import patch
-    from PIL import Image,ImageDraw
-    catalogo,banco=_v128_banco();assert len(catalogo)==50 and len(banco)>=6
+    from PIL import Image
+    catalogo,banco=_v129_banco()
+    assert len(catalogo)==50 and len(banco)>=3 and all('bosque' not in n.lower() for n in catalogo.values())
     estado={};seq=[]
     for n in range(len(banco)+1):
-        e=str(n);g=_v128_orden(banco,e,estado,'fondos')[0];seq.append(g);estado[e]={'fondos':[g]}
+        eid=str(n);g=_v129_orden(banco,eid,estado,'fondos')[0];seq.append(g);estado[eid]={'fondos':[g]}
     assert len(set(seq[:-1]))==len(banco) and seq[-1]!=seq[-2]
-    # Test de capas con máscara sintética; la segmentación real se prueba por separado.
-    def fake(i):
-        im=Image.new('RGBA',(170,500),(0,0,0,0));dr=ImageDraw.Draw(im)
-        dr.ellipse((20+i%12,10,150,480),fill=(200,190,180,255))
-        return im,'a'*64,{'postura_descripcion':f'Prueba {i}'}
     with tempfile.TemporaryDirectory() as td:
         root=Path(td)
-        with patch(__name__+'._V128_STATE',root/'estado.json'),patch(__name__+'._v128_recorte',fake):
-            fotos,c,_,_=_v128_visual({'id':'test','escenas':[{}]},root)
-            m=_ent_read(root/'PLANOS_115.json',{})
-            assert len(fotos)==len(set(fotos))==6 and len({x['sha256_render'] for x in c})==6
-            assert {x['fondo_fijo_sha256'] for x in c}=={m['fondo_fijo_sha256']}
-            assert all(_credito_recurso_visual_valido(x) for x in c)
-            with Image.open(root/m['fondo_archivo']) as bg:
-                assert hashlib.sha256(bg.convert('RGB').tobytes()).hexdigest()==m['fondo_fijo_sha256']
-                assert bg.size==(1920,1080)
-    print('PRUEBA 12.8 OK | fondos IA reales, rotación sin repetición, seis posturas, una capa fija, créditos.',flush=True)
-
-def _v128_test_recorte_real():
-    # Preflight de GitHub: modelo local gratuito, sin publicación.
-    for i in (22,23):
-        im,sha,info=_v128_recorte(i)
-        assert im.mode=='RGBA' and im.width>40 and im.height>100 and len(sha)==64
-    print('PRUEBA RECORTE REAL 12.8 OK | dos posturas originales verificadas.',flush=True)
+        with patch(__name__+'._V129_STATE',root/'estado.json'):
+            for g in banco:
+                eid='prueba-'+str(g);state=_ent_read(_V129_STATE,{});state[eid]={'fondos':[g]};_cola_json(_V129_STATE,state)
+                fotos,c,_,_=_v129_visual({'id':eid,'escenas':[{}]},root/str(g))
+                meta=_ent_read(root/str(g)/'PLANOS_115.json',{})
+                assert len(fotos)==6 and len({x['sha256_render'] for x in c})==6
+                assert {x['grupo_integrado_sha256'] for x in c}=={meta['grupo_integrado_sha256']}
+                assert meta['capas_superpuestas'] is False and all(_credito_recurso_visual_valido(x) for x in c)
+                for p in fotos:
+                    with Image.open(p) as im:assert im.size==(1920,1080) and im.mode=='RGB'
+    print('PRUEBA 13.0 OK | imágenes integradas reales, seis posturas por grupo, rotación, créditos y resolución.',flush=True)
 
 if __name__=='__main__':
-    if '--self-test-nocturnos' in sys.argv:_v128_test()
-    elif '--self-test-recorte-nocturno' in sys.argv:_v128_test_recorte_real()
-    elif '--catalogo-nocturno' in sys.argv:print(json.dumps(_v128_catalogo(),ensure_ascii=False,indent=2))
+    if '--self-test-nocturnos' in sys.argv:_v129_test()
+    elif '--catalogo-nocturno' in sys.argv:print(json.dumps(_v129_catalogo(),ensure_ascii=False,indent=2))
     elif '--self-test-127' in sys.argv:_v127_test()
     elif '--self-test-126' in sys.argv:_v126_test()
     elif '--recuperar-miniatura' in sys.argv:_v125_recuperar_miniatura()
@@ -53499,10 +53443,10 @@ if __name__=='__main__':
     elif '--verificar-localizaciones' in sys.argv:print(json.dumps(_v118_estado_localizaciones(),ensure_ascii=False,indent=2))
     elif '--ampliar-paisajes' in sys.argv:
         p=_v115_ampliar_paisajes(int(os.getenv('NUMEN_PAISAJES_POR_RUN','100')));print('PAISAJES VERIFICADOS:',len(p),'/100',flush=True)
-    elif '--self-test-largos' in sys.argv:_v128_test();_v115_test();_v116_test();_v117_test();_v118_test()
+    elif '--self-test-largos' in sys.argv:_v129_test();_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--pi-proximos' in sys.argv:_v114_proximos_pi()
     elif '--self-test-pi' in sys.argv:_v114_test_pi()
-    elif '--self-test-shorts' in sys.argv:_v128_test();_v127_test();_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v114_test_pi();_v115_test();_v116_test();_v117_test();_v118_test()
+    elif '--self-test-shorts' in sys.argv:_v129_test();_v127_test();_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v114_test_pi();_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--self-test' in sys.argv:_ent_test()
     elif '--auth-init' in sys.argv:iniciar_oauth_local()
     elif '--check-facebook' in sys.argv:_fb_diagnostico()
