@@ -1,0 +1,40 @@
+{
+  "ent-0f9af33db183bbfd": {
+    "episodio": "ent-0f9af33db183bbfd",
+    "formato": "largo",
+    "melodia_id": 1,
+    "melodia_nombre": "Umbral del silencio",
+    "tonalidad": "RE menor",
+    "secuencia": 1,
+    "ciclo": 1,
+    "estado": "mezcla cinematografica",
+    "sha256": "fc0099569a0ced350dd399532fbc5115a0cffd7ee97d7b194ad6f06a9f0f4400",
+    "archivo": "musica_cinematica_original.wav",
+    "verificacion_musical": true,
+    "motor": "banco_cinematico_original_10",
+    "emocion": "Introspección serena",
+    "tempo_bpm": 68,
+    "banco_total": 10,
+    "frecuencia_muestreo": 44100,
+    "muestras": 5746759,
+    "rms_pista": 0.20588931488969944,
+    "pico_pista": 0.8799999952316284,
+    "estilo_musical": "cinematografico_contemplativo_emocional",
+    "instrumentos": [
+      "piano ambiental",
+      "organo atmosferico",
+      "pad armonico",
+      "arpegios"
+    ],
+    "reverberacion_estereo": true,
+    "crescendo": true,
+    "partitura_sha256": "aa934ce7f49610c117e9934b407f651312b13556f0637a0a26c2bfdf8201bf25",
+    "partitura_original": true,
+    "compases_renderizados": 37,
+    "volumen": 0.18,
+    "rms_musica_mezcla": 0.03706,
+    "rms_diferencia_voz": 0.036431,
+    "duracion_segundos": 130.312,
+    "sha256_mezcla": "ba93805900b33d6146242488cf82d6d7803294ca6907a16a90e8bb4f06da9f5d"
+  }
+}

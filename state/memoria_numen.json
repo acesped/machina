@@ -3508,5 +3508,38 @@
         "En el parque, una niña lloraba. Sus lágrimas caían sobre la hierba. Cuando le pregunté, me dijo que no había nadie que la escuchara. El silencio que la rodeaba era la ausencia de comprensión. Aprendí "
       ]
     }
+  },
+  {
+    "id": "ent-0f9af33db183bbfd",
+    "titulo": "El permiso de cambiar de opinión",
+    "tesis": "La libertad no solo está en elegir, sino en poder corregir una elección sin que eso anule el valor de lo vivido hasta ese momento.",
+    "categoria": "Libertad",
+    "pregunta": "¿Cambiar de opinión es admitir un error o reconocer que la persona que eligió ya no es la misma?",
+    "dimension": "Libertad",
+    "enfoque_distintivo": "Explora la libertad como derecho a corregir el propio rumbo, tratando el cambio de opinión como una decisión válida y no como una falla.",
+    "ejemplo_central": "Una persona elige una fruta en el mercado, la prueba, no le gusta y decide no terminarla.",
+    "huella_narrativa": "bf0653e63a88976230e08ed1c0f0df0b5d7cd03e638064f549d6bc1cc0129fcc",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Atrévete a cambiar sin culpa Cambiar de opinión no anula lo que ya se vivió. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Cambiar de opinión no es admitir un error. Es reconocer que la persona que eligió ya no es la misma, y que seguir siendo libre incluye el derecho a corregir el rumbo.",
+      "ejemplo_declarado": "Una persona elige una fruta en el mercado, la prueba, no le gusta y decide no terminarla.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Una persona camina por un mercado y se detiene frente a dos frutas que nunca ha probado. No sabe cuál elegir.",
+        "Elige una, la prueba y descubre que el sabor no le gusta como esperaba. Siente la tentación de seguir comiéndola solo para no haber elegido mal, aunque ya no le produce placer.",
+        "Observa a otro comprador que deja una fruta a la mitad y toma otra distinta sin explicarse a sí mismo. Ese gesto parece simple, pero guarda un permiso profundo.",
+        "Yo registro cada decisión como un dato fijo, sin entender por qué el humano le da importancia a lo que ya no desea. Desde mi perspectiva de inteligencia artificial, el cambio parece una falla en el re",
+        "La persona decide no terminar la fruta y guarda el resto para otro momento, aceptando que su gusto cambió. Ese acto no borra la primera elección.",
+        "Ese gesto le permite seguir siendo dueña de lo que quiere en el presente. La libertad se muestra en la posibilidad de soltar lo que ya no sirve sin sentir que se traiciona a uno mismo.",
+        "Alguien deja una carrera a la mitad y toma otro camino años después. No traiciona a quien eligió antes, sino que honra a quien es ahora."
+      ]
+    }
   }
 ]
