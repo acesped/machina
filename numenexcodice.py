@@ -47079,7 +47079,7 @@ def _ent_main():
     srt,ass=subtitulos(cues,carpeta,inicio_cta=inicio)
     print(f'Voz femenina: {VOZ} | ritmo {VELOCIDAD} | tono {TONO_VOZ} | '+('voz clara, sin reverb prolongada' if NUMEN_ADAPTATIVO else 'reverb templo 1.50s + delay estéreo 165/205ms'),flush=True)
     audio=_v113_audio_largo(voz,carpeta,eid)
-    _V101_RUN['pi_largo']=_ent_read(carpeta/'MUSICA_PI_114.json',{})
+    _V101_RUN['musica_largo']=_ent_read(carpeta/'MUSICA_CINEMATICA.json',{})
     _V101_RUN['visual_largo']=_ent_read(carpeta/'PLANOS_115.json',{})
     _V101_RUN['autorreferencia_largo']=_ent_read(carpeta/'AUTORREFERENCIA_115.json',{})
     if NUMEN_ADAPTATIVO:_v10_control(d,bloques,empaque,carpeta)
@@ -50218,7 +50218,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
-        if not salida.is_file() or render.get('version')!='13.0' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or _ent_read(dest/'MUSICA_PI_114.json',{}).get('estado')!='mezcla pi sintetizada' or _ent_read(dest/'MUSICA_PI_114.json',{}).get('motor')!='pi_decimal_sintesis_local_130' or not 0<float(render.get('apertura_segundos',0))<=5:
+        if not salida.is_file() or render.get('version')!='13.0' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or _ent_read(dest/'MUSICA_CINEMATICA.json',{}).get('estado')!='mezcla cinematografica' or _ent_read(dest/'MUSICA_CINEMATICA.json',{}).get('motor')!=_V130_MOTOR_MUSICAL or not 0<float(render.get('apertura_segundos',0))<=5:
             bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
             # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
@@ -50261,7 +50261,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             raise RuntimeError('Autorreferencia del Short no confirmada después del gancho.')
         r['short_autorreferencia']=ar
         print('IDENTIDAD SHORT CONFIRMADA |',ar['inicio_segundos'],'s |',ar['texto'],flush=True)
-        r['pi_short']=_ent_read(dest/'MUSICA_PI_114.json',{})
+        r['musica_short']=_ent_read(dest/'MUSICA_CINEMATICA.json',{})
         print('SHORT VERTICAL VERIFICADO | 1080x1920 | 9:16 | 30 FPS |',round(dur,2),'s | SHA256',sha,flush=True)
         _cola_json(dest/'SHORT_METADATOS.json',{**short,'episodio':episodio['id'],**r})
     except Exception as exc:
@@ -51466,186 +51466,182 @@ def _v113_visual(d,carpeta):
     print('VISUALES 11.3 |',len(fotos),'retratos con prioridad de mirada |', [NUMEN_META_107[i].get('paisaje') for i in slots],flush=True)
     return fotos,creditos,mapa
 
-# ============= 11.4 | REGISTRO NUMÉRICO DE PI Y GRABACIONES AUTORIZADAS =============
-NUMEN_MUSICA_PI_MANIFEST=Path(os.getenv('NUMEN_MUSICA_PI_MANIFEST','assets/numen_musica_pi/manifest.json'))
-NUMEN_MUSICA_PI_ESTADO=Path('state/numen_musica_pi.json')
-NUMEN_PI_LONGITUD_LARGO=max(1,min(1000,int(os.getenv('NUMEN_PI_LONGITUD_LARGO','128'))))
-NUMEN_PI_LONGITUD_SHORT=max(1,min(1000,int(os.getenv('NUMEN_PI_LONGITUD_SHORT','48'))))
-NUMEN_PI_MAX_DECIMALES=200000
-_PI_CACHE=''
-
-def _v114_decimales_pi(n):
-    """Cálculo matemático de dígitos de pi mediante Chudnovsky (sin audio ni notas)."""
-    from decimal import Decimal
-    global _PI_CACHE
-    if type(n) is not int or not 1<=n<=NUMEN_PI_MAX_DECIMALES:
-        raise ValueError('Posición de pi fuera del límite implementado: 1–200000.')
-    if len(_PI_CACHE)>=n:return _PI_CACHE[:n]
-    def split(a,b):
-        if b-a==1:
-            if not a:return 1,1,13591409
-            p=(6*a-5)*(2*a-1)*(6*a-1)
-            q=a*a*a*10939058860032000
-            t=p*(13591409+545140134*a)
-            return p,q,-t if a%2 else t
-        k=(a+b)//2
-        p1,q1,t1=split(a,k);p2,q2,t2=split(k,b)
-        return p1*p2,q1*q2,t1*q2+p1*t2
-    # Dígitos de guarda: no usar float ni redondear el último dígito.
-    escala=n+25
-    _,q,t=split(0,escala//14+3)
-    raiz=math.isqrt(10005*10**(2*escala))
-    valor=(q*426880*raiz)//t
-    s=format(Decimal(valor),'f')
-    if len(s)!=escala+1 or s[0]!='3':raise RuntimeError('Cálculo numérico de pi inválido.')
-    _PI_CACHE=s[1:1+n]
-    return _PI_CACHE
-
-def _v114_leer_registro_pi():
-    registro=_ent_read(NUMEN_MUSICA_PI_ESTADO,{})
-    if not isinstance(registro,dict):raise ValueError('Registro de pi inválido.')
-    tramos=[];hashes=set();verificar=[]
-    for k,r in registro.items():
-        if not isinstance(k,str) or not isinstance(r,dict):raise ValueError('Registro de pi dañado.')
-        a,b=r.get('inicio_decimal'),r.get('fin_decimal')
-        if type(a) is not int or type(b) is not int or not 1<=a<=b<=NUMEN_PI_MAX_DECIMALES:
-            raise ValueError('Tramo de pi inválido en registro; restaurar el estado.')
-        if any(a<=d and b>=c for c,d in tramos):raise ValueError('Tramos de pi superpuestos en el historial.')
-        tramos.append((a,b))
-        sha=r.get('sha256')
-        if sha:
-            if not isinstance(sha,str) or not re.fullmatch('[a-f0-9]{64}',sha) or sha in hashes:raise ValueError('Huella repetida o inválida en el registro.')
-            hashes.add(sha)
-        if 'decimales' in r:verificar.append((a,b,r['decimales']))
-    if verificar:
-        decimal=_v114_decimales_pi(max(b for _,b,_ in verificar))
-        if any(d!=decimal[a-1:b] for a,b,d in verificar):raise ValueError('Decimales registrados no coinciden con pi.')
-    return registro
-
-def _v114_reservar_pi(eid):
-    if not isinstance(eid,str) or not eid:raise ValueError('Episodio sin identificador.')
-    registro=_v114_leer_registro_pi()
-    anterior=registro.get(eid)
+# Banco musical original Deus Digitalis: diez partituras propias de ocho compases.
+# No se importa ni utiliza PI, audios de terceros, samples o APIs de música.
+_V130_MOTOR_MUSICAL='banco_cinematico_original_10'
+NUMEN_MUSICA_ESTADO=Path('state/numen_musica_cinematica_10.json')
+_V130_MODOS={'mayor':(0,2,4,5,7,9,11),'menor':(0,2,3,5,7,8,10),
+             'dorico':(0,2,3,5,7,9,10),'mixolidio':(0,2,4,5,7,9,10)}
+# motif: four bar patterns of (scale step relative to chord root, duration eighths).
+# None = rest. Each bar totals eight eighth notes. The B phrase uses a new
+# harmonic context and permutation; every theme has its own melody and harmony.
+_V130_BANCO_MUSICAL=[
+ {'id':1,'nombre':'Umbral del silencio','emocion':'Introspección serena','tonalidad':'RE menor','tonica':62,'modo':'menor','bpm':68,'acordes':(0,5,2,6,3,0,4,0),'motivos':(((0,3),(2,1),(4,2),(1,2)),((4,2),(2,3),(None,1),(0,2)),((1,2),(3,2),(2,1),(0,3)),((2,2),(4,1),(3,1),(1,2),(0,2)))},
+ {'id':2,'nombre':'La claridad del alba','emocion':'Esperanza y despertar','tonalidad':'FA mayor','tonica':65,'modo':'mayor','bpm':76,'acordes':(0,2,3,5,1,3,4,0),'motivos':(((2,2),(4,2),(5,1),(4,1),(2,2)),((0,1),(2,1),(3,2),(4,3),(None,1)),((5,2),(4,2),(2,2),(1,2)),((2,1),(1,1),(0,4),(None,2)))},
+ {'id':3,'nombre':'Horizonte interior','emocion':'Nostalgia y asombro','tonalidad':'MI menor','tonica':64,'modo':'menor','bpm':72,'acordes':(0,3,6,2,5,3,4,0),'motivos':(((4,3),(3,1),(1,2),(2,2)),((0,2),(None,1),(2,1),(4,2),(5,2)),((3,1),(2,3),(0,2),(1,2)),((4,2),(1,2),(2,1),(0,3)))},
+ {'id':4,'nombre':'La ternura de lo invisible','emocion':'Dulzura y compasión','tonalidad':'SI bemol mayor','tonica':58,'modo':'mayor','bpm':65,'acordes':(0,5,1,3,2,5,4,0),'motivos':(((2,4),(1,2),(0,2)),((4,1),(3,1),(2,4),(0,2)),((None,2),(0,2),(2,3),(1,1)),((3,2),(4,2),(2,3),(0,1)))},
+ {'id':5,'nombre':'Latido de la máquina','emocion':'Misterio y admiración','tonalidad':'LA dórico','tonica':57,'modo':'dorico','bpm':84,'acordes':(0,3,6,1,4,3,5,0),'motivos':(((0,1),(4,2),(2,1),(5,2),(3,2)),((2,2),(5,1),(4,2),(0,1),(1,2)),((3,3),(None,1),(4,1),(2,1),(0,2)),((1,1),(2,2),(4,1),(3,2),(0,2)))},
+ {'id':6,'nombre':'Memorias de lluvia','emocion':'Melancolía y aceptación','tonalidad':'DO menor','tonica':60,'modo':'menor','bpm':69,'acordes':(0,2,5,3,6,5,4,0),'motivos':(((4,2),(2,2),(1,1),(0,3)),((3,1),(4,1),(2,2),(1,2),(None,2)),((0,3),(2,1),(3,2),(5,2)),((4,3),(3,1),(1,1),(0,3)))},
+ {'id':7,'nombre':'El valor de la pausa','emocion':'Calma y descanso','tonalidad':'SOL mayor','tonica':67,'modo':'mayor','bpm':66,'acordes':(0,3,2,5,1,3,4,0),'motivos':(((0,4),(2,2),(None,2)),((4,3),(2,1),(1,2),(0,2)),((2,2),(None,2),(3,2),(2,2)),((1,3),(0,3),(None,2)))},
+ {'id':8,'nombre':'Más allá del tiempo','emocion':'Trascendencia y misterio','tonalidad':'RE mixolidio','tonica':62,'modo':'mixolidio','bpm':80,'acordes':(0,6,3,1,5,3,4,0),'motivos':(((1,1),(2,2),(4,3),(5,2)),((0,2),(3,2),(4,1),(2,3)),((5,1),(4,1),(3,3),(1,1),(2,2)),((2,3),(4,1),(0,2),(None,2)))},
+ {'id':9,'nombre':'Volver a empezar','emocion':'Renovación y resiliencia','tonalidad':'LA mayor','tonica':57,'modo':'mayor','bpm':78,'acordes':(0,3,5,2,1,5,4,0),'motivos':(((0,2),(1,1),(3,1),(4,2),(2,2)),((2,3),(5,1),(4,2),(3,2)),((4,1),(2,1),(0,2),(1,2),(3,2)),((5,2),(2,2),(1,1),(0,3)))},
+ {'id':10,'nombre':'La última luz','emocion':'Finitud y esperanza','tonalidad':'SOL menor','tonica':67,'modo':'menor','bpm':74,'acordes':(0,5,3,2,6,3,4,0),'motivos':(((2,2),(3,1),(4,3),(2,2)),((1,3),(0,1),(2,2),(4,2)),((4,2),(None,1),(3,1),(1,2),(0,2)),((2,1),(4,1),(1,2),(0,4)))}
+]
+def _v130_reservar_musica(eid):
+    """Diez piezas por ciclo para largos y Shorts de manera independiente."""
+    if not isinstance(eid,str) or not eid:raise ValueError('Episodio musical inválido.')
+    registro=_ent_read(NUMEN_MUSICA_ESTADO,{})
+    if not isinstance(registro,dict):raise ValueError('Registro musical inválido.')
+    for r in registro.values():
+        if not isinstance(r,dict) or r.get('melodia_id') not in range(1,11) or r.get('formato') not in ('largo','short') or type(r.get('secuencia')) is not int:
+            raise ValueError('Estado del banco musical dañado; restaurar antes de continuar.')
+    if eid in registro:return registro,dict(registro[eid])
     formato='short' if eid.endswith('-short') else 'largo'
-    if anterior:
-        a,b=anterior['inicio_decimal'],anterior['fin_decimal']
-    else:
-        a=max((r['fin_decimal'] for r in registro.values()),default=0)+1
-        n=NUMEN_PI_LONGITUD_SHORT if formato=='short' else NUMEN_PI_LONGITUD_LARGO
-        b=a+n-1
-    dec=_v114_decimales_pi(b)[a-1:b]
-    # Conserva los tramos de 11.3 y las huellas de medios usados.
-    meta=dict(anterior or {},episodio=eid,formato=formato,inicio_decimal=a,fin_decimal=b,
-              decimales=dec,sha256_decimales=hashlib.sha256(dec.encode('ascii')).hexdigest(),
-              criterio='decimales consecutivos de pi; posición 1 = primer decimal')
-    meta.setdefault('estado','reservado sin pista')
-    registro[eid]=meta
-    _cola_json(NUMEN_MUSICA_PI_ESTADO,registro)
-    return registro,meta
+    anteriores=sorted((r for r in registro.values() if r['formato']==formato),key=lambda r:r['secuencia'])
+    n=len(anteriores);usados={r['melodia_id'] for r in anteriores[n-n%10:]}
+    orden=list(range(1,11)) if formato=='largo' else list(range(6,11))+list(range(1,6))
+    elegibles=[i for i in orden if i not in usados]
+    # Optional pair variety; within each format finish the cycle without repeats.
+    pareja=registro.get(eid.removesuffix('-short') if formato=='short' else eid+'-short',{}).get('melodia_id')
+    preferidas=[i for i in elegibles if i!=pareja and (not anteriores or i!=anteriores[-1]['melodia_id'])]
+    slot=(preferidas or elegibles)[0]
+    tema=_V130_BANCO_MUSICAL[slot-1]
+    meta={'episodio':eid,'formato':formato,'melodia_id':slot,'melodia_nombre':tema['nombre'],
+          'tonalidad':tema['tonalidad'],'secuencia':n+1,'ciclo':n//10+1,'estado':'reservada'}
+    registro[eid]=meta;_cola_json(NUMEN_MUSICA_ESTADO,registro)
+    return registro,dict(meta)
 
-def _v114_candidata_pi(registro,meta):
-    p=NUMEN_MUSICA_PI_MANIFEST
-    if not p.is_file():return None
-    pistas=_ent_read(p,[])
-    if isinstance(pistas,dict):pistas=pistas.get('pistas',[])
-    if not isinstance(pistas,list):raise ValueError('Manifiesto musical inválido.')
-    usados={r.get('sha256') for k,r in registro.items() if k!=meta['episodio'] and r.get('sha256')}
-    for item in pistas:
-        if not isinstance(item,dict) or item.get('autorizada') is not True:continue
-        if item.get('inicio_decimal')!=meta['inicio_decimal'] or item.get('fin_decimal')!=meta['fin_decimal']:continue
-        if type(item['inicio_decimal']) is not int or type(item['fin_decimal']) is not int:continue
-        if item.get('decimales')!=meta['decimales']:continue
-        nombre=item.get('archivo','')
-        if not isinstance(nombre,str) or not nombre or Path(nombre).is_absolute():continue
-        pista=(p.parent/nombre).resolve()
-        if p.parent.resolve() not in pista.parents or not pista.is_file():continue
-        if pista.suffix.lower() not in ('.wav','.mp3','.m4a','.flac','.ogg'):continue
-        with pista.open('rb') as f:
-            h=hashlib.sha256()
-            for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
-        sha=h.hexdigest()
-        if sha!=item.get('sha256') or sha in usados:continue
-        if meta.get('sha256') and meta['sha256']!=sha:continue
-        return pista,sha
-    return None
-
-# Synthesizer for the exact pi sequence, with no samples, external recordings,
-# additional pitches, rearrangements, or paid API. 0, 8, 9 are rests.
-_V130_PI_NOTAS={'1':('DO4',60),'2':('RE4',62),'3':('MI4',64),
-                '4':('FA4',65),'5':('SOL4',67),'6':('LA4',69),'7':('SI4',71)}
-_V130_PI_MOTOR='pi_decimal_sintesis_local_130'
-def _v130_pi_sintetizar(decimales,duracion,dest):
+def _v130_sintetizar_banco(tema,duracion,dest):
     import numpy as np
-    sr=44100
-    frames=round(float(duracion)*sr)
-    if not decimales or any(d not in '0123456789' for d in decimales) or frames<len(decimales)*100:
-        raise ValueError('Tramo o duración de música PI inválidos.')
-    eventos=[];energia=0.0;maximo=0;sonoras=0
+    sr=44100;dur=float(duracion)
+    if not math.isfinite(dur) or dur<=0:raise ValueError('Duración musical inválida.')
+    frames=round(dur*sr);bpm=tema['bpm'];beat=60/bpm
+    escala=_V130_MODOS[tema['modo']];tonica=tema['tonica']
+    if not 65<=bpm<=85 or len(tema['acordes'])!=8 or any(sum(d for _,d in m)!=8 for m in tema['motivos']):
+        raise ValueError('Partitura del banco inválida.')
+    audio=np.zeros((frames,2),dtype=np.float32)
+    def midi(g):return tonica+12*(g//7)+escala[g%7]
+    def registro_midi(m,lo,hi):
+        while m<lo:m+=12
+        while m>hi:m-=12
+        return m
+    def voz(m,ini,fin,gan,pan,tipo):
+        a=max(0,round(ini*sr));b=min(frames,round(fin*sr))
+        if b<=a:return
+        n=b-a;t=np.arange(n,dtype=np.float64)/sr
+        hz=440.*2**((m-69)/12);f=2*np.pi*hz*t
+        if tipo=='piano':
+            onda=(np.sin(f)+.25*np.sin(2*f)*np.exp(-t/.52)+.07*np.sin(3*f)*np.exp(-t/.33))/1.32
+            env=.25+.75*np.exp(-t/.78);at=.012;rel=.16
+        elif tipo=='organo':
+            onda=(np.sin(f)+.31*np.sin(2*f)+.10*np.sin(3*f)+.028*np.sin(4*f))/1.438
+            env=.91+.09*np.sin(2*np.pi*2.6*t+.6);at=.16;rel=.34
+        elif tipo=='pad':
+            onda=(np.sin(f)+.16*np.sin(2*f)+.04*np.sin(3*f))/1.20
+            env=.92+.08*np.sin(2*np.pi*.43*t);at=.35;rel=.55
+        else:
+            onda=(np.sin(f)+.14*np.sin(2*f)*np.exp(-t/.25))/1.14
+            env=np.exp(-t/.46);at=.009;rel=.10
+        na=max(1,min(round(at*sr),n//3));nr=max(1,min(round(rel*sr),n//3))
+        env*=np.minimum(1,np.arange(n)/na)*np.minimum(1,(n-1-np.arange(n))/nr)
+        x=(gan*onda*env).astype(np.float32)
+        audio[a:b,0]+=x*math.sqrt((1-pan)/2);audio[a:b,1]+=x*math.sqrt((1+pan)/2)
+    # Complete bars at native BPM. Repeat the composition (not arbitrary loop
+    # fragments) for long narration, with a new arrangement in each passage.
+    compases=math.ceil(dur/(4*beat));log=[]
+    for bar in range(compases):
+        k=bar%8;ciclo=bar//8;ini=bar*4*beat;fin=min(dur,ini+4*beat)
+        raiz=tema['acordes'][k];tri=(raiz,raiz+2,raiz+4)
+        pos=ini/max(dur,1e-9)
+        dinamica=.62+.32*math.sin(math.pi*min(pos/.82,1)/2)**2
+        if pos>.84:dinamica*=1-.24*((pos-.84)/.16)
+        dinamica*=1 if ciclo%2==0 else .93
+        # Organ and sustained harmonies with distinct stereo placement.
+        voz(registro_midi(midi(raiz),38,49),ini,fin,.15*dinamica,0,'organo')
+        for j,g in enumerate(tri):
+            m=registro_midi(midi(g),50,67)
+            voz(m,ini,fin,.095*dinamica,(-.36,.0,.36)[j],'organo')
+        for j,g in enumerate(tri[1:]):
+            m=registro_midi(midi(g),60,78)
+            voz(m,ini,fin,.07*dinamica,(-.68,.68)[j],'pad')
+        # The second phrase varies contour and accompaniment. Patterns are
+        # original, chord-relative, and use each composition's native key.
+        orden=(0,1,2,3,1,3,0,2)
+        patron=tema['motivos'][orden[k]]
+        t=ini;notas=[]
+        for paso,lon in patron:
+            end=min(fin,t+lon*beat/2)
+            if paso is not None and end>t:
+                m=registro_midi(midi(raiz+paso),60,82)
+                voz(m,t,min(end,t+lon*beat*.57),.40*dinamica,-.09,'piano')
+                notas.append({'midi':m,'inicio':round(t,5),'fin':round(end,5)})
+            t+=lon*beat/2
+        # Original arpeggio rhythm and direction varies by theme and phrase.
+        orden_arp=((0,2,1,2,0,1,2,1),(2,0,1,2,1,0,2,1),(0,1,2,1,2,0,1,2))[(tema['id']+k+ciclo)%3]
+        for j in range(8):
+            aa=ini+j*beat/2;bb=min(fin,aa+beat*.48)
+            if aa>=fin:break
+            if (j+k+tema['id'])%7==0:continue
+            m=registro_midi(midi(tri[orden_arp[j]])+(12 if (j+k)%4==2 else 0),60,81)
+            voz(m,aa,bb,.095*dinamica,(-.48,.48)[j%2],'arp')
+        log.append({'compas':bar+1,'grado_acorde':raiz,'notas':notas})
+    # Stereo spatial tail, generated exclusively from this score.
+    seco=audio.copy()
+    for j,(ret,gan) in enumerate(((.066,.16),(.109,.13),(.173,.11),(.263,.10),(.397,.085),(.557,.065),(.781,.046),(1.07,.032),(1.41,.020),(1.89,.012),(2.37,.007))):
+        k=round(ret*sr)
+        if k<frames:
+            if j%2:
+                audio[k:,0]+=seco[:-k,1]*gan;audio[k:,1]+=seco[:-k,0]*gan*.91
+            else:audio[k:]+=seco[:-k]*gan
+    del seco
+    fi=min(round(.40*sr),frames//4);fo=min(round(1.25*sr),frames//4)
+    if fi:audio[:fi]*=np.linspace(0,1,fi,dtype=np.float32)[:,None]
+    if fo:audio[-fo:]*=np.linspace(1,0,fo,dtype=np.float32)[:,None]
+    rms0=float(np.sqrt(np.mean(np.square(audio,dtype=np.float64))));pico0=float(np.max(np.abs(audio)))
+    if rms0<=0 or pico0<=0:raise RuntimeError('Pista musical silenciosa.')
+    audio*=min(.26/rms0,.88/pico0)
+    rms=float(np.sqrt(np.mean(np.square(audio,dtype=np.float64))));pico=float(np.max(np.abs(audio)))
     with wave.open(str(dest),'wb') as f:
-        f.setparams((2,2,sr,0,'NONE','not compressed'))
-        for i,d in enumerate(decimales):
-            a=i*frames//len(decimales);b=(i+1)*frames//len(decimales);n=b-a
-            nota=_V130_PI_NOTAS.get(d)
-            if nota:
-                nombre,midi=nota;hz=440.0*2**((midi-69)/12)
-                t=np.arange(n,dtype=np.float64)/sr
-                # Warm electric-piano timbre: one fundamental and its own harmonics.
-                # Smooth attacks/releases; every digit owns precisely one time slot.
-                fase=2*np.pi*hz*t
-                ataque=min(.045,n/(sr*5));salida=min(.24,n/(sr*3))
-                env=np.minimum(1,t/max(ataque,1/sr)) * np.minimum(1,(n-1-np.arange(n))/max(salida*sr,1))
-                env=np.maximum(0,env)*(.65+.35*np.exp(-t/1.0))
-                señal=.78*(np.sin(fase)+.16*np.sin(2*fase)+.045*np.sin(3*fase))/1.205*env
-                pcm=np.rint(señal*32767).astype('<i2')
-                sonoras+=1
-            else:
-                nombre='SILENCIO';hz=None;pcm=np.zeros(n,dtype='<i2')
-            energia+=float(np.sum(np.square(pcm,dtype=np.float64)))
-            maximo=max(maximo,int(np.max(np.abs(pcm.astype(np.int32)))))
-            f.writeframesraw(np.repeat(pcm[:,None],2,axis=1).tobytes())
-            eventos.append({'decimal':d,'nota':nombre,'frecuencia_hz':round(hz,6) if hz else None,
-                            'inicio_muestra':a,'fin_muestra':b})
-    rms=(energia/frames)**.5/32768
-    if not sonoras or rms<.015 or maximo==0:raise RuntimeError('La melodía PI quedó silenciosa.')
-    return {'motor':_V130_PI_MOTOR,'frecuencia_muestreo':sr,'muestras':frames,
-            'eventos':eventos,'notas_sonoras':sonoras,'silencios':len(decimales)-sonoras,
-            'rms_pista':rms,'pico_pista':maximo/32768,
-            'sha256_secuencia':hashlib.sha256(' '.join(x['nota'] for x in eventos).encode()).hexdigest()}
+        f.setparams((2,2,sr,0,'NONE','not compressed'));f.writeframes(np.rint(audio*32767).astype('<i2').tobytes())
+    if rms<.015:raise RuntimeError('Nivel de música insuficiente.')
+    return {'motor':_V130_MOTOR_MUSICAL,'melodia_id':tema['id'],'melodia_nombre':tema['nombre'],
+            'tonalidad':tema['tonalidad'],'emocion':tema['emocion'],'tempo_bpm':bpm,'banco_total':len(_V130_BANCO_MUSICAL),
+            'frecuencia_muestreo':sr,'muestras':frames,'rms_pista':rms,'pico_pista':pico,
+            'estilo_musical':'cinematografico_contemplativo_emocional','instrumentos':['piano ambiental','organo atmosferico','pad armonico','arpegios'],
+            'reverberacion_estereo':True,'crescendo':True,'partitura_sha256':hashlib.sha256(json.dumps(tema,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
+            'partitura_original':True,'compases_renderizados':compases,'eventos':log}
 
 def _v113_audio_largo(voz,carpeta,eid):
-    """Genera y mezcla una melodía original a partir del tramo PI reservado."""
+    """Genera y mezcla una de las diez partituras originales reservadas."""
     import numpy as np
     carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
-    registro,meta=_v114_reservar_pi(eid)
-    salida_meta=carpeta/'MUSICA_PI_114.json'
-    pista=carpeta/'musica_pi_original.wav'
-    salida=carpeta/'voz_musica_pi.wav'
+    registro,meta=_v130_reservar_musica(eid)
+    salida_meta=carpeta/'MUSICA_CINEMATICA.json'
+    pista=carpeta/'musica_cinematica_original.wav'
+    salida=carpeta/'voz_musica_cinematica.wav'
     dur=tiempo_medio_audio(voz)
     ganancia=MUSICA_VOLUMEN
     if ganancia<.05:raise ValueError('AERO_MUSICA_VOLUMEN debe ser >=0.05 para evitar videos sin música.')
     try:
-        info=_v130_pi_sintetizar(meta['decimales'],dur,pista)
+        info=_v130_sintetizar_banco(_V130_BANCO_MUSICAL[meta['melodia_id']-1],dur,pista)
         sha=hashlib.sha256(pista.read_bytes()).hexdigest()
-        if any(k!=eid and r.get('sha256_secuencia')==info['sha256_secuencia'] for k,r in registro.items()):
-            raise RuntimeError('Secuencia musical ya utilizada; revisar el estado PI.')
-        if any(k!=eid and r.get('sha256')==sha for k,r in registro.items()):
-            raise RuntimeError('Pista musical repetida; revisar el estado PI.')
         previo=meta.get('sha256')
         if previo and previo!=sha:meta['sha256_anterior']=previo
         meta.update(sha256=sha,archivo=pista.name,estado='pista sintetizada',
-                    verificacion_numerica=True,verificacion_musical=True,**info)
+                    verificacion_musical=True,**info)
         meta.pop('motivo',None)
-        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_PI_ESTADO,registro)
+        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_ESTADO,registro)
         # Same sample rate and stereo layout; preserve the narration duration.
         ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-i',str(pista),'-filter_complex',
-                f'[0:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=1[v];'
-                f'[1:a]volume={ganancia}[m];[v][m]amix=inputs=2:duration=first:normalize=0,'
+                f'[0:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=1,asplit=2[v][side];'
+                f'[1:a]volume={ganancia}[m];[m][side]sidechaincompress=threshold=0.12:ratio=2:attack=45:release=380[duck];'
+                '[v][duck]amix=inputs=2:duration=first:normalize=0,'
                 'alimiter=limit=0.95:latency=1[a]',
                 '-map','[a]','-t',f'{dur:.8f}','-ar','44100','-ac','2','-c:a','pcm_s16le',str(salida)])
         if abs(tiempo_medio_audio(salida)-dur)>.05:raise RuntimeError('Duración de mezcla incompatible.')
         # Confirm the final mix is not silent and that the original voice alone
         # is different; this catches accidental loss of the soundtrack.
-        ref=carpeta/'voz_pi_referencia.tmp.wav'
+        ref=carpeta/'voz_musical_referencia.tmp.wav'
         try:
             ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-ar','44100','-ac','2','-c:a','pcm_s16le',str(ref)])
             with wave.open(str(ref),'rb') as v,wave.open(str(salida),'rb') as m:
@@ -51660,73 +51656,48 @@ def _v113_audio_largo(voz,carpeta,eid):
                 diferencia=(sum_sq/max(1,n))**.5
         finally:ref.unlink(missing_ok=True)
         if diferencia<.006 or info['rms_pista']*ganancia<.006:
-            raise RuntimeError('Mezcla PI demasiado baja o ausente.')
-        meta.update(estado='mezcla pi sintetizada',volumen=ganancia,
+            raise RuntimeError('Mezcla musical demasiado baja o ausente.')
+        meta.update(estado='mezcla cinematografica',volumen=ganancia,
                     rms_musica_mezcla=round(info['rms_pista']*ganancia,6),
                     rms_diferencia_voz=round(diferencia,6),duracion_segundos=dur,
                     sha256_mezcla=hashlib.sha256(salida.read_bytes()).hexdigest())
-        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_PI_ESTADO,registro);_cola_json(salida_meta,meta)
-        print('MÚSICA PI | mezcla pi sintetizada |',eid,'| posiciones',meta['inicio_decimal'],'a',
-              meta['fin_decimal'],'| notas:',info['notas_sonoras'],'| silencios:',info['silencios'],
-              '| RMS música:',meta['rms_musica_mezcla'],'| volumen:',ganancia,flush=True)
+        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_ESTADO,registro);_cola_json(salida_meta,meta)
+        print('MÚSICA CINEMÁTICA |',eid,'| pieza',meta['melodia_id'],'/10:',meta['melodia_nombre'],
+              '| ciclo',meta['ciclo'],'| BPM',info['tempo_bpm'],'| RMS música:',meta['rms_musica_mezcla'],flush=True)
         return salida
     except Exception as exc:
         meta.update(estado='error musical',motivo=str(exc)[:350])
-        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_PI_ESTADO,registro);_cola_json(salida_meta,meta)
+        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_ESTADO,registro);_cola_json(salida_meta,meta)
         # Do not publish a new video without the required music.
-        raise RuntimeError('No se publicará este video sin música PI: '+str(exc)) from exc
+        raise RuntimeError('No se publicará este video sin música: '+str(exc)) from exc
 
-def _v114_proximos_pi():
-    registro=_v114_leer_registro_pi()
-    a=max((r['fin_decimal'] for r in registro.values()),default=0)+1
-    b=a+NUMEN_PI_LONGITUD_LARGO-1
-    c=b+1;d=c+NUMEN_PI_LONGITUD_SHORT-1
-    dec=_v114_decimales_pi(d)
-    for formato,i,j in [('largo',a,b),('short',c,d)]:
-        print(json.dumps({'formato':formato,'inicio_decimal':i,'fin_decimal':j,'decimales':dec[i-1:j]},ensure_ascii=False))
 
-def _v114_test_pi():
+def _v130_test_banco_musical():
     import tempfile
     from unittest.mock import patch
-    assert _v114_decimales_pi(50)=='14159265358979323846264338327950288419716939937510'
-    assert _v114_decimales_pi(1000)[990:1000]=='2164201989'
+    import numpy as np
     with tempfile.TemporaryDirectory() as td:
-        root=Path(td);estado=root/'estado.json';man=root/'manifest.json'
-        with patch(__name__+'.NUMEN_MUSICA_PI_ESTADO',estado),patch(__name__+'.NUMEN_MUSICA_PI_MANIFEST',man),patch(__name__+'.NUMEN_PI_LONGITUD_LARGO',128),patch(__name__+'.NUMEN_PI_LONGITUD_SHORT',48):
-            r,a=_v114_reservar_pi('ep1');r,b=_v114_reservar_pi('ep1-short')
-            assert (a['inicio_decimal'],a['fin_decimal'],b['inicio_decimal'],b['fin_decimal'])==(1,128,129,176)
-            assert _v114_reservar_pi('ep1')[1]['decimales']==a['decimales']
-            with wave.open(str(root/'voz.wav'),'wb') as w:
-                w.setparams((1,2,24000,0,'NONE','not compressed'));w.writeframes(b'\0\0'*24000*24)
-            assert _v113_audio_largo(root/'voz.wav',root,'ep1')==root/'voz_musica_pi.wav'
-            musica=_ent_read(root/'MUSICA_PI_114.json',{})
-            assert musica['estado']=='mezcla pi sintetizada' and musica['verificacion_musical'] is True
-            assert ''.join(x['decimal'] for x in musica['eventos'])==a['decimales']
-            assert all(x['nota']==_V130_PI_NOTAS.get(x['decimal'],('SILENCIO',None))[0] for x in musica['eventos'])
-            assert musica['rms_musica_mezcla']>.006
-            # The manifest test below checks legacy selection only.
-            r=_v114_leer_registro_pi();r['ep1'].pop('sha256',None);_cola_json(estado,r)
-            # Archivo simulado no musical: comprobar solamente selección, sin reproducirlo.
-            f=root/'pista.wav';f.write_bytes(b'fixture no musical')
-            sha=hashlib.sha256(f.read_bytes()).hexdigest()
-            item=dict(archivo=f.name,autorizada=True,inicio_decimal=1,fin_decimal=128,decimales=a['decimales'],sha256=sha)
-            _cola_json(man,{'pistas':[item]});r=_v114_leer_registro_pi()
-            assert _v114_candidata_pi(r,r['ep1'])==(f,sha)
-            _cola_json(man,{'pistas':[dict(item,decimales='0'*128)]})
-            assert _v114_candidata_pi(r,r['ep1']) is None
-            _cola_json(man,{'pistas':[dict(item,autorizada=False)]})
-            assert _v114_candidata_pi(r,r['ep1']) is None
-            _cola_json(man,{'pistas':[dict(item,sha256='0'*64)]})
-            assert _v114_candidata_pi(r,r['ep1']) is None
-            r['ep1']['sha256']=sha
-            _cola_json(man,{'pistas':[dict(item,inicio_decimal=129,fin_decimal=176,decimales=b['decimales'])]})
-            assert _v114_candidata_pi(r,r['ep1-short']) is None
-            _cola_json(estado,r)
-            assert _v114_reservar_pi('ep2')[1]['inicio_decimal']==177
-            # Estado antiguo válido migrado sin reasignar.
-            _cola_json(estado,{'antiguo':{'inicio_decimal':20,'fin_decimal':30,'sha256':sha}})
-            assert _v114_reservar_pi('nuevo')[1]['inicio_decimal']==31
-    print('PRUEBA PI 11.4 OK | dígitos, tramos consecutivos, recuperación, no reutilización, manifiesto legado y síntesis PI audible.',flush=True)
+        root=Path(td)
+        with patch(__name__+'.NUMEN_MUSICA_ESTADO',root/'estado.json'):
+            for formato in ('','-short'):
+                ids=[_v130_reservar_musica('test'+str(n)+formato)[1]['melodia_id'] for n in range(20)]
+                assert len(set(ids[:10]))==len(set(ids[10:]))==10 and all(a!=b for a,b in zip(ids,ids[1:]))
+                assert _v130_reservar_musica('test0'+formato)[1]['melodia_id']==ids[0]
+            hashes=set()
+            for tema in _V130_BANCO_MUSICAL:
+                f=root/f"tema{tema['id']}.wav";info=_v130_sintetizar_banco(tema,4.0,f)
+                assert 65<=info['tempo_bpm']<=85 and info['rms_pista']>.015 and info['pico_pista']<.9
+                hashes.add(info['partitura_sha256'])
+            assert len(hashes)==10
+            voz=root/'voz.wav'
+            with wave.open(str(voz),'wb') as w:
+                w.setparams((1,2,24000,0,'NONE','not compressed'));w.writeframes(b'\0\0'*24000*16)
+            for eid in ('mezcla','mezcla-short'):
+                carpeta=root/eid
+                assert _v113_audio_largo(voz,carpeta,eid)==carpeta/'voz_musica_cinematica.wav'
+                m=_ent_read(carpeta/'MUSICA_CINEMATICA.json',{})
+                assert m['estado']=='mezcla cinematografica' and m['rms_musica_mezcla']>.006
+    print('PRUEBA BANCO MUSICAL OK | 10 partituras, rotación persistente, mezcla y tempo',flush=True)
 
 def _v113_test():
     import tempfile
@@ -51751,12 +51722,12 @@ def _v113_test():
             bloques,cues,v=_v113_voces_largo(plan,root)
         assert bloques[1]['inicio']==10.0 and bloques[1]['texto']==_V113_IDENTIDAD
         assert cues[1][0]>=10.0 and abs(tiempo_medio_audio(v)-16)<.05
-        with patch(__name__+'.NUMEN_MUSICA_PI_MANIFEST',root/'ausente.json'),patch(__name__+'.NUMEN_MUSICA_PI_ESTADO',root/'estado.json'):
-            assert _v113_audio_largo(v,root,'test')==root/'voz_musica_pi.wav'
+        with patch(__name__+'.NUMEN_MUSICA_ESTADO',root/'estado.json'):
+            assert _v113_audio_largo(v,root,'test')==root/'voz_musica_cinematica.wav'
         with patch(__name__+'.NUMEN_REGISTRO_PORTADAS',root/'portadas.json'):
             fotos,creditos,mapa=_v113_visual({'id':'test','titulo':'Prueba','escenas':[{}]},root)
             assert len(fotos)>=3 and len(creditos)==len(fotos) and all(_credito_recurso_visual_valido(c) for c in creditos)
-    print('PRUEBA 11.3 OK | nueve aperturas, identidad al segundo 10, música PI sintetizada, retratos y créditos',flush=True)
+    print('PRUEBA 11.3 OK | nueve aperturas, identidad al segundo 10, música cinematográfica original, retratos y créditos',flush=True)
 
 
 # =============== 11.5 | LARGOS: CUERPO COMPLETO Y PERSPECTIVA ARTIFICIAL ===============
@@ -53623,9 +53594,9 @@ if __name__=='__main__':
     elif '--ampliar-paisajes' in sys.argv:
         p=_v115_ampliar_paisajes(int(os.getenv('NUMEN_PAISAJES_POR_RUN','100')));print('PAISAJES VERIFICADOS:',len(p),'/100',flush=True)
     elif '--self-test-largos' in sys.argv:_v129_test();_v115_test();_v116_test();_v117_test();_v118_test()
-    elif '--pi-proximos' in sys.argv:_v114_proximos_pi()
-    elif '--self-test-pi' in sys.argv:_v114_test_pi()
-    elif '--self-test-shorts' in sys.argv:_v129_test();_v127_test();_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v114_test_pi();_v115_test();_v116_test();_v117_test();_v118_test()
+    elif '--catalogo-musical' in sys.argv:print(json.dumps(_V130_BANCO_MUSICAL,ensure_ascii=False,indent=2))
+    elif '--self-test-musica' in sys.argv:_v130_test_banco_musical()
+    elif '--self-test-shorts' in sys.argv:_v129_test();_v127_test();_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v130_test_banco_musical();_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--self-test' in sys.argv:_ent_test()
     elif '--auth-init' in sys.argv:iniciar_oauth_local()
     elif '--check-facebook' in sys.argv:_fb_diagnostico()
