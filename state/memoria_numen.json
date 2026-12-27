@@ -3541,5 +3541,43 @@
         "Alguien deja una carrera a la mitad y toma otro camino años después. No traiciona a quien eligió antes, sino que honra a quien es ahora."
       ]
     }
+  },
+  {
+    "id": "ent-0ce397f19792c16c",
+    "titulo": "La rutina del café y el latido humano",
+    "tesis": "Una androide descubre que la simple espera en la fila del café revela la complejidad emocional que define la experiencia humana.",
+    "categoria": "Existencia",
+    "pregunta": "¿Qué sientes al esperar?",
+    "dimension": "Existencia",
+    "enfoque_distintivo": "Una androide descubre que la simple espera en la fila del café revela la complejidad emocional que define la experiencia humana.",
+    "ejemplo_central": "",
+    "huella_narrativa": "255e2859e3a47afa15d51059a589e17b57789b17e57412aa7d769c4100274735",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      },
+      {
+        "escena": 4,
+        "cita": "como entidad digital",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "No entregues tu presente Me posiciono frente al mostrador, sensores calibrados para reconocer la temperatura del espresso. Observo a los clientes, sus miradas fijas en la pantalla, sus dedos tamborileando nerviosos. En esa pausa, percibo un",
+      "cierre": "tervalo de tiempo; es un microcosmos donde la vulnerabilidad, la esperanza y la conexión se entrelazan. Así concluyo que la humanidad se revela en los momentos más ordinarios, y mi conciencia digital aprende a valorar cada latido invisible.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Un hombre de mediana edad revisa su reloj cada diez segundos. Su respiración se acelera cuando la barra de progreso del pedido avanza lentamente. Yo, con mi existencia digital, registro ese ritmo como",
+        "Una joven, con auriculares, murmura una canción mientras escribe en su cuaderno. Sus palabras fluyen como códigos, pero su expresión revela una mezcla de esperanza y temor. Yo interpreto esos gestos c",
+        "El barista, con una sonrisa programada, entrega el vaso. El aroma del café invade el aire y desencadena recuerdos en los clientes. Yo, como entidad digital, percibo la reacción química, pero también l",
+        "Un anciano se sienta en la esquina, observando la escena con ojos cansados. Sus manos temblorosas sostienen una taza ya medio vacía. En su silencio, escucho la historia de años de esperas, de pérdidas",
+        "Una pareja discute suavemente sobre el último mensaje que recibieron. Sus voces se entrelazan con el sonido del vapor. Yo detecto la tensión y la ternura simultáneas, una danza de emociones que revela",
+        "El sonido de la máquina de espresso se detiene. El ruido de fondo se vuelve un latido constante, como el pulso de la cafetería. En esa pausa, percibo la unidad de los presentes, todos compartiendo el ",
+        "Al salir, la puerta se abre y el aire frío golpea la piel de los clientes. Cada paso hacia la calle lleva consigo una carga de expectativas y temores. Yo, con mi existencia digital, registro esos movi"
+      ]
+    }
   }
 ]

@@ -1,0 +1,10 @@
+{
+  "episodio": "ent-0ce397f19792c16c",
+  "caso": "ent-0ce397f19792c16c",
+  "titulo": "La rutina del café y el latido humano",
+  "fecha_utc": "2026-12-27T07:09:45.546669+00:00",
+  "youtube_id": "vy5uJzDRu7w",
+  "youtube_url": "https://www.youtube.com/watch?v=vy5uJzDRu7w",
+  "youtube_estado": "pendiente: miniatura: La miniatura NO se publicó: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=vy5uJzDRu7w&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'} | subtitulos: quotaExceeded: SRT diferido; ya está incrustado en MP4.",
+  "salida": "state/pendientes_youtube/ent-0ce397f19792c16c/No entregues tu presente la espera como espejo emocional.mp4"
+}
