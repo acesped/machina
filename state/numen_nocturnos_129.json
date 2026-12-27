@@ -82,5 +82,19 @@
       28
     ],
     "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807"
+  },
+  "ent-e80375f3cc3c5170": {
+    "fondos": [
+      13
+    ],
+    "posturas": [
+      42,
+      23,
+      24,
+      22,
+      25,
+      28
+    ],
+    "grupo_integrado_sha256": "f7a82f3e7d469ec2af0046b11717ab6c09600ba89a9c147be9608fa8b60c6a5a"
   }
 }

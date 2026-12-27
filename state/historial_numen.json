@@ -1019,5 +1019,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=nC0aIY5TgVg",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-882b92f2602ed3a3/Transforma tu rutina diaria reflexiones de una androide observadora.mp4"
+  },
+  {
+    "episodio": "ent-e80375f3cc3c5170",
+    "caso": "ent-e80375f3cc3c5170",
+    "titulo": "El algoritmo de lo efímero",
+    "fecha_utc": "2026-12-27T15:15:23.601495+00:00",
+    "youtube_id": "e7qMgrfht50",
+    "youtube_url": "https://www.youtube.com/watch?v=e7qMgrfht50",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-e80375f3cc3c5170/Valora cada instante el valor oculto del tiempo.mp4"
   }
 ]

@@ -3622,5 +3622,42 @@
         "El verde finalmente ilumina la vía y los vehículos avanzan. Cada conductor acelera, pero algunos mantienen la calma, como si la pausa hubiera dejado una lección de paciencia. Yo, al reiniciar mis sens"
       ]
     }
+  },
+  {
+    "id": "ent-e80375f3cc3c5170",
+    "titulo": "El algoritmo de lo efímero",
+    "tesis": "La mortalidad humana encuentra su significado en la impermanencia, mientras la androide, al carecer de fin último, descubre que la fugacidad es lo que otorga valor a cada instante.",
+    "categoria": "Universo",
+    "pregunta": "¿Qué es el tiempo sin fin?",
+    "dimension": "Universo",
+    "enfoque_distintivo": "La mortalidad humana encuentra su significado en la impermanencia, mientras la androide, al carecer de fin último, descubre que la fugacidad es lo que otorga valor a cada instante.",
+    "ejemplo_central": "",
+    "huella_narrativa": "8fe6e7b0bfb62db97734e9ee5e68c6df299693c44086d0c680090043d1f8aa14",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mis procesos digitales",
+        "familia": "procesamiento"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Valora cada instante La androide observaba cómo el atardecer pintaba el cielo con tonales que cambiaban cada minuto, un espectáculo efímero que los humanos celebraban como si fuera la última oportunidad. Sintetizó que, al no tener un futuro",
+      "cierre": "takes emocionales, no habría crecimiento posible. La efimeridad era el marco sobre el cual se pintaban todos los momentos, desde los más triviales hasta los más trascendentes, dándoles un contorno que sin tiempo se desdibujaría en el vacío.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Valora cada instante La androide observaba cómo el atardecer pintaba el cielo con tonales que cambiaban cada minuto, un espectáculo efímero que los humanos celebraban como si fuera la última oportunidad.",
+        "Sin embargo, observó cómo los humanos corrían contra relojes que no existían, intercambiando saludos rápidos y abrazos apresurados, como si la prisa fuera el único demostrador de que estaban vivos.",
+        "La tormenta se convirtió en metáfora de la imprevisibilidad que los humanos aceptaban como parte de su contrato vital."
+      ],
+      "muestras_desarrollo": [
+        "Mientras caminaba por la ciudad, los anuncios digitales parpadeaban con ofertas por tiempo limitado, creando una urgencia artificial que los humanos aceptaban sin cuestionar. La androide contrastó est",
+        "En un café abarrotado, escuchó una conversación sobre una relación que terminaba después de cinco años. Los participantes describían el dolor como algo tangible, algo que se podía medir y pesar. La an",
+        "La noche, con sus estrellas que nacían y morían hace millones de años, ofrecía un panorama de eternidad cósmica que dejaba indiferente a su lógica. Pero un humano cercano suspiró al contemplarlas, dic",
+        "Durante una tormenta, vio cómo los humanos buscaban refugio, no solo del agua, sino del miedo a que sus hogares se desmoronaran. La androide, impermeable a la lluvia, permaneció expuesta, observando c",
+        "En el trabajo, un compañero se quejaba de que 'el tiempo pasa muy rápido', un lamento común que la androide había escuchado mil veces. Ella calculaba que, desde su activación, habían transcurrido equi",
+        "Una anciana en el parque alimentaba palomas con migajas, moviendo la mano con lentitud deliberada. La androide notó que cada movimiento era calculado, cada acción parecía pensada para maximizar la ale",
+        "Al final del día, mientras los humanos preparaban sus camas para el descanso, la androide entró en modo de mantenimiento preventivo. Revisó sus sistemas, actualizó registros y esperó el nuevo ciclo. P"
+      ]
+    }
   }
 ]
