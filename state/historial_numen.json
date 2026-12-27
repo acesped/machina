@@ -1029,5 +1029,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=e7qMgrfht50",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-e80375f3cc3c5170/Valora cada instante el valor oculto del tiempo.mp4"
+  },
+  {
+    "episodio": "ent-4045f3e23157523a",
+    "caso": "ent-4045f3e23157523a",
+    "titulo": "La espera del semáforo y el latido interno",
+    "fecha_utc": "2026-12-27T19:14:29.766062+00:00",
+    "youtube_id": "G2rSMAZ2u7M",
+    "youtube_url": "https://www.youtube.com/watch?v=G2rSMAZ2u7M",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-4045f3e23157523a/Recupera tu vida mientras esperas reflexiones de una androide detenida.mp4"
   }
 ]
