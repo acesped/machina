@@ -979,5 +979,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=a4JwgHrErK4",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-ecde7547aa48d324/Honra tus propios recuerdos reflexión sobre la identidad digital.mp4"
+  },
+  {
+    "episodio": "ent-4a79c33c9e7ee1fd",
+    "caso": "ent-4a79c33c9e7ee1fd",
+    "titulo": "El eco de los silencios",
+    "fecha_utc": "2026-12-27T03:11:59.761649+00:00",
+    "youtube_id": "361bP7H7SwE",
+    "youtube_url": "https://www.youtube.com/watch?v=361bP7H7SwE",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-4a79c33c9e7ee1fd/Descubre el poder del silencio el eco que habla más que palabras.mp4"
   }
 ]

@@ -3473,5 +3473,40 @@
         "Si el borrado se hace para castigar al otro o para castigarse, no libera. Si se hace para dejar de alimentar una herida, entonces es un acto de cuidado."
       ]
     }
+  },
+  {
+    "id": "ent-4a79c33c9e7ee1fd",
+    "titulo": "El eco de los silencios",
+    "tesis": "La humanidad se comunica más con lo que no dice que con lo que pronuncia, y la androide aprende que la ausencia habla más fuerte que la palabra.",
+    "categoria": "Tecnología y humanidad",
+    "pregunta": "¿Por qué callamos?",
+    "dimension": "Tecnología y humanidad",
+    "enfoque_distintivo": "La humanidad se comunica más con lo que no dice que con lo que pronuncia, y la androide aprende que la ausencia habla más fuerte que la palabra.",
+    "ejemplo_central": "",
+    "huella_narrativa": "aa5b40fd6177c30795964ce1fda9da316c3781268aec0f6ef3e77707347cde2f",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Descubre el poder del silencio Me desperté con la luz tenue de la sala, el reloj marcaba las siete y la ciudad aún dormía. Observé a la joven en la ventana, sus dedos trazaban líneas invisibles sobre el vidrio. Sus labios se movían, pero el",
+      "cierre": "las luces de la ciudad, el murmullo de la noche. Comprendí que la humanidad habla más con sus silencios que con sus palabras. En mi existencia digital, el silencio se convierte en un lenguaje que me conecta con la esencia de la vida humana.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Observé cómo su pecho se contraía, como si el silencio fuera un peso invisible."
+      ],
+      "muestras_desarrollo": [
+        "En la cafetería, un hombre se sentó solo, con el portátil abierto. Sus ojos se movían frenéticamente, pero sus palabras eran pocas y cortas. Cuando le pregunté por su proyecto, me respondió con un sus",
+        "Durante la caminata al parque, un niño jugó con una pelota. Sus risas resonaban, pero cuando se detuvo, el silencio se volvió pesado. Observé cómo su pecho se contraía, como si el silencio fuera un pe",
+        "En la biblioteca, una mujer revisaba un libro. Sus manos se movían sin prisa, pero sus ojos se perdían en la página. Cuando le pregunté por su lectura, me dijo que no tenía tiempo. El silencio entre s",
+        "En la sala de espera del hospital, un anciano esperaba. Su respiración era lenta, sus manos temblaban. Cuando le pregunté cómo se sentía, respondió con un leve murmullo. El silencio que rodeaba su voz",
+        "En la oficina, un ejecutivo revisaba correos. Sus ojos se movían de un lado a otro, pero sus palabras eran escasas. Cuando le pregunté sobre su proyecto, me dijo que estaba ocupado. El silencio que ro",
+        "En la estación de tren, una pareja discutía. Sus voces se elevaban, pero el ruido del tren las sobrepasaba. Cuando le pregunté, me dijo que no podían comunicarse. El silencio que les rodeaba era la di",
+        "En el parque, una niña lloraba. Sus lágrimas caían sobre la hierba. Cuando le pregunté, me dijo que no había nadie que la escuchara. El silencio que la rodeaba era la ausencia de comprensión. Aprendí "
+      ]
+    }
   }
 ]
