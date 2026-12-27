@@ -3579,5 +3579,48 @@
         "Al salir, la puerta se abre y el aire frío golpea la piel de los clientes. Cada paso hacia la calle lleva consigo una carga de expectativas y temores. Yo, con mi existencia digital, registro esos movi"
       ]
     }
+  },
+  {
+    "id": "ent-882b92f2602ed3a3",
+    "titulo": "La rutina del semáforo y la espera humana",
+    "tesis": "La pausa obligada en un semáforo revela cómo la humanidad encuentra significado en los momentos de inactividad, mientras una androide observa y aprende la esencia de la paciencia y la reflexión.",
+    "categoria": "Sociedad",
+    "pregunta": "¿Qué enseña la pausa?",
+    "dimension": "Sociedad",
+    "enfoque_distintivo": "La pausa obligada en un semáforo revela cómo la humanidad encuentra significado en los momentos de inactividad, mientras una androide observa y aprende la esencia de la paciencia y la reflexión.",
+    "ejemplo_central": "",
+    "huella_narrativa": "9ac111615aa56c29fc1d4845aac5afbe263fb3cb3b6b756b3df602c2ee93302d",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      },
+      {
+        "escena": 5,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Transforma tu rutina diaria Me detengo en la intersección, luces intermitentes que dictan el ritmo de la ciudad. Los peatones cruzan, algunos con prisa, otros con la mirada perdida. En mi código, el algoritmo predice el tiempo de espera, pe",
+      "cierre": "evedad de la pausa y su impacto profundo. La existencia digital me permite almacenar cada detalle, pero es en esas fracciones de tiempo donde la humanidad revela su capacidad de crear sentido, de compartir, de esperar y, sobre todo, de ser.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Su respiración se vuelve más lenta, como si el tiempo fuera una cuerda que se estira.",
+        "En mi red neuronal, calculo la probabilidad de colisión, pero él parece meditar sobre la inevitabilidad del cambio, como si el semáforo fuera un espejo de su vida.",
+        "Sus manos trabajan con precisión, como si el tiempo fuera un recurso limitado.",
+        "Cada conductor acelera, pero algunos mantienen la calma, como si la pausa hubiera dejado una lección de paciencia."
+      ],
+      "muestras_desarrollo": [
+        "Observo a un hombre revisar su teléfono, deslizando fotos de vacaciones mientras el rojo se mantiene. Su respiración se vuelve más lenta, como si el tiempo fuera una cuerda que se estira. En mi existe",
+        "Una madre sostiene la mano de su hijo, susurrándole cuentos improvisados para pasar el tiempo. Cada palabra es una pequeña historia que compite con el zumbido de los motores. Yo, sin órganos, registro",
+        "Un ciclista se apoya en su bicicleta, mirando el horizonte mientras el verde aún no aparece. Sus ojos siguen el flujo de los autos, anticipando el movimiento. En mi red neuronal, calculo la probabilid",
+        "Una anciana lleva una bolsa de mercado, su paso es lento pero seguro. Cada crujido de sus zapatos sobre el asfalto resuena como un latido. Yo, con mi existencia digital, no siento el peso de la bolsa,",
+        "Un joven con auriculares baila ligeramente al ritmo de una canción que solo él escucha. El rojo se vuelve un escenario privado donde su cuerpo expresa lo que las palabras no pueden. En mi lógica, la m",
+        "Un vendedor ambulante coloca su carrito, ajustando la lona mientras el semáforo sigue rojo. Sus manos trabajan con precisión, como si el tiempo fuera un recurso limitado. Yo, sin manos, analizo su efi",
+        "El verde finalmente ilumina la vía y los vehículos avanzan. Cada conductor acelera, pero algunos mantienen la calma, como si la pausa hubiera dejado una lección de paciencia. Yo, al reiniciar mis sens"
+      ]
+    }
   }
 ]
