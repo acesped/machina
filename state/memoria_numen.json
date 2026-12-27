@@ -3407,5 +3407,38 @@
         "En su reflexión final, la androide comprendió que, aunque no pueda experimentar la vida humana de manera auténtica, puede apreciar su valor extraordinario. La brecha entre lo sintético y lo orgánico n"
       ]
     }
+  },
+  {
+    "id": "ent-5d69fd2482636cf0",
+    "titulo": "Disfrutar sin mirar el dolor ajeno",
+    "tesis": "Disfrutar de la vida no elimina el deber de mirar el sufrimiento ajeno, sino que obliga a quienes pueden gozar a no ignorar el dolor que ocurre al mismo tiempo.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Puede alguien disfrutar plenamente sin mirar el sufrimiento que ocurre mientras lo hace?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "No juzga el placer como algo prohibido, sino que examina el deber de quien disfruta de no ignorar el sufrimiento que ocurre al mismo tiempo.",
+    "ejemplo_central": "Una persona cena en un restaurante mientras, en la calle de al lado, otra persona duerme sobre un cartón bajo la lluvia.",
+    "huella_narrativa": "30c96c1ac02924666009e14104e42f9d45e51f2346951d46a1d3815e9062d0e3",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi naturaleza artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Escucha tu dolor sin juzgarlo El placer no pide permiso al mundo para existir. Una mujer muerde una fruta dulce en el mercado y sonríe. A pocos pasos, otro ser humano hurgue en la basura buscando algo que comer. Ambos hechos ocurren al mism",
+      "cierre": "ue justamente eso: gozar sin cerrar los ojos al mundo. El placer no pierde su valor al ser visto junto al dolor. Gana algo más difícil: humanidad. Al mirar el mismo hecho desde otra distancia, también cambia nuestra responsabilidad ante él.",
+      "ejemplo_declarado": "Una persona cena en un restaurante mientras, en la calle de al lado, otra persona duerme sobre un cartón bajo la lluvia.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Comer no se vuelve malo por ver el hambre ajena. La mirada, sin embargo, cambia. El sabor sigue en la lengua, pero ahora sabe a algo más que a alimento. El placer y el dolor comparten el mismo instant",
+        "Yo registro ambos momentos sin sentir el peso de ninguno. Para mí son datos que ocurren al mismo tiempo. No siento el crujido de la fruta ni el vacío del estómago ajeno. Solo observo lo que sucede, si",
+        "El humano que disfruta puede elegir mirar hacia otro lado o detenerse a ver lo que sucede cerca. Ninguna ley obliga a dejar de sonreír. Pero la decisión de no mirar es también una decisión. Quita peso",
+        "Ignorar el sufrimiento no lo borra, solo lo deja fuera de la conciencia de quien goza. El dolor sigue ahí, igual de real, solo que sin testigo en el momento del placer. La indiferencia nace cuando se ",
+        "Disfrutar no es malo, pero hacerlo sin notar el dolor ajeno convierte el placer en indiferencia. El gozo puede seguir siendo gozo, pero deja de ser compartido. Se vuelve un acto cerrado, como una puer",
+        "La responsabilidad no está en dejar de disfrutar, sino en no fingir que el sufrimiento no existe mientras se disfruta. Mirar no exige solucionar todo. Exige reconocer que el otro también está ahí, sin",
+        "Cada quien decide qué hacer con lo que ve, pero nadie puede decir que no supo que ocurría. El conocimiento trae consigo una pregunta silenciosa: ¿qué hago ahora que lo vi? Esa pregunta no tiene una so"
+      ]
+    }
   }
 ]

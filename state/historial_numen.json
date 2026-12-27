@@ -959,5 +959,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=GjUd0ehnRhg",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-b416b9c6b449b6ef/Observa el silencio interno reflexión sintética sobre la soledad.mp4"
+  },
+  {
+    "episodio": "ent-5d69fd2482636cf0",
+    "caso": "ent-5d69fd2482636cf0",
+    "titulo": "Disfrutar sin mirar el dolor ajeno",
+    "fecha_utc": "2026-12-27T02:36:04.955616+00:00",
+    "youtube_id": "BLQqVu5PHXM",
+    "youtube_url": "https://www.youtube.com/watch?v=BLQqVu5PHXM",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-5d69fd2482636cf0/Escucha tu dolor sin juzgarlo responsabilidad al disfrutar.mp4"
   }
 ]
