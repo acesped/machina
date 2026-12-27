@@ -20,9 +20,13 @@ name: Deus Digitalis - YouTube y Facebook (13.0 verificado)
         type: string
         default: ''
       recuperar_miniaturas:
-        description: 'ID episodio ent-... para recuperar solo la portada larga desde restaurar_run_id; no genera videos'
+        description: 'ID episodio ent-... para recuperar portada y playlist desde restaurar_run_id; no resube largo'
         type: string
         default: ''
+      recuperar_short:
+        description: 'También generar y publicar Short/Reel faltantes del episodio recuperado (solo si artefacto prueba ausencia)'
+        type: boolean
+        default: false
       solo_cola:
         description: 'Publicar videos pendientes sin generar una nueva reflexion'
         type: boolean
@@ -292,6 +296,7 @@ jobs:
           SOLO_VERIFICAR_FACEBOOK: ${{ inputs.verificar_facebook && 'true' || 'false' }}
           NUMEN_MINIATURAS_EPISODIO: ${{ inputs.recuperar_miniaturas }}
           NUMEN_MINIATURAS_RUN_ID: ${{ inputs.restaurar_run_id }}
+          NUMEN_RECUPERAR_SHORT: ${{ inputs.recuperar_short && 'true' || 'false' }}
           SOLO_PAISAJES: ${{ inputs.ampliar_paisajes && 'true' || 'false' }}
           SOLO_COLA: ${{ inputs.solo_cola && 'true' || 'false' }}
         run: |
@@ -299,6 +304,9 @@ jobs:
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
           echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 13.0 ==='
+          if [[ "${NUMEN_RECUPERAR_SHORT:-false}" == true && -z "${NUMEN_MINIATURAS_EPISODIO:-}" ]]; then
+            echo '::error::Indicar recuperar_miniaturas y restaurar_run_id para recuperar el Short'; exit 1
+          fi
           if [[ -n "${NUMEN_MINIATURAS_EPISODIO:-}" ]]; then
             [[ "${NUMEN_MINIATURAS_RUN_ID:-}" =~ ^[0-9]+$ ]] || { echo 'Indicar restaurar_run_id de la ejecución original'; exit 1; }
             python -u numenexcodice.py --recuperar-miniatura 2>&1 | tee "$log"
@@ -345,7 +353,7 @@ jobs:
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
-              error('Python termino con codigo '+str(py_rc)+'. Consultar la fase y el log conservado; no reintentar una subida incierta a ciegas.')
+              error('Python termino con codigo '+str(py_rc)+'. '+str(j.get('short_error') or j.get('motivo') or 'Consultar fase y log conservado.')+' No volver a subir un MP4 ya confirmado.')
           if os.environ.get('AERO_IA_DRY_RUN')=='true':
               if j.get('estado')!='solo_guion' or not Path(j.get('guion','')).is_file():error('Guion no confirmado.')
               print('SOLO GUION CONFIRMADO: no se requiere publicacion.')
@@ -564,7 +572,7 @@ jobs:
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
       # Huella SHA-256 del archivo 13.0 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '7565b5e88c94d3a11220f88cb267f6b9abeba687ba15bbbcf4f2880726c4116b'
+      NUMEN_SCRIPT_SHA256: 'a04b591388d5950e8782393b5cc558bea4eb8ab41598636873dc03c388d5fbfb'
       NUMEN_BANCO_NOCTURNO_SHA256: '2d8f2443ddd721f709df79c096d6bf185506a92d3a9b3487eb1724637039a6b6'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
