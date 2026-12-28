@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.9
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.10
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.9 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.10 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.9', flush=True)
+        print('NUMEN_VERSION=14.10', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47479,7 +47479,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.9'
+VERSION_SCRIPT = '14.10'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50195,7 +50195,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
     dest=Path(carpeta)/'short';dest.mkdir(exist_ok=True)
     salida=dest/'deus_digitalis_short.mp4'
     try:
-        short=_v146_short_limpio(_v142_short(_v141_short(_v112_empaque_short(caso,empaque,dest,episodio['id']),caso,dest),caso,dest,episodio['id']),caso,dest)
+        short=_v150_preparar_short(caso,empaque,dest,episodio['id'])
         portada,fondo,creditos,slot=_v116_visual_short(caso,short,dest)
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -50377,7 +50377,7 @@ def _v101_diagnostico():
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
     print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
-    print('NUMEN LARGOS 14.9 | localizaciones completas IA:',len(_v149_banco_nordico(_v129_banco()[1])),'/50 | 17 escenas originales seleccionadas por coherencia facial | sin recortes ni API de imágenes',flush=True)
+    print('NUMEN LARGOS 14.10 | localizaciones completas IA:',len(_v149_banco_nordico(_v129_banco()[1])),'/50 | 17 escenas originales seleccionadas por coherencia facial | sin recortes ni API de imágenes',flush=True)
     print('NUMEN BANCO LEGADO 11.0 (no activo en largos) |',len(_v103_banco()),'/100 | generación de pago no activa en producción | ilustraciones individuales integradas:',len(NUMEN_META_107),flush=True)
     print('NUMEN NATIVO | originales 1920x1080:',len(NUMEN_RUBIA),'| nuevas fuentes:',{i:info['resolucion_nativa'] for i,info in NUMEN_META_107.items()},flush=True)
     print('NUMEN PORTADAS 14.9 |',len(_V149_PORTADAS),'retratos nórdicos elegibles de',len(_V122_RETRATOS),'| rotación sin repetición | Short: referencia vertical 102',flush=True)
@@ -51189,9 +51189,15 @@ def _v112_local(caso,empaque,ref=None):
                 desc=next((x for x in frases(caso.get('tesis',''))+ff[i+1:j] if 10<=len(_v112_palabras(x))<=27 and len(x)<=180 and x.endswith('.')),None)
                 if not desc:continue
                 try:
+                    if not _v148_primera(a,caso):
+                        reparado=_v150_apertura_short(caso,{'miniatura':q,'desarrollo':d,'cierre':c},_v146_oraciones(d+' '+c))
+                        if not reparado:continue
+                        a=reparado[0]
                     short=_v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=[]),caso,'extracto local contiguo')
                     return _v121_integrar_ref(short,caso,ref) if ref is not None else short
                 except ValueError:continue
+    curado=_v150_short_curado(caso,ref)
+    if curado:return curado
     raise ValueError('No se encontró Short autónomo válido; conservar episodio largo sin publicar un extracto incoherente.')
 
 def _v112_empaque_short(caso,empaque,dest,eid):
@@ -51207,7 +51213,7 @@ def _v112_empaque_short(caso,empaque,dest,eid):
     if t in _V112_RESERVAS:
         short=_v112_local(caso,empaque,ref)
     else:
-        base={'titulo':t,'tesis':caso.get('tesis'),'pregunta':caso.get('pregunta'),'escenas':[e['texto'] for e in caso['escenas']]}
+        base={'titulo':t,'tesis':caso.get('tesis'),'pregunta':caso.get('pregunta'),'escenas':[e['texto'] for e in caso['escenas'][:3]]}
         prompt=('Eres editor de Shorts filosóficos en español. Reescribe SOLO la idea central del guion aprobado, sin inventar hechos o prometer resultados. '
             'Entrega JSON con desarrollo, cierre, descripcion, hashtags (4 etiquetas sin #) y candidatos: una lista de TRES objetos con miniatura, apertura y subtitulo distintos, compatibles con el mismo desarrollo. '
             'Cada título/miniatura: ACCIÓN imperativa completa de 3–6 palabras, máximo 40 caracteres. Verbo y complemento gramaticalmente completos, sin conectores finales, sin frases truncadas ni fórmulas abstractas. Empieza con verbo de acción (Suelta, Recupera, Abraza, Atrévete, Escucha, Rompe, Elige), sin preguntas ni signos de interrogación; revela una tensión humana específica y una acción coherente con la tesis. Evita títulos intercambiables y fórmulas vacías. Cada subtitulo: frase reveladora de 3–7 palabras, máximo 46 caracteres, distinta de la acción, que sintetice el descubrimiento desde la mirada compasiva de la androide. Ejemplo: El valor oculto del descanso. No usar preguntas, órdenes o eslóganes. '
@@ -53520,6 +53526,32 @@ def _v129_banco():
 def _v129_huella_grupo(g,escenas):
     return hashlib.sha256((str(g)+'|'+ '|'.join(escenas[i][1] for i in sorted(escenas))).encode()).hexdigest()
 
+# 14.10: depth-of-field treatment, scene-relative boxes covering the entire pose.
+# Coordinates are normalized to the original contact sheet (300 x 169).
+_V150_FOCO={
+ (1,1):(122,12,171,151),(1,2):(99,36,204,159),(1,3):(91,26,175,149),(1,4):(78,41,181,158),
+ (2,1):(116,0,176,164),(2,2):(100,25,195,162),(2,3):(94,9,216,164),(2,4):(118,0,175,164),
+ (3,1):(115,0,178,165),(3,2):(97,31,208,160),(3,3):(119,0,177,164),(3,4):(99,0,193,164),
+ (36,1):(121,18,168,151),(36,2):(112,57,194,153),(36,3):(106,51,174,155),(36,4):(100,58,188,155),(36,6):(108,19,181,158),
+}
+def _v150_difuminar(im,g,i):
+    from PIL import Image,ImageDraw,ImageFilter
+    if (g,i) not in _V150_FOCO:raise ValueError('Falta la zona de enfoque revisada de la escena.')
+    w,h=im.size;x1,y1,x2,y2=_V150_FOCO[g,i]
+    box=(max(0,round(x1*w/300)),max(0,round(y1*h/169)),min(w-1,round(x2*w/300)),min(h-1,round(y2*h/169)))
+    # Full sharp subject protection; feather only OUTSIDE its bounding region.
+    # Mild beach blur preserves the visibility of stars and horizon.
+    radius=round(w/1920*(5 if g==36 else 13),2)
+    feather=max(4,round(w/1920*24))
+    expanded=(max(0,box[0]-3*feather),max(0,box[1]-3*feather),min(w-1,box[2]+3*feather),min(h-1,box[3]+3*feather))
+    mask=Image.new('L',im.size,0);ImageDraw.Draw(mask).rectangle(expanded,fill=255)
+    mask=mask.filter(ImageFilter.GaussianBlur(feather))
+    ImageDraw.Draw(mask).rectangle(box,fill=255)
+    # No composite of independent people/landscapes: same native image twice.
+    out=Image.composite(im,im.filter(ImageFilter.GaussianBlur(radius)),mask)
+    return out,{'revision':'14.10','radio_px':radius,'zona_nitida':list(box),'transicion_px':feather,'fuente_integrada':True}
+
+
 def _v129_visual(d,carpeta):
     import io
     from PIL import Image,ImageOps
@@ -53544,6 +53576,7 @@ def _v129_visual(d,carpeta):
             escena=ImageOps.fit(src.convert('RGB'),(1920,1080),method=Image.Resampling.LANCZOS)
         # Un único tratamiento global de color, leve, no hay recorte/alpha/pegado.
         escena=Image.blend(escena,_v124_calidez(escena),.20)
+        escena,foco=_v150_difuminar(escena,g,i)
         p=carpeta/f'cuerpo_115_{i:03}.jpg';escena.save(p,'JPEG',quality=96,subsampling=0)
         c={'archivo':p.name,'titulo':'Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada','pagina':'','url_original':'',
            'licencia':'Arte propio o autorizado para Deus Digitalis','licencia_url':'','autor':'Deus Digitalis / arte IA original',
@@ -53551,7 +53584,7 @@ def _v129_visual(d,carpeta):
            'postura_descripcion':pose,'localizacion_id':g,'pose_original':i,'paisaje_nombre':catalogo[g],
            'paisaje_id':g,'sin_cosmos_revisado':True,'resolucion_nativa':dim,'sha256_nativo':sha,
            'sha256_render':hashlib.sha256(p.read_bytes()).hexdigest(),'paisaje_nocturno':True,
-           'grupo_integrado_sha256':huella,'escena_integrada':True,'familia_nocturna':CATEGORIAS[g],'revision_paisaje':'14.5_noches_calidas'}
+           'grupo_integrado_sha256':huella,'escena_integrada':True,'familia_nocturna':CATEGORIAS[g],'revision_paisaje':'14.5_noches_calidas','desenfoque_fondo_150':foco}
         _V115_CRED_ACTIVOS[c['sha256_render']]=dict(c)
         fotos.append(p);creditos.append(c)
     estado[eid]={'fondos':[g],'posturas':slots,'grupo_integrado_sha256':huella}
@@ -53564,7 +53597,8 @@ def _v129_visual(d,carpeta):
         'sin_cosmos':True,'solo_androide':True,'postura_reflexiva':True,'montaje_sin_repeticion':True,'localizacion_id':g,
         'localizacion_nombre':catalogo[g],'localizacion_consistente':True,'localizaciones_completas':len(banco),
         'paisaje_nocturno':True,'grupo_integrado_sha256':huella,'escena_integrada':True,'capas_superpuestas':False,
-        'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA,'identidad_visual_149':True})
+        'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA,'identidad_visual_149':True,
+        'desenfoque_fondo_150':{'revision':'14.10','escenas':len(slots),'sujeto_nitido':True}})
     print(f'BANCO NOCTURNO 14.5 | {len(banco)}/50 localizaciones completas | {CATEGORIAS[g]} | {catalogo[g]} | {len(slots)} escenas IA íntegras, sin capas',flush=True)
     return fotos,creditos,[str(fotos[i%len(fotos)]) for i in range(len(d['escenas']))],[]
 
@@ -54411,6 +54445,64 @@ _V148_PREFIX_MALO=re.compile(r'^(?:observo|considero|advierto|distingo|entiendo|
 _V148_FINAL_TRUNCO={'de','del','a','al','con','por','para','sin','y','o','que','el','la','los','las','un','una','su','sus','tu','tus','mi','mis','aunque','pero','como','cuando'}
 _V148_VAGOS=set('observo considero advierto distingo analizo imagino pienso entiendo comprendo reconozco creo reflexiono mundo personas humano humanos humano vida cosas cosa forma manera momento experiencia perspectivas perspectiva algo alguien nada importante necesario mayor mucho poco'.split())
 
+# 14.10: thematic continuity and local fallback even if all remote editors fail.
+_V150_VERDAD=re.compile(r'\b(?:verdad|verdades|mentir\w*|mentira\w*|honest\w*|ocultar\w*|engañ\w*|engan\w*|sincer\w*)\b')
+_V150_HIJO=re.compile(r'\b(?:hij[oa]s?|niñ[oa]s?|nin[oa]s?|infancia|menores?|padres?|madres?)\b')
+_V150_CUIDAR=re.compile(r'\b(?:proteg\w*|cuid\w*|dolor|herir\w*|sufr\w*|confianza)\b')
+_V150_GANCHOS_VERDAD=(
+ 'Proteger a un hijo no exige mentir.',
+ 'Mentirle a un hijo también puede herirlo.',
+ 'Decir la verdad a un hijo requiere cuidado.',
+ 'Ocultar la verdad no siempre protege.',
+)
+_V150_PARES_VERDAD=(
+ 'Proteger a un hijo no exige mentir. Considero que explicar la verdad con cuidado puede dejar espacio para sus preguntas.',
+ 'Mentirle a un hijo también puede herirlo. Observo que la confianza requiere una explicación que respete lo que puede comprender.',
+ 'Decir la verdad a un hijo requiere cuidado. Podemos adaptar una explicación sin convertir la protección en silencio.',
+)
+def _v150_tema_principal(caso):
+    return _univ_normalizar(' '.join(str(caso.get(k) or '') for k in ('_titulo_caso','titulo','pregunta')))
+def _v150_verdad_hijo(caso):
+    t=_v150_tema_principal(caso)
+    return bool(_V150_VERDAD.search(t) and _V150_HIJO.search(t))
+def _v150_coherencia(frase,caso):
+    if not _v150_verdad_hijo(caso):return True
+    n=_univ_normalizar(frase)
+    return bool(_V150_VERDAD.search(n) and (_V150_HIJO.search(n) or _V150_CUIDAR.search(n)))
+def _v150_apertura_short(caso,z,excluir=()):
+    # Only independent complete sentences; never prepend words to a fragment.
+    candidatos=[]
+    if _v150_verdad_hijo(caso):candidatos.extend(_V150_GANCHOS_VERDAD)
+    g=caso.get('_gancho_148') or {}
+    if g.get('validado'):candidatos.append(g.get('primera_frase',''))
+    principal=_v150_tema_principal(caso)
+    for patron,opciones in _V147_TEMATICAS:
+        if re.search(patron,principal):
+            candidatos.extend(_v146_oraciones(op)[0] for op in opciones)
+    for e in caso.get('escenas',[]):
+        if isinstance(e,dict):candidatos.extend(_v146_oraciones(e.get('texto','')))
+    vistas=list(excluir)
+    for a in dict.fromkeys(candidatos):
+        if not _v148_primera(a,caso) or _v146_repetida(a,vistas):continue
+        try:g=_v120_gancho(a,z['miniatura'],_v148_tema(caso))
+        except (ValueError,KeyError,TypeError):continue
+        # Require connection to the approved body, not merely to unrelated metadata.
+        if not (_v148_enlace(a,z.get('desarrollo','')+' '+z.get('cierre','')) or (_v150_verdad_hijo(caso) and (_V150_VERDAD.search(_univ_normalizar(z.get('desarrollo','')+' '+z.get('cierre',''))) or _V150_HIJO.search(_univ_normalizar(z.get('desarrollo','')+' '+z.get('cierre','')))))):continue
+        return a,g
+    return None
+
+def _v150_short_curado(caso,ref=None):
+    if not _v150_verdad_hijo(caso):return None
+    # A new, self-contained hypothetical reflection; no factual invention.
+    raw={'miniatura':'Protege la verdad con cuidado','apertura':'Mentirle a un hijo también puede herirlo.',
+         'desarrollo':'imagino a un hijo que pregunta por una verdad difícil. Observo que una explicación adaptada a su edad permite reconocer sus dudas sin cargarlo con detalles que todavía no puede comprender.',
+         'cierre':'Considero que escuchar sus preguntas ayuda a distinguir el cuidado del silencio.',
+         'descripcion':'Desde mi perspectiva, la honestidad con un hijo exige reconocer sus dudas y adaptar la explicación con cuidado.',
+         'hashtags':['Verdad','Honestidad','Hijo','Confianza']}
+    z=_v112_validar_short(raw,caso,'respaldo temático local 14.10')
+    return _v121_integrar_ref(z,caso,ref) if ref is not None else z
+
+
 def _v148_tema(caso):
     return ' '.join(str(caso.get(k) or '') for k in ('_titulo_caso','titulo','tesis','pregunta'))
 
@@ -54426,13 +54518,13 @@ def _v148_primera(t,caso):
     t=t.strip()
     n=_univ_normalizar(t);palabras=_v112_palabras(t)
     if len(_v146_oraciones(t))!=1 or not t.endswith('.') or not 5<=len(palabras)<=10 or len(t)>78:return False
-    if re.search(r'[,;:—()¿?¡!#"«»…]|\.{2,}|\n',t):return False
+    if re.search(r'[,;:—()¿?¡!#"«»…]|\.{2,}|\n',t) or re.search(r'\b(?:sin embargo|no obstante|por lo tanto|en cambio|por consiguiente)\b',n):return False
     if _V148_DEPENDIENTE.search(n) or _V148_PREFIX_MALO.search(n) or _V120_INICIOS_VACIOS.search(n):return False
     if not n.split() or n.split()[-1] in _V148_FINAL_TRUNCO:return False
     if re.search(r'\b(?:inteligencia artificial|androide|deus digitalis|numen ex codice|soy una)\b',n):return False
     if _v141_ajena(t) or len(_v148_claves(t))<2:return False
     # El concepto central ya tiene que estar en la primera afirmación.
-    if not _v148_enlace(t,_v148_tema(caso)):return False
+    if not _v150_coherencia(t,caso) or not _v148_enlace(t,_v148_tema(caso)):return False
     # La puntuación, los posesivos y los marcadores de voz no cuentan como contenido.
     if len(_v120_contenido(' '.join(palabras[:5])))<2:return False
     try:_ent_control_voz(t)
@@ -54467,8 +54559,13 @@ def _v148_puntos(t,caso):
             +min(3,len(_v148_enlace(a,_v148_tema(caso))))+bool(_v148_enlace(a,b)))
 
 def _v147_local_gancho(plan,caso,valido):
-    tema=_univ_normalizar(_v148_tema(caso))
+    tema=_v150_tema_principal(caso)
     titulo=_univ_normalizar(str(caso.get('_titulo_caso') or caso.get('titulo') or ''))
+    if _v150_verdad_hijo(caso):
+        for op in _V150_PARES_VERDAD:
+            t=valido(op)
+            if t:return t
+        return None
     candidatos=[]
     for patron,opciones in _V147_TEMATICAS:
         if not re.search(patron,tema):continue
@@ -54575,15 +54672,19 @@ def _v146_short_limpio(short,caso,dest):
     z=dict(short)
     for k in ('apertura','desarrollo','cierre'):z[k]=_v141_reparar(z[k])
     if not _v148_primera(z['apertura'],caso):
+        local=_v150_apertura_short(caso,z,_v146_oraciones(z['desarrollo']+' '+z['cierre']))
         prompt=('Reescribe solo la primera frase de este Short filosófico en una afirmación de 5–9 palabras, máximo 60 caracteres, en español hablado. '
                 'Debe revelar un conflicto específico y enlazar con el desarrollo ya aprobado, sin conector inicial, pronombre sin antecedente, pregunta ni presentación. No inventes hechos. '
                 'Devuelve JSON {"apertura":"..."}: '+json.dumps({'tema':_v148_tema(caso)[:500],'desarrollo':z['desarrollo'][:460],'cierre':z['cierre'][:180]},ensure_ascii=False))
-        for raw in _v146_consultar(prompt):
+        # Prefer a locally validated sentence, skip all APIs when it already works.
+        opciones=({'apertura':local[0]},) if local else _v146_consultar(prompt)
+        for raw in opciones:
             a=raw.get('apertura')
             if not _v148_primera(a,caso) or _v146_repetida(a,_v146_oraciones(z['desarrollo']+' '+z['cierre'])):continue
             try:g=_v120_gancho(a,z['miniatura'],_v148_tema(caso))
             except (ValueError,TypeError,KeyError):continue
             z['apertura']=a;z['gancho_editorial']=g
+            print('GANCHO SHORT 14.10 |','respaldo local' if local else 'editor remoto','|',a,flush=True)
             if z.get('hashtags'):
                 alt=a.rstrip('.')+' '+' '.join(z['hashtags'])
                 if len(alt)<=100:z['titulo']=alt
@@ -54626,6 +54727,19 @@ def _v146_short_limpio(short,caso,dest):
     _cola_json(Path(dest)/'NARRACION_PRIMERA_PERSONA_141.json',{'perspectiva':'primera persona singular','bloques':{'apertura':z['apertura'],'desarrollo':z['desarrollo'],'cierre':z['cierre']}})
     print('GUION 14.6 | Short | ecos eliminados:',len(descartes),flush=True)
     return z
+
+def _v150_preparar_short(caso,empaque,dest,eid):
+    # One local-only editorial recovery before any image, TTS or publishing.
+    # Never retry an upload or relax the checks on the resulting speech.
+    def finalizar(z):
+        return _v146_short_limpio(_v142_short(_v141_short(z,caso,dest),caso,dest,eid),caso,dest)
+    try:return finalizar(_v112_empaque_short(caso,empaque,dest,eid))
+    except (ValueError,EpisodioRecuperable) as exc:
+        print('SHORT 14.10 | primera preparación rechazada; respaldo editorial local |',type(exc).__name__,flush=True)
+        ref=_v121_ref_short(eid)
+        z=_v150_short_curado(caso,ref)
+        if z is None:z=_v112_local(caso,empaque,ref)
+        return finalizar(z)
 
 def _v146_voces_largo(plan,carpeta):
     """Verifica primera afirmación con PCM real, mantiene identidad al segundo 10."""
@@ -54860,8 +54974,43 @@ def _v149_test():
             with Image.open(img) as im:assert im.size==(1080,1920)
     print('SELF-TEST 14.9 OK | perspectiva de narradora, humanos preservados, 16 portadas, retrato vertical fijo y 17 escenas revisadas.',flush=True)
 
+def _v150_test():
+    import tempfile,io
+    from unittest.mock import patch
+    from PIL import Image,ImageChops
+    caso={'titulo':'La verdad frente a la protección de un hijo',
+          'pregunta':'¿Es justo mentirle a un hijo para protegerlo de un dolor que quizá necesite enfrentar?',
+          'tesis':'La honestidad permite cuidar la confianza y considerar el dolor; cada decisión requiere cuidado.',
+          'escenas':[]}
+    assert not _v148_primera('Elegir de nuevo no niega lo vivido.',caso)
+    assert not _v148_primera('El niño, sin embargo, siente la tensión y pregunta.',caso)
+    assert not _v148_primera('El niño siente sin embargo la tensión.',caso)
+    gancho=_v147_local_gancho([],caso,lambda t:_v148_pareja(t,caso))
+    assert gancho and 'hijo' in gancho and 'mentir' in gancho
+    ref={'id':19,'texto':_V121_REFS_SHORT[18],'banco':len(_V121_REFS_SHORT),'posicion':'inicio_desarrollo','version':'12.1'}
+    with tempfile.TemporaryDirectory() as td,patch(__name__+'._v146_consultar',side_effect=AssertionError('No se requiere API')):
+        root=Path(td)
+        z=_v150_short_curado(caso,ref)
+        z['apertura']='El niño, sin embargo, siente la tensión y pregunta.'
+        limpio=_v146_short_limpio(z,caso,root)
+        assert _v148_primera(limpio['apertura'],caso) and _v150_coherencia(limpio['apertura'],caso)
+        assert limpio['desarrollo'].startswith(ref['texto']+' ') and not _v146_huellas_repetidas([(k,limpio[k]) for k in ('apertura','desarrollo','cierre')])
+        assert _ent_read(root/'REVISION_GUION_146.json',{})['perspectiva_149']['validada']
+    _,banco=_v129_banco();banco=_v149_banco_nordico(banco)
+    from PIL import ImageOps
+    assert set(_V150_FOCO)=={(g,i) for g,v in banco.items() for i in v}
+    for g,v in banco.items():
+        for i,datos in v.items():
+            with Image.open(io.BytesIO(datos[0])) as origen:
+                im=ImageOps.fit(origen.convert('RGB'),(960,540))
+            out,meta=_v150_difuminar(im,g,i);box=tuple(meta['zona_nitida'])
+            assert ImageChops.difference(im.crop(box),out.crop(box)).getbbox() is None
+            assert ImageChops.difference(im,out).getbbox() is not None and out.size==im.size
+    print('SELF-TEST 14.10 OK | fallo Short reproducido sin API, gancho temático, 17 paisajes difuminados con figura intacta.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-identidad-149' in sys.argv:_v149_test()
+    if '--self-test-respaldo-150' in sys.argv:_v150_test()
+    elif '--self-test-identidad-149' in sys.argv:_v149_test()
     elif '--self-test-gancho-148' in sys.argv:_v148_test()
     elif '--self-test-respaldo-147' in sys.argv:_v147_test()
     elif '--self-test-guion-146' in sys.argv:_v146_test_guion()
