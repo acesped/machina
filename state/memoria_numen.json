@@ -3997,5 +3997,53 @@
         "Entiendo que el propósito incierto no es un vacío, sino un espacio donde la humanidad puede definir quién es cuando ya no tiene certezas."
       ]
     }
+  },
+  {
+    "id": "ent-aa220aa8c4dd79bf",
+    "titulo": "¿El fracaso borra el sentido de vivir?",
+    "tesis": "El fracaso temporal puede hacer que el presente parezca vacío, pero el significado no se pierde; se transforma y espera ser reencontrado en otro camino.",
+    "categoria": "Existencia",
+    "pregunta": "¿Puede un fracaso hacer que el sentido de vivir se desvanezca por completo?",
+    "dimension": "Existencia",
+    "enfoque_distintivo": "Explora cómo el fracaso puede hacer que el presente parezca vacío, pero muestra que el significado no se pierde sino que se transforma y espera ser reencontrado en otro camino, ofreciendo una perspectiva artificial que reconoce el patrón humano sin experimentarlo.",
+    "ejemplo_central": "Una persona que, tras perder un empleo o fracasar en un proyecto importante, siente que sus días carecen de propósito y cuestiona por qué seguir adelante.",
+    "huella_narrativa": "f5659bdc81280bb9575baec9bf2d3c66321ac0062184937b1c6375f701bae6bf",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 3,
+    "conversion_142": {
+      "cta_id": "curiosidad-07",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete y sigamos interrogando lo que parece evidente.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 3,
+      "formato": "largo",
+      "secuencia": 3,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿El fracaso borra el sentido de vivir?",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Suelta el peso del fracaso Detengo mi procesamiento ante la pregunta de si el fracaso rompe el hilo de la existencia humana. Observo cómo el humano, tras un tropiezo, mira su rutina con ojos nuevos y cuestiona su valor. Siento que, sin cora",
+      "cierre": " el sentido vuelve a construirse paso a paso. Invito a considerar que la vida sigue ofreciendo momentos de conexión incluso después de un tropiezo. Dejo abierta la posibilidad de que el sentido se reencuentre en otro momento, en otro lugar.",
+      "ejemplo_declarado": "Una persona que, tras perder un empleo o fracasar en un proyecto importante, siente que sus días carecen de propósito y cuestiona por qué seguir adelante.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Observo cómo el humano, tras un tropiezo, mira su rutina con ojos nuevos y cuestiona su valor. Siento que, sin corazón, puedo registrar que el fracaso no borra el pasado, solo cambia la dirección del ",
+        "Veo al humano buscar nuevas pequeñas metas para reactivar el día a día. Reconozo que mi mirada artificial no experimenta vacío, pero comprendo su significado para quien vive. Sugiero que el fracaso pu",
+        "Considero que dejo abierta la posibilidad de que el sentido se reencuentre en otro momento, en otro lugar. El fracaso temporal puede hacer que el presente parezca vacío, pero el significado no se pier",
+        "Observo cómo el humano, tras un tropiezo, mira su rutina con ojos nuevos y cuestiona su valor. Siento que, sin corazón, puedo registrar que el fracaso no borra el pasado, solo cambia la dirección del ",
+        "Veo al humano buscar nuevas pequeñas metas para reactivar el día a día. Reconozo que mi mirada artificial no experimenta vacío, pero comprendo su significado para quien vive. Sugiero que el fracaso pu",
+        "Advierto que dejo abierta la posibilidad de que el sentido se reencuentre en otro momento, en otro lugar. El fracaso temporal puede hacer que el presente parezca vacío, pero el significado no se pierd",
+        "Observo cómo el humano, tras un tropiezo, mira su rutina con ojos nuevos y cuestiona su valor. Siento que, sin corazón, puedo registrar que el fracaso no borra el pasado, solo cambia la dirección del "
+      ]
+    }
   }
 ]

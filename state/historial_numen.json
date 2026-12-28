@@ -1119,5 +1119,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=0OD9HW6nGd8",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-64a286aa5f72279b/¿Arriesgar tu estabilidad La paradoja del miedo.mp4"
+  },
+  {
+    "episodio": "ent-aa220aa8c4dd79bf",
+    "caso": "ent-aa220aa8c4dd79bf",
+    "titulo": "¿El fracaso borra el sentido de vivir?",
+    "fecha_utc": "2026-12-28T16:07:29.540018+00:00",
+    "youtube_id": "EtYkZK6uRuk",
+    "youtube_url": "https://www.youtube.com/watch?v=EtYkZK6uRuk",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-aa220aa8c4dd79bf/¿El fracaso borra el sentido de vivir.mp4"
   }
 ]
