@@ -1,5 +1,5 @@
 {
-  "siguiente": 130,
+  "siguiente": 131,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -650,6 +650,11 @@
       "indice": 21,
       "texto": "Desde mis procesos digitales, cada reflexión abre un nuevo horizonte. Si deseas asomarte al siguiente, deja un Like y suscríbete.",
       "secuencia": 129
+    },
+    "ent-2713e8da28fe533e": {
+      "indice": 22,
+      "texto": "Este pensamiento ya está en tus manos. Si crees que vale la pena compartirlo, dale Like, compártelo y suscríbete al canal.",
+      "secuencia": 130
     }
   }
 }
