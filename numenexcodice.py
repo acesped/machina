@@ -52990,7 +52990,13 @@ def _v122_test():
                 emp={'candidatos':[{'titulo':nombre}]}
                 q=_v122_inicio(d,emp,root)
                 assert q in opciones and _v122_accion(q,36)
-                assert _v122_inicio(d,emp,root)==q and d['escenas'][0]['texto'].startswith(q)
+                # 14.6: la portada mantiene su acción, sin anteponerla al guion.
+                assert d['escenas'][0]['texto']=='Una reflexión.'
+                assert _v122_inicio(d,emp,root)==q
+                assert d['escenas'][0]['texto']=='Una reflexión.'
+                assert d['gancho_103']==d['gancho_104']==emp['gancho']==q
+                assert all(c['miniatura']==q for c in emp['candidatos'])
+                assert _ent_read(root/'PREGUNTA_LARGO_122.json',{})['accion']==q
             caso={'_episodio_portada':'0','_largo_116':True,'titulo':'La soledad','gancho_103':'Abraza tu soledad sin miedo','_mini_subtitulo':'EL PESO DE LA SOLEDAD'}
             img=_v10_thumb(caso,[],root,{'candidatos':[{'titulo':'La soledad'}]})
             with Image.open(img) as im:assert im.size==(1280,720)
