@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.20
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.21
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.20 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.21 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.20', flush=True)
+        print('NUMEN_VERSION=14.21', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47047,50 +47047,9 @@ def _ent_main():
             if d['id'] in existentes:raise AplazamientoEditorial('ID narrativo ya registrado; no se publica un duplicado.')
         _cola_json(BORRADOR,d)
         PROGRESO_EDITORIAL.unlink(missing_ok=True)
-    _v141_guion(d)
-    _cola_json(BORRADOR,d)
-    _v127_confirmar_novedad(d,memoria)
-    subtitulo=_ent_subtitulo(d)
-    if d.get('mini_subtitulo')!=subtitulo:
-        d['mini_subtitulo']=subtitulo;_cola_json(BORRADOR,d)
-    resumen=_ent_resumen_publicacion(d)
-    if d.get('resumen_publicacion')!=resumen:
-        d['resumen_publicacion']=resumen;_cola_json(BORRADOR,d)
-    eid=d['id']; carpeta=OUTPUT_BASE/eid;carpeta.mkdir(parents=True,exist_ok=True)
-    if AERO_IA_DRY_RUN:
-        gancho=_v103_inicio(d)
-        _cola_json(carpeta/'REFLEXION.json',d)
-        print('GUION GUARDADO, sin publicación:',carpeta,flush=True)
-        return {'estado':'solo_guion','episodio':eid,'video_generado':False,'guion':str(carpeta/'REFLEXION.json')}
-    _v101_fase('empaque_editorial',eid)
-    empaque=_v10_empaque(d,carpeta)
-    gancho=_v122_inicio(d,empaque,carpeta)
-    subtitulo=_v124_subtitulo_largo(d,gancho,empaque,carpeta)
-    d['mini_subtitulo']=subtitulo
-    _cola_json(carpeta/'EMPAQUE_10.json',empaque)
-    _cola_json(carpeta/'REFLEXION.json',d)
-    print('Miniatura | acción breve exacta:',gancho,'| palabras:',len(gancho.split()),'| caracteres:',len(gancho),'| subtítulo temático:',subtitulo,flush=True)
-    caso={'_episodio_portada':eid,'titulo':d['titulo'],'_titulo_caso':d['titulo'],'categoria':d['categoria'],'estado':'Reflexión filosófica de personaje artificial','tesis':d['tesis'],'resumen_publicacion':d['resumen_publicacion'],'escenas':d['escenas'],'pregunta':d['pregunta'],'mini_titulo':gancho,'_mini_subtitulo':d['mini_subtitulo'],'gancho_103':gancho}
-    episodio={'id':eid,'caso_id':eid,'titulo':d['titulo']}
-    conversion=_v142_reservar(d,eid,'largo',NUMEN_METRICAS_ACTUALES)
-    caso['conversion_142']=conversion
-    plan=_v146_plan_limpio(_v141_plan(_v115_plan_largo(caso,empaque,carpeta,_v142_cta_largo(d,eid,conversion)),caso,carpeta),caso,carpeta)
-    _V101_RUN['revision_guion_largo']=_ent_read(carpeta/'REVISION_GUION_146.json',{})
-    caso['_plan_largo_159']=[{'tipo':k,'texto':t} for k,t in plan]
-    caso['_intro_113']=True
-    caso['_largo_116']=True
-    caso['_identidad_visual_149']=True
-    if NUMEN_ADAPTATIVO:
-        caso['titulo']=_v140_titulo_largo(d,empaque,gancho,subtitulo,memoria)
-    caso['serie_editorial']=conversion['serie']
-    caso['serie_numero']=conversion['numero']
-    d['serie_editorial']=caso['serie_editorial'];d['serie_numero']=conversion['numero'];d['titulo_publicacion']=caso['titulo']
-    d['conversion_142']=conversion
-    _V101_RUN['conversion_largo']=conversion
-    _cola_json(carpeta/'CONVERSION_142.json',{'reserva':conversion,'rendimiento':_v142_rendimiento(NUMEN_METRICAS_ACTUALES,_ent_read(_V142_ESTADO,{}))})
-    _cola_json(carpeta/'EDITORIAL_140.json',{'serie':caso['serie_editorial'],'titulo':caso['titulo'],'portada':gancho,'apertura':plan[0][1],'cierre':plan[-1][1],'conversion_historica':_v140_metricas_editoriales(memoria,NUMEN_METRICAS_ACTUALES)})
-    _cola_json(carpeta/'REFLEXION.json',d)
-    print('EDITORIAL 14 |',caso['serie_editorial'],'|',caso['titulo'],flush=True)
+    preparado=_v161_elegir(d,memoria,existentes)
+    if preparado.get('estado')=='solo_guion':return preparado
+    d,eid,carpeta,empaque,gancho,subtitulo,caso,episodio,conversion,plan=(preparado[k] for k in ('d','eid','carpeta','empaque','gancho','subtitulo','caso','episodio','conversion','plan'))
     _v101_fase('imagenes_rubias_y_miniaturas',eid)
     fotos,creditos,mapa,paisajes=_v129_visual(d,carpeta)
     caso['_mapa_visual']=mapa
@@ -47533,7 +47492,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.20'
+VERSION_SCRIPT = '14.21'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50249,7 +50208,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
     dest=Path(carpeta)/'short';dest.mkdir(exist_ok=True)
     salida=dest/'deus_digitalis_short.mp4'
     try:
-        short=_v150_preparar_short(caso,empaque,dest,episodio['id'])
+        short=caso.get('_short_prevalidado_161') or _v150_preparar_short(caso,empaque,dest,episodio['id'])
         portada,fondo,creditos,slot=_v116_visual_short(caso,short,dest)
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -54559,6 +54518,7 @@ def _v146_depurar(plan):
     return salida,descartes
 
 def _v146_consultar(prompt):
+    if _V161_SOLO_LOCAL:return
     for motor in _aero_motores_guion():
         try:
             raw={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor](prompt)
@@ -54924,6 +54884,8 @@ def _v146_gancho_largo(plan,caso):
     # specific dilemma, use its validated independent pair before another API.
     extraido=_v156_gancho_extractivo(plan,caso,valido)
     if extraido:return aceptar(extraido,'extracto contiguo aprobado 14.16')
+    recuperado=_v161_gancho_sentencias(plan,caso,valido)
+    if recuperado:return aceptar(recuperado,'oraciones autónomas de una misma escena 14.21')
     especifico=_v156_gancho_especifico(caso,valido)
     if especifico:return aceptar(especifico,'respaldo específico local 14.16')
     # Generic thematic backups are considered only after remote alternatives.
@@ -56192,8 +56154,203 @@ def _v160_test():
             for t in _V160_DESTINOS:assert _v160_info(_v160_publicacion(eid,t)[1],t)['estado']=='correcto'
         print('SELF-TEST 14.20 OK | cuatro portadas recuperadas por ID y JPEG íntegro, sin MP4, con cuota simulada.',flush=True)
 
+def _v161_preparar(d,memoria):
+    _v141_guion(d)
+    _cola_json(BORRADOR,d)
+    _v127_confirmar_novedad(d,memoria)
+    subtitulo=_ent_subtitulo(d)
+    if d.get('mini_subtitulo')!=subtitulo:
+        d['mini_subtitulo']=subtitulo;_cola_json(BORRADOR,d)
+    resumen=_ent_resumen_publicacion(d)
+    if d.get('resumen_publicacion')!=resumen:
+        d['resumen_publicacion']=resumen;_cola_json(BORRADOR,d)
+    eid=d['id']; carpeta=OUTPUT_BASE/eid;carpeta.mkdir(parents=True,exist_ok=True)
+    if AERO_IA_DRY_RUN:
+        gancho=_v103_inicio(d)
+        _cola_json(carpeta/'REFLEXION.json',d)
+        print('GUION GUARDADO, sin publicación:',carpeta,flush=True)
+        return {'estado':'solo_guion','episodio':eid,'video_generado':False,'guion':str(carpeta/'REFLEXION.json')}
+    _v101_fase('empaque_editorial',eid)
+    empaque=_v10_empaque(d,carpeta)
+    gancho=_v122_inicio(d,empaque,carpeta)
+    subtitulo=_v124_subtitulo_largo(d,gancho,empaque,carpeta)
+    d['mini_subtitulo']=subtitulo
+    _cola_json(carpeta/'EMPAQUE_10.json',empaque)
+    _cola_json(carpeta/'REFLEXION.json',d)
+    print('Miniatura | acción breve exacta:',gancho,'| palabras:',len(gancho.split()),'| caracteres:',len(gancho),'| subtítulo temático:',subtitulo,flush=True)
+    caso={'_episodio_portada':eid,'titulo':d['titulo'],'_titulo_caso':d['titulo'],'categoria':d['categoria'],'estado':'Reflexión filosófica de personaje artificial','tesis':d['tesis'],'resumen_publicacion':d['resumen_publicacion'],'escenas':d['escenas'],'pregunta':d['pregunta'],'mini_titulo':gancho,'_mini_subtitulo':d['mini_subtitulo'],'gancho_103':gancho}
+    episodio={'id':eid,'caso_id':eid,'titulo':d['titulo']}
+    conversion=_v142_reservar(d,eid,'largo',NUMEN_METRICAS_ACTUALES)
+    caso['conversion_142']=conversion
+    plan=_v146_plan_limpio(_v141_plan(_v115_plan_largo(caso,empaque,carpeta,_v142_cta_largo(d,eid,conversion)),caso,carpeta),caso,carpeta)
+    _V101_RUN['revision_guion_largo']=_ent_read(carpeta/'REVISION_GUION_146.json',{})
+    caso['_plan_largo_159']=[{'tipo':k,'texto':t} for k,t in plan]
+    caso['_intro_113']=True
+    caso['_largo_116']=True
+    caso['_identidad_visual_149']=True
+    if NUMEN_ADAPTATIVO:
+        caso['titulo']=_v140_titulo_largo(d,empaque,gancho,subtitulo,memoria)
+    caso['serie_editorial']=conversion['serie']
+    caso['serie_numero']=conversion['numero']
+    d['serie_editorial']=caso['serie_editorial'];d['serie_numero']=conversion['numero'];d['titulo_publicacion']=caso['titulo']
+    d['conversion_142']=conversion
+    _V101_RUN['conversion_largo']=conversion
+    _cola_json(carpeta/'CONVERSION_142.json',{'reserva':conversion,'rendimiento':_v142_rendimiento(NUMEN_METRICAS_ACTUALES,_ent_read(_V142_ESTADO,{}))})
+    _cola_json(carpeta/'EDITORIAL_140.json',{'serie':caso['serie_editorial'],'titulo':caso['titulo'],'portada':gancho,'apertura':plan[0][1],'cierre':plan[-1][1],'conversion_historica':_v140_metricas_editoriales(memoria,NUMEN_METRICAS_ACTUALES)})
+    _cola_json(carpeta/'REFLEXION.json',d)
+    print('EDITORIAL 14 |',caso['serie_editorial'],'|',caso['titulo'],flush=True)
+
+    if NUMEN_SHORT:
+        _v101_fase('prevalidacion_short',eid)
+        dest=carpeta/'short';dest.mkdir(exist_ok=True)
+        short=_v150_preparar_short(caso,empaque,dest,eid)
+        caso['_short_prevalidado_161']=short
+        print('EDITORIAL 14.21 | LARGO Y SHORT PREVALIDADOS |',eid,flush=True)
+    return dict(d=d,eid=eid,carpeta=carpeta,empaque=empaque,gancho=gancho,subtitulo=subtitulo,caso=caso,episodio=episodio,conversion=conversion,plan=plan)
+
+# 14.21 | Transacción editorial anterior al render: nunca improvisar un gancho
+# ni sustituir el tema de una solicitud manual. Un candidato automático
+# inaprovechable se archiva y se intenta una reserva completa, inédita.
+_V161_ARCHIVO=Path('state/numen_aplazados_editoriales_161')
+_V161_SOLO_LOCAL=False
+
+def _v161_gancho_sentencias(plan,caso,valido):
+    # No cortar frases. Considerar dos oraciones autónomas de la misma tesis
+    # o párrafo, aun cuando estén en orden inverso en el discurso, solamente
+    # cuando ambas comparten explícitamente un concepto nuclear y no
+    # dependen de pronombres o conectores anteriores.
+    grupos=[_v146_oraciones(str(caso.get('tesis') or ''))]
+    grupos.extend(_v146_oraciones(t) for k,t in plan if k in ('desarrollo','conclusion'))
+    tema=_v148_tema(caso);candidatos=[]
+    for ff in grupos:
+        for i,a in enumerate(ff):
+            if not _v148_primera(a,caso):continue
+            for j in range(max(0,i-2),min(len(ff),i+3)):
+                if i==j or j==i+1:continue
+                b=ff[j]
+                if not b.endswith('.') or not _v141_primera(b):continue
+                if not (_v148_enlace(a,b) & _v148_enlace(a,tema)):continue
+                n=_univ_normalizar(b)
+                if _V148_DEPENDIENTE.search(n) or _V148_PREFIX_MALO.search(n):continue
+                z=valido(a+' '+b)
+                if z:candidatos.append(z)
+    return max(candidatos,key=lambda z:_v148_puntos(z,caso)) if candidatos else None
+
+def _v161_archivar(original,d,exc):
+    import copy
+    eid=str(d.get('id') or original.get('id') or '')
+    if not re.fullmatch(r'ent-[0-9a-f]{16}',eid):raise RuntimeError('ID editorial inválido; no se sustituye el borrador.')
+    p=_V161_ARCHIVO/(eid+'.json')
+    previo=_ent_read(p,{})
+    _cola_json(p,{'episodio':eid,'titulo':original.get('titulo'),'estado':'aplazado_editorial_sin_publicacion',
+                   'motivo':str(exc)[:500],'intentos':int(previo.get('intentos',0))+1,
+                   'original':previo.get('original') or copy.deepcopy(original),'ultimo_borrador':copy.deepcopy(d),
+                   'fecha_utc':datetime.now(timezone.utc).isoformat()})
+    print('EDITORIAL 14.21 | borrador archivado sin publicación:',eid,original.get('titulo'),flush=True)
+
+def _v161_elegir(d,memoria,existentes):
+    import copy
+    global _V161_SOLO_LOCAL
+    manual=os.getenv('NUMEN_TEMA','').strip()
+    original=copy.deepcopy(d)
+    rechazados=[];intentos=[];ultimo=None
+    # A new candidate is selected only from the existing full, reviewed reserve
+    # bank, with the normal novelty checks and a fresh episode ID.
+    limite=1 if manual or AERO_IA_DRY_RUN else min(8,1+len(_NUMEN_RESERVA_LOCAL))
+    for n in range(limite):
+        inicial=copy.deepcopy(d)
+        anterior_local=_V161_SOLO_LOCAL
+        _V161_SOLO_LOCAL=bool(n or d.get('revision_tematica',{}).get('origen_guion')=='reserva_local_original')
+        try:
+            preparado=_v161_preparar(d,memoria)
+            _cola_json(BORRADOR,d)
+            if intentos:
+                _V101_RUN['recuperacion_editorial_161']={'descartados':intentos,'elegido':d['id'],'origen':'reserva completa original','sin_publicaciones_previas':True}
+                print('EDITORIAL 14.21 | CONTINUIDAD CONFIRMADA:',d['titulo'],'| borradores aplazados:',len(intentos),flush=True)
+            return preparado
+        except (EpisodioRecuperable,ValueError) as exc:
+            # Do not hide infra/state corruption or adjust the requested topic.
+            if manual or AERO_IA_DRY_RUN:
+                _v161_archivar(inicial,d,exc);_cola_json(BORRADOR,original);raise
+            if re.search(r'registro.*invalido|registro.*inválido|memoria invalida|memoria inválida',str(exc),re.I):
+                _cola_json(BORRADOR,original);raise
+            ultimo=exc
+            _v161_archivar(inicial,d,exc)
+            rechazados.append(inicial)
+            intentos.append({'episodio':d.get('id'),'titulo':d.get('titulo'),'motivo':str(exc)[:300]})
+            print('EDITORIAL 14.21 | candidato rechazado antes de render:',str(exc)[:240],flush=True)
+        finally:
+            _V161_SOLO_LOCAL=anterior_local
+        if n+1>=limite:break
+        # Select reserves against actual publication/editorial history AND
+        # earlier rejected candidates, without marking them as published.
+        candidato,_=_ent_reserva_local(list(memoria)+rechazados,None,['Respaldo de continuidad editorial 14.21'])
+        if candidato is None:break
+        candidato['perfil_narrativo']='numen_humano_universal_v46'
+        candidato['id']='ent-'+hashlib.sha256(_univ_normalizar(candidato['titulo']+' '+candidato['tesis']).encode()).hexdigest()[:16]
+        if candidato['id'] in existentes or candidato['id'] in {x.get('id') for x in rechazados}:
+            # No hash alternative for already published/reserved ID.
+            rechazados.append(candidato)
+            candidato,_=_ent_reserva_local(list(memoria)+rechazados,None,['Excluir ID registrado'])
+            if candidato is None:break
+            candidato['perfil_narrativo']='numen_humano_universal_v46'
+            candidato['id']='ent-'+hashlib.sha256(_univ_normalizar(candidato['titulo']+' '+candidato['tesis']).encode()).hexdigest()[:16]
+            if candidato['id'] in existentes or candidato['id'] in {x.get('id') for x in rechazados}:break
+        d=candidato
+        # Borrador vigente durable; el original no se pierde.
+        _cola_json(BORRADOR,d)
+        print('EDITORIAL 14.21 | intentando reserva inédita completa:',d['titulo'],flush=True)
+    _cola_json(BORRADOR,original)
+    _V101_RUN['recuperacion_editorial_161']={'descartados':intentos,'estado':'sin_reserva_validada','sin_publicaciones_previas':True}
+    raise EpisodioRecuperable('Ningún candidato superó la preparación editorial de largo y Short; borrador original y alternativas conservados.') from ultimo
+
+def _v161_test():
+    import tempfile,copy
+    from unittest.mock import patch
+    from contextlib import ExitStack
+    with tempfile.TemporaryDirectory() as td,ExitStack() as stack:
+        root=Path(td)
+        for k in ('_V161_ARCHIVO','BORRADOR','OUTPUT_BASE','NUMEN_REGISTRO_CTA','_V122_TITULOS_STATE','_V115_REF_STATE','_V121_REF_STATE','_V142_ESTADO','NUMEN_REGISTRO_VISUAL','PROGRESO_EDITORIAL','_V159_FE_STATE'):
+            if k in globals():stack.enter_context(patch(__name__+'.'+k,root/k))
+        stack.enter_context(patch(__name__+'.AERO_IA_DRY_RUN',False))
+        stack.enter_context(patch(__name__+'.NUMEN_SHORT',True))
+        stack.enter_context(patch(__name__+'.NUMEN_ADAPTATIVO',True))
+        stack.enter_context(patch.dict(os.environ,{'NUMEN_TEMA':''}))
+        stack.enter_context(patch(__name__+'._v146_consultar',side_effect=AssertionError('No consultar IA en reserva')))
+        stack.enter_context(patch(__name__+'._v10_senales_publicas',return_value=[]))
+        # Simular la fase exacta del registro: la tesis real no fue aportada,
+        # por lo que el borrador de prueba no pretende reconstruir su guion.
+        original={'id':'ent-2713e8da28fe533e','titulo':'El eco de una chispa','tesis':'Borrador de prueba sin apertura autónoma aprobada.','pregunta':'¿Qué cambia cuando surge una chispa?','categoria':'Universo'}
+        preparar=_v161_preparar
+        intentos=[]
+        def probar(d,m):
+            intentos.append(d['id'])
+            if d['id']==original['id']:raise EpisodioRecuperable('Apertura autónoma de impacto no validada')
+            return preparar(d,m)
+        # Reproducir las nueve reservas viejas agotadas y excluir su reutilización.
+        memoria=[{'titulo':t,'tesis':s,'pregunta':q,'categoria':c} for c,t,s,q,_ in _V158_RESERVAS_ANTERIORES]
+        with patch(__name__+'._v161_preparar',side_effect=probar):
+            r=_v161_elegir(copy.deepcopy(original),memoria,set())
+        elegido=r['d'];caso=r['caso'];plan=r['plan']
+        assert intentos[0]==original['id'] and elegido['id']!=original['id']
+        assert _ent_read(_V161_ARCHIVO/(original['id']+'.json'),{})['original']==original
+        assert _ent_read(BORRADOR,{})['id']==elegido['id']
+        assert _v148_pareja(plan[0][1],caso)
+        sh=caso['_short_prevalidado_161']
+        assert _v148_primera(sh['apertura'],caso)
+        assert not _v146_huellas_repetidas(plan)
+        assert _ent_read(r['carpeta']/'short'/'REVISION_GUION_146.json',{})['validado']
+        # A manual theme is never silently replaced.
+        with patch.dict(os.environ,{'NUMEN_TEMA':'El eco de una chispa'}),patch(__name__+'._v161_preparar',side_effect=EpisodioRecuperable('gancho inválido')),patch(__name__+'._ent_reserva_local',side_effect=AssertionError('No reemplazar tema manual')):
+            try:_v161_elegir(copy.deepcopy(original),memoria,set())
+            except EpisodioRecuperable:pass
+            else:raise AssertionError('No se aplazó tema manual')
+        assert _ent_read(BORRADOR,{})['id']==original['id']
+        print('SELF-TEST 14.21 OK | gancho rechazado, archivo íntegro, reserva inédita completa, largo y Short prevalidado, sin modificar tema manual.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-miniaturas-160' in sys.argv:_v160_test()
+    if '--self-test-editorial-161' in sys.argv:_v161_test()
+    elif '--self-test-miniaturas-160' in sys.argv:_v160_test()
     elif '--miniaturas-pendientes' in sys.argv:_v160_pendientes()
     elif '--self-test-short-159' in sys.argv:_v159_test()
     elif '--self-test-reserva-158' in sys.argv:_v158_test()
