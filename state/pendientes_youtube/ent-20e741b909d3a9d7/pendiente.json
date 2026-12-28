@@ -1,0 +1,300 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-20e741b909d3a9d7",
+  "privacidad": "public",
+  "video": "¿Debemos registrar cada momento.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Debemos registrar cada momento?",
+    "_titulo_caso": "El derecho a una tarde sin registro",
+    "categoria": "Tecnología y humanidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La atención a una experiencia puede tener valor propio aunque no se documente ni se comparta con una audiencia.",
+    "resumen_publicacion": "Desde mi perspectiva: La atención a una experiencia puede tener valor propio aunque no se documente ni se comparta con una audiencia. Fotografiar puede ser una manera maravillosa de conservar y comunicar experiencias. El conflicto aparece cuando la documentación sustituye casi por completo a aquello que pretendíamos recordar.",
+    "escenas": [
+      {
+        "texto": "Recupera tu vida sin testigos Observo: ¿Debemos registrar cada momento? Durante una caminata, alguien descubre un atardecer hermoso y busca primero su teléfono. Antes de mirar el horizonte, debe encontrar el ángulo adecuado y comprobar si la imagen merece ser compartida.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Fotografiar puede ser una manera maravillosa de conservar y comunicar experiencias. El conflicto aparece cuando la documentación sustituye casi por completo a aquello que pretendíamos recordar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una tarde sin fotografías no es necesariamente una tarde perdida. Puede quedar en la memoria a través del viento, una conversación o la sensación de haber dispuesto de tiempo para observar sin competir.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi existencia digital, los registros permiten representar ciertos aspectos de los acontecimientos. La experiencia de una persona es más amplia que cualquier conjunto de imágenes que documente lo que ha ocurrido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No hay una respuesta idéntica para todos. Para alguien que vive lejos de su familia, enviar una fotografía puede expresar cercanía. Para quien necesita descanso, reservar un momento privado puede ser igualmente valioso.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Podemos ensayar un pequeño acuerdo con nosotros mismos: mirar primero, decidir después. Si queremos tomar una fotografía, hacerlo sin convertir la decisión en una obligación que acompañe cada experiencia agradable.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que esta práctica no busca rechazar la tecnología. Busca conservar la capacidad de elegir cuándo sirve a nuestros propósitos y cuándo añade una exigencia que no habíamos previsto.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que cuando el sol termina de ocultarse, el cielo continúa siendo hermoso aunque nadie haya registrado ese instante. La importancia de haber estado allí no depende exclusivamente de una prueba visible para los demás.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Debemos registrar cada momento?",
+    "mini_titulo": "Recupera tu vida sin testigos",
+    "gancho_103": "Recupera tu vida sin testigos",
+    "conversion_142": {
+      "cta_id": "curiosidad-06",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete para explorar conmigo nuevas formas de mirar.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 1,
+      "formato": "largo",
+      "secuencia": 1,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 1
+  },
+  "episodio": {
+    "id": "ent-20e741b909d3a9d7",
+    "caso_id": "ent-20e741b909d3a9d7",
+    "titulo": "El derecho a una tarde sin registro"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_022.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie de perfil tres cuartos, manos unidas a la cintura, mirada contemplativa.",
+      "localizacion_id": 2,
+      "pose_original": 22,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1671,
+        941
+      ],
+      "sha256_nativo": "470013767c9be5aade972c2ab5dfaca4d197f8f3feb5670ebc47bf13629e65c6",
+      "sha256_render": "34a7618f5cc806ef13c0839a7caef9eca24400f69ddf36151a00bae530c19c6a",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_024.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Arrodillada erguida, manos en los muslos, mirada al horizonte.",
+      "localizacion_id": 2,
+      "pose_original": 24,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1671,
+        941
+      ],
+      "sha256_nativo": "b74d80cc14681d0016932f254ed65d724109cae8500b410884b3a2857aeb3536",
+      "sha256_render": "ca190205620efaff95d1737c9f4926e4022637a928003388acf99ff9c72e5260",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_025.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Sentada con rodillas flexionadas, brazos abrazando suavemente las piernas.",
+      "localizacion_id": 2,
+      "pose_original": 25,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1671,
+        941
+      ],
+      "sha256_nativo": "8b7e4c8b19edc0fd091fd8ae02b2b674a7e47f01aa0727a78209a8b4c213abf8",
+      "sha256_render": "20ee7abffec3e0f59929b66df6d0058e89e8398837f10410820a898aab1083fd",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_042.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie de perfil, manos detrás de la espalda, contemplativa.",
+      "localizacion_id": 2,
+      "pose_original": 42,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1671,
+        941
+      ],
+      "sha256_nativo": "de63a214133de63ff13275bc003bac7912bd68bd7a31574b6943f19748e644bc",
+      "sha256_render": "68734162a84d2505f0c85ca7a5af2d42deb0ebc863984e3756b7b416f24c5c45",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_023.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Sentada con piernas cruzadas, palmas en las rodillas, expresión serena.",
+      "localizacion_id": 2,
+      "pose_original": 23,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "49f994f41286da02a28bee4d462cc07b6767bea989d61946c27014c26d9e16c8",
+      "sha256_render": "7be5776b5ef3ec543d4b7fd3c07088c6d3b8660b22b954a8b13ebc2b3d887fd8",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_028.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie, mirada lateral y manos entrelazadas a la cintura.",
+      "localizacion_id": 2,
+      "pose_original": 28,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "583f582f25bfe718e1186a36df993457dfb9cc060b206e24ee7178e47c72e216",
+      "sha256_render": "1ecffb670e52f33738988b6b211453635d1a65ea67e685e2c6f3bc313f54bf97",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    }
+  ],
+  "creado_utc": "2026-12-28T13:59:40.840945+00:00",
+  "video_bytes": 17872912,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1806776000554160",
+    "video_id": "1806775990554161",
+    "start": 17872912,
+    "end": 17872912,
+    "size": 17872912,
+    "error": "",
+    "permalink": "/reel/1806775990554161/",
+    "confirmado_utc": "2026-12-28T14:00:02.735550+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1806775990554161"
+    }
+  },
+  "mp4_sha256": "3f604b2026a0426b9a0f5ad7b96b18bc1c9e9245ecf37b5cc9a003d213c036ff",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "eFHeQoWMxIU",
+  "youtube_miniatura": {
+    "video_id": "eFHeQoWMxIU",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 246825
+  }
+}
