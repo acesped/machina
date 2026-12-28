@@ -1043,5 +1043,25 @@
     "musica_dbfs": -33.94,
     "musica_duracion": 31.752,
     "sha256_cama": "a8a5a60129d2339d5ef2ce241383029c3a3d611e0026a13180a892bb0ebb6404"
+  },
+  "ent-e86bb9a2c2b44b07": {
+    "episodio": "ent-e86bb9a2c2b44b07",
+    "formato": "largo",
+    "inicio_decimal": 6305,
+    "fin_decimal": 6432,
+    "decimales": "12122859937162313017114448464090389064495444006198690754851602632750529834918740786680881833851022833450850486082503930213321971",
+    "sha256_decimales": "966b6fe0060cf45a09ea11a2b3ac237e4ef700a18a30376403bd9cb20898d18b",
+    "criterio": "decimales consecutivos de pi; posición 1 = primer decimal",
+    "estado": "mezcla sintetizada",
+    "verificacion_numerica": true,
+    "revision_audio": "14.4",
+    "motivo_respaldo": "No hay pista autorizada válida para este tramo.",
+    "fuente": "sintesis_original_pi",
+    "verificacion_musical": "mapeo decimal pentatónico determinista; nivel PCM verificado",
+    "volumen": 0.075,
+    "rms_musica_mezclada": 0.02008233,
+    "musica_dbfs": -33.94,
+    "musica_duracion": 114.424,
+    "sha256_cama": "cee7e37a2bc18b4cde6b2fdaa5a03762f1ad804befac7cdccbef3338a4e71769"
   }
 }

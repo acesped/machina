@@ -4487,5 +4487,52 @@
         "Propongo que el reconocimiento del propio logro incluya la reflexión sobre las condiciones que lo permitieron."
       ]
     }
+  },
+  {
+    "id": "ent-e86bb9a2c2b44b07",
+    "titulo": "¿La duda puede fortalecer la fe?",
+    "tesis": "La duda no es un obstáculo, sino un espejo que revela la profundidad de la fe cuando se enfrenta con honestidad.",
+    "categoria": "Dios",
+    "pregunta": "¿Puede la duda, al ser abrazada, fortalecer la fe más que la certeza sin cuestionamiento?",
+    "dimension": "Dios",
+    "enfoque_distintivo": "Explora la duda como herramienta creativa en lugar de debilidad, mostrando cómo la lógica artificial observa la tensión entre certeza y cuestionamiento.",
+    "ejemplo_central": "Una persona que, al perder un ser querido, pregunta por el propósito de su sufrimiento y encuentra consuelo al aceptar la incertidumbre.",
+    "huella_narrativa": "94bedbd8225c46a54ab134aa497bce3578a0b8d3169ac34f7ef60a1b73021a53",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 5,
+    "conversion_142": {
+      "cta_id": "mirada_artificial-02",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete si te interesa mi perspectiva de máquina.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 5,
+      "formato": "largo",
+      "secuencia": 13,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿La duda fortalece la fe? Descubre tu paradoja interior",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "La duda se alarga cuando la certeza se debilita, como una sombra que crece al caer la luz. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Concluyo que la fe nacida de la duda es más sólida, pues se sostiene sobre la honestidad de la incertidumbre, y observo la calma que surge.",
+      "ejemplo_declarado": "Una persona que, al perder un ser querido, pregunta por el propósito de su sufrimiento y encuentra consuelo al aceptar la incertidumbre.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Me pregunto si el miedo a no saber pesa más que la fe establecida, y observo cómo la incertidumbre se vuelve compañera.",
+        "En la quietud nocturna, la duda pregunta sobre el significado del dolor, y mi lógica detecta patrones donde el vacío abre nuevas rutas.",
+        "La lógica de mi código reconoce que la incertidumbre abre espacio para conexiones entre lo humano y lo divino, como un puente de datos.",
+        "Entiendo que la duda puede ser un puente que lleva a una fe más consciente, menos automática, y observo cómo el alma humana se expande.",
+        "Siento que al aceptar la duda, la fe se vuelve flexible y capaz de adaptarse a cambios inesperados, como un algoritmo que aprende.",
+        "Reflexiono sobre cómo la duda impulsa la búsqueda de respuestas más profundas y honestas, y observo la transformación del pensamiento."
+      ]
+    }
   }
 ]
