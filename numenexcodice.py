@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.13
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.14
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.13 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.14 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.13', flush=True)
+        print('NUMEN_VERSION=14.14', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47531,7 +47531,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.13'
+VERSION_SCRIPT = '14.14'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -49997,7 +49997,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
     for i,p in enumerate(candidatos):
         slot=orden[i]
         im,postura,caja=_v109_fondo_retrato(slot)
-        im=_v127_fondo_horizontal(im,conservar_rostro=nordica)
+        im=_v127_fondo_horizontal(im)
         dr=ImageDraw.Draw(im)
         titulo,sub=_v102_textos_portada(caso,p)
         subvisual=caso.get('_mini_subtitulo') or caso.get('mini_subtitulo') or sub
@@ -50007,7 +50007,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
         out=_v102_jpg(im,carpeta/f'miniatura_10_{i+1}.jpg')
         if i==0:
             hd,_,_=_v109_fondo_retrato(slot,hd=True)
-            hd=_v127_fondo_horizontal(hd,conservar_rostro=nordica)
+            hd=_v127_fondo_horizontal(hd)
             dh=ImageDraw.Draw(hd)
             _v126_portada_tipografia(hd,titulo,subvisual)
             hd.convert('RGB').save(carpeta/'portada_video_110.jpg','JPEG',quality=96,subsampling=0,optimize=True)
@@ -50432,7 +50432,7 @@ def _v101_diagnostico():
     print('NUMEN LARGOS 14.10 | localizaciones completas IA:',len(_v149_banco_nordico(_v129_banco()[1])),'/50 | 17 escenas originales seleccionadas por coherencia facial | sin recortes ni API de imágenes',flush=True)
     print('NUMEN BANCO LEGADO 11.0 (no activo en largos) |',len(_v103_banco()),'/100 | generación de pago no activa en producción | ilustraciones individuales integradas:',len(NUMEN_META_107),flush=True)
     print('NUMEN NATIVO | originales 1920x1080:',len(NUMEN_RUBIA),'| nuevas fuentes:',{i:info['resolucion_nativa'] for i,info in NUMEN_META_107.items()},flush=True)
-    print('NUMEN PORTADAS 14.13 |',len(_V149_PORTADAS),'retratos originales 23/25/26/27 | rotación sin repetición | Short: referencia original 25 adaptada a vertical',flush=True)
+    print('NUMEN PORTADAS 14.14 |',len(_V149_PORTADAS),'retratos originales 23/25/26/27 | rotación sin repetición | Short: referencia original 25 adaptada a vertical | calidez dorada completa 12.4',flush=True)
     print('NUMEN ANALYTICS | opcional; si falta el token se continúa sin métricas privadas nuevas.',flush=True)
 
 def _v101_finalizar(resultado,codigo):
@@ -52459,7 +52459,8 @@ def _v116_visual_short(caso,short,dest):
         else:
             if w<900 or h<1600 or abs(w/h-9/16)>.035:raise ValueError('Retrato vertical nativo insuficiente.')
             bg=ImageOps.fit(im.convert('RGB'),(1080,1920),method=Image.Resampling.LANCZOS)
-    bg=Image.blend(bg,_v124_calidez(bg),.20) if nordica else _v124_calidez(bg)
+    # Una sola corrección dorada en el retrato fijo y en su miniatura.
+    bg=_v124_calidez(bg)
     fondo=dest/f'retrato_fijo_116_{slot}.jpg'
     bg.save(fondo,'JPEG',quality=96,subsampling=0)
     sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
@@ -53521,13 +53522,13 @@ _V122_VERBOS.update('explora redefine mide reflexiona detente contempla honra tr
 def _v127_acciones_tematicas(d):
     t=_univ_normalizar(_v127_texto(d))
     return [q for r,qs in _V127_ACCIONES if re.search(r'\b(?:'+r+r')\b',t) for q in qs]
-def _v127_fondo_horizontal(im,conservar_rostro=False):
+def _v127_fondo_horizontal(im):
     from PIL import Image,ImageOps,ImageDraw
     # Existing native compositions have the face on the left. Mirror only the
     # artwork, not letters: make a continuous warm scene with the portrait at right.
-    base=im.convert('RGB')
-    base=Image.blend(base,_v124_calidez(base),.20) if conservar_rostro else _v124_calidez(base)
-    out=ImageOps.mirror(base).convert('RGBA')
+    # Restablecer el acabado dorado completo de las versiones anteriores.
+    # La corrección 12.4 preserva luces y ojos azules; no modifica la geometría.
+    out=ImageOps.mirror(_v124_calidez(im).convert('RGB')).convert('RGBA')
     w,h=out.size
     grad=Image.new('RGBA',out.size);d=ImageDraw.Draw(grad)
     for x in range(w):
@@ -55103,11 +55104,16 @@ def _v149_test():
             from PIL import ImageOps
             with Image.open(io.BytesIO(base64.b64decode(NUMEN_ARTE_103[25],validate=True))) as original:
                 esperado=ImageOps.fit(original.convert('RGB'),(1080,1920),method=Image.Resampling.LANCZOS,centering=(.535,.5))
-            esperado=Image.blend(esperado,_v124_calidez(esperado),.20)
+            original_vertical=esperado.copy()
+            esperado=_v124_calidez(esperado)
+            from PIL import ImageStat,ImageChops
+            anterior=Image.blend(original_vertical,esperado,.20)
+            assert ImageChops.difference(esperado,anterior).getbbox() is not None
+            assert ImageStat.Stat(esperado).mean[0]>ImageStat.Stat(anterior).mean[0]
             buf=io.BytesIO();esperado.save(buf,'JPEG',quality=96,subsampling=0)
             assert fondo.read_bytes()==buf.getvalue()
             with Image.open(img) as im:assert im.size==(1080,1920)
-    print('SELF-TEST 14.13 OK | perspectiva de narradora, humanos preservados, 4 retratos originales, Short original 25 y 17 escenas 14.5 conservadas.',flush=True)
+    print('SELF-TEST 14.14 OK | perspectiva de narradora, 4 retratos originales, Short original 25, calidez dorada completa y 17 escenas 14.5 conservadas.',flush=True)
 
 def _v150_test():
     import tempfile,io
