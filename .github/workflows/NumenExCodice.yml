@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (14.16 apertura autónoma y Short sin IA, retratos cálidos)
+name: Deus Digitalis - YouTube y Facebook (14.17 ciudades difuminadas originales y retratos cálidos)
 
 'on':
   workflow_dispatch:
@@ -76,7 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 14.16 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 14.17 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -85,7 +85,7 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 14.16. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 14.17. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           git ls-files --error-unmatch numen_nocturnos.py
@@ -94,8 +94,8 @@ jobs:
           python -m py_compile numenexcodice.py numen_nocturnos.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=14.16' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 14.16 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=14.17' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 14.17 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -174,7 +174,7 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='14.16' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='14.17' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
           # Reserva nueva: validar que con los tres guiones antiguos utilizados
@@ -312,7 +312,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 14.16 ==='
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 14.17 ==='
           if [[ -n "${NUMEN_MINIATURAS_EPISODIO:-}" ]]; then
             [[ "${NUMEN_MINIATURAS_RUN_ID:-}" =~ ^[0-9]+$ ]] || { echo 'Indicar restaurar_run_id de la ejecución original'; exit 1; }
             python -u numenexcodice.py --recuperar-miniatura 2>&1 | tee "$log"
@@ -330,7 +330,7 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 14.16 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 14.17 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
             rm -f "$AERO_OUTPUT_DIR/EJECUCION_118.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
@@ -355,7 +355,7 @@ jobs:
               error('Python no genero EJECUCION_118.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='14.16' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='14.17' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_error','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
@@ -401,7 +401,10 @@ jobs:
           print('PLANOS DISTINTOS:',len(nombres),'| repeticiones: 0')
           localizacion=vl.get('localizacion_id')
           if not isinstance(localizacion,int) or not 1<=localizacion<=50 or vl.get('localizacion_consistente') is not True or {x.get('localizacion_id') for x in planos}!={localizacion}:error('Las escenas del largo no pertenecen a una única localización.')
-          if not 3<=vl.get('localizaciones_completas',0)<=50:error('Banco nocturno integrado insuficiente.')
+          if vl.get('localizaciones_completas')!=3 or vl.get('localizaciones_archivadas')!=4:error('Banco nocturno activo o archivado incorrecto.')
+          if vl.get('politica_visual_157')!='14.17_urbano_difuminado_nativo' or localizacion not in (2,3,36):error('No se confirmó la selección de fondos difuminados originales.')
+          perfil='ciudad_difuminada_nativa' if localizacion in (2,3) else 'playa_nocturna_original'
+          if vl.get('perfil_fondo_157')!=perfil or vl.get('grupos_urbanos_difuminados')!=[2,3]:error('Perfil original de paisaje no confirmado.')
           if vl.get('version_nocturnos')!='14.5_noches_calidas' or vl.get('familia_nocturna') not in ('ciudad_futurista','playa_solitaria_estrellada'):error('Paisaje no pertenece al nuevo banco nocturno cálido 14.5.')
           grupo=vl.get('grupo_integrado_sha256')
           if not grupo or vl.get('paisaje_nocturno') is not True or vl.get('escena_integrada') is not True or vl.get('capas_superpuestas') is not False or vl.get('fondos_distintos_en_video')!=1 or any(x.get('grupo_integrado_sha256')!=grupo or x.get('escena_integrada') is not True or x.get('paisaje_nocturno') is not True for x in planos):error('No se verificó un grupo único de escenas nocturnas integradas.')
@@ -594,8 +597,8 @@ jobs:
       NUMEN_IMAGENES_POR_VIDEO: '16'
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 14.16 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '7722f4aa0697f8e7897eb9d9209b69a47f68d67445bfd3cb1e8e99d84697b146'
+      # Huella SHA-256 del archivo 14.17 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: '5e1a20ec9d00b208cebcfab898758a11cfa8e904f9a9aa10a6b9b61de90f435f'
       NUMEN_BANCO_NOCTURNO_SHA256: 'f303c572b795cc0b25cc3d60228a2a5509377ddad9cd2b1823a3dc13817b2b50'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
