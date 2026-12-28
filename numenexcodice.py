@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.6
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.7
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.6 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.7 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.6', flush=True)
+        print('NUMEN_VERSION=14.7', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47478,7 +47478,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.6'
+VERSION_SCRIPT = '14.7'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -52042,7 +52042,6 @@ def _v113_editor_largo(caso,empaque,carpeta):
     return _V115_EDITOR_LARGO_ANTERIOR(caso,empaque,carpeta)
 
 def _v115_plan_largo(caso,empaque,carpeta,cta):
-    intro=_v113_editor_largo(caso,empaque,carpeta)
     eid=str(caso['_episodio_portada'])
     ref,refid=_v115_ref(eid)
     escenas=[e['texto'] for e in caso['escenas']]
@@ -52053,7 +52052,13 @@ def _v115_plan_largo(caso,empaque,carpeta,cta):
     cuerpo=[('conclusion' if i==len(escenas)-1 else 'desarrollo',x) for i,x in enumerate(escenas) if x.strip()]
     _cola_json(Path(carpeta)/'AUTORREFERENCIA_115.json',{'id':refid,'texto':ref,'inicio_segundos':10.0})
     print('AUTORREFERENCIA 11.5 |',refid,'de',len(_V115_REFS),'|',ref,flush=True)
-    return [('gancho',intro),('identidad',ref)]+cuerpo+[('cta',cta)]
+    anterior=_ent_read(Path(carpeta)/'APERTURA_LARGA_115.json',{})
+    intro=anterior.get('texto') or _V115_APERTURAS.get(t) or (cuerpo[0][1] if cuerpo else caso.get('tesis',''))
+    plan=[('gancho',intro),('identidad',ref)]+cuerpo+[('cta',cta)]
+    intro=_v146_gancho_largo(plan,caso)
+    plan[0]=('gancho',intro)
+    _cola_json(Path(carpeta)/'APERTURA_LARGA_115.json',{'version':'14.7','texto':intro,'origen':caso.get('_origen_apertura_147','local')})
+    return plan
 
 def _v115_fuente(raw):
     import io
@@ -54275,34 +54280,111 @@ def _v146_consultar(prompt):
             if isinstance(raw,dict):yield raw
         except Exception as exc:print('EDITOR 14.6 |',motor,type(exc).__name__,flush=True)
 
+
+# 14.7: aperturas de contingencia editorial. Solo activar si el tema coincide y
+# la pareja supera exactamente el mismo control textual que una apertura remota.
+_V147_TEMATICAS=(
+ (r'\b(?:cafe|cafeteria|silencio|silencios)\b',(
+    'Observo que el silencio no significa ausencia. Un momento sin ruido puede ofrecer otra manera de prestar atención.',
+    'Un café vacío también merece atención. Observo que la quietud permite notar detalles que el movimiento suele ocultar.')),
+ (r'\b(?:espera|esperar|paciencia|incertidumbre)\b',(
+    'Observo que esperar también es decidir. Lo que aún no llega no tiene por qué ocupar todo el presente.',
+    'La espera no detiene toda tu vida. Considero que puedes reservar atención para aquello que todavía depende de ti.')),
+ (r'\b(?:trabajo|empleo|carrera|sueldo|estabilidad|proposito|sueno)\b',(
+    'Observo que la estabilidad tiene un precio. Antes de elegir otro rumbo, conviene distinguir lo que se desea de lo que se teme.',
+    'Un trabajo estable no responde todas tus preguntas. Considero importante distinguir entre el deseo de cambiar y las razones para hacerlo.')),
+ (r'\b(?:soledad|solo|solitario|aislamiento)\b',(
+    'Observo que estar solo no equivale a perder. Hay espacios sin compañía que permiten reconocer qué relaciones importan de verdad.',
+    'La soledad no siempre significa abandono. Distingo entre estar sin compañía y no sentirse reconocido por quienes están cerca.')),
+ (r'\b(?:amor|relacion|pareja|afecto|amistad|vinculo)\w*\b',(
+    'Observo que querer no exige poseer. Una relación también puede dejar espacio para las decisiones de quien tenemos cerca.',
+    'El afecto no convierte todo en obligación. Considero que cuidar a alguien también implica reconocer su capacidad de decidir.')),
+ (r'\b(?:miedo|temor|ansiedad|riesgo)\b',(
+    'Observo que sentir miedo no decide por ti. Una emoción puede informar una elección sin convertirse en su única razón.',)),
+ (r'\b(?:cambio|cambiar|decision|decidir|libertad|elegir|eleccion)\w*\b',(
+    'Observo que cambiar no borra tu pasado. Una decisión revisada puede conservar lo aprendido sin imponer el mismo camino.',
+    'Elegir de nuevo no niega lo vivido. Considero que reconocer razones nuevas permite revisar una decisión sin despreciar la anterior.')),
+ (r'\b(?:felicidad|alegria|placer|bienestar|satisfaccion)\b',(
+    'Observo que la felicidad no exige perfección. Una experiencia sencilla puede tener valor sin resolver todas las dificultades del día.',)),
+ (r'\b(?:tiempo|rutina|presente|atencion|pausa)\b',(
+    'Observo que la atención también tiene límites. No todo lo que ocupa tu tiempo merece recibir la misma prioridad.',)),
+ (r'\b(?:perdon|culpa|error|arrepentimiento)\b',(
+    'Observo que un error no define todo. Reconocer lo ocurrido permite distinguir la responsabilidad de una condena permanente.',)),
+ (r'\b(?:memoria|recuerdo|pasado|nostalgia)\w*\b',(
+    'Observo que recordar no exige volver. Una experiencia puede conservar su importancia sin gobernar todas las decisiones del presente.',)),
+ (r'\b(?:escuchar|escucha|conversacion|dialogo|comunicacion)\b',(
+    'Observo que escuchar no es preparar respuestas. Comprender lo que otra persona intenta decir puede cambiar el sentido de una conversación.',)),
+ (r'\b(?:identidad|autenticidad|apariencia|reconocimiento|aprobacion|valor)\b',(
+    'Observo que tu valor no necesita espectadores. Una elección personal puede ser significativa aunque nadie más llegue a celebrarla.',)),
+)
+def _v147_local_gancho(plan,caso,valido):
+    # Priorizar título/tesis frente a palabras accidentales del relato.
+    tema=_univ_normalizar(' '.join(str(caso.get(k) or '') for k in ('_titulo_caso','titulo','tesis','pregunta')))
+    titulo=_univ_normalizar(str(caso.get('_titulo_caso') or caso.get('titulo') or ''))
+    # Tratar cafetería y silencio por separado: no usar metáforas de café en otros contextos.
+    candidatos=[]
+    for patron,opciones in _V147_TEMATICAS:
+        if not re.search(patron,tema):continue
+        for op in opciones:
+            if 'café' in op.lower() and not re.search(r'\b(?:cafe|cafeteria)\b',tema):continue
+            if 'silencio' in op.lower() and not re.search(r'\b(?:silencio|silencios)\b',tema):continue
+            candidatos.append((bool(re.search(patron,titulo)),op))
+    # Un extracto de la tesis, si es una oración completa, puede acompañar
+    # a una afirmación temática nueva. Nunca partir la frase por número de palabras.
+    tesis=str(caso.get('tesis') or '').strip()
+    fuentes=[tesis]+[f for k,x in plan if k=='desarrollo' for f in _v146_oraciones(x)]
+    aprobadas=[f for f in fuentes if f.endswith('.') and 7<=len(_v112_palabras(f))<=16
+       and not re.match(r'(?i)^(?:y|pero|aunque|porque|entonces|por eso|sin embargo|esto|eso|aquello|tambien)\b',_univ_normalizar(f))]
+    for _,op in sorted(candidatos,key=lambda z:z[0],reverse=True):
+        frases=_v146_oraciones(op)
+        # Usar la continuación aprobada cuando sea autónoma y esté vinculada al tema.
+        for f in aprobadas:
+            if not re.search(r'\b(?:'+ '|'.join(re.escape(w) for w in sorted(_v112_claves(tema),key=len,reverse=True)[:30] if len(w)>3)+r')\b',_univ_normalizar(f)):continue
+            t=valido(frases[0]+' '+f)
+            if t and not _v146_huellas_repetidas([('gancho',t)]):return t
+        t=valido(op)
+        if t:return t
+    return None
+
 def _v146_gancho_largo(plan,caso):
     intro=plan[0][1]
     def valido(t):
         try:t=_v113_validar_intro(t,caso)
         except (ValueError,TypeError):return None
         partes=_v146_oraciones(t)
-        if len(partes)<2 or not 5<=len(_v112_palabras(partes[0]))<=10:return None
+        if len(partes)!=2 or not all(f.endswith('.') for f in partes) or not 5<=len(_v112_palabras(partes[0]))<=10:return None
         if len(_v120_contenido(' '.join(_v112_palabras(partes[0])[:5])))<2:return None
-        if _v146_repetida(partes[1],partes[:1]):return None
+        if _v146_repetida(partes[1],partes[:1]) or _v146_huellas_repetidas([('gancho',t)]) or _v141_ajena(t):return None
         return t
     t=valido(intro)
-    if t:return t
+    if t:
+        caso.setdefault('_origen_apertura_147','apertura aprobada');return t
     # Preferir el gancho aprobado y combinar afirmaciones completas; no inventar hechos.
     primeras=_v146_oraciones(intro)
-    cuerpo=[f for k,x in plan if k in ('desarrollo','conclusion') for f in _v146_oraciones(x)]
-    for f in primeras+cuerpo[:10]:
+    cuerpo=[f for k,x in plan if k=='desarrollo' for f in _v146_oraciones(x)]
+    tesis=str(caso.get('tesis') or '').strip()
+    if tesis and not tesis.endswith(('.', '?', '!')):tesis+='.'
+    pool=list(dict.fromkeys(primeras+_v146_oraciones(tesis)+cuerpo))
+    for f in pool:
         if not f.endswith('.') or not 5<=len(_v112_palabras(f))<=10:continue
-        for g in primeras+cuerpo[:10]:
+        for g in pool:
             if g==f or not g.endswith('.'):continue
             t=valido(f+' '+g)
-            if t:return t
+            if t:
+                caso['_origen_apertura_147']='extracto aprobado';return t
+    t=_v147_local_gancho(plan,caso,valido)
+    if t:
+        caso['_origen_apertura_147']='respaldo temático local'
+        print('APERTURA 14.7 | respaldo temático local |',t,flush=True)
+        return t
     prompt=('Reescribe la APERTURA aprobada en dos afirmaciones distintas, en primera persona de la narradora androide. '
             'Primera oración de 5–9 palabras, con observación reveladora desde la primera palabra; segunda de 7–13 palabras con una consecuencia distinta. '
             'Total 12–24 palabras. Sin saludos, sin repetir ninguna frase ni idea, sin autopresentación ni preguntas. Conserva estrictamente la tesis. '
             'Devuelve JSON {"apertura":"..."}: '+json.dumps({'apertura':intro,'tesis':caso.get('tesis'),'titulo':caso.get('titulo')},ensure_ascii=False))
     for r in _v146_consultar(prompt):
         t=valido(r.get('apertura'))
-        if t:return t
+        if t:
+            caso['_origen_apertura_147']='editor remoto';return t
     raise EpisodioRecuperable('No hay apertura de dos afirmaciones breves y originales; borrador conservado.')
 
 def _v146_plan_limpio(plan,caso,carpeta):
@@ -54316,6 +54398,18 @@ def _v146_plan_limpio(plan,caso,carpeta):
                 and p[0][1]==original[0][1] and p[1][1]==original[1][1]
                 and len(_v146_oraciones(p[0][1]))>=2 and not _v146_huellas_repetidas(p)
                 and not any(_v141_ajena(t) for _,t in p))
+    if not valido(salida) and 'conclusion' not in [k for k,_ in salida]:
+        # Si el cierre era un eco, aprovechar una frase autónoma del final del
+        # desarrollo, sin inventar otro mensaje ni repetirla.
+        for i in range(len(salida)-2,1,-1):
+            k,t=salida[i]
+            if k!='desarrollo':continue
+            f=_v146_oraciones(t)
+            if len(f)<2:continue
+            c=_v141_anclar(f[-1],'Considero que')
+            candidato=salida[:i]+[(k,' '.join(f[:-1])),('conclusion',c)]+salida[i+1:]
+            if valido(candidato):
+                salida=candidato;break
     if not valido(salida):
         # Revisión focalizada únicamente si queda eco parcial o si una limpieza dejó un bloque esencial vacío.
         base={'tesis':caso.get('tesis'),'apertura':original[0][1],'identidad':original[1][1],
@@ -54333,7 +54427,7 @@ def _v146_plan_limpio(plan,caso,carpeta):
         else:
             _cola_json(Path(carpeta)/'REVISION_GUION_146.json',{'validado':False,'descartes':descartes,'eco':_v146_huellas_repetidas(salida),'original':original})
             raise EpisodioRecuperable('Guion con eco residual o cierre insuficiente; se conserva el borrador sin publicarlo.')
-    meta={'revision':'14.6','validado':True,'repeticiones_eliminadas':len(descartes),'descartes':descartes,
+    meta={'revision':'14.6','validado':True,'origen_apertura':caso.get('_origen_apertura_147','aprobada'),'repeticiones_eliminadas':len(descartes),'descartes':descartes,
           'bloques':[{'tipo':k,'texto':t} for k,t in salida],'eco_residual':0}
     _cola_json(Path(carpeta)/'REVISION_GUION_146.json',meta)
     _cola_json(Path(carpeta)/'NARRACION_PRIMERA_PERSONA_141.json',{'perspectiva':'primera persona singular','bloques':meta['bloques']})
@@ -54461,8 +54555,32 @@ def _ent_prompt(memoria,metricas,enfoque):
        'Evita aperturas y cierres formularios, no insertes títulos, preguntas de miniatura ni CTA en la narración. '
        'Habla en primera persona sin repetir la presentación artificial; el montaje añade una sola identidad y una invitación. ')
 
+
+def _v147_test():
+    import tempfile
+    from unittest.mock import patch
+    caso={'_episodio_portada':'prueba147','titulo':'El eco de un café sin clientes','_titulo_caso':'El eco de un café sin clientes',
+          'tesis':'El silencio permite observar el valor de una espera que no ofrece resultados visibles.',
+          'pregunta':'¿Qué puede enseñarnos el silencio?','categoria':'Contradicciones humanas',
+          'escenas':[{'texto':'El primer día de mi programación me asignaron la tarea de preparar café en el pequeño establecimiento de la esquina.'},
+              {'texto':'Durante aquella jornada presté atención a las tazas sobre la mesa y al ritmo tranquilo de las personas que pasaban por la calle.'},
+              {'texto':'Desde mi perspectiva, aprendí a distinguir la ausencia de clientes de la posibilidad de reconocer el significado de aquella experiencia cotidiana.'}]}
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        with patch(__name__+'._v115_ref',return_value=('Desde mi mirada artificial, analizo esta experiencia humana.',1)),patch(__name__+'._v146_consultar',side_effect=AssertionError('No debe usar proveedores para un tema local recuperable')):
+            p=_v115_plan_largo(caso,{},root,'¿Qué piensas tú sobre esta experiencia? Suscríbete para continuar estas reflexiones.')
+            p=_v146_plan_limpio(_v141_plan(p,caso,root),caso,root)
+        assert caso['_origen_apertura_147']=='respaldo temático local'
+        assert len(_v146_oraciones(p[0][1]))==2 and 5<=len(_v112_palabras(_v146_oraciones(p[0][1])[0]))<=10
+        assert _ent_read(root/'REVISION_GUION_146.json',{})['validado']
+        assert not _v146_huellas_repetidas(p)
+        assert 'El primer día de mi programación' in ' '.join(t for k,t in p)
+        assert p[1][0]=='identidad'
+        print('SELF-TEST 14.7 OK | caso café, apertura local sin API, guion aprobado conservado, sin repeticiones.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-guion-146' in sys.argv:_v146_test_guion()
+    if '--self-test-respaldo-147' in sys.argv:_v147_test()
+    elif '--self-test-guion-146' in sys.argv:_v146_test_guion()
     elif '--self-test-musica-144' in sys.argv:_v144_test_musica()
     elif '--self-test-fuente-143' in sys.argv:_v143_test()
     elif '--self-test-conversion-142' in sys.argv:_v142_test()
