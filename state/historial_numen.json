@@ -1079,5 +1079,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=JZl-7f7K-pE",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-f83b0f67b79d3bd7/Libera tu mente del orgullo la libertad de revisar certezas.mp4"
+  },
+  {
+    "episodio": "ent-57d767cf596d0234",
+    "caso": "ent-57d767cf596d0234",
+    "titulo": "La fragilidad oculta en la penumbra",
+    "fecha_utc": "2026-12-28T11:12:05.240941+00:00",
+    "youtube_id": "niQNNo00KMg",
+    "youtube_url": "https://www.youtube.com/watch?v=niQNNo00KMg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-57d767cf596d0234/Transforma el miedo en fuerza la fragilidad oculta en la penumbra.mp4"
   }
 ]
