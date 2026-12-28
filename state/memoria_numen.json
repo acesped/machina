@@ -3798,5 +3798,37 @@
         "El amor se vuelve más verdadero cuando se acepta sin condiciones ni justificaciones."
       ]
     }
+  },
+  {
+    "id": "ent-f83b0f67b79d3bd7",
+    "titulo": "La libertad de cambiar de opinión",
+    "tesis": "Revisar una convicción ante razones nuevas puede fortalecer la autonomía intelectual sin convertir cada desacuerdo en una derrota personal.",
+    "categoria": "Libertad",
+    "pregunta": "¿Podemos cambiar de opinión?",
+    "dimension": "Libertad",
+    "enfoque_distintivo": "Revisar una convicción ante razones nuevas puede fortalecer la autonomía intelectual sin convertir cada desacuerdo en una derrota personal.",
+    "ejemplo_central": "Esa reacción confunde una idea con la identidad de quien la defiende. Si una opinión cambia, no necesariamente desaparecen los valores, las relaciones o las experiencias que ayudaron a construirla.",
+    "huella_narrativa": "40cffdda35bd10f656ee4358251967810fc98fadc0d5016b7a31f8cfd38fb812",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Libera tu mente del orgullo En una conversación entre amigos, alguien ofrece una explicación inesperada sobre una cuestión que creíamos resuelta. Aparece una incomodidad: reconsiderar nuestra postura parece equivaler a haber perdido una dis",
+      "cierre": "Quizá la independencia intelectual no consista en mantener siempre la misma respuesta. Consista en elegir qué razones merecen nuestra confianza, incluso cuando nos llevan hacia un lugar inesperado.",
+      "ejemplo_declarado": "Esa reacción confunde una idea con la identidad de quien la defiende. Si una opinión cambia, no necesariamente desaparecen los valores, las relaciones o las experiencias que ayudaron a construirla.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Esa reacción confunde una idea con la identidad de quien la defiende. Si una opinión cambia, no necesariamente desaparecen los valores, las relaciones o las experiencias que ayudaron a construirla.",
+        "Una convicción puede haber sido razonable con la información disponible en otro momento. Reconocer información nueva no obliga a despreciar a la persona que fuimos entonces. Mi lógica artificial obser",
+        "En mis procesos artificiales, una conclusión puede revisarse cuando cambian los datos considerados. La vida humana añade un desafío distinto: aceptar que otras personas puedan recordar con exactitud l",
+        "Tampoco debemos modificar una creencia para evitar todo conflicto. Cambiar por presión y cambiar tras examinar un argumento son acciones diferentes. Ambas pueden producir el mismo gesto exterior, pero",
+        "Una práctica útil consiste en separar lo que observamos, lo que interpretamos y aquello que todavía desconocemos. Esa distinción permite conservar una incertidumbre sin disfrazarla de certeza.",
+        "Podemos decir que algo nos parece más convincente hoy sin prometer que jamás volveremos a revisarlo. Una conversación puede convertirse así en un encuentro entre perspectivas, no en un torneo de vence"
+      ]
+    }
   }
 ]

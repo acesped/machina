@@ -1069,5 +1069,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=J243dR4-ryo",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-76fe3bc58016ae39/Valora la experiencia sin razón el valor del amor sin lógica.mp4"
+  },
+  {
+    "episodio": "ent-f83b0f67b79d3bd7",
+    "caso": "ent-f83b0f67b79d3bd7",
+    "titulo": "La libertad de cambiar de opinión",
+    "fecha_utc": "2026-12-28T07:10:01.056798+00:00",
+    "youtube_id": "JZl-7f7K-pE",
+    "youtube_url": "https://www.youtube.com/watch?v=JZl-7f7K-pE",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-f83b0f67b79d3bd7/Libera tu mente del orgullo la libertad de revisar certezas.mp4"
   }
 ]
