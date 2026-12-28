@@ -54,5 +54,131 @@
       28
     ],
     "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95"
+  },
+  "ent-0ce397f19792c16c": {
+    "fondos": [
+      2
+    ],
+    "posturas": [
+      42,
+      23,
+      22,
+      24,
+      25,
+      28
+    ],
+    "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707"
+  },
+  "ent-882b92f2602ed3a3": {
+    "fondos": [
+      1
+    ],
+    "posturas": [
+      30,
+      26,
+      27,
+      29,
+      18,
+      28
+    ],
+    "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807"
+  },
+  "ent-e80375f3cc3c5170": {
+    "fondos": [
+      13
+    ],
+    "posturas": [
+      42,
+      23,
+      24,
+      22,
+      25,
+      28
+    ],
+    "grupo_integrado_sha256": "f7a82f3e7d469ec2af0046b11717ab6c09600ba89a9c147be9608fa8b60c6a5a"
+  },
+  "ent-4045f3e23157523a": {
+    "fondos": [
+      14
+    ],
+    "posturas": [
+      25,
+      23,
+      24,
+      22,
+      42,
+      28
+    ],
+    "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95"
+  },
+  "ent-686f430ecde4713a": {
+    "fondos": [
+      13
+    ],
+    "posturas": [
+      22,
+      42,
+      23,
+      24,
+      25,
+      28
+    ],
+    "grupo_integrado_sha256": "f7a82f3e7d469ec2af0046b11717ab6c09600ba89a9c147be9608fa8b60c6a5a"
+  },
+  "ent-467f7010012d63a1": {
+    "fondos": [
+      1
+    ],
+    "posturas": [
+      27,
+      29,
+      30,
+      26,
+      18,
+      28
+    ],
+    "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807"
+  },
+  "ent-76fe3bc58016ae39": {
+    "fondos": [
+      2
+    ],
+    "posturas": [
+      25,
+      42,
+      22,
+      23,
+      24,
+      28
+    ],
+    "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707"
+  },
+  "ent-f83b0f67b79d3bd7": {
+    "fondos": [
+      14
+    ],
+    "posturas": [
+      23,
+      42,
+      24,
+      25,
+      22,
+      28
+    ],
+    "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95"
+  },
+  "ent-57d767cf596d0234": {
+    "fondos": [
+      13
+    ],
+    "posturas": [
+      23,
+      25,
+      22,
+      42,
+      24,
+      28
+    ],
+    "grupo_integrado_sha256": "f7a82f3e7d469ec2af0046b11717ab6c09600ba89a9c147be9608fa8b60c6a5a"
   }
 }

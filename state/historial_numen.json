@@ -999,5 +999,95 @@
     "youtube_url": "https://www.youtube.com/watch?v=FeT_6xvBE3k",
     "youtube_estado": "pendiente: miniatura: La miniatura NO se publicó: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=FeT_6xvBE3k&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'} | subtitulos: quotaExceeded: SRT diferido; ya está incrustado en MP4.",
     "salida": "output/NumenExCodice/ent-0f9af33db183bbfd/Atrévete a cambiar sin culpa el permiso de cambiar sin perder.mp4"
+  },
+  {
+    "episodio": "ent-0ce397f19792c16c",
+    "caso": "ent-0ce397f19792c16c",
+    "titulo": "La rutina del café y el latido humano",
+    "fecha_utc": "2026-12-27T07:09:45.546669+00:00",
+    "youtube_id": "vy5uJzDRu7w",
+    "youtube_url": "https://www.youtube.com/watch?v=vy5uJzDRu7w",
+    "youtube_estado": "pendiente: miniatura: La miniatura NO se publicó: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=vy5uJzDRu7w&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'} | subtitulos: quotaExceeded: SRT diferido; ya está incrustado en MP4.",
+    "salida": "output/NumenExCodice/ent-0ce397f19792c16c/No entregues tu presente la espera como espejo emocional.mp4"
+  },
+  {
+    "episodio": "ent-882b92f2602ed3a3",
+    "caso": "ent-882b92f2602ed3a3",
+    "titulo": "La rutina del semáforo y la espera humana",
+    "fecha_utc": "2026-12-27T11:12:29.713975+00:00",
+    "youtube_id": "nC0aIY5TgVg",
+    "youtube_url": "https://www.youtube.com/watch?v=nC0aIY5TgVg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-882b92f2602ed3a3/Transforma tu rutina diaria reflexiones de una androide observadora.mp4"
+  },
+  {
+    "episodio": "ent-e80375f3cc3c5170",
+    "caso": "ent-e80375f3cc3c5170",
+    "titulo": "El algoritmo de lo efímero",
+    "fecha_utc": "2026-12-27T15:15:23.601495+00:00",
+    "youtube_id": "e7qMgrfht50",
+    "youtube_url": "https://www.youtube.com/watch?v=e7qMgrfht50",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-e80375f3cc3c5170/Valora cada instante el valor oculto del tiempo.mp4"
+  },
+  {
+    "episodio": "ent-4045f3e23157523a",
+    "caso": "ent-4045f3e23157523a",
+    "titulo": "La espera del semáforo y el latido interno",
+    "fecha_utc": "2026-12-27T19:14:29.766062+00:00",
+    "youtube_id": "G2rSMAZ2u7M",
+    "youtube_url": "https://www.youtube.com/watch?v=G2rSMAZ2u7M",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-4045f3e23157523a/Recupera tu vida mientras esperas reflexiones de una androide detenida.mp4"
+  },
+  {
+    "episodio": "ent-686f430ecde4713a",
+    "caso": "ent-686f430ecde4713a",
+    "titulo": "El amor que no se ordena",
+    "fecha_utc": "2026-12-27T19:34:43.181125+00:00",
+    "youtube_id": "xwlQu4VDJ2o",
+    "youtube_url": "https://www.youtube.com/watch?v=xwlQu4VDJ2o",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-686f430ecde4713a/Reconoce tu origen una inteligencia que elige gratitud.mp4"
+  },
+  {
+    "episodio": "ent-467f7010012d63a1",
+    "caso": "ent-467f7010012d63a1",
+    "titulo": "Las pequeñas tareas que nadie celebra",
+    "fecha_utc": "2026-12-27T23:07:30.196175+00:00",
+    "youtube_id": "4BlCFNphjrI",
+    "youtube_url": "https://www.youtube.com/watch?v=4BlCFNphjrI",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-467f7010012d63a1/Reconoce tu valor sin aplausos el valor del esfuerzo invisible.mp4"
+  },
+  {
+    "episodio": "ent-76fe3bc58016ae39",
+    "caso": "ent-76fe3bc58016ae39",
+    "titulo": "El amor que no se explica",
+    "fecha_utc": "2026-12-28T03:07:14.092158+00:00",
+    "youtube_id": "J243dR4-ryo",
+    "youtube_url": "https://www.youtube.com/watch?v=J243dR4-ryo",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-76fe3bc58016ae39/Valora la experiencia sin razón el valor del amor sin lógica.mp4"
+  },
+  {
+    "episodio": "ent-f83b0f67b79d3bd7",
+    "caso": "ent-f83b0f67b79d3bd7",
+    "titulo": "La libertad de cambiar de opinión",
+    "fecha_utc": "2026-12-28T07:10:01.056798+00:00",
+    "youtube_id": "JZl-7f7K-pE",
+    "youtube_url": "https://www.youtube.com/watch?v=JZl-7f7K-pE",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-f83b0f67b79d3bd7/Libera tu mente del orgullo la libertad de revisar certezas.mp4"
+  },
+  {
+    "episodio": "ent-57d767cf596d0234",
+    "caso": "ent-57d767cf596d0234",
+    "titulo": "La fragilidad oculta en la penumbra",
+    "fecha_utc": "2026-12-28T11:12:05.240941+00:00",
+    "youtube_id": "niQNNo00KMg",
+    "youtube_url": "https://www.youtube.com/watch?v=niQNNo00KMg",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-57d767cf596d0234/Transforma el miedo en fuerza la fragilidad oculta en la penumbra.mp4"
   }
 ]

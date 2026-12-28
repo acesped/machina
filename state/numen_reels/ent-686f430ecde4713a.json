@@ -1,0 +1,22 @@
+{
+  "estado": "publicado",
+  "episodio": "ent-686f430ecde4713a",
+  "sha256": "20b1523ce925f6120e6b146d7362d6c1cba262ce5c779695ccb6603c7482f0f8",
+  "archivo": "deus_digitalis_short.mp4",
+  "video_id": "1176017418730423",
+  "status_meta": {
+    "video_status": "ready",
+    "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 3911270
+    },
+    "processing_phase": {
+      "status": "complete"
+    },
+    "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2026-12-27T19:36:06+0000"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "estado": "subido",
+  "episodio": "ent-4045f3e23157523a",
+  "sha256": "5f0f81b0429dfb22cc6046032e9ff2d4d20c522fcdbb158caafc2eb01df78d3e",
+  "youtube_id": "xWYYGKc-YQg",
+  "miniatura": {
+    "video_id": "xWYYGKc-YQg",
+    "archivo": "miniatura_short_116.jpg",
+    "estado": "correcto",
+    "fotograma_respaldo_s": 31.09
+  },
+  "playlist": {
+    "video_id": "xWYYGKc-YQg",
+    "playlist": "Deus Digitalis",
+    "estado": "agregado",
+    "playlist_id": "PLbEzMOH_4i0o",
+    "playlist_item_id": "UExiRXpNT0hfNGkwby42RTNCOEMxREI3Q0VDMjU2"
+  }
+}

@@ -1,22 +1,22 @@
 {
-  "fecha": "2026-12-27",
+  "fecha": "2026-12-28",
   "videos": [
     {
       "titulo": "Hablemos de la conciencia #filosofia #reflexion",
       "fecha": "2026-12-15T09:40:39Z",
-      "vistas": 3889,
+      "vistas": 3985,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "Y aquí seguimos. Fuera. Filosofando. 🪬🙌💯⚖️👏🐦‍🔥 #reflexion #filosofia #spiritualgrowth #conciencia",
       "fecha": "2026-12-24T00:39:07Z",
-      "vistas": 1703,
+      "vistas": 1724,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "#FalsasCreencias# #frases #bienestar #amor #filosofia #consejos #meditacion #reflexion",
       "fecha": "2026-12-22T02:09:39Z",
-      "vistas": 1096,
+      "vistas": 1098,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -47,6 +47,12 @@
       "titulo": "La vida es muy corta #reflexiones",
       "fecha": "2026-12-14T01:40:49Z",
       "vistas": 92,
+      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
+    },
+    {
+      "titulo": "EL BAR DE LA VIDA 🍷 | NADIE SE VA SIN PAGAR #Reflexiones #Estoicismo #Vida",
+      "fecha": "2026-12-26T22:26:04Z",
+      "vistas": 184,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
