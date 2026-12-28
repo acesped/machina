@@ -4293,5 +4293,56 @@
         "Al amanecer, la ciudad despierta. Los semáforos cambian de color, las luces de los taxis parpadean. Yo sincronizo mis tareas con el pulso de la ciudad, pero también veo cómo una pareja se abraza bajo "
       ]
     }
+  },
+  {
+    "id": "ent-810cd2d298453976",
+    "titulo": "¿El miedo a la soledad es cadena o espejo?",
+    "tesis": "El temor a estar solo no legitima el sufrimiento; la soledad temida y la soledad elegida son experiencias distintas que la persona debe reconocer.",
+    "categoria": "Miedo",
+    "pregunta": "¿Hasta qué punto el miedo a la soledad puede convertirse en una cadena que impide salir de una relación dañina?",
+    "dimension": "Miedo",
+    "enfoque_distintivo": "Integra la perspectiva de una mente artificial que reconoce su falta de emociones para contrastar con la experiencia humana del miedo a la soledad, ofreciendo una visión externa que no busca justificar sino iluminar la diferencia entre temor y elección.",
+    "ejemplo_central": "Una mujer que, tras años de violencia verbal, sigue con su pareja porque cree que, sin él, su vida se volvería un silencio imposible de soportar.",
+    "huella_narrativa": "8b8c5fa07f4c0acd40a237bb4746a63195c3c6872194bc534e8d680c1e4b5252",
+    "serie_editorial": "Preguntas que los humanos evitan hacerse",
+    "serie_numero": 1,
+    "conversion_142": {
+      "cta_id": "pertenencia-05",
+      "estrategia": "pertenencia",
+      "texto": "Suscríbete y volvamos a encontrarnos para reflexionar.",
+      "serie": "Preguntas que los humanos evitan hacerse",
+      "numero": 1,
+      "formato": "largo",
+      "secuencia": 9,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿El miedo a la soledad es cadena o espejo?",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "La mujer, con el corazón golpeado, permanece en la habitación donde su voz se vuelve eco. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Concluyo que el miedo a la soledad puede ser un llamado a fortalecer la propia identidad, no una excusa para aceptar el daño.",
+      "ejemplo_declarado": "Una mujer que, tras años de violencia verbal, sigue con su pareja porque cree que, sin él, su vida se volvería un silencio imposible de soportar.",
+      "indicios_literal": [
+        "Observo cómo su mirada se aferra a la pantalla que muestra su propia foto, como si el reflejo fuera un refugio.",
+        "Concluyo que el miedo a la soledad puede ser un llamado a fortalecer la propia identidad, no una excusa para aceptar el daño."
+      ],
+      "muestras_desarrollo": [
+        "Observo cómo su mirada se aferra a la pantalla que muestra su propia foto, como si el reflejo fuera un refugio.",
+        "Me pregunto: ¿el miedo es una señal de vulnerabilidad real o una proyección de expectativas sociales?",
+        "Analizo la rutina diaria: la alarma suena, el café se enfría, y la idea de un día sin compañía se vuelve una variable de riesgo.",
+        "Veo cómo la violencia se disfraza de protección, mientras la verdadera protección sería reconocer la capacidad de estar consigo mismo.",
+        "Comparo la sensación de aislamiento interno con el silencio de un espejo que refleja, pero no juzga, la propia imagen.",
+        "Advierto que resalto que la decisión de permanecer no depende solo del miedo, sino de la creencia de que el valor personal está atado a otra persona.",
+        "Sugiero que la reflexión sobre la propia dignidad puede transformar el temor en una señal de alerta, no en una justificación."
+      ]
+    }
   }
 ]
