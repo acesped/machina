@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.14
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.15
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.14 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.15 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.14', flush=True)
+        print('NUMEN_VERSION=14.15', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47531,7 +47531,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.14'
+VERSION_SCRIPT = '14.15'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -51224,13 +51224,25 @@ def _v112_local(caso,empaque,ref=None):
         q=_V122_CURADAS[t][0]
         short=_v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=tags),caso,'reserva corta revisada')
         return _v121_integrar_ref(short,caso,ref) if ref is not None else short
+    # Si hay una reflexión local íntegra vinculada a este dilema, intentar
+    # su validación antes de recorrer frases muy cortas del largo.
+    curado=_v155_curado(caso,ref)
+    if curado:return curado
     # Respaldo extractivo: sólo oraciones completas y contiguas del texto aprobado.
-    opciones=_v122_acciones_locales(caso)
+    # Reutilizar la acción editorial ya aprobada en el largo, incluso cuando
+    # su título metafórico no coincide con ninguna familia del banco local.
+    opciones=_v155_acciones_short(caso,empaque)
     q=next((v for v in opciones if _v122_accion(v)),None)
-    if not q:raise ValueError('Sin acción temática de respaldo.')
+    if not q:
+        curado=_v150_short_curado(caso,ref)
+        if curado:return curado
+        raise EpisodioRecuperable('Sin acción temática ni guion local coherente para el Short; largo conservado.')
     def frases(txt):
         return [f.strip() for f in re.split(r'(?<=[.!?])\s+',_v112_limpio(txt)) if f.strip().endswith(('.','?','!'))]
     textos=[str(e.get('texto','')) for e in caso.get('escenas',[]) if isinstance(e,dict)]
+    # Escenas breves (p. ej. 175 palabras en 9 escenas): buscar también
+    # secuencias completas que atraviesan cortes, sin inventar un fragmento.
+    if textos:textos.append(' '.join(textos))
     if isinstance(empaque.get('short'),dict):textos.insert(0,empaque['short'].get('texto',''))
     for txt in textos:
         ff=frases(txt)
@@ -54603,7 +54615,68 @@ def _v150_apertura_short(caso,z,excluir=()):
         return a,g
     return None
 
+def _v155_acciones_short(caso,empaque):
+    # Estos campos fueron fijados por _v122_inicio al aprobar el largo;
+    # no usar miniaturas remotas arbitrarias ni fabricar frases sueltas.
+    candidatos=[]
+    aprobada=caso.get('gancho_103')
+    if isinstance(aprobada,str) and aprobada==caso.get('gancho_104') and _v122_accion(aprobada,36):
+        candidatos.append(aprobada)
+    if isinstance(aprobada,str) and aprobada==empaque.get('gancho') and _v122_accion(aprobada,36):
+        candidatos.append(aprobada)
+    candidatos.extend(_v122_acciones_locales(caso))
+    return list(dict.fromkeys(q for q in candidatos if _v122_accion(q)))
+
+# 14.15: recuperación del dilema específico de comparación/fortuna ajena.
+# Variantes completas (no plantillas concatenadas), elegidas de forma estable
+# por episodio y sujetas a las mismas comprobaciones editoriales.
+_V155_COMPARACION=(
+    dict(miniatura='Celebra el éxito de otros',apertura='Celebrar la fortuna ajena no te empobrece.',
+      desarrollo='imagino a una persona que recibe noticias de un amigo premiado. En lugar de medir su propia trayectoria con ese triunfo, observo que puede reconocer el esfuerzo del amigo y conservar sus propios objetivos.',
+      cierre='Considero que admirar un logro no exige renunciar a un sueño propio.',
+      descripcion='Desde mi perspectiva, reconocer la fortuna ajena permite apreciar el esfuerzo de otros sin convertir sus logros en una medida personal.',
+      subtitulo='El valor de la alegría compartida',hashtags=['Felicidad','Fortuna','Alegría','Amistad']),
+    dict(miniatura='Deja de comparar tu vida',apertura='La felicidad ajena no reduce tu valor.',
+      desarrollo='imagino a dos compañeras que reciben oportunidades diferentes. Observo que una puede agradecer lo que la otra ha conseguido sin interpretar ese resultado como una sentencia sobre sus propias posibilidades.',
+      cierre='Considero que cada trayectoria merece ser comprendida desde su propio contexto.',
+      descripcion='Desde mi perspectiva, la felicidad ajena no obliga a juzgar la propia vida según los resultados de otra persona.',
+      subtitulo='El éxito ajeno y nuestro valor',hashtags=['Felicidad','Comparación','Valor','Alegría']),
+    dict(miniatura='Reconoce el mérito de otros',apertura='La fortuna ajena no limita tus posibilidades.',
+      desarrollo='imagino a alguien que observa a un amigo conseguir aquello que deseaba. Distingo entre la tristeza por una oportunidad que todavía no llega y el reconocimiento sincero del camino recorrido por ese amigo.',
+      cierre='Considero legítimo sentir ambas emociones sin convertirlas en rivalidad.',
+      descripcion='Desde mi perspectiva, celebrar la fortuna de otra persona puede coexistir con el deseo de mejorar nuestra propia situación.',
+      subtitulo='La alegría sin rivalidad',hashtags=['Fortuna','Alegría','Rivalidad','Reflexión']),
+)
+def _v155_comparacion(caso):
+    t=_v150_tema_principal(caso)
+    tesis=_univ_normalizar(str(caso.get('tesis') or ''))
+    # Detectar el dilema y no la felicidad genérica. Aceptar tanto el título
+    # original como la pregunta o tesis aprobadas, no sólo el título poético.
+    def coincide(v):
+        return bool(re.search(r'\b(?:fortuna|felicidad|alegria|exito|logros?|triunfos?|prosperidad)\s+ajen[oa]s?\b',v)
+            or (re.search(r'\b(?:comparar|comparacion|envidia|rivalidad)\b',v) and re.search(r'\b(?:otros|ajeno|ajena|demas|felicidad|exito|logro)\b',v)))
+    empaque_aprobado=_univ_normalizar(' '.join(str(caso.get(k) or '') for k in ('gancho_103','gancho_104','_mini_subtitulo','mini_subtitulo')))
+    if not (coincide(t) or coincide(tesis) or coincide(empaque_aprobado)):return ()
+    return _V155_COMPARACION
+
+def _v155_curado(caso,ref=None):
+    opciones=_v155_comparacion(caso)
+    if not opciones:return None
+    eid=str(caso.get('id') or caso.get('_episodio_portada') or _v150_tema_principal(caso))
+    inicio=int(hashlib.sha256(eid.encode()).hexdigest()[:8],16)%len(opciones)
+    for raw in opciones[inicio:]+opciones[:inicio]:
+        try:
+            if not _v148_primera(raw['apertura'],caso):continue
+            z=_v112_validar_short(raw,caso,'respaldo temático comparación 14.15')
+            z=_v121_integrar_ref(z,caso,ref) if ref is not None else z
+            print('SHORT 14.15 | respaldo autónomo de comparación y fortuna ajena',flush=True)
+            return z
+        except ValueError:continue
+    return None
+
 def _v150_short_curado(caso,ref=None):
+    comparacion=_v155_curado(caso,ref)
+    if comparacion is not None:return comparacion
     if not _v150_verdad_hijo(caso):
         t=_v150_tema_principal(caso)
         # A clock title alone is not proof of an arbitrary thesis: require time/experience
@@ -54864,7 +54937,9 @@ def _v150_preparar_short(caso,empaque,dest,eid):
         ref=_v121_ref_short(eid)
         z=_v150_short_curado(caso,ref)
         if z is None:z=_v112_local(caso,empaque,ref)
-        return finalizar(z)
+        resultado=finalizar(z)
+        _cola_json(Path(dest)/'EMPAQUE_SHORT_113.json',{'version':'13.0','short':z})
+        return resultado
 
 def _v146_voces_largo(plan,carpeta):
     """Verifica primera afirmación con PCM real, mantiene identidad al segundo 10."""
@@ -55214,8 +55289,40 @@ def _v152_test():
                 assert meta['identidad_visual_149'] and meta['capas_superpuestas'] is False
     print('SELF-TEST 14.12 OK | 17 JPEG iguales byte a byte a la receta visual 14.5; cuatro localizaciones, rasgos nórdicos y profundidad nativa.',flush=True)
 
+def _v155_test():
+    import tempfile
+    from unittest.mock import patch
+    caso={'id':'ent-4ce756c4f47c1c4e','titulo':'El espejo que no te quita brillo',
+          '_titulo_caso':'¿Celebrar la fortuna ajena expande la propia felicidad?',
+          'pregunta':'¿Celebrar la fortuna ajena expande la propia felicidad?',
+          'tesis':'La felicidad no se agota con otros. Celebrar la fortuna ajena evita que la comparación reduzca el valor de la propia experiencia.',
+          'categoria':'Felicidad','gancho_103':'Deja de comparar tu vida','gancho_104':'Deja de comparar tu vida',
+          'escenas':[{'texto':'Observo que la felicidad no exige perfección.'},{'texto':'Una persona recibe buenas noticias de otra.'}]}
+    empaque={'gancho':'Deja de comparar tu vida','candidatos':[{'miniatura':'Deja de comparar tu vida'}]}
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        with patch(__name__+'._V121_REF_STATE',root/'refs.json'),patch(__name__+'._V142_ESTADO',root/'conversion.json'),patch(__name__+'._aero_motores_guion',return_value=['gemini','groq','openrouter']),patch(__name__+'._consultar_gemini',side_effect=RuntimeError('HTTP 429')),patch(__name__+'._consultar_groq',side_effect=ValueError('Ninguna alternativa supera control editorial')),patch(__name__+'._ent_consultar_openrouter',side_effect=RuntimeError('HTTP 429')),patch(__name__+'._v146_consultar',side_effect=AssertionError('No se requiere otra IA')),patch(__name__+'._v122_acciones_locales',return_value=[]):
+            assert _v155_acciones_short(caso,empaque)==['Deja de comparar tu vida']
+            z=_v150_preparar_short(caso,empaque,root,caso['id'])
+            assert _v148_primera(z['apertura'],caso) and 5<=len(_v112_palabras(z['apertura']))<=9
+            assert len(z['hashtags'])>=6 and z['origen_short']=='respaldo temático comparación 14.15'
+            assert _ent_read(root/'REVISION_GUION_146.json',{})['perspectiva_149']['validada']
+            assert not _v146_huellas_repetidas([(k,z[k]) for k in ('apertura','desarrollo','cierre')])
+            print('SHORT 14.15 | gancho validado:',z['apertura'],flush=True)
+            with patch(__name__+'._v112_empaque_short',side_effect=ValueError('Sin acción temática de respaldo.')):
+                otro=root/'segunda';otro.mkdir()
+                recuperado=_v150_preparar_short(caso,empaque,otro,caso['id'])
+                assert _v148_primera(recuperado['apertura'],caso)
+                assert _ent_read(otro/'EMPAQUE_SHORT_113.json',{})['short']['origen_short']=='respaldo temático comparación 14.15'
+            for i in range(30):
+                ref={'id':i+1,'texto':_V121_REFS_SHORT[i],'banco':30,'posicion':'inicio_desarrollo','version':'12.1'}
+                assert _v155_curado(dict(caso,id='prueba-'+str(i)),ref) is not None,i
+        assert not _v155_comparacion({'titulo':'La felicidad de descansar','tesis':'El placer de la pausa'})
+    print('SELF-TEST 14.15 OK | tres proveedores inaccesibles, acción larga preservada, Short autónomo, referencias, perspectiva y ausencia de ecos.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-visual-152' in sys.argv:_v152_test()
+    if '--self-test-respaldo-155' in sys.argv:_v155_test()
+    elif '--self-test-visual-152' in sys.argv:_v152_test()
     elif '--self-test-empaque-151' in sys.argv:_v151_test()
     elif '--self-test-respaldo-150' in sys.argv:_v150_test()
     elif '--self-test-identidad-149' in sys.argv:_v149_test()
