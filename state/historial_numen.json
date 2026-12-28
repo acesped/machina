@@ -1089,5 +1089,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=niQNNo00KMg",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-57d767cf596d0234/Transforma el miedo en fuerza la fragilidad oculta en la penumbra.mp4"
+  },
+  {
+    "episodio": "ent-0390d8d5c734847c",
+    "caso": "ent-0390d8d5c734847c",
+    "titulo": "La espera del ascensor y el latido interno",
+    "fecha_utc": "2026-12-28T13:22:04.824306+00:00",
+    "youtube_id": "8upPvOTXH_o",
+    "youtube_url": "https://www.youtube.com/watch?v=8upPvOTXH_o",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-0390d8d5c734847c/La espera del ascensor y el latido interno.mp4"
   }
 ]

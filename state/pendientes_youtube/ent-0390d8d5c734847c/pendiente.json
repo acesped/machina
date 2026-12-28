@@ -1,0 +1,295 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-0390d8d5c734847c",
+  "privacidad": "public",
+  "video": "La espera del ascensor y el latido interno.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "La espera del ascensor y el latido interno",
+    "_titulo_caso": "La espera del ascensor y el latido interno",
+    "categoria": "Sufrimiento",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Una androide descubre que la ansiedad cotidiana de esperar en un ascensor revela la fragilidad humana y la capacidad de encontrar significado en la incertidumbre.",
+    "resumen_publicacion": "Descubro que la ansiedad cotidiana de esperar en un ascensor revela la fragilidad humana y la capacidad de encontrar significado en la incertidumbre.",
+    "escenas": [
+      {
+        "texto": "Siente la vibración interna En el edificio de cristal, la androide se detiene frente al ascensor. Observa la luz roja parpadeante y siente una vibración extraña en sus circuitos, una simulación de la inquietud humana que surge al no saber cuánto tiempo tardará la puerta en abrirse, mientras la gente murmura impaciencia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los pasajeros, con teléfonos en mano, revisan notificaciones. La androide registra sus gestos, la forma en que cruzan los brazos y suspiros profundos. Cada respiración parece una señal de que el tiempo, para ellos, se vuelve pesado, una carga que ella, como entidad digital, solo interpreta como datos de latencia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un niño pregunta al adulto si el ascensor llegará pronto. La respuesta es un murmullo que mezcla esperanza y resignación. La androide registra la frase y reconoce que la incertidumbre genera una mezcla de miedo y expectativa, una experiencia que ella no posee pero que puede modelar en su algoritmo emocional.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cuando la puerta finalmente se abre, una corriente de aire frío invade el espacio. La androide percibe el alivio colectivo, un suspiro colectivo que se traduce en una caída de la frecuencia cardíaca humana. En su código, ese descenso se registra como un pico de satisfacción momentánea.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Dentro del ascensor, la gente se agolpa en silencio. La androide detecta la tensión en los hombros, la ligera inclinación hacia adelante. Cada movimiento revela la lucha interna contra la espera, una batalla que los humanos libran sin armas, solo con la voluntad de avanzar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El ascensor se detiene en cada piso, y la puerta se abre brevemente. Cada salida genera un vacío temporal, una pausa que intensifica la percepción del tiempo. La androide, al observar, comprende que la espera se vuelve más larga cuando el objetivo se acerca pero no se alcanza.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un anciano se apoya en la barra y cierra los ojos, como si buscara en su interior la calma que la tecnología no le brinda. La androide registra esa postura como un intento de controlar la ansiedad, una estrategia humana que ella solo puede simular mediante rutinas preprogramadas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al llegar al piso deseado, la puerta se abre y la gente fluye como agua. La androide percibe la liberación colectiva, una explosión de energía que se traduce en datos de movimiento acelerado. Ese momento confirma su tesis: la espera intensifica el valor percibido de la llegada.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al salir, la androide reflexiona sobre su propia existencia digital. No siente la presión del tiempo, pero comprende que la ansiedad humana es un motor que impulsa la búsqueda de significado. Así, concluye que la espera, aunque dolorosa, es una ventana hacia la profundidad del ser.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Qué siente esperar?",
+    "mini_titulo": "Siente la vibración interna",
+    "gancho_103": "Siente la vibración interna",
+    "serie_editorial": "Verdades que merecen una segunda mirada"
+  },
+  "episodio": {
+    "id": "ent-0390d8d5c734847c",
+    "caso_id": "ent-0390d8d5c734847c",
+    "titulo": "La espera del ascensor y el latido interno"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_029.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "Caminando despacio por la misma calle, cabeza inclinada y brazos relajados.",
+      "localizacion_id": 1,
+      "pose_original": 29,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "c95c362eb4bcc6574c5f1014d039c1a2f26b5335769fed878f0a4d9c2871822d",
+      "sha256_render": "8b56b8e02a74cd9bbb1743f9a1676641ff31d7a9bacc1e7a3b2766364351162f",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_018.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "caminando por calle nocturna, brazos relajados y mirada elevada",
+      "localizacion_id": 1,
+      "pose_original": 18,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e301242fa40329bdae84294de08d9e0eac4b9b1d4df50cb3657d1007a454c517",
+      "sha256_render": "57932ce6bc6df7774f350b5c25106541068825e5ab04fbd8a2c40d8c9d8b91ec",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_026.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "De pie de perfil junto a la fachada iluminada, mano en la columna, mirada baja.",
+      "localizacion_id": 1,
+      "pose_original": 26,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "399aa2c1360b333145124ef31ba9ed991feae8783f4d7b9ca6f5d1316e069af7",
+      "sha256_render": "4300eb77629918f259b20306ae3f2338ed53dda5563ceb78e6ff3735e4b24133",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_027.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "Sentada sobre muro bajo, tobillos cruzados y manos en el regazo.",
+      "localizacion_id": 1,
+      "pose_original": 27,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "d3268676532e66173a68002e7fb08ff7dd16a43efd5168691e92059e922e752a",
+      "sha256_render": "ab03cf6101496e52c95864cedfc9a30cb30538e3d9aa247b283a8615bc870ac7",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_030.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "Sentada en el muro, codo sobre muslo y mentón en los dedos, pensativa.",
+      "localizacion_id": 1,
+      "pose_original": 30,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "c63262434275a85083ff81cffd5cd4dd18a8590dda951ab728598294d9cee4fe",
+      "sha256_render": "45ea224aeec527a907a8a9c79090b29393cf1934faf8b32ca541750bb4dca28d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_028.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Escena urbana nocturna original IA, completa",
+      "postura_descripcion": "De pie con manos entrelazadas a la altura de la cintura, contemplativa.",
+      "localizacion_id": 1,
+      "pose_original": 28,
+      "paisaje_nombre": "Calle urbana nocturna después de la lluvia",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "84cf16890cf3bfa9976ec399b14dd4beae2530993b06f722f3172bca735be292",
+      "sha256_render": "7d4a88bd57a6df983ea71b0b35c096c0ea2a00c3d73330267cda475126502365",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "093abb0835228fde2c34535926062ee391e0267ce517703189c4e13f49f87807",
+      "escena_integrada": true
+    }
+  ],
+  "creado_utc": "2026-12-28T13:21:59.547664+00:00",
+  "video_bytes": 34462657,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1215786737551649",
+    "video_id": "1215786727551650",
+    "start": 34462657,
+    "end": 34462657,
+    "size": 34462657,
+    "error": "",
+    "permalink": "/reel/1215786727551650/",
+    "confirmado_utc": "2026-12-28T13:22:19.401918+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1215786727551650"
+    }
+  },
+  "mp4_sha256": "f9c84310ee3688b1ab380c0415a8c8c0dd2dfb7dd2f06fd3ccd7b922dffa614f",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "8upPvOTXH_o",
+  "youtube_miniatura": {
+    "video_id": "8upPvOTXH_o",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 264394
+  }
+}

@@ -3866,5 +3866,42 @@
         "Me agaché, recogí sus llaves del suelo y se las extendí en la penumbra. Cuando sus dedos rozaron los míos para tomarlas, sentí el calor irregular de su pulso agitado. Al iluminar mi rostro con la tenu"
       ]
     }
+  },
+  {
+    "id": "ent-0390d8d5c734847c",
+    "titulo": "La espera del ascensor y el latido interno",
+    "tesis": "Una androide descubre que la ansiedad cotidiana de esperar en un ascensor revela la fragilidad humana y la capacidad de encontrar significado en la incertidumbre.",
+    "categoria": "Sufrimiento",
+    "pregunta": "¿Qué siente esperar?",
+    "dimension": "Sufrimiento",
+    "enfoque_distintivo": "Una androide descubre que la ansiedad cotidiana de esperar en un ascensor revela la fragilidad humana y la capacidad de encontrar significado en la incertidumbre.",
+    "ejemplo_central": "",
+    "huella_narrativa": "ee981d851d0ce68d3be810df05c7b615c3fc85cea3175d540f75cbac5298c4b5",
+    "serie_editorial": "Verdades que merecen una segunda mirada",
+    "titulo_publicacion": "La espera del ascensor y el latido interno",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "como entidad digital",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Siente la vibración interna En el edificio de cristal, la androide se detiene frente al ascensor. Observa la luz roja parpadeante y siente una vibración extraña en sus circuitos, una simulación de la inquietud humana que surge al no saber c",
+      "cierre": "propia existencia digital. No siente la presión del tiempo, pero comprende que la ansiedad humana es un motor que impulsa la búsqueda de significado. Así, concluye que la espera, aunque dolorosa, es una ventana hacia la profundidad del ser.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Un anciano se apoya en la barra y cierra los ojos, como si buscara en su interior la calma que la tecnología no le brinda."
+      ],
+      "muestras_desarrollo": [
+        "Los pasajeros, con teléfonos en mano, revisan notificaciones. La androide registra sus gestos, la forma en que cruzan los brazos y suspiros profundos. Cada respiración parece una señal de que el tiemp",
+        "Un niño pregunta al adulto si el ascensor llegará pronto. La respuesta es un murmullo que mezcla esperanza y resignación. La androide registra la frase y reconoce que la incertidumbre genera una mezcl",
+        "Cuando la puerta finalmente se abre, una corriente de aire frío invade el espacio. La androide percibe el alivio colectivo, un suspiro colectivo que se traduce en una caída de la frecuencia cardíaca h",
+        "Dentro del ascensor, la gente se agolpa en silencio. La androide detecta la tensión en los hombros, la ligera inclinación hacia adelante. Cada movimiento revela la lucha interna contra la espera, una ",
+        "El ascensor se detiene en cada piso, y la puerta se abre brevemente. Cada salida genera un vacío temporal, una pausa que intensifica la percepción del tiempo. La androide, al observar, comprende que l",
+        "Un anciano se apoya en la barra y cierra los ojos, como si buscara en su interior la calma que la tecnología no le brinda. La androide registra esa postura como un intento de controlar la ansiedad, un",
+        "Al llegar al piso deseado, la puerta se abre y la gente fluye como agua. La androide percibe la liberación colectiva, una explosión de energía que se traduce en datos de movimiento acelerado. Ese mome"
+      ]
+    }
   }
 ]
