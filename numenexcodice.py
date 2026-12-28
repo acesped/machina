@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.5
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.6
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.5 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.6 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.5', flush=True)
+        print('NUMEN_VERSION=14.6', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47022,7 +47022,8 @@ def _ent_main():
     episodio={'id':eid,'caso_id':eid,'titulo':d['titulo']}
     conversion=_v142_reservar(d,eid,'largo',NUMEN_METRICAS_ACTUALES)
     caso['conversion_142']=conversion
-    plan=_v141_plan(_v115_plan_largo(caso,empaque,carpeta,_v142_cta_largo(d,eid,conversion)),caso,carpeta)
+    plan=_v146_plan_limpio(_v141_plan(_v115_plan_largo(caso,empaque,carpeta,_v142_cta_largo(d,eid,conversion)),caso,carpeta),caso,carpeta)
+    _V101_RUN['revision_guion_largo']=_ent_read(carpeta/'REVISION_GUION_146.json',{})
     caso['_intro_113']=True
     caso['_largo_116']=True
     if NUMEN_ADAPTATIVO:
@@ -47050,7 +47051,7 @@ def _ent_main():
     descripcion_youtube(caso,[],creditos)
     print('NUMEN CRÉDITOS |',len(creditos),'imágenes de procedencia validada | descripción OK',flush=True)
     _v101_fase('narracion_y_subtitulos',eid)
-    bloques,cues,voz=_v113_voces_largo(plan,carpeta)
+    bloques,cues,voz=_v146_voces_largo(plan,carpeta)
     inicio=next((b['inicio'] for b in bloques if b['tipo']=='cta'),None)
     srt,ass=subtitulos(cues,carpeta,inicio_cta=inicio)
     _V101_RUN['conversion_visual_largo']=_v142_overlay(ass,bloques,tiempo_medio_audio(voz),'largo')
@@ -47067,7 +47068,7 @@ def _ent_main():
     base=_v10_render(bloques,fotos,caso,carpeta);video=finalizar_video(base,audio,ass,carpeta,caso)
     huella=_numen_comprobar_mp4_16_9(video)
     _V101_RUN['visual_largo']=_ent_read(carpeta/'PLANOS_115.json',{})
-    _V101_RUN.update(largo_identidad_inicio_segundos=10.0,largo_apertura_segundos=_ent_read(carpeta/'APERTURA_AUDIO_113.json',{})['duracion_voz_apertura'],largo_apertura_texto=plan[0][1],largo_primeras_cinco=' '.join(_v112_palabras(plan[0][1])[:5]))
+    _V101_RUN.update(largo_primera_frase_segundos=_ent_read(carpeta/'APERTURA_AUDIO_113.json',{})['primera_frase_segundos'],largo_identidad_inicio_segundos=10.0,largo_apertura_segundos=_ent_read(carpeta/'APERTURA_AUDIO_113.json',{})['duracion_voz_apertura'],largo_apertura_texto=plan[0][1],largo_primeras_cinco=' '.join(_v112_palabras(plan[0][1])[:5]))
     _v101_registrar_video(eid,video,huella)
     # Store editorial memory before publication so the next episode can reason from it.
     if eid not in {m.get('id') for m in memoria}:
@@ -47477,7 +47478,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.5'
+VERSION_SCRIPT = '14.6'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50191,12 +50192,12 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
     dest=Path(carpeta)/'short';dest.mkdir(exist_ok=True)
     salida=dest/'deus_digitalis_short.mp4'
     try:
-        short=_v142_short(_v141_short(_v112_empaque_short(caso,empaque,dest,episodio['id']),caso,dest),caso,dest,episodio['id'])
+        short=_v146_short_limpio(_v142_short(_v141_short(_v112_empaque_short(caso,empaque,dest,episodio['id']),caso,dest),caso,dest,episodio['id']),caso,dest)
         portada,fondo,creditos,slot=_v116_visual_short(caso,short,dest)
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
-        if not salida.is_file() or render.get('revision_audio')!='14.4' or render.get('version')!='13.0' or render.get('revision_tipografica')!='14.3_fuente_ampliada' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
+        if not salida.is_file() or render.get('revision_guion')!='14.6' or render.get('revision_audio')!='14.4' or render.get('version')!='13.0' or render.get('revision_tipografica')!='14.3_fuente_ampliada' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
             bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
             # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
@@ -50224,7 +50225,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=round(dur+.25,3)))
             _v111_probe(tmp)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_116.json',{'revision_audio':'14.4','portada':portada.name,'duracion':dur,'version':'13.0','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha,'conversion_visual':overlay,'revision_tipografica':'14.3_fuente_ampliada'})
+            _cola_json(dest/'SHORT_RENDER_116.json',{'revision_guion':'14.6','revision_audio':'14.4','portada':portada.name,'duracion':dur,'version':'13.0','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha,'conversion_visual':overlay,'revision_tipografica':'14.3_fuente_ampliada'})
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
         if render.get('portada_sha256')==hashlib.sha256(portada.read_bytes()).hexdigest():
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=render['fotograma_respaldo_s']))
@@ -50232,6 +50233,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         sha=hashlib.sha256(salida.read_bytes()).hexdigest()
         r.update(short_generado=True,short_video=str(salida.resolve()),short_sha256=sha,short_formato='1080x1920 9:16',short_duracion=dur,short_apertura_segundos=render['apertura_segundos'],short_titulo=short['titulo'],short_hashtags=short['hashtags'])
         r['short_visual']=render
+        r['revision_guion_short']=_ent_read(dest/'REVISION_GUION_146.json',{})
         r['conversion_short']=short['conversion_142']
         r['conversion_visual_short']=render.get('conversion_visual',{})
         r['short_miniatura_accion']=short['miniatura']
@@ -51211,7 +51213,7 @@ def _v112_empaque_short(caso,empaque,dest,eid):
             'Cierre: 5–16 palabras, conclusión en primera persona de la narradora (por ejemplo, «Considero que…»), que resuelve la idea y aporta una perspectiva propia, no moraleja vacía ni CTA. Total ideal 45–55 palabras antes de añadir la breve autorreferencia artificial; concisión para un Short de aproximadamente 25–40 segundos. '
             'Descripción: 10–27 palabras, una tesis autónoma, poderosa y concreta narrada en primera persona de la protagonista artificial. Ejemplo: Desde mi perspectiva, la plegaria cambia la disposición interna, no la realidad externa. No describas a la androide en tercera persona. No resumas, no invites, no repitas el título ni uses promesas. Sin hashtags. Los cuatro hashtags de tema deben ser breves (3–17 letras), pertinentes al contenido real y diferentes. '
             'No uses clickbait, promesas de salud ni afirmaciones psicológicas absolutas. El título y narración comparten una idea. '
-            'Usa estructuras simples, sin lenguaje grandilocuente, no menciones el nombre de la narradora. GUION APROBADO: '+json.dumps(base,ensure_ascii=False))
+            'No repitas el gancho, ninguna frase ni observación; el cierre aporta un matiz distinto, no una paráfrasis del desarrollo. Usa estructuras simples, sin lenguaje grandilocuente, no menciones el nombre de la narradora. GUION APROBADO: '+json.dumps(base,ensure_ascii=False))
         for motor in _aero_motores_guion():
             try:
                 raw={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor](prompt)
@@ -52871,8 +52873,7 @@ def _v122_inicio(d,empaque,carpeta):
     if not prev:estado[eid]=q;_cola_json(path,estado)
     anteriores=[d.get('pregunta'),d.get('gancho_103'),d.get('gancho_104'),empaque.get('gancho')]
     texto=d['escenas'][0]['texto']
-    if not (texto==q or texto.startswith(q+' ')):
-        d['escenas'][0]['texto']=_v104_poner_inicio(texto,q,anteriores)
+    # 14.6: la acción de portada es visual, no insertar texto en la narración.
     d['gancho_103']=d['gancho_104']=empaque['gancho']=q
     cs=empaque.get('candidatos') or [{'titulo':nombre}]
     for c in cs:c['miniatura']=q
@@ -54189,8 +54190,274 @@ def _v143_test():
     print('SELF-TEST 14.3 OK | texto íntegro, fuente ampliada, colores y zonas seguras.',flush=True)
 
 
+
+# ============ 14.6 | CONTROL DE FLUIDEZ Y ORIGINALIDAD ANTES DE LOCUCIÓN ============
+def _v146_oraciones(texto):
+    """Segmentos completos conservando puntuación; no cortar comas ni palabras."""
+    return [t.strip() for t in re.split(r'(?<=[.!?…;])\s+(?=[¿¡"«“A-ZÁÉÍÓÚÑa-záéíóúñ0-9])',' '.join(str(texto).split())) if t.strip()]
+
+def _v146_clave(texto):
+    t=_univ_normalizar(texto)
+    # Solo para comparar: la anáfora de punto de vista no debe esconder duplicados.
+    return re.sub(r'^(?:yo |observo que |considero que |advierto que |distingo que |entiendo que |reconozco que |observo |considero |advierto |distingo )','',t,count=1).strip()
+
+def _v146_repetida(frase,vistas):
+    from difflib import SequenceMatcher
+    a=_v146_clave(frase);ta=a.split()
+    if len(ta)<3:return False
+    neg={'no','nunca','sin','jamas','tampoco','ni'}
+    for anterior in vistas:
+        b=_v146_clave(anterior);tb=b.split()
+        if a==b:return True
+        # Una oración íntegra ya dicha dentro de otra anterior se puede omitir.
+        if len(ta)>=6 and (' '+a+' ') in (' '+b+' '):return True
+        # Variantes casi literales y del mismo sentido; no confundir negaciones.
+        if min(len(ta),len(tb))>=8 and min(len(ta),len(tb))/max(len(ta),len(tb))>=.85:
+            if (set(ta)&neg)==(set(tb)&neg) and SequenceMatcher(None,ta,tb,autojunk=False).ratio()>=.93:
+                return True
+    return False
+
+def _v146_repeticion_frase(texto):
+    """Retira eco textual contiguo de 5+ palabras (incluso repetido tres veces)."""
+    tokens=list(re.finditer(r"[^\W_]+",texto,re.UNICODE))
+    normas=[_univ_normalizar(x.group()) for x in tokens]
+    for n in range(min(24,len(tokens)//2),4,-1):
+        for i in range(len(tokens)-2*n+1):
+            if normas[i:i+n]!=normas[i+n:i+2*n]:continue
+            # Evitar borrar repeticiones de una palabra o expresiones triviales.
+            if len(set(normas[i:i+n]))<3:continue
+            j=i+n;k=i+2*n
+            ini=tokens[j-1].end();fin=tokens[k-1].end()
+            # Mantener puntuación final del fragmento repetido.
+            return (texto[:ini]+texto[fin:]).strip(),True
+    return texto,False
+
+def _v146_huellas_repetidas(plan):
+    """Detectar eco largo residual, también entre bloques (no solo frases completas)."""
+    ocurrencias={};hallazgos=[]
+    for tipo,txt in plan:
+        for frase in _v146_oraciones(txt):
+            p=_v146_clave(frase).split()
+            for i in range(max(0,len(p)-8)):
+                k=tuple(p[i:i+9])
+                if len(set(k))<5:continue
+                if k in ocurrencias:
+                    hallazgos.append(' '.join(k))
+                    if len(hallazgos)>=10:return hallazgos
+                ocurrencias[k]=True
+    return hallazgos
+
+def _v146_depurar(plan):
+    vistas=[];salida=[];descartes=[]
+    for tipo,txt in plan:
+        conservar=[]
+        for frase in _v146_oraciones(txt):
+            while True:
+                frase,cambio=_v146_repeticion_frase(frase)
+                if not cambio:break
+                descartes.append({'tipo':tipo,'razon':'eco literal contiguo'})
+            if _v146_repetida(frase,vistas):
+                descartes.append({'tipo':tipo,'razon':'frase ya narrada','texto':frase});continue
+            conservar.append(frase);vistas.append(frase)
+        if conservar:salida.append((tipo,' '.join(conservar)))
+    return salida,descartes
+
+def _v146_consultar(prompt):
+    for motor in _aero_motores_guion():
+        try:
+            raw={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor](prompt)
+            if isinstance(raw,dict):yield raw
+        except Exception as exc:print('EDITOR 14.6 |',motor,type(exc).__name__,flush=True)
+
+def _v146_gancho_largo(plan,caso):
+    intro=plan[0][1]
+    def valido(t):
+        try:t=_v113_validar_intro(t,caso)
+        except (ValueError,TypeError):return None
+        partes=_v146_oraciones(t)
+        if len(partes)<2 or not 5<=len(_v112_palabras(partes[0]))<=10:return None
+        if len(_v120_contenido(' '.join(_v112_palabras(partes[0])[:5])))<2:return None
+        if _v146_repetida(partes[1],partes[:1]):return None
+        return t
+    t=valido(intro)
+    if t:return t
+    # Preferir el gancho aprobado y combinar afirmaciones completas; no inventar hechos.
+    primeras=_v146_oraciones(intro)
+    cuerpo=[f for k,x in plan if k in ('desarrollo','conclusion') for f in _v146_oraciones(x)]
+    for f in primeras+cuerpo[:10]:
+        if not f.endswith('.') or not 5<=len(_v112_palabras(f))<=10:continue
+        for g in primeras+cuerpo[:10]:
+            if g==f or not g.endswith('.'):continue
+            t=valido(f+' '+g)
+            if t:return t
+    prompt=('Reescribe la APERTURA aprobada en dos afirmaciones distintas, en primera persona de la narradora androide. '
+            'Primera oración de 5–9 palabras, con observación reveladora desde la primera palabra; segunda de 7–13 palabras con una consecuencia distinta. '
+            'Total 12–24 palabras. Sin saludos, sin repetir ninguna frase ni idea, sin autopresentación ni preguntas. Conserva estrictamente la tesis. '
+            'Devuelve JSON {"apertura":"..."}: '+json.dumps({'apertura':intro,'tesis':caso.get('tesis'),'titulo':caso.get('titulo')},ensure_ascii=False))
+    for r in _v146_consultar(prompt):
+        t=valido(r.get('apertura'))
+        if t:return t
+    raise EpisodioRecuperable('No hay apertura de dos afirmaciones breves y originales; borrador conservado.')
+
+def _v146_plan_limpio(plan,caso,carpeta):
+    plan=list(plan);plan[0]=('gancho',_v146_gancho_largo(plan,caso))
+    original=list(plan)
+    salida,descartes=_v146_depurar(plan)
+    def valido(p):
+        tipos=[k for k,_ in p]
+        return (len(p)>=4 and tipos[:2]==['gancho','identidad'] and tipos[-1]=='cta'
+                and 'desarrollo' in tipos and 'conclusion' in tipos
+                and p[0][1]==original[0][1] and p[1][1]==original[1][1]
+                and len(_v146_oraciones(p[0][1]))>=2 and not _v146_huellas_repetidas(p)
+                and not any(_v141_ajena(t) for _,t in p))
+    if not valido(salida):
+        # Revisión focalizada únicamente si queda eco parcial o si una limpieza dejó un bloque esencial vacío.
+        base={'tesis':caso.get('tesis'),'apertura':original[0][1],'identidad':original[1][1],
+              'cuerpo':[t for k,t in original if k in ('desarrollo','conclusion')],'cta':original[-1][1]}
+        prompt=('Eres editora del monólogo de la androide. Reescribe solo el cuerpo sin repetir la apertura, identidad, CTA, ni frases o ideas previas. '
+                'Cada párrafo debe aportar una observación diferente, ejemplo, consecuencia o matiz. Mantén primera persona y tesis, sin añadir hechos. '
+                'Devuelve JSON {"desarrollo":["párrafos completos"],"conclusion":"conclusión breve y nueva"}. '+json.dumps(base,ensure_ascii=False))
+        for r in _v146_consultar(prompt):
+            partes=r.get('desarrollo');c=r.get('conclusion')
+            if not isinstance(partes,list) or not all(isinstance(x,str) and x.strip() for x in partes) or not isinstance(c,str) or not c.strip():continue
+            candidato=original[:2]+[('desarrollo',x) for x in partes]+[('conclusion',c),original[-1]]
+            candidato,removidas=_v146_depurar(candidato)
+            if valido(candidato):
+                salida=candidato;descartes.extend(removidas);break
+        else:
+            _cola_json(Path(carpeta)/'REVISION_GUION_146.json',{'validado':False,'descartes':descartes,'eco':_v146_huellas_repetidas(salida),'original':original})
+            raise EpisodioRecuperable('Guion con eco residual o cierre insuficiente; se conserva el borrador sin publicarlo.')
+    meta={'revision':'14.6','validado':True,'repeticiones_eliminadas':len(descartes),'descartes':descartes,
+          'bloques':[{'tipo':k,'texto':t} for k,t in salida],'eco_residual':0}
+    _cola_json(Path(carpeta)/'REVISION_GUION_146.json',meta)
+    _cola_json(Path(carpeta)/'NARRACION_PRIMERA_PERSONA_141.json',{'perspectiva':'primera persona singular','bloques':meta['bloques']})
+    print('GUION 14.6 | largo | ecos eliminados:',len(descartes),'| bloques:',len(salida),flush=True)
+    return salida
+
+def _v146_short_limpio(short,caso,dest):
+    z=dict(short);plan=[('gancho',z['apertura']),('desarrollo',z['desarrollo']),('conclusion',z['cierre'])]
+    def valido(p):
+        if [k for k,_ in p]!=['gancho','desarrollo','conclusion'] or p[0][1]!=z['apertura']:return False
+        a,d,c=[x for _,x in p]
+        ref=z.get('autorreferencia_short',{}).get('texto','')
+        return (22<=len(_v112_palabras(d))<=70 and 5<=len(_v112_palabras(c))<=23 and 45<=len(_v112_palabras(a+' '+d+' '+c))<=90
+                and (not ref or d.startswith(ref+' ')) and not _v146_huellas_repetidas(p)
+                and not any(_v141_ajena(t) for _,t in p))
+    salida,descartes=_v146_depurar(plan)
+    if not valido(salida):
+        ref=z.get('autorreferencia_short',{}).get('texto','')
+        prompt=('Reescribe SOLO el desarrollo y cierre del Short en primera persona, con continuidad, sin reiterar gancho o ninguna frase. '
+                'Desarrollo de 28–44 palabras que comienza exactamente con la autorreferencia indicada; cierre de 7–14 palabras, una revelación nueva. '
+                'No inventes hechos, no añadas petición de suscripción (se mantiene visual). Devuelve JSON {"desarrollo":"...","cierre":"..."}. '
+                +json.dumps({'tesis':caso.get('tesis'),'gancho':z['apertura'],'desarrollo':z['desarrollo'],'cierre':z['cierre'],'autorreferencia':ref},ensure_ascii=False))
+        for raw in _v146_consultar(prompt):
+            if not all(isinstance(raw.get(k),str) and raw[k].strip() for k in ('desarrollo','cierre')):continue
+            p=[plan[0],('desarrollo',raw['desarrollo']),('conclusion',raw['cierre'])]
+            p,removidas=_v146_depurar(p)
+            if valido(p):salida=p;descartes.extend(removidas);break
+        else:raise EpisodioRecuperable('Short con repetición no reparada; no publicar audio repetitivo.')
+    z['apertura'],z['desarrollo'],z['cierre']=[t for _,t in salida]
+    z['texto']=' '.join(t for _,t in salida)
+    if isinstance(z.get('conversion_142'),dict):
+        res=dict(z['conversion_142']);res['cta_en_voz']=bool(res.get('texto') and res['texto'] in z['texto']);z['conversion_142']=res
+    editorial=_ent_read(Path(dest)/'EDITORIAL_SHORT_140.json',{})
+    if editorial:
+        editorial.update(apertura=z['apertura'],cierre=z['cierre'],cta_en_voz=(z.get('conversion_142') or {}).get('cta_en_voz',False),conversion=z.get('conversion_142',{}))
+        _cola_json(Path(dest)/'EDITORIAL_SHORT_140.json',editorial)
+    meta={'revision':'14.6','validado':True,'repeticiones_eliminadas':len(descartes),'descartes':descartes,
+          'bloques':[{'tipo':k,'texto':t} for k,t in salida],'eco_residual':0}
+    _cola_json(Path(dest)/'REVISION_GUION_146.json',meta)
+    _cola_json(Path(dest)/'NARRACION_PRIMERA_PERSONA_141.json',{'perspectiva':'primera persona singular','bloques':{'apertura':z['apertura'],'desarrollo':z['desarrollo'],'cierre':z['cierre']}})
+    print('GUION 14.6 | Short | ecos eliminados:',len(descartes),flush=True)
+    return z
+
+def _v146_voces_largo(plan,carpeta):
+    """Verifica primera afirmación con PCM real, mantiene identidad al segundo 10."""
+    carpeta=Path(carpeta);introdir=carpeta/'intro_113';introdir.mkdir(exist_ok=True)
+    cuerpodir=carpeta/'cuerpo_113';cuerpodir.mkdir(exist_ok=True)
+    oraciones=_v146_oraciones(plan[0][1]);primera=oraciones[0];resto=' '.join(oraciones[1:])
+    if not resto:raise EpisodioRecuperable('La apertura debe incluir dos afirmaciones completas.')
+    bi,ci,vi=generar_voces([('gancho',primera),('gancho_continuacion',resto)],introdir)
+    with wave.open(str(vi),'rb') as f:sr=f.getframerate();orig=f.getnframes()/sr
+    primera_orig=float(bi[0]['duracion'])
+    factor=max(.80,orig/9.65,primera_orig/4.80)
+    if orig<=0 or not 0<primera_orig<orig or factor>1.42 or orig/factor<6.95:
+        raise EpisodioRecuperable('Apertura no cabe en 5 s de primera idea y 10 s totales sin sacrificar dicción; guion conservado.')
+    ajustada=introdir/'intro_ajustada.wav'
+    ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(vi),'-af',f'atempo={factor:.8f}','-ac','1','-ar',str(sr),'-c:a','pcm_s16le',str(ajustada)])
+    with wave.open(str(ajustada),'rb') as f:
+        params=(f.getnchannels(),f.getsampwidth(),f.getframerate());n=f.getnframes();pcm=f.readframes(n)
+    escala=(n/sr)/orig;fin_primera=primera_orig*escala
+    if not 7*sr<=n<=10*sr or not 0<fin_primera<=5:
+        raise EpisodioRecuperable('Duración real de la primera afirmación o apertura no válida; borrador conservado.')
+    bb,cb,vb=generar_voces(plan[1:],cuerpodir);out=carpeta/'narracion.wav'
+    with wave.open(str(vb),'rb') as f,wave.open(str(out),'wb') as w:
+        if params!=(f.getnchannels(),f.getsampwidth(),f.getframerate()):raise RuntimeError('Incompatibilidad de narración.')
+        w.setnchannels(params[0]);w.setsampwidth(params[1]);w.setframerate(sr)
+        w.writeframes(pcm);w.writeframes(b'\x00'*((10*sr-n)*params[0]*params[1]))
+        while True:
+            datos=f.readframes(65536)
+            if not datos:break
+            w.writeframes(datos)
+    bloques=[dict(bi[0],texto=plan[0][1],inicio=0.,duracion=10.)]+[dict(b,inicio=10+float(b['inicio'])) for b in bb]
+    cues=[(a*escala,b*escala,t) for a,b,t in ci]+[(10+max(a,SUBTITULOS_ADELANTO) if a<SUBTITULOS_ADELANTO else 10+a,10+max(b,SUBTITULOS_ADELANTO+.16),t) for a,b,t in cb]
+    _cola_json(carpeta/'APERTURA_AUDIO_113.json',{'apertura':plan[0][1],'primera_frase':primera,'primera_frase_segundos':fin_primera,
+         'duracion_voz_apertura':n/sr,'identidad_inicio_segundos':10.,'identidad':plan[1][1],'factor_tempo':factor})
+    print('APERTURA 14.6 | primera afirmación:',round(fin_primera,2),'s | identidad al segundo 10',flush=True)
+    return bloques,cues,out
+
+def _v146_test_guion():
+    import tempfile
+    from unittest.mock import patch
+    frase='Cambiar de opinión no significa perder tu identidad.'
+    plan=[('gancho','Observo que cambiar exige valentía. Una decisión antigua no tiene por qué gobernar tu presente.'),
+          ('identidad','Desde mi mirada artificial, considero esta experiencia.'),
+          ('desarrollo',frase+' '+frase+' '+frase+' Imagina una conversación que revela una razón desconocida.'),
+          ('desarrollo','Observo que cambiar exige valentía. La experiencia anterior puede servir como aprendizaje.'),
+          ('conclusion','Considero que elegir de nuevo permite actuar con mayor libertad.'),
+          ('cta','¿Qué decisión volverías a considerar hoy? Suscríbete para continuar estas reflexiones.')]
+    caso={'titulo':'Cambiar de opinión','tesis':'Cambiar de opinión permite elegir con libertad y valentía','categoria':'Libertad'}
+    assert _v146_repeticion_frase('Cambiar de opinión no significa perder tu identidad, cambiar de opinión no significa perder tu identidad.')[1]
+    assert not _v146_repetida('No puedes cambiar tu decisión sin perder tu libertad.', ['Puedes cambiar tu decisión sin perder tu libertad.'])
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        limpio=_v146_plan_limpio(plan,caso,root)
+        assert ' '.join(t for _,t in limpio).count(frase)==1
+        assert len(_v146_huellas_repetidas(limpio))==0
+        assert _ent_read(root/'REVISION_GUION_146.json',{})['repeticiones_eliminadas']>=3
+        z={'apertura':'Observo que cambiar exige valentía.','desarrollo':'Desde mi mirada artificial, observo esta escena: '+frase+' '+frase+' Imagina una conversación donde otra persona descubre una razón nueva para revisar su decisión.',
+           'cierre':'Considero que elegir de nuevo permite actuar con mayor libertad y respeto.','autorreferencia_short':{'texto':'Desde mi mirada artificial, observo esta escena:'}}
+        z['texto']=' '.join(z[k] for k in ('apertura','desarrollo','cierre'))
+        z=_v146_short_limpio(z,caso,root)
+        assert z['texto'].count(frase)==1 and not _v146_huellas_repetidas([('a',z['texto'])])
+        def voz_mock(p,folder):
+            folder=Path(folder);f=folder/'narracion.wav';blocks=[];cues=[];t=0;sr=24000
+            with wave.open(str(f),'wb') as w:
+                w.setparams((1,2,sr,0,'NONE','not compressed'))
+                for typ,txt in p:
+                    dur=5.3 if typ=='gancho' else 4.0 if typ=='gancho_continuacion' else 3.
+                    blocks.append({'tipo':typ,'texto':txt,'inicio':t,'duracion':dur})
+                    cues.append((t,t+dur-.1,txt));w.writeframes(b'\0\0'*int(sr*dur));t+=dur
+            return blocks,cues,f
+        with patch(__name__+'.generar_voces',side_effect=voz_mock):
+            b,c,v=_v146_voces_largo(limpio,root)
+        assert b[1]['inicio']==10 and 0<_ent_read(root/'APERTURA_AUDIO_113.json',{})['primera_frase_segundos']<=5
+        assert abs(tiempo_medio_audio(v)-(10+3*(len(limpio)-1)))<.05
+    print('SELF-TEST 14.6 OK | frase triplicada, eco de apertura, Short, negación conservada y primera afirmación <=5 s (PCM de prueba).',flush=True)
+
+# Directrices de generación: prevenir antes de reparar, sin cambiar la estética.
+_V146_PROMPT_BASE=_ent_prompt
+def _ent_prompt(memoria,metricas,enfoque):
+    return _V146_PROMPT_BASE(memoria,metricas,enfoque)+(
+       '\nPRIORIDAD 14.6: monólogo fluido y original, progreso idea por idea. No repitas ninguna frase, cláusula, metáfora, ejemplo, '
+       'conclusión ni significado del gancho. Cada segmento aporta un contraste, consecuencia o ejemplo distinto. No reanuncies el tema. '
+       'En los primeros 5 segundos revela una tensión concreta mediante una afirmación corta de 5–9 palabras. '
+       'Evita aperturas y cierres formularios, no insertes títulos, preguntas de miniatura ni CTA en la narración. '
+       'Habla en primera persona sin repetir la presentación artificial; el montaje añade una sola identidad y una invitación. ')
+
 if __name__=='__main__':
-    if '--self-test-musica-144' in sys.argv:_v144_test_musica()
+    if '--self-test-guion-146' in sys.argv:_v146_test_guion()
+    elif '--self-test-musica-144' in sys.argv:_v144_test_musica()
     elif '--self-test-fuente-143' in sys.argv:_v143_test()
     elif '--self-test-conversion-142' in sys.argv:_v142_test()
     elif '--self-test-primera-persona' in sys.argv:_v141_test()
