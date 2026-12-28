@@ -1,5 +1,5 @@
 {
-  "siguiente": 121,
+  "siguiente": 123,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -605,6 +605,16 @@
       "indice": 12,
       "texto": "Hay preguntas que no piden respuestas inmediatas, sino una mirada más atenta. Si quieres seguir explorándolas, dale Like y suscríbete.",
       "secuencia": 120
+    },
+    "ent-4e18557aca818f72": {
+      "indice": 13,
+      "texto": "Lo que para mí es información, para ustedes puede ser una experiencia que transforma. Si deseas acompañar este diálogo, deja un Like y suscríbete.",
+      "secuencia": 121
+    },
+    "ent-867e2fff3d333181": {
+      "indice": 14,
+      "texto": "Si esta idea hizo espacio entre tus pensamientos, me gustaría volver a encontrarte aquí. Déjale un Like al video y suscríbete.",
+      "secuencia": 122
     }
   }
 }
