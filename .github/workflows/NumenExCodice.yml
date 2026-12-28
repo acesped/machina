@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (14.2 verificado)
+name: Deus Digitalis - YouTube y Facebook (14.3 verificado)
 
 'on':
   workflow_dispatch:
@@ -76,7 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 14.2 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 14.3 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -85,7 +85,7 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 14.2. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 14.3. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           git ls-files --error-unmatch numen_nocturnos.py
@@ -94,8 +94,8 @@ jobs:
           python -m py_compile numenexcodice.py numen_nocturnos.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=14.2' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 14.2 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=14.3' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 14.3 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -151,6 +151,7 @@ jobs:
         run: |
           set -euo pipefail
           python -u numenexcodice.py --diagnostico
+          python -u numenexcodice.py --self-test-fuente-143
           python -u numenexcodice.py --self-test-conversion-142
           python -u numenexcodice.py --self-test-primera-persona
           python -u numenexcodice.py --self-test-editorial-140
@@ -163,7 +164,7 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='14.2' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='14.3' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
           # Reserva nueva: validar que con los tres guiones antiguos utilizados
@@ -301,7 +302,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 14.2 ==='
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 14.3 ==='
           if [[ -n "${NUMEN_MINIATURAS_EPISODIO:-}" ]]; then
             [[ "${NUMEN_MINIATURAS_RUN_ID:-}" =~ ^[0-9]+$ ]] || { echo 'Indicar restaurar_run_id de la ejecución original'; exit 1; }
             python -u numenexcodice.py --recuperar-miniatura 2>&1 | tee "$log"
@@ -319,7 +320,7 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 14.2 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 14.3 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
             rm -f "$AERO_OUTPUT_DIR/EJECUCION_118.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
@@ -344,7 +345,7 @@ jobs:
               error('Python no genero EJECUCION_118.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='14.2' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='14.3' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
           if py_rc:
@@ -365,12 +366,13 @@ jobs:
           sub=portada.get('subtitulo_editorial') or {}
           if portada.get('paleta')!='calidez_luz_dorada_124' or not 3<=len(str(sub.get('subtitulo','')).split())<=7 or len(sub.get('subtitulo',''))>46:error('Paleta cálida o subtítulo revelador largo no confirmados.')
           if len(str(j.get('largo_primeras_cinco','')).split())!=5:error('Apertura de valor larga no registrada.')
+          if portada.get('revision_tipografica')!='14.3_fuente_ampliada':error('Miniatura larga sin revision de fuente 14.3.')
           if portada.get('titulo_piezas_completas') is not True or portada.get('titulo_fuente_min_px',0)<68:error('Título largo ilegible o incompleto.')
           print('PORTADA LARGA:',portada['titulo'],'| retrato',portada['retrato_banco'],'/',portada['banco_retratos'])
           vl=j.get('visual_largo') or {}
           ar=j.get('autorreferencia_largo') or {}
           if vl.get('posturas_reales',0)<4 or ar.get('inicio_segundos')!=10.0:error('Banco de cuerpo completo o autorreferencia no verificados.')
-          print('LARGO 14.2:',vl.get('posturas_reales'),'escenas físicas; localizaciones completas:',vl.get('localizaciones_completas'),'/50; referencia',ar.get('id'))
+          print('LARGO 14.3:',vl.get('posturas_reales'),'escenas físicas; localizaciones completas:',vl.get('localizaciones_completas'),'/50; referencia',ar.get('id'))
           if vl.get('sin_cosmos') is not True or vl.get('solo_androide') is not True or vl.get('postura_reflexiva') is not True:error('Plano largo terrestre y reflexivo no confirmado.')
           planos=vl.get('plan_renderizado') or []
           if vl.get('paleta')!='calidez_luz_dorada_124' or vl.get('escenas_calidas')!=len(planos) or any(x.get('paleta')!='calidez_luz_dorada_124' or not x.get('sha256_color') for x in planos):error('No todas las escenas del largo tienen corrección cálida.')
@@ -423,6 +425,7 @@ jobs:
               vis=j.get('short_visual') or {}
               sp=j.get('short_portada') or {}
               if sp.get('estilo_tipografico')!='deus_condensada_blanco_amarillo_127' or sp.get('calidad_tipografica_verificada') is not True or vis.get('portada_sha256')!=sp.get('portada_sha256'):error('Estilo tipográfico Short o huella de portada no confirmado.')
+              if sp.get('revision_tipografica')!='14.3_fuente_ampliada':error('Miniatura Short sin revision de fuente 14.3.')
               if sp.get('titulo_piezas_completas') is not True or sp.get('titulo_fuente_min_px',0)<76:error('Título Short ilegible o incompleto.')
               ss=j.get('short_miniatura_subtitulo','')
               if vis.get('paleta')!='calidez_luz_dorada_124' or sp.get('paleta')!='calidez_luz_dorada_124' or not 3<=len(ss.split())<=7 or len(ss)>46 or sp.get('subtitulo')!=ss:error('Paleta o subtítulo Short no confirmados.')
@@ -567,8 +570,8 @@ jobs:
       NUMEN_IMAGENES_POR_VIDEO: '16'
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 14.2 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '870c7d2717f4df079f3f8cf9321260e0d15be6c249bd5d2423ea8d35690a702b'
+      # Huella SHA-256 del archivo 14.3 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: '9a86cc3799e6fd5cf86ad0197b5022d37b79ade7b9e5c84bcaa016aeef92de6f'
       NUMEN_BANCO_NOCTURNO_SHA256: '2d8f2443ddd721f709df79c096d6bf185506a92d3a9b3487eb1724637039a6b6'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
