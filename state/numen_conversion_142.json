@@ -78,6 +78,18 @@
         "exploracion": false,
         "estrategias_con_datos": 0,
         "version": "14.2"
+      },
+      "short": {
+        "cta_id": "continuidad-03",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete. Tengo muchas más preguntas para explorar contigo.",
+        "serie": "Contradicciones humanas",
+        "numero": 1,
+        "formato": "short",
+        "secuencia": 3,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
       }
     }
   }
