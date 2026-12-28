@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.7
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.8
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.7 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.8 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.7', flush=True)
+        print('NUMEN_VERSION=14.8', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47478,7 +47478,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.7'
+VERSION_SCRIPT = '14.8'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -52053,11 +52053,12 @@ def _v115_plan_largo(caso,empaque,carpeta,cta):
     _cola_json(Path(carpeta)/'AUTORREFERENCIA_115.json',{'id':refid,'texto':ref,'inicio_segundos':10.0})
     print('AUTORREFERENCIA 11.5 |',refid,'de',len(_V115_REFS),'|',ref,flush=True)
     anterior=_ent_read(Path(carpeta)/'APERTURA_LARGA_115.json',{})
-    intro=anterior.get('texto') or _V115_APERTURAS.get(t) or (cuerpo[0][1] if cuerpo else caso.get('tesis',''))
+    intro=(anterior.get('texto') if anterior.get('version')=='14.8' else None) or _V115_APERTURAS.get(t) or (cuerpo[0][1] if cuerpo else caso.get('tesis',''))
     plan=[('gancho',intro),('identidad',ref)]+cuerpo+[('cta',cta)]
     intro=_v146_gancho_largo(plan,caso)
     plan[0]=('gancho',intro)
-    _cola_json(Path(carpeta)/'APERTURA_LARGA_115.json',{'version':'14.7','texto':intro,'origen':caso.get('_origen_apertura_147','local')})
+    caso['_apertura_148_validada']=True
+    _cola_json(Path(carpeta)/'APERTURA_LARGA_115.json',{'version':'14.8','texto':intro,'origen':caso.get('_origen_apertura_147','local')})
     return plan
 
 def _v115_fuente(raw):
@@ -53793,6 +53794,8 @@ def _v141_reparar(texto):
 def _v141_anclar(texto,prefijo='Observo que'):
     t=_v141_reparar(texto)
     if not t or _v141_primera(t):return t
+    if re.match(r'^(?:pero|aunque|porque|como si|por eso|sin embargo|por lo tanto|en cambio|cuando|mientras|aun asi|en ese momento)\b',_univ_normalizar(t)):
+        return t
     # Introducir la voz propia sin alterar la tesis ni atribuir al robot experiencias físicas.
     if t.startswith(('¿','¡')):return prefijo.split()[0]+': '+t
     if t[0].isupper() and len(t.split()[0])>1 and t.split()[0].isupper():
@@ -53828,7 +53831,10 @@ def _v141_plan(plan,caso,carpeta):
     salida=[]
     for tipo,t in plan:
         t=_v141_reparar(t)
-        if tipo=='gancho':t=_v141_apertura_larga(t,caso)
+        if tipo=='gancho':
+            if caso.get('_apertura_148_validada'):
+                t=_v113_validar_intro(t,caso)
+            else:t=_v141_apertura_larga(t,caso)
         elif tipo=='conclusion':t=_v141_anclar(t,'Considero que')
         salida.append((tipo,t))
     # Los ganchos y las acciones en pantalla pueden dirigirse a la audiencia.
@@ -53842,7 +53848,7 @@ def _v141_short(short,caso,dest):
     a=_v141_reparar(z['apertura'])
     tema=' '.join(str(caso.get(k,'') or '') for k in ('_titulo_caso','titulo','tesis','pregunta','categoria'))
     # Respetar el límite de duración y el gancho de cinco segundos.
-    opciones=[a] if _v141_primera(a) else [_v141_anclar(a),'Observo: '+a,a]
+    opciones=[a] if _v141_primera(a) else ([a,_v141_anclar(a)] if caso.get('_apertura_148_validada') else [_v141_anclar(a),'Observo: '+a,a])
     for op in opciones:
         try:g=_v120_gancho(op,z['miniatura'],tema)
         except ValueError:continue
@@ -54286,7 +54292,7 @@ def _v146_consultar(prompt):
 _V147_TEMATICAS=(
  (r'\b(?:cafe|cafeteria|silencio|silencios)\b',(
     'Observo que el silencio no significa ausencia. Un momento sin ruido puede ofrecer otra manera de prestar atención.',
-    'Un café vacío también merece atención. Observo que la quietud permite notar detalles que el movimiento suele ocultar.')),
+    'Un café vacío puede enseñarte a escuchar. Sin conversaciones que llenar, puedes prestar atención a lo que normalmente pasa inadvertido.')),
  (r'\b(?:espera|esperar|paciencia|incertidumbre)\b',(
     'Observo que esperar también es decidir. Lo que aún no llega no tiene por qué ocupar todo el presente.',
     'La espera no detiene toda tu vida. Considero que puedes reservar atención para aquello que todavía depende de ti.')),
@@ -54317,75 +54323,124 @@ _V147_TEMATICAS=(
  (r'\b(?:identidad|autenticidad|apariencia|reconocimiento|aprobacion|valor)\b',(
     'Observo que tu valor no necesita espectadores. Una elección personal puede ser significativa aunque nadie más llegue a celebrarla.',)),
 )
+
+# 14.8 | Speech autónomo: idea concreta, tensión y consecuencia del mismo párrafo.
+# Los criterios locales son estructurales; no simulan un dictamen semántico de IA.
+_V148_DEPENDIENTE=re.compile(r'^(?:y|o|pero|aunque|porque|pues|por eso|por lo tanto|por consiguiente|sin embargo|no obstante|en cambio|aun asi|ademas|tambien|entonces|asi|esto|eso|aquello|este|esta|ese|esa|dicho|dicha|lo anterior|la anterior|el anterior|el mismo|la misma|en ese momento|en aquel momento|como dije|como mencion e|por otra parte|en primer lugar)\b')
+_V148_PREFIX_MALO=re.compile(r'^(?:observo|considero|advierto|distingo|entiendo|reconozco|comprendo) que (?:pero|aunque|porque|sin embargo|por eso|en cambio|entonces|como si|y|o|esto|eso|aquello)\b')
+_V148_FINAL_TRUNCO={'de','del','a','al','con','por','para','sin','y','o','que','el','la','los','las','un','una','su','sus','tu','tus','mi','mis','aunque','pero','como','cuando'}
+_V148_VAGOS=set('observo considero advierto distingo analizo imagino pienso entiendo comprendo reconozco creo reflexiono mundo personas humano humanos humano vida cosas cosa forma manera momento experiencia perspectivas perspectiva algo alguien nada importante necesario mayor mucho poco'.split())
+
+def _v148_tema(caso):
+    return ' '.join(str(caso.get(k) or '') for k in ('_titulo_caso','titulo','tesis','pregunta'))
+
+def _v148_claves(texto):
+    return {x for x in _v120_contenido(texto) if x not in _V148_VAGOS and len(x)>=3}
+
+def _v148_enlace(a,b):
+    aa=_v148_claves(a);bb=_v148_claves(b)
+    return {x for x in aa if any(_v104_similares(x,y) for y in bb)}
+
+def _v148_primera(t,caso):
+    if not isinstance(t,str):return False
+    t=t.strip()
+    n=_univ_normalizar(t);palabras=_v112_palabras(t)
+    if len(_v146_oraciones(t))!=1 or not t.endswith('.') or not 5<=len(palabras)<=10 or len(t)>78:return False
+    if re.search(r'[,;:—()¿?¡!#"«»…]|\.{2,}|\n',t):return False
+    if _V148_DEPENDIENTE.search(n) or _V148_PREFIX_MALO.search(n) or _V120_INICIOS_VACIOS.search(n):return False
+    if not n.split() or n.split()[-1] in _V148_FINAL_TRUNCO:return False
+    if re.search(r'\b(?:inteligencia artificial|androide|deus digitalis|numen ex codice|soy una)\b',n):return False
+    if _v141_ajena(t) or len(_v148_claves(t))<2:return False
+    # El concepto central ya tiene que estar en la primera afirmación.
+    if not _v148_enlace(t,_v148_tema(caso)):return False
+    # La puntuación, los posesivos y los marcadores de voz no cuentan como contenido.
+    if len(_v120_contenido(' '.join(palabras[:5])))<2:return False
+    try:_ent_control_voz(t)
+    except ValueError:return False
+    return True
+
+def _v148_pareja(t,caso):
+    if not isinstance(t,str):return None
+    try:t=_v113_validar_intro(t,caso)
+    except (ValueError,TypeError):return None
+    partes=_v146_oraciones(t)
+    if len(partes)!=2 or not all(f.endswith('.') for f in partes):return None
+    a,b=partes
+    if not _v148_primera(a,caso):return None
+    if not 5<=len(_v112_palabras(b))<=17 or len(_v148_claves(b))<2:return None
+    bn=_univ_normalizar(b)
+    if _V148_PREFIX_MALO.search(bn) or not bn.split() or bn.split()[-1] in _V148_FINAL_TRUNCO:return None
+    if _v146_repetida(b,[a]) or _v146_huellas_repetidas([('gancho',t)]) or _v141_ajena(t):return None
+    # La segunda frase debe volver a la misma idea, de modo explícito,
+    # por el tema, el vocabulario compartido o un enlace causal inequívoco.
+    enlace=_v148_enlace(b,a) or _v148_enlace(b,_v148_tema(caso))
+    puente=re.match(r'^(?:eso |esa |ese |ese cambio |esa decision |por eso |asi |cuando |si |no |una |un |puedes |puede |tu |tus |hay )',bn)
+    if not enlace and not puente:return None
+    return t
+
+def _v148_puntos(t,caso):
+    a,b=_v146_oraciones(t)
+    n=set(_univ_normalizar(a).split())
+    tension=n&{'no','sin','nunca','tambien','perder','miedo','culpa','duele','cuesta','riesgo','precio','limites'}
+    personal=n&{'tu','tus','te','puedes','vales','eres','necesitas','decides'}
+    return (3*bool(tension)+2*bool(personal)+2*(len(_v112_palabras(a))<=8)
+            +min(3,len(_v148_enlace(a,_v148_tema(caso))))+bool(_v148_enlace(a,b)))
+
 def _v147_local_gancho(plan,caso,valido):
-    # Priorizar título/tesis frente a palabras accidentales del relato.
-    tema=_univ_normalizar(' '.join(str(caso.get(k) or '') for k in ('_titulo_caso','titulo','tesis','pregunta')))
+    tema=_univ_normalizar(_v148_tema(caso))
     titulo=_univ_normalizar(str(caso.get('_titulo_caso') or caso.get('titulo') or ''))
-    # Tratar cafetería y silencio por separado: no usar metáforas de café en otros contextos.
     candidatos=[]
     for patron,opciones in _V147_TEMATICAS:
         if not re.search(patron,tema):continue
         for op in opciones:
             if 'café' in op.lower() and not re.search(r'\b(?:cafe|cafeteria)\b',tema):continue
             if 'silencio' in op.lower() and not re.search(r'\b(?:silencio|silencios)\b',tema):continue
-            candidatos.append((bool(re.search(patron,titulo)),op))
-    # Un extracto de la tesis, si es una oración completa, puede acompañar
-    # a una afirmación temática nueva. Nunca partir la frase por número de palabras.
-    tesis=str(caso.get('tesis') or '').strip()
-    fuentes=[tesis]+[f for k,x in plan if k=='desarrollo' for f in _v146_oraciones(x)]
-    aprobadas=[f for f in fuentes if f.endswith('.') and 7<=len(_v112_palabras(f))<=16
-       and not re.match(r'(?i)^(?:y|pero|aunque|porque|entonces|por eso|sin embargo|esto|eso|aquello|tambien)\b',_univ_normalizar(f))]
-    for _,op in sorted(candidatos,key=lambda z:z[0],reverse=True):
-        frases=_v146_oraciones(op)
-        # Usar la continuación aprobada cuando sea autónoma y esté vinculada al tema.
-        for f in aprobadas:
-            if not re.search(r'\b(?:'+ '|'.join(re.escape(w) for w in sorted(_v112_claves(tema),key=len,reverse=True)[:30] if len(w)>3)+r')\b',_univ_normalizar(f)):continue
-            t=valido(frases[0]+' '+f)
-            if t and not _v146_huellas_repetidas([('gancho',t)]):return t
-        t=valido(op)
-        if t:return t
-    return None
+            t=valido(op)
+            if t:candidatos.append((bool(re.search(patron,titulo)),_v148_puntos(t,caso),t))
+    return max(candidatos)[2] if candidatos else None
 
 def _v146_gancho_largo(plan,caso):
     intro=plan[0][1]
-    def valido(t):
-        try:t=_v113_validar_intro(t,caso)
-        except (ValueError,TypeError):return None
-        partes=_v146_oraciones(t)
-        if len(partes)!=2 or not all(f.endswith('.') for f in partes) or not 5<=len(_v112_palabras(partes[0]))<=10:return None
-        if len(_v120_contenido(' '.join(_v112_palabras(partes[0])[:5])))<2:return None
-        if _v146_repetida(partes[1],partes[:1]) or _v146_huellas_repetidas([('gancho',t)]) or _v141_ajena(t):return None
+    def valido(t):return _v148_pareja(t,caso)
+    def aceptar(t,origen):
+        caso['_origen_apertura_147']=origen
+        caso['_gancho_148']={'revision':'14.8','validado':True,'texto':t,'primera_frase':_v146_oraciones(t)[0],
+                            'origen':origen,'puntuacion_heuristica':_v148_puntos(t,caso),'revision_semantica_remota_confirmada':False}
+        print('GANCHO 14.8 |',origen,'|',t,flush=True)
         return t
-    t=valido(intro)
-    if t:
-        caso.setdefault('_origen_apertura_147','apertura aprobada');return t
-    # Preferir el gancho aprobado y combinar afirmaciones completas; no inventar hechos.
+    # La apertura ya revisada y las primeras dos frases consecutivas de la primera
+    # escena se mantienen juntas. No buscamos combinaciones entre escenas distantes.
     primeras=_v146_oraciones(intro)
-    cuerpo=[f for k,x in plan if k=='desarrollo' for f in _v146_oraciones(x)]
-    tesis=str(caso.get('tesis') or '').strip()
-    if tesis and not tesis.endswith(('.', '?', '!')):tesis+='.'
-    pool=list(dict.fromkeys(primeras+_v146_oraciones(tesis)+cuerpo))
-    for f in pool:
-        if not f.endswith('.') or not 5<=len(_v112_palabras(f))<=10:continue
-        for g in pool:
-            if g==f or not g.endswith('.'):continue
-            t=valido(f+' '+g)
-            if t:
-                caso['_origen_apertura_147']='extracto aprobado';return t
-    t=_v147_local_gancho(plan,caso,valido)
-    if t:
-        caso['_origen_apertura_147']='respaldo temático local'
-        print('APERTURA 14.7 | respaldo temático local |',t,flush=True)
-        return t
-    prompt=('Reescribe la APERTURA aprobada en dos afirmaciones distintas, en primera persona de la narradora androide. '
-            'Primera oración de 5–9 palabras, con observación reveladora desde la primera palabra; segunda de 7–13 palabras con una consecuencia distinta. '
-            'Total 12–24 palabras. Sin saludos, sin repetir ninguna frase ni idea, sin autopresentación ni preguntas. Conserva estrictamente la tesis. '
-            'Devuelve JSON {"apertura":"..."}: '+json.dumps({'apertura':intro,'tesis':caso.get('tesis'),'titulo':caso.get('titulo')},ensure_ascii=False))
+    cuerpo=[x for k,x in plan if k=='desarrollo']
+    bloques=[primeras]+([_v146_oraciones(cuerpo[0])] if cuerpo else [])
+    validas=[]
+    for ff in bloques:
+        if len(ff)>=2:
+            t=valido(' '.join(ff[:2]))
+            if t:validas.append(t)
+    if validas:return aceptar(max(validas,key=lambda z:_v148_puntos(z,caso)),caso.get('_origen_apertura_147') or 'apertura original contigua')
+    # El respaldo editorial es una pareja íntegra; si el texto inicial no sirve,
+    # preferimos una alternativa contextual del editor antes de recurrir a una plantilla.
+    respaldo=_v147_local_gancho(plan,caso,valido)
+    # Prompt compacto, centrado en máximo 2 escenas y una tesis, no en todo el historial.
+    base={'titulo':str(caso.get('_titulo_caso') or caso.get('titulo') or '')[:180],
+          'tesis':str(caso.get('tesis') or '')[:400],
+          'pregunta':str(caso.get('pregunta') or '')[:180],
+          'contexto_inicial':' '.join(cuerpo[:2])[:820]}
+    prompt=('Eres editora de un monólogo filosófico hablado por una androide. Escribe TRES alternativas de apertura, cada una como un único párrafo coherente de dos afirmaciones que se entiendan sin contexto previo. '
+            'Primera afirmación: 5–9 palabras, ideal 5–7, un conflicto humano específico, contraste inesperado o beneficio concreto; debe decir algo valioso y comprensible por sí solo, con un concepto central de la tesis. '
+            'Segunda: 7–13 palabras que explique o concrete la primera, sin comenzar otro asunto. Total 12–24 palabras. '
+            'No empieces con un conector, pronombre sin antecedente, una pregunta, saludo, título, metáfora oscura, presentación de IA ni frase cortada. No antepongas "Observo que" si queda forzado. '
+            'Puedes dirigirte al espectador de forma directa; la identidad artificial llega después. No inventes hechos, no prometas resultados. El par completo debe enlazar naturalmente con el relato siguiente. '
+            'Devuelve JSON {"candidatos":[{"apertura":"frase. frase."},{"apertura":"frase. frase."},{"apertura":"frase. frase."}]}: '+json.dumps(base,ensure_ascii=False))
     for r in _v146_consultar(prompt):
-        t=valido(r.get('apertura'))
-        if t:
-            caso['_origen_apertura_147']='editor remoto';return t
-    raise EpisodioRecuperable('No hay apertura de dos afirmaciones breves y originales; borrador conservado.')
+        opciones=r.get('candidatos')
+        if not isinstance(opciones,list):opciones=[r]
+        validas=[t for z in opciones[:3] if isinstance(z,dict) for t in [valido(z.get('apertura'))] if t]
+        if validas:return aceptar(max(validas,key=lambda z:_v148_puntos(z,caso)),'editor remoto, párrafo íntegro')
+    if respaldo:return aceptar(respaldo,'respaldo temático local')
+    raise EpisodioRecuperable('Apertura autónoma de impacto no validada; se conserva el guion sin publicar frases incoherentes.')
+
 
 def _v146_plan_limpio(plan,caso,carpeta):
     plan=list(plan);plan[0]=('gancho',_v146_gancho_largo(plan,caso))
@@ -54427,7 +54482,7 @@ def _v146_plan_limpio(plan,caso,carpeta):
         else:
             _cola_json(Path(carpeta)/'REVISION_GUION_146.json',{'validado':False,'descartes':descartes,'eco':_v146_huellas_repetidas(salida),'original':original})
             raise EpisodioRecuperable('Guion con eco residual o cierre insuficiente; se conserva el borrador sin publicarlo.')
-    meta={'revision':'14.6','validado':True,'origen_apertura':caso.get('_origen_apertura_147','aprobada'),'repeticiones_eliminadas':len(descartes),'descartes':descartes,
+    meta={'revision':'14.6','validado':True,'origen_apertura':caso.get('_origen_apertura_147','aprobada'),'gancho_148':dict(caso.get('_gancho_148') or {}),'repeticiones_eliminadas':len(descartes),'descartes':descartes,
           'bloques':[{'tipo':k,'texto':t} for k,t in salida],'eco_residual':0}
     _cola_json(Path(carpeta)/'REVISION_GUION_146.json',meta)
     _cola_json(Path(carpeta)/'NARRACION_PRIMERA_PERSONA_141.json',{'perspectiva':'primera persona singular','bloques':meta['bloques']})
@@ -54435,7 +54490,23 @@ def _v146_plan_limpio(plan,caso,carpeta):
     return salida
 
 def _v146_short_limpio(short,caso,dest):
-    z=dict(short);plan=[('gancho',z['apertura']),('desarrollo',z['desarrollo']),('conclusion',z['cierre'])]
+    z=dict(short)
+    if not _v148_primera(z['apertura'],caso):
+        prompt=('Reescribe solo la primera frase de este Short filosófico en una afirmación de 5–9 palabras, máximo 60 caracteres, en español hablado. '
+                'Debe revelar un conflicto específico y enlazar con el desarrollo ya aprobado, sin conector inicial, pronombre sin antecedente, pregunta ni presentación. No inventes hechos. '
+                'Devuelve JSON {"apertura":"..."}: '+json.dumps({'tema':_v148_tema(caso)[:500],'desarrollo':z['desarrollo'][:460],'cierre':z['cierre'][:180]},ensure_ascii=False))
+        for raw in _v146_consultar(prompt):
+            a=raw.get('apertura')
+            if not _v148_primera(a,caso) or _v146_repetida(a,_v146_oraciones(z['desarrollo']+' '+z['cierre'])):continue
+            try:g=_v120_gancho(a,z['miniatura'],_v148_tema(caso))
+            except (ValueError,TypeError,KeyError):continue
+            z['apertura']=a;z['gancho_editorial']=g
+            if z.get('hashtags'):
+                alt=a.rstrip('.')+' '+' '.join(z['hashtags'])
+                if len(alt)<=100:z['titulo']=alt
+            break
+        else:raise EpisodioRecuperable('Gancho del Short sin sentido autónomo; borrador conservado.')
+    plan=[('gancho',z['apertura']),('desarrollo',z['desarrollo']),('conclusion',z['cierre'])]
     def valido(p):
         if [k for k,_ in p]!=['gancho','desarrollo','conclusion'] or p[0][1]!=z['apertura']:return False
         a,d,c=[x for _,x in p]
@@ -54462,7 +54533,7 @@ def _v146_short_limpio(short,caso,dest):
         res=dict(z['conversion_142']);res['cta_en_voz']=bool(res.get('texto') and res['texto'] in z['texto']);z['conversion_142']=res
     editorial=_ent_read(Path(dest)/'EDITORIAL_SHORT_140.json',{})
     if editorial:
-        editorial.update(apertura=z['apertura'],cierre=z['cierre'],cta_en_voz=(z.get('conversion_142') or {}).get('cta_en_voz',False),conversion=z.get('conversion_142',{}))
+        editorial.update(titulo=z.get('titulo',editorial.get('titulo')),apertura=z['apertura'],cierre=z['cierre'],cta_en_voz=(z.get('conversion_142') or {}).get('cta_en_voz',False),conversion=z.get('conversion_142',{}))
         _cola_json(Path(dest)/'EDITORIAL_SHORT_140.json',editorial)
     meta={'revision':'14.6','validado':True,'repeticiones_eliminadas':len(descartes),'descartes':descartes,
           'bloques':[{'tipo':k,'texto':t} for k,t in salida],'eco_residual':0}
@@ -54477,19 +54548,38 @@ def _v146_voces_largo(plan,carpeta):
     cuerpodir=carpeta/'cuerpo_113';cuerpodir.mkdir(exist_ok=True)
     oraciones=_v146_oraciones(plan[0][1]);primera=oraciones[0];resto=' '.join(oraciones[1:])
     if not resto:raise EpisodioRecuperable('La apertura debe incluir dos afirmaciones completas.')
-    bi,ci,vi=generar_voces([('gancho',primera),('gancho_continuacion',resto)],introdir)
-    with wave.open(str(vi),'rb') as f:sr=f.getframerate();orig=f.getnframes()/sr
-    primera_orig=float(bi[0]['duracion'])
-    factor=max(.80,orig/9.65,primera_orig/4.80)
-    if orig<=0 or not 0<primera_orig<orig or factor>1.42 or orig/factor<6.95:
-        raise EpisodioRecuperable('Apertura no cabe en 5 s de primera idea y 10 s totales sin sacrificar dicción; guion conservado.')
-    ajustada=introdir/'intro_ajustada.wav'
-    ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(vi),'-af',f'atempo={factor:.8f}','-ac','1','-ar',str(sr),'-c:a','pcm_s16le',str(ajustada)])
-    with wave.open(str(ajustada),'rb') as f:
-        params=(f.getnchannels(),f.getsampwidth(),f.getframerate());n=f.getnframes();pcm=f.readframes(n)
-    escala=(n/sr)/orig;fin_primera=primera_orig*escala
-    if not 7*sr<=n<=10*sr or not 0<fin_primera<=5:
-        raise EpisodioRecuperable('Duración real de la primera afirmación o apertura no válida; borrador conservado.')
+    def preparar(tipo,txt,folder):
+        folder.mkdir(exist_ok=True)
+        b,c,v=generar_voces([(tipo,txt)],folder)
+        with wave.open(str(v),'rb') as f:
+            sr=f.getframerate();dur=f.getnframes()/sr
+        if dur<=0:raise EpisodioRecuperable('Frase de apertura sin audio.')
+        return b,c,v,sr,dur
+    def ajustar(info,factor):
+        b,c,v,sr,dur=info
+        if not .80<=factor<=1.42:raise EpisodioRecuperable('Apertura no cabe sin sacrificar dicción; guion conservado.')
+        p=v.parent/'intro_ajustada.wav'
+        ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(v),'-af',f'atempo={factor:.8f}','-ac','1','-ar',str(sr),'-c:a','pcm_s16le',str(p)])
+        with wave.open(str(p),'rb') as f:
+            params=(f.getnchannels(),f.getsampwidth(),f.getframerate());n=f.getnframes();pcm=f.readframes(n)
+        esc=n/sr/dur
+        return params,n,pcm,[(a*esc,b*esc,t) for a,b,t in c]
+    i1=preparar('gancho',primera,introdir/'primera')
+    i2=preparar('gancho_continuacion',resto,introdir/'segunda')
+    sr=i1[3]
+    f1=max(1.,i1[4]/4.75)
+    p1,n1,pcm1,c1=ajustar(i1,f1)
+    fin_primera=n1/sr
+    if not 0<fin_primera<=5:raise EpisodioRecuperable('Primera afirmación supera 5 segundos de audio real.')
+    f2=max(.80,i2[4]/max(.1,9.65-fin_primera))
+    # Mantener ritmo natural: no ralentizar una frase que ya llena el intervalo.
+    f2=max(f2,min(1.,i2[4]/max(.1,7.15-fin_primera)))
+    p2,n2,pcm2,c2=ajustar(i2,f2)
+    if p1!=p2:raise RuntimeError('Formatos incompatibles en la apertura.')
+    params=p1;n=n1+n2;pcm=pcm1+pcm2
+    if not 7*sr<=n<=10*sr:raise EpisodioRecuperable('Apertura ajustada fuera de 7–10 s; borrador conservado.')
+    bi=i1[0];ci=c1+[(fin_primera+a,fin_primera+b,t) for a,b,t in c2]
+    factor=f1
     bb,cb,vb=generar_voces(plan[1:],cuerpodir);out=carpeta/'narracion.wav'
     with wave.open(str(vb),'rb') as f,wave.open(str(out),'wb') as w:
         if params!=(f.getnchannels(),f.getsampwidth(),f.getframerate()):raise RuntimeError('Incompatibilidad de narración.')
@@ -54500,10 +54590,10 @@ def _v146_voces_largo(plan,carpeta):
             if not datos:break
             w.writeframes(datos)
     bloques=[dict(bi[0],texto=plan[0][1],inicio=0.,duracion=10.)]+[dict(b,inicio=10+float(b['inicio'])) for b in bb]
-    cues=[(a*escala,b*escala,t) for a,b,t in ci]+[(10+max(a,SUBTITULOS_ADELANTO) if a<SUBTITULOS_ADELANTO else 10+a,10+max(b,SUBTITULOS_ADELANTO+.16),t) for a,b,t in cb]
+    cues=ci+[(10+max(a,SUBTITULOS_ADELANTO) if a<SUBTITULOS_ADELANTO else 10+a,10+max(b,SUBTITULOS_ADELANTO+.16),t) for a,b,t in cb]
     _cola_json(carpeta/'APERTURA_AUDIO_113.json',{'apertura':plan[0][1],'primera_frase':primera,'primera_frase_segundos':fin_primera,
-         'duracion_voz_apertura':n/sr,'identidad_inicio_segundos':10.,'identidad':plan[1][1],'factor_tempo':factor})
-    print('APERTURA 14.6 | primera afirmación:',round(fin_primera,2),'s | identidad al segundo 10',flush=True)
+         'duracion_voz_apertura':n/sr,'identidad_inicio_segundos':10.,'identidad':plan[1][1],'factor_tempo':factor,'factor_segunda':f2,'medicion_primera':'PCM independiente'})
+    print('APERTURA 14.8 | primera afirmación PCM:',round(fin_primera,2),'s | identidad al segundo 10',flush=True)
     return bloques,cues,out
 
 def _v146_test_guion():
@@ -54551,7 +54641,9 @@ def _ent_prompt(memoria,metricas,enfoque):
     return _V146_PROMPT_BASE(memoria,metricas,enfoque)+(
        '\nPRIORIDAD 14.6: monólogo fluido y original, progreso idea por idea. No repitas ninguna frase, cláusula, metáfora, ejemplo, '
        'conclusión ni significado del gancho. Cada segmento aporta un contraste, consecuencia o ejemplo distinto. No reanuncies el tema. '
-       'En los primeros 5 segundos revela una tensión concreta mediante una afirmación corta de 5–9 palabras. '
+       'En los primeros 5 segundos revela una tensión humana concreta mediante una afirmación completa de 5–9 palabras, que se entienda aislada y contenga el concepto central. '
+       'Escribe las dos primeras oraciones consecutivas como un solo pensamiento: la primera aporta valor y la segunda explica o concreta, sin cambiar de tema. '
+       'No inicies con conectores, pronombres sin antecedente, una cita, una metáfora opaca ni una autopresentación; no fuerces un prefijo de primera persona. '
        'Evita aperturas y cierres formularios, no insertes títulos, preguntas de miniatura ni CTA en la narración. '
        'Habla en primera persona sin repetir la presentación artificial; el montaje añade una sola identidad y una invitación. ')
 
@@ -54567,7 +54659,7 @@ def _v147_test():
               {'texto':'Desde mi perspectiva, aprendí a distinguir la ausencia de clientes de la posibilidad de reconocer el significado de aquella experiencia cotidiana.'}]}
     with tempfile.TemporaryDirectory() as td:
         root=Path(td)
-        with patch(__name__+'._v115_ref',return_value=('Desde mi mirada artificial, analizo esta experiencia humana.',1)),patch(__name__+'._v146_consultar',side_effect=AssertionError('No debe usar proveedores para un tema local recuperable')):
+        with patch(__name__+'._v115_ref',return_value=('Desde mi mirada artificial, analizo esta experiencia humana.',1)),patch(__name__+'._v146_consultar',return_value=iter(())):
             p=_v115_plan_largo(caso,{},root,'¿Qué piensas tú sobre esta experiencia? Suscríbete para continuar estas reflexiones.')
             p=_v146_plan_limpio(_v141_plan(p,caso,root),caso,root)
         assert caso['_origen_apertura_147']=='respaldo temático local'
@@ -54578,8 +54670,41 @@ def _v147_test():
         assert p[1][0]=='identidad'
         print('SELF-TEST 14.7 OK | caso café, apertura local sin API, guion aprobado conservado, sin repeticiones.',flush=True)
 
+
+def _v148_test():
+    import tempfile
+    from unittest.mock import patch
+    caso={'titulo':'La culpa de poner límites','tesis':'Poner límites no significa abandonar a quienes quieres; cuidar tu tiempo permite relaciones más honestas.',
+          'pregunta':'¿Por qué cuesta poner límites?','categoria':'Libertad'}
+    assert not _v148_primera('Sin embargo los límites también tienen valor.',caso)
+    assert not _v148_primera('Observo que porque necesitamos poner límites.',caso)
+    assert not _v148_primera('Eso también tiene consecuencias para tus límites.',caso)
+    assert not _v148_primera('Poner límites consiste en una forma de.',caso)
+    assert not _v148_primera('La máquina analiza cosas muy importantes.',caso)
+    assert _v148_primera('Poner límites no significa dejar de querer.',caso)
+    assert not _v148_pareja('Esto también exige poner límites. Las relaciones crecen cuando puedes cuidar tu tiempo.',caso)
+    apertura='Poner límites no significa dejar de querer. Cuidar tu tiempo permite estar presente sin aceptar cada exigencia.'
+    # No armar un gancho pegando frases de escenas diferentes: se acepta una alternativa integrada.
+    p=[('gancho','Sin embargo los límites también tienen valor. Muchas situaciones exigen claridad.'),('identidad','Desde mi perspectiva artificial, analizo esta experiencia.'),
+       ('desarrollo','Esta situación ofrece una posibilidad que no había sido considerada antes por las personas.'),('desarrollo','Poner límites no significa dejar de querer.'),
+       ('desarrollo','Cuando se impone una obligación, el diálogo puede cambiar el rumbo de una conversación difícil.'),('conclusion','Considero que respetar a otros también permite respetarse.'),('cta','Suscríbete para seguir estas reflexiones.')]
+    with patch(__name__+'._v147_local_gancho',return_value=None),patch(__name__+'._v146_consultar',return_value=iter([{'candidatos':[{'apertura':'Esto también exige poner límites. Las relaciones crecen cuando puedes cuidar tu tiempo.'},{'apertura':apertura}]}])):
+        t=_v146_gancho_largo(p,caso)
+    assert t==apertura and caso['_origen_apertura_147']=='editor remoto, párrafo íntegro'
+    caso['_apertura_148_validada']=True
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        p[0]=('gancho',t)
+        final=_v141_plan(p,caso,root)
+        assert final[0][1]==apertura, 'No anteponer Observo que ni reescribir frase directa'
+        final=_v146_plan_limpio(final,caso,root)
+        assert final[0][1]==apertura and ' '.join(x for _,x in final).count('Poner límites no significa dejar de querer.')==1
+        assert _ent_read(root/'REVISION_GUION_146.json',{})['gancho_148']['validado']
+    print('SELF-TEST 14.8 OK | fragmentos rechazados, párrafo integrado, sin prefijo forzado, sin repetición.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-respaldo-147' in sys.argv:_v147_test()
+    if '--self-test-gancho-148' in sys.argv:_v148_test()
+    elif '--self-test-respaldo-147' in sys.argv:_v147_test()
     elif '--self-test-guion-146' in sys.argv:_v146_test_guion()
     elif '--self-test-musica-144' in sys.argv:_v144_test_musica()
     elif '--self-test-fuente-143' in sys.argv:_v143_test()
