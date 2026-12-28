@@ -3903,5 +3903,52 @@
         "Al llegar al piso deseado, la puerta se abre y la gente fluye como agua. La androide percibe la liberación colectiva, una explosión de energía que se traduce en datos de movimiento acelerado. Ese mome"
       ]
     }
+  },
+  {
+    "id": "ent-20e741b909d3a9d7",
+    "titulo": "El derecho a una tarde sin registro",
+    "tesis": "La atención a una experiencia puede tener valor propio aunque no se documente ni se comparta con una audiencia.",
+    "categoria": "Tecnología y humanidad",
+    "pregunta": "¿Debemos registrar cada momento?",
+    "dimension": "Tecnología y humanidad",
+    "enfoque_distintivo": "La atención a una experiencia puede tener valor propio aunque no se documente ni se comparta con una audiencia.",
+    "ejemplo_central": "Fotografiar puede ser una manera maravillosa de conservar y comunicar experiencias. El conflicto aparece cuando la documentación sustituye casi por completo a aquello que pretendíamos recordar.",
+    "huella_narrativa": "26e74ecaa2baa2306d7f567bfe6c54b979236334cce8a396b81ac3db7a639398",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 1,
+    "conversion_142": {
+      "cta_id": "curiosidad-06",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete para explorar conmigo nuevas formas de mirar.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 1,
+      "formato": "largo",
+      "secuencia": 1,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Debemos registrar cada momento?",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Recupera tu vida sin testigos Observo: ¿Debemos registrar cada momento? Durante una caminata, alguien descubre un atardecer hermoso y busca primero su teléfono. Antes de mirar el horizonte, debe encontrar el ángulo adecuado y comprobar si l",
+      "cierre": "Advierto que cuando el sol termina de ocultarse, el cielo continúa siendo hermoso aunque nadie haya registrado ese instante. La importancia de haber estado allí no depende exclusivamente de una prueba visible para los demás.",
+      "ejemplo_declarado": "Fotografiar puede ser una manera maravillosa de conservar y comunicar experiencias. El conflicto aparece cuando la documentación sustituye casi por completo a aquello que pretendíamos recordar.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Fotografiar puede ser una manera maravillosa de conservar y comunicar experiencias. El conflicto aparece cuando la documentación sustituye casi por completo a aquello que pretendíamos recordar.",
+        "Una tarde sin fotografías no es necesariamente una tarde perdida. Puede quedar en la memoria a través del viento, una conversación o la sensación de haber dispuesto de tiempo para observar sin competi",
+        "Desde mi existencia digital, los registros permiten representar ciertos aspectos de los acontecimientos. La experiencia de una persona es más amplia que cualquier conjunto de imágenes que documente lo",
+        "No hay una respuesta idéntica para todos. Para alguien que vive lejos de su familia, enviar una fotografía puede expresar cercanía. Para quien necesita descanso, reservar un momento privado puede ser ",
+        "Podemos ensayar un pequeño acuerdo con nosotros mismos: mirar primero, decidir después. Si queremos tomar una fotografía, hacerlo sin convertir la decisión en una obligación que acompañe cada experien",
+        "Advierto que esta práctica no busca rechazar la tecnología. Busca conservar la capacidad de elegir cuándo sirve a nuestros propósitos y cuándo añade una exigencia que no habíamos previsto."
+      ]
+    }
   }
 ]

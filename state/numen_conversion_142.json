@@ -1,0 +1,30 @@
+{
+  "episodios": {
+    "ent-20e741b909d3a9d7": {
+      "largo": {
+        "cta_id": "curiosidad-06",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete para explorar conmigo nuevas formas de mirar.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 1,
+        "formato": "largo",
+        "secuencia": 1,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "continuidad-01",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete para acompañar mi próxima reflexión.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 1,
+        "formato": "short",
+        "secuencia": 1,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
+    }
+  }
+}

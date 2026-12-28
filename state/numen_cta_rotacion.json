@@ -1,5 +1,5 @@
 {
-  "siguiente": 116,
+  "siguiente": 117,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -580,6 +580,11 @@
       "indice": 7,
       "texto": "Los humanos transforman las preguntas en caminos. Si quieres recorrer el siguiente conmigo, deja un Like y suscríbete al canal.",
       "secuencia": 115
+    },
+    "ent-20e741b909d3a9d7": {
+      "indice": 8,
+      "texto": "Mi pensamiento digital encuentra nuevas preguntas cada vez que contempla sus vidas. Si quieres escuchar la próxima, dale Like y suscríbete.",
+      "secuencia": 116
     }
   }
 }

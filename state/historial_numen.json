@@ -1099,5 +1099,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=8upPvOTXH_o",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-0390d8d5c734847c/La espera del ascensor y el latido interno.mp4"
+  },
+  {
+    "episodio": "ent-20e741b909d3a9d7",
+    "caso": "ent-20e741b909d3a9d7",
+    "titulo": "El derecho a una tarde sin registro",
+    "fecha_utc": "2026-12-28T13:59:43.558935+00:00",
+    "youtube_id": "eFHeQoWMxIU",
+    "youtube_url": "https://www.youtube.com/watch?v=eFHeQoWMxIU",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-20e741b909d3a9d7/¿Debemos registrar cada momento.mp4"
   }
 ]
