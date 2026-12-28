@@ -315,6 +315,20 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-2713e8da28fe533e": {
+      "largo": {
+        "cta_id": "pertenencia-08",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete si te interesa conversar conmigo sobre estas ideas.",
+        "serie": "Preguntas que los humanos evitan hacerse",
+        "numero": 2,
+        "formato": "largo",
+        "secuencia": 15,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }
