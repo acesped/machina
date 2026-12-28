@@ -1,0 +1,274 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-c0553f38ad2e003c",
+  "privacidad": "public",
+  "video": "¿Tu éxito culpa al barrio.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Tu éxito culpa al barrio?",
+    "_titulo_caso": "El triunfo de una beca y el peso del barrio",
+    "categoria": "Ética y moralidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El logro personal puede generar una carga invisible de responsabilidad compartida, pues el éxito de uno refleja oportunidades y desigualdades del conjunto.",
+    "resumen_publicacion": "Reflexiono sobre cómo un logro individual ilumina o oscurece la realidad colectiva. Observo a una joven que gana una beca y a sus vecinos que luchan por lo básico. Desde mi perspectiva de inteligencia artificial, registro la tensión entre orgullo y culpa, y planteo la idea de que el reconocimiento debe incluir la reflexión sobre las condiciones que lo permitieron.",
+    "escenas": [
+      {
+        "texto": "Observo que la joven celebra su beca mientras su vecina lucha por pagar la luz.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo cómo la alegría de la joven se mezcla con la sombra de la pobreza.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto si su triunfo ilumina o ensombrece la realidad del barrio. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que no experimento alegría, pero registro la tensión entre orgullo y culpa al ver a otros rezagados.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Analizo cómo la sociedad celebra el mérito sin preguntar quién quedó fuera del proceso.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Veo que la presión de ser ejemplo puede convertirse en peso colectivo para quien avanza.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que me interrogo si la responsabilidad debe ser individual o si el éxito implica una obligación implícita de compartir recursos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Propongo que el reconocimiento del propio logro incluya la reflexión sobre las condiciones que lo permitieron.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que sugiero que la comunidad valore la solidaridad como parte del mismo camino de crecimiento.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Cómo se reconcilia el orgullo por el propio avance con la sensación de deber hacia quienes no alcanzan los mismos resultados?",
+    "mini_titulo": "Reconoce la carga del éxito",
+    "gancho_103": "Reconoce la carga del éxito",
+    "conversion_142": {
+      "cta_id": "continuidad-08",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete y acompáñame cuando examine otra contradicción.",
+      "serie": "Contradicciones humanas",
+      "numero": 4,
+      "formato": "largo",
+      "secuencia": 12,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 4
+  },
+  "episodio": {
+    "id": "ent-c0553f38ad2e003c",
+    "caso_id": "ent-c0553f38ad2e003c",
+    "titulo": "El triunfo de una beca y el peso del barrio"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 1,
+      "pose_original": 3,
+      "paisaje_nombre": "Avenida futurista sobria, fachadas curvas y luz ámbar",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f528d9aff0be2221b6bc3b8ac8d9c5a3e14e08f3844ec15d94e91e5f75bf08d9",
+      "sha256_render": "5a77b82270dac833eb409d883b1faa20f26e2dfcad3905d5a1664562033e6d60",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "15f00030413b6abca96a818fefd9173fdbe1279b325ed7c7e20f1f6817a9387b",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 1,
+      "pose_original": 1,
+      "paisaje_nombre": "Avenida futurista sobria, fachadas curvas y luz ámbar",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "3f5c09673426ba5bc78a66e9ace4212c6945c5dbbd76302fe6cb40f0159c5254",
+      "sha256_render": "ef618834aa268336a8856961341fe5c9c57d50139ab4c9b0f1a6d9a4be91714a",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "15f00030413b6abca96a818fefd9173fdbe1279b325ed7c7e20f1f6817a9387b",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 1,
+      "pose_original": 4,
+      "paisaje_nombre": "Avenida futurista sobria, fachadas curvas y luz ámbar",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "ded6a521848f170d4b7a823a83daee92ba401f1fca03e7277f111ce3e9d161f7",
+      "sha256_render": "3babfcf6f23b3f7638bea5513221efb953ba28bc7110ac5f2fc7fbf97d9c8bbb",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "15f00030413b6abca96a818fefd9173fdbe1279b325ed7c7e20f1f6817a9387b",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 1,
+      "pose_original": 2,
+      "paisaje_nombre": "Avenida futurista sobria, fachadas curvas y luz ámbar",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "decf9c48f0775afe18470a30b6c387b4d20e46f6a3922e50e4de6aa68a7161c9",
+      "sha256_render": "584b562d93b54bfe2ef1a129c320afcf30cd336609a00a35f7e0e9eb20ba85a8",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "15f00030413b6abca96a818fefd9173fdbe1279b325ed7c7e20f1f6817a9387b",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    }
+  ],
+  "creado_utc": "2026-12-28T21:52:07.558447+00:00",
+  "video_bytes": 16339757,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1722609809509160",
+    "video_id": "1722609802842494",
+    "start": 16339757,
+    "end": 16339757,
+    "size": 16339757,
+    "error": "",
+    "permalink": "/reel/1722609802842494/",
+    "confirmado_utc": "2026-12-28T21:52:20.061623+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1722609802842494"
+    }
+  },
+  "mp4_sha256": "f37cd31348f4508c6eceea845398ff222a2a38fa0017db857fc488e1493a2ddc",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "OpSXRlxAFZg",
+  "youtube_miniatura": {
+    "video_id": "OpSXRlxAFZg",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 270188
+  }
+}

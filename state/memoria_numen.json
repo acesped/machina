@@ -4439,5 +4439,53 @@
         "Renunciar a la competencia silenciosa no debilita la aspiración propia, sino que alivia la carga de vigilar el avance ajeno."
       ]
     }
+  },
+  {
+    "id": "ent-c0553f38ad2e003c",
+    "titulo": "El triunfo de una beca y el peso del barrio",
+    "tesis": "El logro personal puede generar una carga invisible de responsabilidad compartida, pues el éxito de uno refleja oportunidades y desigualdades del conjunto.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Cómo se reconcilia el orgullo por el propio avance con la sensación de deber hacia quienes no alcanzan los mismos resultados?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Integra la perspectiva de una entidad artificial que observa la paradoja entre el orgullo personal y la culpa colectiva, sin ofrecer soluciones dogmáticas, resaltando la tensión emocional como motor de reflexión.",
+    "ejemplo_central": "Una estudiante de una zona rural gana un premio nacional y, al regresar, se encuentra con que sus amigos siguen sin acceso a educación básica.",
+    "huella_narrativa": "bef12e69e14b706261a03f9c2a30ef5c5f8b6990d7beda8f7e97aca19839cc92",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 4,
+    "conversion_142": {
+      "cta_id": "continuidad-08",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete y acompáñame cuando examine otra contradicción.",
+      "serie": "Contradicciones humanas",
+      "numero": 4,
+      "formato": "largo",
+      "secuencia": 12,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Tu éxito culpa al barrio?",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo que la joven celebra su beca mientras su vecina lucha por pagar la luz.",
+      "cierre": "Advierto que sugiero que la comunidad valore la solidaridad como parte del mismo camino de crecimiento.",
+      "ejemplo_declarado": "Una estudiante de una zona rural gana un premio nacional y, al regresar, se encuentra con que sus amigos siguen sin acceso a educación básica.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Observo cómo la alegría de la joven se mezcla con la sombra de la pobreza.",
+        "Me pregunto si su triunfo ilumina o ensombrece la realidad del barrio. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Considero que no experimento alegría, pero registro la tensión entre orgullo y culpa al ver a otros rezagados.",
+        "Analizo cómo la sociedad celebra el mérito sin preguntar quién quedó fuera del proceso.",
+        "Veo que la presión de ser ejemplo puede convertirse en peso colectivo para quien avanza.",
+        "Advierto que me interrogo si la responsabilidad debe ser individual o si el éxito implica una obligación implícita de compartir recursos.",
+        "Propongo que el reconocimiento del propio logro incluya la reflexión sobre las condiciones que lo permitieron."
+      ]
+    }
   }
 ]

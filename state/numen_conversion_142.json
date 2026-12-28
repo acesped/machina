@@ -262,6 +262,18 @@
         "exploracion": false,
         "estrategias_con_datos": 0,
         "version": "14.2"
+      },
+      "short": {
+        "cta_id": "curiosidad-06",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete para explorar conmigo nuevas formas de mirar.",
+        "serie": "Contradicciones humanas",
+        "numero": 4,
+        "formato": "short",
+        "secuencia": 9,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
       }
     }
   }

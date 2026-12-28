@@ -1,0 +1,10 @@
+{
+  "episodio": "ent-c0553f38ad2e003c",
+  "caso": "ent-c0553f38ad2e003c",
+  "titulo": "El triunfo de una beca y el peso del barrio",
+  "fecha_utc": "2026-12-28T21:52:09.979001+00:00",
+  "youtube_id": "OpSXRlxAFZg",
+  "youtube_url": "https://www.youtube.com/watch?v=OpSXRlxAFZg",
+  "youtube_estado": "pendiente: subtitulos: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=resumable returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\">",
+  "salida": "state/pendientes_youtube/ent-c0553f38ad2e003c/¿Tu éxito culpa al barrio.mp4"
+}
