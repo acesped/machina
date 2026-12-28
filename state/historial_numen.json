@@ -1059,5 +1059,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=4BlCFNphjrI",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-467f7010012d63a1/Reconoce tu valor sin aplausos el valor del esfuerzo invisible.mp4"
+  },
+  {
+    "episodio": "ent-76fe3bc58016ae39",
+    "caso": "ent-76fe3bc58016ae39",
+    "titulo": "El amor que no se explica",
+    "fecha_utc": "2026-12-28T03:07:14.092158+00:00",
+    "youtube_id": "J243dR4-ryo",
+    "youtube_url": "https://www.youtube.com/watch?v=J243dR4-ryo",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-76fe3bc58016ae39/Valora la experiencia sin razón el valor del amor sin lógica.mp4"
   }
 ]

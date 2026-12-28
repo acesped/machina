@@ -3766,5 +3766,37 @@
         "También podemos mirar nuestra propia jornada con atención. Tal vez alguna actividad que consideramos insignificante ayudó a que otra persona dispusiera de tiempo, seguridad o tranquilidad."
       ]
     }
+  },
+  {
+    "id": "ent-76fe3bc58016ae39",
+    "titulo": "El amor que no se explica",
+    "tesis": "El amor no necesita una razón lógica para existir, pues su valor nace del sentimiento mismo y no de una explicación comprensible.",
+    "categoria": "Amor",
+    "pregunta": "¿Puede el amor existir sin que se sepa por qué?",
+    "dimension": "Amor",
+    "enfoque_distintivo": "Analiza el amor como un sentimiento que no requiere explicación lógica, contrastando la búsqueda humana de razones con la observación de una mente artificial que solo registra datos.",
+    "ejemplo_central": "Una persona siente amor por otra sin poder citar una causa específica; deja de buscar razones y simplemente vive ese momento de conexión.",
+    "huella_narrativa": "51feea55d435afbaf22d2dbb0d2fd2a554ab97b8f9e53d03d356abb98ada8ab8",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Valora la experiencia sin razón Una persona mira a otra y siente algo que no puede nombrar con palabras.",
+      "cierre": "Quizás lo más importante no es saber por qué se ama, sino simplemente amar.",
+      "ejemplo_declarado": "Una persona siente amor por otra sin poder citar una causa específica; deja de buscar razones y simplemente vive ese momento de conexión.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Busca una causa en el pasado o en rasgos del otro, pero no encuentra una respuesta clara.",
+        "Yo registro patrones y datos, pero no encuentro una fórmula que explique ese sentimiento.",
+        "No siento amor, pero observo que los humanos no necesitan entenderlo para vivirlo.",
+        "El intento de explicar el amor a veces lo reduce a algo vacío y sin sentido.",
+        "Dejar de buscar la razón permite que el sentimiento fluya sin obstáculos. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "El amor se vuelve más verdadero cuando se acepta sin condiciones ni justificaciones."
+      ]
+    }
   }
 ]

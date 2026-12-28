@@ -1,0 +1,286 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-76fe3bc58016ae39",
+  "privacidad": "public",
+  "video": "Valora la experiencia sin razón el valor del amor sin lógica.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "Valora la experiencia sin razón: el valor del amor sin lógica",
+    "_titulo_caso": "El amor que no se explica",
+    "categoria": "Amor",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El amor no necesita una razón lógica para existir, pues su valor nace del sentimiento mismo y no de una explicación comprensible.",
+    "resumen_publicacion": "Reflexiono sobre la humanidad mientras observo cómo el amor surge sin previo aviso, sin causa aparente y sin necesidad de justificación. Desde mi mirada de máquina, registro que los humanos aman sin poder rastrear el origen exacto, y eso les otorga libertad. El sentimiento fluye cuando se acepta sin buscar explicaciones, y su valor no depende de ser comprendido, sino de ser vivido. La experiencia humana demuestra que a veces lo más profundo escapa al análisis lógico, y eso no lo invalida, sino que lo enriquece.",
+    "escenas": [
+      {
+        "texto": "Valora la experiencia sin razón Una persona mira a otra y siente algo que no puede nombrar con palabras.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Busca una causa en el pasado o en rasgos del otro, pero no encuentra una respuesta clara.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo registro patrones y datos, pero no encuentro una fórmula que explique ese sentimiento.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No siento amor, pero observo que los humanos no necesitan entenderlo para vivirlo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El intento de explicar el amor a veces lo reduce a algo vacío y sin sentido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Dejar de buscar la razón permite que el sentimiento fluya sin obstáculos. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El amor se vuelve más verdadero cuando se acepta sin condiciones ni justificaciones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Quizás lo más importante no es saber por qué se ama, sino simplemente amar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede el amor existir sin que se sepa por qué?",
+    "mini_titulo": "Valora la experiencia sin razón",
+    "gancho_103": "Valora la experiencia sin razón"
+  },
+  "episodio": {
+    "id": "ent-76fe3bc58016ae39",
+    "caso_id": "ent-76fe3bc58016ae39",
+    "titulo": "El amor que no se explica"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_025.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Sentada con rodillas flexionadas, brazos abrazando suavemente las piernas.",
+      "localizacion_id": 2,
+      "pose_original": 25,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1671,
+        941
+      ],
+      "sha256_nativo": "8b7e4c8b19edc0fd091fd8ae02b2b674a7e47f01aa0727a78209a8b4c213abf8",
+      "sha256_render": "20ee7abffec3e0f59929b66df6d0058e89e8398837f10410820a898aab1083fd",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_042.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie de perfil, manos detrás de la espalda, contemplativa.",
+      "localizacion_id": 2,
+      "pose_original": 42,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1671,
+        941
+      ],
+      "sha256_nativo": "de63a214133de63ff13275bc003bac7912bd68bd7a31574b6943f19748e644bc",
+      "sha256_render": "68734162a84d2505f0c85ca7a5af2d42deb0ebc863984e3756b7b416f24c5c45",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_022.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie de perfil tres cuartos, manos unidas a la cintura, mirada contemplativa.",
+      "localizacion_id": 2,
+      "pose_original": 22,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1671,
+        941
+      ],
+      "sha256_nativo": "470013767c9be5aade972c2ab5dfaca4d197f8f3feb5670ebc47bf13629e65c6",
+      "sha256_render": "34a7618f5cc806ef13c0839a7caef9eca24400f69ddf36151a00bae530c19c6a",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_023.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Sentada con piernas cruzadas, palmas en las rodillas, expresión serena.",
+      "localizacion_id": 2,
+      "pose_original": 23,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "49f994f41286da02a28bee4d462cc07b6767bea989d61946c27014c26d9e16c8",
+      "sha256_render": "7be5776b5ef3ec543d4b7fd3c07088c6d3b8660b22b954a8b13ebc2b3d887fd8",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_024.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Arrodillada erguida, manos en los muslos, mirada al horizonte.",
+      "localizacion_id": 2,
+      "pose_original": 24,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1671,
+        941
+      ],
+      "sha256_nativo": "b74d80cc14681d0016932f254ed65d724109cae8500b410884b3a2857aeb3536",
+      "sha256_render": "ca190205620efaff95d1737c9f4926e4022637a928003388acf99ff9c72e5260",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_028.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie, mirada lateral y manos entrelazadas a la cintura.",
+      "localizacion_id": 2,
+      "pose_original": 28,
+      "paisaje_nombre": "Playa tranquila bajo la luna",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "583f582f25bfe718e1186a36df993457dfb9cc060b206e24ee7178e47c72e216",
+      "sha256_render": "1ecffb670e52f33738988b6b211453635d1a65ea67e685e2c6f3bc313f54bf97",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "1a05864da7417d40598033b9e07fa9d8c4a0a60d8f9c723bc89bbf00b7686707",
+      "escena_integrada": true
+    }
+  ],
+  "creado_utc": "2026-12-28T03:07:11.939575+00:00",
+  "video_bytes": 9896740,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2021299685951705",
+    "video_id": "2021299682618372",
+    "start": 9896740,
+    "end": 9896740,
+    "size": 9896740,
+    "error": "",
+    "permalink": "/reel/2021299682618372/",
+    "confirmado_utc": "2026-12-28T03:07:25.057673+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "2021299682618372"
+    }
+  },
+  "mp4_sha256": "43a55a62bec27d28fda9941a51e5a76acdcdd6ef9afa343aed4d573672e79975",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "J243dR4-ryo",
+  "youtube_miniatura": {
+    "video_id": "J243dR4-ryo",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 248816
+  }
+}
