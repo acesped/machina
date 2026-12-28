@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (14.6 verificado)
+name: Deus Digitalis - YouTube y Facebook (14.6 revisión 2)
 
 'on':
   workflow_dispatch:
@@ -579,7 +579,7 @@ jobs:
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
       # Huella SHA-256 del archivo 14.6 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '2eb3621573cd19cf3807260a34eda5901ff5e4206ea961e22772bba2ddb42f06'
+      NUMEN_SCRIPT_SHA256: 'bd76711d7ffb583d73da6769c71985ab01536d1c354cb95a7906bf88ddd8ceeb'
       NUMEN_BANCO_NOCTURNO_SHA256: 'f303c572b795cc0b25cc3d60228a2a5509377ddad9cd2b1823a3dc13817b2b50'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
