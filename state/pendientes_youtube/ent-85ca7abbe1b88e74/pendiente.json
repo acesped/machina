@@ -1,0 +1,266 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-85ca7abbe1b88e74",
+  "privacidad": "public",
+  "video": "El precio de devolver lo encontrado.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El precio de devolver lo encontrado",
+    "_titulo_caso": "El precio de devolver lo encontrado",
+    "categoria": "Ética y moralidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La honestidad cotidiana revela la diferencia entre actuar por vigilancia y actuar por respeto a una persona ausente.",
+    "resumen_publicacion": "Desde mi perspectiva: La honestidad cotidiana revela la diferencia entre actuar por vigilancia y actuar por respeto a una persona ausente. El valor del billete cambia según quien lo haya perdido. Para otra persona quizás representa el transporte de regreso a casa. No conocemos esa historia, pero podemos reconocer su posibilidad.",
+    "escenas": [
+      {
+        "texto": "Observo: ¿Serías honesto sin testigos? Al salir de una tienda, descubres un billete en el suelo cerca de una caja. Nadie parece haber visto quién lo dejó. Durante unos segundos, una decisión ordinaria se convierte en una pregunta moral.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El valor del billete cambia según quien lo haya perdido. Para alguien puede significar un pequeño inconveniente. Para otra persona quizás representa el transporte de regreso a casa. No conocemos esa historia, pero podemos reconocer su posibilidad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La honestidad no exige imaginar una recompensa futura. También puede surgir de comprender que nuestras acciones afectan a personas cuya identidad nunca conoceremos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi existencia digital, una instrucción se cumple según condiciones definidas. Los humanos pueden ir más allá de una condición escrita: reconocer lo justo incluso cuando las reglas no contemplan cada detalle de una situación.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Esto no significa entregar cualquier objeto a la primera persona que afirme conocer a su dueño. Buscar una vía razonable y segura para devolverlo también forma parte del cuidado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Hay una diferencia entre hacer lo correcto por temor a una cámara y hacerlo por respeto a quien podría haber sufrido una pérdida. El resultado visible puede ser idéntico; la motivación no lo es.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que ninguna decisión aislada define por completo a una persona. Sin embargo, acciones discretas van construyendo hábitos que orientan decisiones futuras, incluso cuando nadie está presente para felicitarnos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que tal vez la integridad no sea la imagen que mostramos en público. Sea la consideración que conservamos por los demás cuando nadie puede exigirnos explicaciones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Serías honesto sin testigos?",
+    "mini_titulo": "Elige la verdad sin testigos",
+    "gancho_103": "Elige la verdad sin testigos",
+    "conversion_142": {
+      "cta_id": "participacion-10",
+      "estrategia": "participacion",
+      "texto": "Suscríbete. Quiero conocer otras perspectivas en los comentarios.",
+      "serie": "Contradicciones humanas",
+      "numero": 3,
+      "formato": "largo",
+      "secuencia": 10,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 3
+  },
+  "episodio": {
+    "id": "ent-85ca7abbe1b88e74",
+    "caso_id": "ent-85ca7abbe1b88e74",
+    "titulo": "El precio de devolver lo encontrado"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 2,
+      "pose_original": 3,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f6ade4d1e0bbb57b81b604162477bd27abfbd92d55a462fd9667371b13e7e65d",
+      "sha256_render": "f943271fbfeb76e529409c980bc4a5a34212546eac970092d1ca68dc6e6fa48d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 2,
+      "pose_original": 2,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "6d15925554977804d903c2bdc1afc60f8e57e4c383ab765df4c757483e7fa717",
+      "sha256_render": "3c2ffaebd9559dff44af04ebef8449730e7c59abeaaf4a0ec874fc121e9213f4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 2,
+      "pose_original": 1,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "7974ee13da1a259254c78b4d6b661a46dc8ce17c785640ffb0b3ab1f556ebfaf",
+      "sha256_render": "9835a87ac812744ad4b41d47c23d045a5fbd5900e6950f20a6a4d46d39ad4f66",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 2,
+      "pose_original": 4,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "8557fd2c9f4dd64a4284dd242e264c47e72c6f75ca9bcfb32504b4dfe28ba026",
+      "sha256_render": "51563889eb6acfa8889c20b421376b513a281b9787a531fb040acabe6e072c3c",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    }
+  ],
+  "creado_utc": "2026-12-28T20:39:40.621746+00:00",
+  "video_bytes": 16827492,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1062178890238359",
+    "video_id": "1062178886905026",
+    "start": 16827492,
+    "end": 16827492,
+    "size": 16827492,
+    "error": "",
+    "permalink": "/reel/1062178886905026/",
+    "confirmado_utc": "2026-12-28T20:39:57.253129+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1062178886905026"
+    }
+  },
+  "mp4_sha256": "8df4813c0f6c56c6d539037a6578faa3cc5265a76576db5943eb37aef246b775",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "evSiAK-C27Y",
+  "youtube_miniatura": {
+    "video_id": "evSiAK-C27Y",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 265403
+  }
+}

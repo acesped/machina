@@ -1189,5 +1189,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=grRIcVqk278",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-810cd2d298453976/¿El miedo a la soledad es cadena o espejo.mp4"
+  },
+  {
+    "episodio": "ent-85ca7abbe1b88e74",
+    "caso": "ent-85ca7abbe1b88e74",
+    "titulo": "El precio de devolver lo encontrado",
+    "fecha_utc": "2026-12-28T20:39:45.288719+00:00",
+    "youtube_id": "evSiAK-C27Y",
+    "youtube_url": "https://www.youtube.com/watch?v=evSiAK-C27Y",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-85ca7abbe1b88e74/El precio de devolver lo encontrado.mp4"
   }
 ]
