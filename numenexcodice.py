@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.16
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.17
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.16 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.17 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.16', flush=True)
+        print('NUMEN_VERSION=14.17', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47531,7 +47531,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.16'
+VERSION_SCRIPT = '14.17'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50429,7 +50429,8 @@ def _v101_diagnostico():
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
     print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
-    print('NUMEN LARGOS 14.10 | localizaciones completas IA:',len(_v149_banco_nordico(_v129_banco()[1])),'/50 | 17 escenas originales seleccionadas por coherencia facial | sin recortes ni API de imágenes',flush=True)
+    originales=_v149_banco_nordico(_v129_banco()[1]);activos=_v157_banco_activo(originales)
+    print('NUMEN LARGOS 14.17 | localizaciones activas:',len(activos),'/50 |',sum(map(len,activos.values())),'escenas originales | 75% ciudades con profundidad de campo nativa, 25% playa estrellada | avenida nítida excluida | sin recortes ni API de imágenes',flush=True)
     print('NUMEN BANCO LEGADO 11.0 (no activo en largos) |',len(_v103_banco()),'/100 | generación de pago no activa en producción | ilustraciones individuales integradas:',len(NUMEN_META_107),flush=True)
     print('NUMEN NATIVO | originales 1920x1080:',len(NUMEN_RUBIA),'| nuevas fuentes:',{i:info['resolucion_nativa'] for i,info in NUMEN_META_107.items()},flush=True)
     print('NUMEN PORTADAS 14.14 |',len(_V149_PORTADAS),'retratos originales 23/25/26/27 | rotación sin repetición | Short: referencia original 25 adaptada a vertical | calidez dorada completa 12.4',flush=True)
@@ -53672,19 +53673,46 @@ def _v129_banco():
 def _v129_huella_grupo(g,escenas):
     return hashlib.sha256((str(g)+'|'+ '|'.join(escenas[i][1] for i in sorted(escenas))).encode()).hexdigest()
 
-# 14.12: original integrated 14.5 visual treatment; no artificial blur or focus mask.
+# 14.17: Curate the *original photograph-like depth of field* of 14.5.
+# The full bank is unchanged, but the crisp avenue (group 1) is not eligible
+# for new renders. No segmentation, blur filter, new faces or image API.
+_V157_POLITICA='14.17_urbano_difuminado_nativo'
+_V157_URBANOS=(2,3)  # terrazas y paseo junto a canal originales 14.5
+_V157_CICLO=(2,3,2,36,3,2,3,36)
+
+def _v157_banco_activo(banco):
+    ids=set(_V157_CICLO)
+    if not ids<=set(banco):raise FondoHDNoDisponible('Faltan las localizaciones originales difuminadas de la versión 14.5.')
+    if any(len(banco[g])<4 for g in ids):raise FondoHDNoDisponible('Grupo original insuficiente para paisaje difuminado.')
+    return {g:banco[g] for g in banco if g in ids}
+
+def _v157_elegir_localizacion(banco,eid,estado):
+    reg=estado.get(eid,{})
+    g=reg.get('fondos',[None])[0] if reg.get('fondos') else None
+    # Keep accepted existing reservations and their episode identity. Historical
+    # crisp avenue reservations are no longer valid for a new render.
+    if g in banco:
+        sec=reg.get('secuencia_visual_157',0)
+        return g,sec if isinstance(sec,int) and sec>=0 else 0
+    sec=max((v.get('secuencia_visual_157',0) for k,v in estado.items()
+             if k!=eid and isinstance(v,dict) and v.get('politica_visual_157')==_V157_POLITICA
+             and isinstance(v.get('secuencia_visual_157'),int)),default=0)+1
+    return _V157_CICLO[(sec-1)%len(_V157_CICLO)],sec
+
+# Original integrated 14.5 visual treatment; no artificial blur or focus mask.
 def _v129_visual(d,carpeta):
     import io
     from PIL import Image,ImageOps
     carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
     catalogo,banco=_v129_banco()
-    banco=_v149_banco_nordico(banco)
+    banco_original=_v149_banco_nordico(banco)
+    banco=_v157_banco_activo(banco_original)
     from numen_nocturnos import CATEGORIAS
     estado=_ent_read(_V129_STATE,{})
     if not isinstance(estado,dict):raise ValueError('Estado nocturno integrado inválido.')
     eid=d['id'];reg=estado.get(eid,{})
-    g=reg.get('fondos',[None])[0] if reg.get('fondos') else None
-    if g not in banco:g=_v129_orden(banco,eid,estado,'fondos')[0]
+    g,secuencia=_v157_elegir_localizacion(banco,eid,estado)
+    perfil='ciudad_difuminada_nativa' if g in _V157_URBANOS else 'playa_nocturna_original'
     escenas=banco[g];huella=_v129_huella_grupo(g,escenas)
     cantidad=min(6,len(escenas))
     slots=reg.get('posturas') or _v129_orden(escenas,eid,estado,'posturas')[:cantidad]
@@ -53704,10 +53732,10 @@ def _v129_visual(d,carpeta):
            'postura_descripcion':pose,'localizacion_id':g,'pose_original':i,'paisaje_nombre':catalogo[g],
            'paisaje_id':g,'sin_cosmos_revisado':True,'resolucion_nativa':dim,'sha256_nativo':sha,
            'sha256_render':hashlib.sha256(p.read_bytes()).hexdigest(),'paisaje_nocturno':True,
-           'grupo_integrado_sha256':huella,'escena_integrada':True,'familia_nocturna':CATEGORIAS[g],'revision_paisaje':'14.5_noches_calidas','acabado_visual_152':'14.5_original','desenfoque_adicional':False}
+           'grupo_integrado_sha256':huella,'escena_integrada':True,'familia_nocturna':CATEGORIAS[g],'revision_paisaje':'14.5_noches_calidas','acabado_visual_152':'14.5_original','desenfoque_adicional':False,'politica_visual_157':_V157_POLITICA,'perfil_fondo_157':perfil}
         _V115_CRED_ACTIVOS[c['sha256_render']]=dict(c)
         fotos.append(p);creditos.append(c)
-    estado[eid]={'fondos':[g],'posturas':slots,'grupo_integrado_sha256':huella}
+    estado[eid]={'fondos':[g],'posturas':slots,'grupo_integrado_sha256':huella,'politica_visual_157':_V157_POLITICA,'secuencia_visual_157':secuencia}
     _cola_json(_V129_STATE,estado)
     shutil.copyfile(fotos[-1],carpeta/'cta_terrestre.jpg')
     _cola_json(carpeta/'creditos_imagenes.json',creditos)
@@ -53718,15 +53746,16 @@ def _v129_visual(d,carpeta):
         'localizacion_nombre':catalogo[g],'localizacion_consistente':True,'localizaciones_completas':len(banco),
         'paisaje_nocturno':True,'grupo_integrado_sha256':huella,'escena_integrada':True,'capas_superpuestas':False,
         'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA,'identidad_visual_149':True,
+        'politica_visual_157':_V157_POLITICA,'perfil_fondo_157':perfil,'secuencia_visual_157':secuencia,'localizaciones_archivadas':len(banco_original),'grupos_urbanos_difuminados':list(_V157_URBANOS),
         'acabado_visual_152':{'revision':'14.5_original','escenas':len(slots),'desenfoque_adicional':False,'mascara_enfoque':False,'mezcla_color':0.20}})
-    print(f'BANCO NOCTURNO 14.5 | {len(banco)}/50 localizaciones completas | {CATEGORIAS[g]} | {catalogo[g]} | {len(slots)} escenas IA íntegras, sin capas',flush=True)
+    print(f'BANCO NOCTURNO 14.17 | {len(banco)}/50 activas | {perfil} | {catalogo[g]} | {len(slots)} escenas IA originales, sin capas ni desenfoque añadido',flush=True)
     return fotos,creditos,[str(fotos[i%len(fotos)]) for i in range(len(d['escenas']))],[]
 
 def _v129_catalogo():
     catalogo,banco=_v129_banco()
-    banco=_v149_banco_nordico(banco)
+    original=_v149_banco_nordico(banco);banco=_v157_banco_activo(original)
     from numen_nocturnos import CATEGORIAS
-    return [{'id':i,'nombre':nombre,'familia':CATEGORIAS[i],'disponible':i in banco,'escenas_completas':len(banco.get(i,{}))} for i,nombre in catalogo.items()]
+    return [{'id':i,'nombre':nombre,'familia':CATEGORIAS[i],'disponible':i in banco,'archivado':i in original and i not in banco,'escenas_completas':len(banco.get(i,{}))} for i,nombre in catalogo.items()]
 
 def _v129_test():
     import tempfile
@@ -53735,11 +53764,16 @@ def _v129_test():
     catalogo,banco=_v129_banco()
     from numen_nocturnos import CATEGORIAS
     assert len(catalogo)==50 and len(banco)>=3 and {CATEGORIAS[g] for g in banco}=={'ciudad_futurista','playa_solitaria_estrellada'}
-    banco=_v149_banco_nordico(banco)
+    banco=_v157_banco_activo(_v149_banco_nordico(banco))
     estado={};seq=[]
-    for n in range(len(banco)+1):
-        eid=str(n);g=_v129_orden(banco,eid,estado,'fondos')[0];seq.append(g);estado[eid]={'fondos':[g]}
-    assert len(set(seq[:-1]))==len(banco) and seq[-1]!=seq[-2]
+    for n in range(16):
+        eid=str(n);g,sec=_v157_elegir_localizacion(banco,eid,estado);seq.append(g)
+        estado[eid]={'fondos':[g],'politica_visual_157':_V157_POLITICA,'secuencia_visual_157':sec}
+        assert _v157_elegir_localizacion(banco,eid,estado)==(g,sec)
+    assert tuple(seq)==_V157_CICLO*2 and sum(g in _V157_URBANOS for g in seq)==12
+    assert 1 not in seq and all(a!=b for a,b in zip(seq,seq[1:]))
+    assert _v157_elegir_localizacion(banco,'legado',{'legado':{'fondos':[1]}})==(2,1)
+    assert _v157_elegir_localizacion(banco,'legado',{'legado':{'fondos':[36]}})==(36,0)
     with tempfile.TemporaryDirectory() as td:
         root=Path(td)
         with patch(__name__+'._V129_STATE',root/'estado.json'):
@@ -53752,7 +53786,7 @@ def _v129_test():
                 assert meta['capas_superpuestas'] is False and all(_credito_recurso_visual_valido(x) for x in c)
                 for p in fotos:
                     with Image.open(p) as im:assert im.size==(1920,1080) and im.mode=='RGB'
-    print('PRUEBA 14.5 OK | ciudades futuristas, playas solitarias estrelladas; cuatro a seis posturas por grupo, rotación, créditos y resolución.',flush=True)
+    print('PRUEBA 14.17 OK | 16 reservas: 12 urbanas originales y 4 de playa; sin avenida nítida, sin repetición consecutiva, créditos y resolución.',flush=True)
 
 
 # ================== 14.0 | ENGAGEMENT EDITORIAL ==================
@@ -55347,8 +55381,10 @@ def _v152_test():
     from PIL import Image,ImageOps
     from unittest.mock import patch
     catalogo,banco=_v129_banco()
-    banco=_v149_banco_nordico(banco)
-    assert len(banco)==4 and sum(map(len,banco.values()))==17
+    original=_v149_banco_nordico(banco)
+    assert len(original)==4 and sum(map(len,original.values()))==17
+    banco=_v157_banco_activo(original)
+    assert set(banco)=={2,3,36} and sum(map(len,banco.values()))==13
     with tempfile.TemporaryDirectory() as td:
         root=Path(td)
         with patch(__name__+'._V129_STATE',root/'estado.json'):
@@ -55371,7 +55407,9 @@ def _v152_test():
                 meta=_ent_read(root/str(g)/'PLANOS_115.json',{})
                 assert meta['acabado_visual_152']=={'revision':'14.5_original','escenas':len(fotos),'desenfoque_adicional':False,'mascara_enfoque':False,'mezcla_color':0.20}
                 assert meta['identidad_visual_149'] and meta['capas_superpuestas'] is False
-    print('SELF-TEST 14.12 OK | 17 JPEG iguales byte a byte a la receta visual 14.5; cuatro localizaciones, rasgos nórdicos y profundidad nativa.',flush=True)
+                assert meta['politica_visual_157']==_V157_POLITICA and meta['grupos_urbanos_difuminados']==[2,3]
+                assert meta['perfil_fondo_157']==('ciudad_difuminada_nativa' if g in _V157_URBANOS else 'playa_nocturna_original')
+    print('SELF-TEST 14.17 OK | 13 JPEG activos iguales byte a byte a la receta visual 14.5; 2 grupos urbanos originales y 1 playa, profundidad nativa.',flush=True)
 
 def _v155_test():
     import tempfile
