@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.21
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.22
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.21 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.22 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.21', flush=True)
+        print('NUMEN_VERSION=14.22', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -4261,16 +4261,19 @@ def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,
          'description':descripcion_validada,
          'categoryId':('28' if _nicho_aeronautico() else '27'),'defaultLanguage':'es',
          'tags':[NICHO[:35], caso['categoria'][:35], caso.get('_titulo_caso',caso['titulo'])[:35]]},
-         'status':{'privacyStatus':YOUTUBE_PRIVACY,'selfDeclaredMadeForKids':False,
+         'status':{'privacyStatus':'private','selfDeclaredMadeForKids':False,
                    'containsSyntheticMedia':ia_requiere_si}}
     # Solo videos nuevos: una vez obtenido el ID, se guarda de inmediato para impedir duplicados.
-    print('YouTube privacidad solicitada al subir:',YOUTUBE_PRIVACY,flush=True)
+    _v160_jpeg(miniatura,'yt_largo')
+    if _v162_ruta(episodio['id'],'yt_largo').exists():raise PublicacionAplazada('Compuerta de publicación existente; no duplicar')
+    print('YouTube privacidad inicial: private | destino:',YOUTUBE_PRIVACY,flush=True)
     solicitud=servicio.videos().insert(part='snippet,status',body=cuerpo,
         media_body=MediaFileUpload(str(video),mimetype='video/mp4',chunksize=8*1024*1024,resumable=True))
     respuesta=subir_reanudable(solicitud,'Subida de vídeo')
     video_id=respuesta.get('id')
     if not video_id:raise RuntimeError('YouTube no devolvió un ID de video. Consultar el canal antes de reintentar la carga.')
-    escribir_registro_publicacion(historial,episodio,caso,video_id,carpeta,'video_subido')
+    q=_v162_registrar(episodio['id'],'yt_largo',video_id,canal,miniatura,YOUTUBE_PRIVACY)
+    escribir_registro_publicacion(historial,episodio,caso,video_id,carpeta,'privado_portada_pendiente')
     print('YouTube: video registrado:',video_id,flush=True)
     # 9.5: la respuesta de escritura puede confirmar el valor enviado.
     estado_ia_respuesta = respuesta.get('status') or {}
@@ -4280,35 +4283,15 @@ def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,
               '| coincide:' , ia_devuelta == ia_requiere_si, flush=True)
     else:
         print('YouTube AI use | valor enviado; la respuesta no lo confirma explícitamente.',flush=True)
-    errores=[]
-    try:
-        subir_miniatura_con_reintentos(servicio,video_id,miniatura,carpeta)
-    except Exception as e:
-        errores.append('miniatura: '+str(e)[:500])
-        print('ERROR: video existente, pero falta miniatura:',e,flush=True)
-    try:
-        # SRT como pista propia; los subtítulos ya están incrustados en el MP4 salvo en CTA.
-        if any('quotaExceeded' in e for e in errores):raise RuntimeError('quotaExceeded: SRT diferido; ya está incrustado en MP4.')
-        servicio.captions().insert(part='snippet',body={'snippet':{
-          'videoId':video_id,'language':'es','name':'Español','isDraft':False}},
-          media_body=MediaFileUpload(str(srt),mimetype='application/octet-stream',resumable=True)).execute()
-        print('Pista SRT en español subida correctamente.',flush=True)
-    except Exception as e:
-        errores.append('subtitulos: '+str(e)[:500])
-        print('AVISO: falló SRT; el video ya existe:',e,flush=True)
-    if any('quotaExceeded' in e for e in errores) and estado_ia_respuesta.get('privacyStatus')==YOUTUBE_PRIVACY:
-        visibilidad={'video_id':video_id,'solicitada':YOUTUBE_PRIVACY,'real':YOUTUBE_PRIVACY,'confirmada':True,'correccion_intentada':False,'origen':'respuesta videos.insert'}
-    else:visibilidad=_youtube_estado_privacidad(servicio,video_id,YOUTUBE_PRIVACY,corregir=True)
-    _cola_json(Path(carpeta)/'PRIVACIDAD_YOUTUBE.json',visibilidad)
-    if not visibilidad['confirmada']:
-        errores.append('privacidad: '+str(visibilidad.get('real') or 'no verificada'))
-    estado='completo' if not errores else 'pendiente: '+' | '.join(errores)
-    escribir_registro_publicacion(historial,episodio,caso,video_id,carpeta,estado)
-    if not visibilidad['confirmada']:
-        raise PublicacionAplazada('Video ya subido (ID '+video_id+'), pero privacidad '+YOUTUBE_PRIVACY+
-            ' no confirmada. Revisar PRIVACIDAD_YOUTUBE.json y YouTube Studio. No se volverá a subir.')
-    if any(err.startswith('miniatura:') for err in errores):
-        print('AVISO | Video confirmado',video_id,'| miniatura pendiente de recuperación; NO repetir subida.',flush=True)
+    rec=_v162_operar(q,servicio=servicio)
+    _cola_json(Path(carpeta)/'MINIATURA_YOUTUBE.json',rec['miniatura'])
+    _cola_json(Path(carpeta)/'PRIVACIDAD_YOUTUBE.json',{'video_id':video_id,'solicitada':YOUTUBE_PRIVACY,'real':rec.get('privacidad_real'),'confirmada':rec['estado']=='confirmado'})
+    escribir_registro_publicacion(historial,episodio,caso,video_id,carpeta,'completo' if rec['estado']=='confirmado' else rec['estado'])
+    if rec['estado']=='confirmado':
+        try:
+            servicio.captions().insert(part='snippet',body={'snippet':{'videoId':video_id,'language':'es','name':'Español','isDraft':False}},media_body=MediaFileUpload(str(srt),mimetype='application/octet-stream',resumable=True)).execute()
+            print('Pista SRT en español subida correctamente.',flush=True)
+        except Exception as e:print('AVISO: SRT opcional no confirmado; subtítulos incrustados:',str(e)[:200],flush=True)
     return video_id
 
 
@@ -5253,6 +5236,9 @@ def _cola_ids():
 
 def _cola_intento(p,d,historial):
     # Check history FIRST: an upload with a returned ID must never be repeated.
+    gate=_v162_ruta(d['episodio']['id'],'yt_largo') if re.fullmatch(r'ent-[0-9a-f]{16}',d['episodio']['id']) else None
+    if gate and gate.exists():
+        rec=_v162_operar(gate);d.update(_v162_sync(rec));return rec['video_id']
     existente=next((r for r in leer_historial(historial) if r.get('episodio')==d['episodio']['id'] and r.get('youtube_id')),None)
     if existente:
         if 'privacidad:' in existente.get('youtube_estado','') or existente.get('youtube_estado')=='video_subido':
@@ -5287,10 +5273,11 @@ def _cola_intento(p,d,historial):
             raise PublicacionAplazada('YouTube alcanzó el límite de subida. Video conservado: '+str(p.parent/d['video'])) from exc
         # Other errors may be after upload; history or manual reconciliation required.
         d['error']=str(exc)[:500];_cola_json(p,d);raise
-    d.update(estado='publicado',youtube_id=vid,youtube_miniatura=_ent_read(p.parent/'MINIATURA_YOUTUBE.json',{}));_cola_json(p,d)
+    rec=_ent_read(gate,{}) if gate else {}
+    d.update(estado=('publicado' if rec.get('estado')=='confirmado' or not rec else rec['estado']),youtube_id=vid,youtube_miniatura=_ent_read(p.parent/'MINIATURA_YOUTUBE.json',{}),youtube_privacidad_real=rec.get('privacidad_real'));_cola_json(p,d)
     # Keep manifest; remove duplicate media only when original still exists locally.
     original=Path(d.get('carpeta_original',''))
-    if not d.get('facebook') and not globals().get('PUBLICAR_EN_FACEBOOK',False) and original.is_dir() and original.resolve()!=p.parent.resolve() and all((original/d[k]).is_file() for k in ('video','miniatura','srt')):
+    if d.get('estado')=='publicado' and not d.get('facebook') and not globals().get('PUBLICAR_EN_FACEBOOK',False) and original.is_dir() and original.resolve()!=p.parent.resolve() and all((original/d[k]).is_file() for k in ('video','miniatura','srt')):
         for archivo in ('PUBLICACION_YOUTUBE.json','DECLARACION_IA_YOUTUBE.json','MINIATURA_YOUTUBE.json','PRIVACIDAD_YOUTUBE.json'):
             if (p.parent/archivo).is_file():shutil.copy2(p.parent/archivo,original/archivo)
         datos=leer_historial(historial)
@@ -47492,7 +47479,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.21'
+VERSION_SCRIPT = '14.22'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50176,25 +50163,32 @@ def _v111_reel(path,short,episodio,marker,sha):
 
 
 def _v111_youtube_short(path,short,caso,creditos,episodio,marker,sha,portada,dest):
+    gate=_v162_ruta(episodio,'yt_short')
+    if gate.exists():
+        return _v162_sync(_v162_operar(gate))
     if marker.exists():
         r=_ent_read(marker,{})
         if not isinstance(r,dict) or not r:return {'estado':'registro_invalido'}
         if r.get('sha256') not in (None,sha):return {'estado':'huella_diferente_no_repetir','youtube_id':r.get('youtube_id')}
         return r
     from googleapiclient.http import MediaFileUpload
-    servicio=youtube_servicio();validar_canal_youtube(servicio)
+    _v160_jpeg(portada,'yt_short')
+    servicio=youtube_servicio();canal=validar_canal_youtube(servicio)
     requerido,_=_numen_declaracion_ia_youtube(caso,creditos)
     cuerpo={'snippet':{'title':short['titulo'],'description':short.get('descripcion') or short['texto']+'\n\n#DeusDigitalis #Shorts #Filosofia','categoryId':'27','defaultLanguage':'es'},
-            'status':{'privacyStatus':YOUTUBE_PRIVACY,'selfDeclaredMadeForKids':False,'containsSyntheticMedia':requerido}}
+            'status':{'privacyStatus':'private','selfDeclaredMadeForKids':False,'containsSyntheticMedia':requerido}}
     r={'estado':'intento_iniciado','episodio':episodio,'sha256':sha}
     _cola_json(marker,r)
     respuesta=subir_reanudable(servicio.videos().insert(part='snippet,status',body=cuerpo,media_body=MediaFileUpload(str(path),mimetype='video/mp4',chunksize=8*1024*1024,resumable=True)),'Subida Short vertical')
-    r.update(estado='subido' if respuesta.get('id') else 'incierto',youtube_id=respuesta.get('id'),fecha_utc=datetime.now(timezone.utc).isoformat())
+    vid=respuesta.get('id')
+    if not vid:return r
+    q=_v162_registrar(episodio,'yt_short',vid,canal,portada,YOUTUBE_PRIVACY)
+    r.update(estado='privado_portada_pendiente',youtube_id=vid,fecha_utc=datetime.now(timezone.utc).isoformat())
     _cola_json(marker,r)
-    if r.get('youtube_id'):
-        try:r['miniatura']=_v102_short_api(servicio,r['youtube_id'],portada,dest)
-        except Exception as exc:r['miniatura']={'estado':'no_confirmada','error_tipo':type(exc).__name__}
-        _cola_json(marker,r)
+    rec=_v162_operar(q,servicio=servicio)
+    r.update(estado='subido' if rec['estado']=='confirmado' else rec['estado'],miniatura=rec['miniatura'],privacidad_real=rec.get('privacidad_real'))
+    _cola_json(marker,r)
+    _cola_json(Path(dest)/'MINIATURA_SHORT_YOUTUBE.json',rec['miniatura'])
     return r
 
 
@@ -50278,7 +50272,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             if YOUTUBE_PRIVACY!='private' and not PERMITIR_PUBLICACION_SIN_REVISION:
                 raise RuntimeError('Publicación sin revisión no autorizada.')
             y=_v111_youtube_short(salida,short,caso,creditos,eid,Path('state/numen_shorts')/(eid+'.json'),sha,portada,dest)
-            r.update(short_youtube_estado=y.get('estado'),short_youtube_id=y.get('youtube_id'),short_youtube_miniatura=y.get('miniatura',{}))
+            r.update(short_youtube_estado=y.get('estado'),short_youtube_id=y.get('youtube_id'),short_youtube_miniatura=y.get('miniatura',{}),short_youtube_privacidad_real=y.get('privacidad_real'))
         except Exception as exc:
             r.update(short_youtube_estado='error_o_incierto',short_youtube_error=type(exc).__name__)
     if fb:
@@ -55828,7 +55822,7 @@ def _v159_short_extractivo(caso,empaque,ref):
 def _v159_quota_previa(eid,caso):
     if caso.get('_recuperacion_159'):return False
     d=_ent_read(AERO_COLA_DIR/eid/'pendiente.json',{})
-    return bool(d.get('estado')=='publicado' and d.get('youtube_id') and (d.get('youtube_miniatura') or {}).get('estado')=='pendiente_cuota')
+    return bool(d.get('youtube_id') and ((d.get('youtube_miniatura') or {}).get('estado')=='pendiente_cuota' or (_ent_read(_v162_ruta(eid,'yt_largo'),{}).get('cuota') is True and d.get('estado')!='publicado')))
 
 def _v159_recuperar_short():
     eid=os.getenv('NUMEN_RECUPERAR_SHORT','').strip()
@@ -56348,10 +56342,234 @@ def _v161_test():
         assert _ent_read(BORRADOR,{})['id']==original['id']
         print('SELF-TEST 14.21 OK | gancho rechazado, archivo íntegro, reserva inédita completa, largo y Short prevalidado, sin modificar tema manual.',flush=True)
 
+# 14.22: compuerta de visibilidad YouTube. El MP4 se inserta privado;
+# solamente una respuesta válida de thumbnails.set permite publicar.
+_V162_COLA=Path('state/numen_visibilidad_162')
+
+def _v162_ruta(eid,tipo):
+    if not re.fullmatch(r'ent-[0-9a-f]{16}',eid) or tipo not in ('yt_largo','yt_short'):
+        raise ValueError('Identidad de compuerta de portada inválida')
+    return _V162_COLA/(eid+'-'+tipo+'.json')
+
+def _v162_registrar(eid,tipo,vid,canal,portada,privacidad):
+    import base64
+    if not re.fullmatch(r'[A-Za-z0-9_-]{11}',str(vid)) or privacidad not in ('private','unlisted','public'):
+        raise ValueError('ID o visibilidad no válidos')
+    data=_v160_jpeg(portada,tipo)
+    q=_v162_ruta(eid,tipo)
+    if q.exists():raise RuntimeError('Ya existe una compuerta para este episodio; no duplicar')
+    rec=dict(episodio=eid,tipo=tipo,video_id=vid,canal_id=canal,privacidad=privacidad,
+             archivo=Path(portada).name,sha256=hashlib.sha256(data).hexdigest(),
+             jpeg_b64=base64.b64encode(data).decode('ascii'),estado='privado_portada_pendiente',
+             miniatura={'estado':'pendiente'},creado=time.time(),reintentar_desde=0)
+    _cola_json(q,rec)
+    return q
+
+def _v162_operar(q,servicio=None,forzar=False,espera=120):
+    import base64,tempfile
+    from googleapiclient.http import MediaFileUpload
+    rec=_ent_read(q,{})
+    if rec.get('estado')=='confirmado':return rec
+    if not forzar and time.time()<rec.get('reintentar_desde',0):return rec
+    vid=rec['video_id'];tipo=rec['tipo']
+    assert q==_v162_ruta(rec['episodio'],tipo)
+    if not PERMITIR_PUBLICACION_SIN_REVISION and rec['privacidad']!='private':
+        raise RuntimeError('Difusión no autorizada')
+    try:
+        servicio=servicio or youtube_servicio()
+        if validar_canal_youtube(servicio)!=rec['canal_id']:raise RuntimeError('Canal distinto')
+        def estado():
+            items=servicio.videos().list(part='snippet,status,processingDetails',id=vid).execute(num_retries=0).get('items',[])
+            if len(items)!=1 or items[0].get('id')!=vid or items[0].get('snippet',{}).get('channelId')!=rec['canal_id']:
+                raise RuntimeError('ID no pertenece al canal verificado')
+            return items[0]
+        item=estado()
+        actual=item.get('status',{}).get('privacyStatus')
+        rec['privacidad_real']=actual
+        if rec['miniatura'].get('estado')!='correcto':
+            # No ocultar vídeos históricos ni legitimar un cambio externo.
+            if actual!='private':raise RuntimeError('El ID no está privado; revisar cambio externo')
+            if tipo=='yt_short':
+                limite=time.monotonic()+espera
+                while item.get('processingDetails',{}).get('processingStatus')!='succeeded':
+                    if item.get('processingDetails',{}).get('processingStatus') in ('failed','terminated') or time.monotonic()>=limite:
+                        raise RuntimeError('Procesamiento Short pendiente')
+                    time.sleep(min(8,max(0,limite-time.monotonic())))
+                    item=estado()
+            data=base64.b64decode(rec['jpeg_b64'],validate=True)
+            if hashlib.sha256(data).hexdigest()!=rec['sha256']:raise RuntimeError('JPEG alterado')
+            with tempfile.TemporaryDirectory() as td:
+                foto=Path(td)/'portada.jpg';foto.write_bytes(data);_v160_jpeg(foto,tipo)
+                resultado=servicio.thumbnails().set(videoId=vid,media_body=MediaFileUpload(str(foto),mimetype='image/jpeg',resumable=False)).execute(num_retries=0)
+            if not isinstance(resultado,dict) or not resultado.get('items') or not any(isinstance(x,dict) and any(isinstance(z,dict) and z.get('url') for z in x.values()) for x in resultado['items']):
+                raise RuntimeError('YouTube no devolvió evidencia de la miniatura')
+            rec['miniatura']={'estado':'correcto','video_id':vid,'archivo':rec['archivo'],'sha256':rec['sha256'],'confirmacion':'thumbnails.set'}
+            rec['estado']='privado_visibilidad_pendiente'
+            _cola_json(q,rec) # persistir antes de la acción pública
+            print('PORTADA 14.22 | API confirmada:',tipo,vid,flush=True)
+        if actual!=rec['privacidad']:
+            if actual!='private':raise RuntimeError('Visibilidad externa inesperada; no modificar')
+            st=item.get('status',{})
+            nuevo={k:st[k] for k in ('embeddable','license','publicStatsViewable','selfDeclaredMadeForKids','containsSyntheticMedia') if k in st}
+            nuevo['privacyStatus']=rec['privacidad']
+            servicio.videos().update(part='status',body={'id':vid,'status':nuevo}).execute(num_retries=0)
+        actual=estado().get('status',{}).get('privacyStatus')
+        rec['privacidad_real']=actual
+        if actual!=rec['privacidad']:raise RuntimeError('Visibilidad final no confirmada')
+        rec.update(estado='confirmado',reintentar_desde=0,cuota=False)
+        rec.pop('jpeg_b64',None)
+        rec.pop('error',None)
+        print('YOUTUBE 14.22 | portada y visibilidad confirmadas:',tipo,vid,actual,flush=True)
+    except Exception as exc:
+        cuota='quotaExceeded' in str(exc) or 'dailyLimitExceeded' in str(exc)
+        if rec['miniatura'].get('estado')!='correcto':
+            rec['miniatura']={'estado':'pendiente_cuota' if cuota else 'pendiente_procesamiento' if 'Procesamiento Short pendiente' in str(exc) else 'no_confirmada','video_id':vid,'archivo':rec['archivo']}
+        rec.update(estado='privado_visibilidad_pendiente' if rec['miniatura'].get('estado')=='correcto' else 'privado_portada_pendiente',
+                   error=str(exc)[:500],cuota=cuota,reintentar_desde=time.time()+(21600 if cuota else 1800))
+        print('YOUTUBE 14.22 | NO liberar visibilidad:',tipo,vid,rec['estado'],str(exc)[:260],flush=True)
+    _cola_json(q,rec)
+    return rec
+
+def _v162_sync(rec):
+    eid,tipo,vid=(rec[k] for k in ('episodio','tipo','video_id'))
+    p=(AERO_COLA_DIR/eid/'pendiente.json') if tipo=='yt_largo' else (_V160_SHORTS/(eid+'.json'))
+    m=_ent_read(p,{})
+    correcto=rec['estado']=='confirmado'
+    if not m or m.get('youtube_id') not in (None,vid):
+        raise RuntimeError('Manifiesto ausente o ID distinto; no reconciliar')
+    if tipo=='yt_largo':
+        if m.get('episodio',{}).get('id')!=eid:raise RuntimeError('Episodio largo distinto')
+        m.update(estado='publicado' if correcto else rec['estado'],youtube_id=vid,youtube_miniatura=rec['miniatura'],youtube_privacidad_real=rec.get('privacidad_real'))
+        # Mantener el registro histórico coherente sin reescribir metadatos.
+        historial=ruta_historial()
+        if historial.is_file():
+            rows=leer_historial(historial)
+            for z in rows:
+                if z.get('episodio')==eid and z.get('youtube_id')==vid:z['youtube_estado']='completo' if correcto else rec['estado']
+            _cola_json(historial,rows)
+    else:
+        if m.get('episodio')!=eid:raise RuntimeError('Episodio Short distinto')
+        m.update(estado='subido' if correcto else rec['estado'],youtube_id=vid,miniatura=rec['miniatura'],privacidad_real=rec.get('privacidad_real'))
+    _cola_json(p,m)
+    return m
+
+def _v162_pendientes(eid=None,forzar=False):
+    if not PUBLICAR_EN_YOUTUBE:return 0,False
+    n=0;cuota=False
+    for q in sorted(_V162_COLA.glob('*.json')):
+        r=_ent_read(q,{})
+        if eid and r.get('episodio')!=eid:continue
+        if r.get('estado')=='confirmado':
+            # Reconciliar si hubo una interrupción después de actualizar la API.
+            p=(AERO_COLA_DIR/r['episodio']/'pendiente.json') if r.get('tipo')=='yt_largo' else (_V160_SHORTS/(r['episodio']+'.json'))
+            m=_ent_read(p,{})
+            if m.get('estado') not in ('publicado','subido'):_v162_sync(r)
+            continue
+        if n>=4 or (not forzar and time.time()<r.get('reintentar_desde',0)):continue
+        r=_v162_operar(q,forzar=forzar,espera=30);_v162_sync(r);n+=1
+        if r.get('cuota') and r['estado']!='confirmado':cuota=True;break
+    print('PORTADAS PRIVADAS 14.22 | intentos:',n,'| cuota:',cuota,flush=True)
+    return n,cuota
+
+def _v162_reparar_todas():
+    _,cuota=_v162_pendientes()
+    if not cuota:_v160_pendientes()
+
+def _v162_recuperar_por_id():
+    eid=os.getenv('NUMEN_MINIATURAS_EPISODIO','').strip()
+    if not re.fullmatch(r'ent-[0-9a-f]{16}',eid):raise ValueError('ID de episodio inválido')
+    n,cuota=_v162_pendientes(eid,forzar=True)
+    if cuota:return
+    # Si había compuertas nuevas, basta recuperar esas. Las portadas antiguas
+    # sin compuerta se siguen reparando exclusivamente por su ID registrado.
+    if n:return
+    _v160_recuperar_miniaturas()
+
+
+def _v162_test():
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch,MagicMock
+    from contextlib import ExitStack
+    from PIL import Image
+    import types
+    # Permitir ejecutar el test sin instalar el cliente Google en local.
+    try:from googleapiclient.http import MediaFileUpload
+    except ImportError:
+        module=types.ModuleType('googleapiclient');http=types.ModuleType('googleapiclient.http')
+        http.MediaFileUpload=lambda *a,**kw:object()
+        module.http=http
+        sys.modules['googleapiclient']=module;sys.modules['googleapiclient.http']=http
+    with TemporaryDirectory() as td,ExitStack() as st:
+        root=Path(td);eid='ent-1234567890abcdef';canal='canal-verificado'
+        for k,v in {'_V162_COLA':root/'gate','AERO_COLA_DIR':root/'cola','_V160_SHORTS':root/'shorts','PERMITIR_PUBLICACION_SIN_REVISION':True,'YOUTUBE_PRIVACY':'public'}.items():
+            st.enter_context(patch(__name__+'.'+k,v))
+        st.enter_context(patch(__name__+'.ruta_historial',return_value=root/'historial.json'))
+        st.enter_context(patch(__name__+'.validar_canal_youtube',return_value=canal))
+        for tipo,vid,dim in [('yt_largo','ABCDEFGHIJK',(1280,720)),('yt_short','LMNOPQRSTUV',(1080,1920))]:
+            foto=root/(tipo+'.jpg');Image.new('RGB',dim,(190,120,80)).save(foto)
+            svc=MagicMock();priv=['private'];procesado=['succeeded'];eventos=[]
+            def lista(**kw):
+                req=MagicMock()
+                req.execute.return_value={'items':[{'id':vid,'snippet':{'channelId':canal},'status':{'privacyStatus':priv[0],'containsSyntheticMedia':True},'processingDetails':{'processingStatus':procesado[0]}}]}
+                return req
+            svc.videos.return_value.list.side_effect=lista
+            def actualizar(**kw):
+                eventos.append('publicar');priv[0]=kw['body']['status']['privacyStatus']
+                assert kw['body']['status']['containsSyntheticMedia'] is True
+                return MagicMock()
+            svc.videos.return_value.update.side_effect=actualizar
+            def aceptar(**kw):
+                eventos.append('miniatura')
+                req=MagicMock();req.execute.return_value={'items':[{'default':{'url':'https://example.invalid/portada.jpg'}}]}
+                return req
+            if tipo=='yt_largo':
+                p=AERO_COLA_DIR/eid/'pendiente.json'
+                _cola_json(p,{'episodio':{'id':eid},'estado':'privado_portada_pendiente','youtube_id':vid})
+                svc.thumbnails.return_value.set.side_effect=RuntimeError('quotaExceeded')
+                movie=root/'largo.mp4';movie.write_bytes(b'prueba')
+                srt=root/'largo.srt';srt.write_text('prueba')
+                with patch(__name__+'.youtube_servicio',return_value=svc),patch(__name__+'.descripcion_youtube',return_value='Descripción'),patch(__name__+'._aero_declaracion_ia_youtube',return_value=(True,[])),patch(__name__+'._numen_declaracion_ia_youtube',return_value=(True,[])),patch(__name__+'.escribir_registro_publicacion'),patch(__name__+'.subir_reanudable',return_value={'id':vid}):
+                    assert publicar_youtube(movie,foto,srt,{'titulo':'Prueba','categoria':'Vida'},{'id':eid},[],[],root,root/'historial.json')==vid
+                    assert svc.videos.return_value.insert.call_args.kwargs['body']['status']['privacyStatus']=='private'
+                    assert not svc.captions.return_value.insert.called
+                q=_v162_ruta(eid,tipo);r=_ent_read(q,{});_v162_sync(r)
+            else:
+                p=_V160_SHORTS/(eid+'.json')
+                svc.thumbnails.return_value.set.side_effect=RuntimeError('quotaExceeded')
+                with patch(__name__+'.youtube_servicio',return_value=svc),patch(__name__+'._numen_declaracion_ia_youtube',return_value=(True,[])),patch(__name__+'.subir_reanudable',return_value={'id':vid}):
+                    movie=root/'short.mp4';movie.write_bytes(b'prueba')
+                    r0=_v111_youtube_short(movie,{'titulo':'Test','texto':'Texto'}, {},[],eid,p,'sha',foto,root)
+                    assert svc.videos.return_value.insert.call_args.kwargs['body']['status']['privacyStatus']=='private'
+                    assert r0['estado']=='privado_portada_pendiente'
+                q=_v162_ruta(eid,tipo);r=_ent_read(q,{})
+            assert priv[0]=='private' and r['miniatura']['estado']=='pendiente_cuota'
+            assert r['jpeg_b64'] and svc.videos.return_value.update.call_count==0
+            assert _ent_read(p,{})['estado']=='privado_portada_pendiente'
+            foto.unlink() # recuperación del JPEG original persistido sin MP4
+            if tipo=='yt_short':
+                procesado[0]='processing'
+                r=_v162_operar(q,svc,forzar=True,espera=0)
+                assert r['miniatura']['estado']=='pendiente_procesamiento' and priv[0]=='private'
+                procesado[0]='succeeded'
+            svc.thumbnails.return_value.set.side_effect=None
+            svc.thumbnails.return_value.set.return_value.execute.return_value={}
+            r=_v162_operar(q,svc,forzar=True)
+            assert r['estado']=='privado_portada_pendiente' and svc.videos.return_value.update.call_count==0
+            svc.thumbnails.return_value.set.side_effect=aceptar
+            r=_v162_operar(q,svc,forzar=True);_v162_sync(r)
+            assert eventos==['miniatura','publicar'] and priv[0]=='public'
+            assert r['estado']=='confirmado' and 'jpeg_b64' not in r
+            assert _ent_read(p,{})['estado']==('publicado' if tipo=='yt_largo' else 'subido')
+            n=svc.videos.return_value.insert.call_count
+            _v162_operar(q,svc,forzar=True)
+            assert svc.videos.return_value.insert.call_count==n and eventos==['miniatura','publicar']
+        print('SELF-TEST 14.22 OK | cuota, Short privado hasta procesar, respuesta vacía rechazada, JPEG persistido, publicar únicamente tras confirmar miniatura, recuperación sin reenvío.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-editorial-161' in sys.argv:_v161_test()
+    if '--self-test-portada-162' in sys.argv:_v162_test()
+    elif '--self-test-editorial-161' in sys.argv:_v161_test()
     elif '--self-test-miniaturas-160' in sys.argv:_v160_test()
-    elif '--miniaturas-pendientes' in sys.argv:_v160_pendientes()
+    elif '--miniaturas-pendientes' in sys.argv:_v162_reparar_todas()
     elif '--self-test-short-159' in sys.argv:_v159_test()
     elif '--self-test-reserva-158' in sys.argv:_v158_test()
     elif '--self-test-respaldo-156' in sys.argv:_v156_test()
@@ -56373,7 +56591,7 @@ if __name__=='__main__':
     elif '--self-test-127' in sys.argv:_v127_test()
     elif '--self-test-126' in sys.argv:_v126_test()
     elif '--recuperar-short' in sys.argv:_v159_recuperar_short()
-    elif '--recuperar-miniatura' in sys.argv:_v160_recuperar_miniaturas()
+    elif '--recuperar-miniatura' in sys.argv:_v162_recuperar_por_id()
     elif '--self-test-125' in sys.argv:_v125_test()
     elif '--self-test-calidez' in sys.argv:_v124_test()
     elif '--self-test-miniaturas-largo' in sys.argv:_v122_test()
