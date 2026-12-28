@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.11
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.12
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.11 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.12 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.11', flush=True)
+        print('NUMEN_VERSION=14.12', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47531,7 +47531,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.11'
+VERSION_SCRIPT = '14.12'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -53651,32 +53651,7 @@ def _v129_banco():
 def _v129_huella_grupo(g,escenas):
     return hashlib.sha256((str(g)+'|'+ '|'.join(escenas[i][1] for i in sorted(escenas))).encode()).hexdigest()
 
-# 14.10: depth-of-field treatment, scene-relative boxes covering the entire pose.
-# Coordinates are normalized to the original contact sheet (300 x 169).
-_V150_FOCO={
- (1,1):(122,12,171,151),(1,2):(99,36,204,159),(1,3):(91,26,175,149),(1,4):(78,41,181,158),
- (2,1):(116,0,176,164),(2,2):(100,25,195,162),(2,3):(94,9,216,164),(2,4):(118,0,175,164),
- (3,1):(115,0,178,165),(3,2):(97,31,208,160),(3,3):(119,0,177,164),(3,4):(99,0,193,164),
- (36,1):(121,18,168,151),(36,2):(112,57,194,153),(36,3):(106,51,174,155),(36,4):(100,58,188,155),(36,6):(108,19,181,158),
-}
-def _v150_difuminar(im,g,i):
-    from PIL import Image,ImageDraw,ImageFilter
-    if (g,i) not in _V150_FOCO:raise ValueError('Falta la zona de enfoque revisada de la escena.')
-    w,h=im.size;x1,y1,x2,y2=_V150_FOCO[g,i]
-    box=(max(0,round(x1*w/300)),max(0,round(y1*h/169)),min(w-1,round(x2*w/300)),min(h-1,round(y2*h/169)))
-    # Full sharp subject protection; feather only OUTSIDE its bounding region.
-    # Mild beach blur preserves the visibility of stars and horizon.
-    radius=round(w/1920*(5 if g==36 else 13),2)
-    feather=max(4,round(w/1920*24))
-    expanded=(max(0,box[0]-3*feather),max(0,box[1]-3*feather),min(w-1,box[2]+3*feather),min(h-1,box[3]+3*feather))
-    mask=Image.new('L',im.size,0);ImageDraw.Draw(mask).rectangle(expanded,fill=255)
-    mask=mask.filter(ImageFilter.GaussianBlur(feather))
-    ImageDraw.Draw(mask).rectangle(box,fill=255)
-    # No composite of independent people/landscapes: same native image twice.
-    out=Image.composite(im,im.filter(ImageFilter.GaussianBlur(radius)),mask)
-    return out,{'revision':'14.10','radio_px':radius,'zona_nitida':list(box),'transicion_px':feather,'fuente_integrada':True}
-
-
+# 14.12: original integrated 14.5 visual treatment; no artificial blur or focus mask.
 def _v129_visual(d,carpeta):
     import io
     from PIL import Image,ImageOps
@@ -53699,9 +53674,8 @@ def _v129_visual(d,carpeta):
         raw,sha,dim,pose,origen=escenas[i]
         with Image.open(io.BytesIO(raw)) as src:
             escena=ImageOps.fit(src.convert('RGB'),(1920,1080),method=Image.Resampling.LANCZOS)
-        # Un único tratamiento global de color, leve, no hay recorte/alpha/pegado.
+        # Exactamente el tratamiento 14.5: conservar la profundidad de campo nativa.
         escena=Image.blend(escena,_v124_calidez(escena),.20)
-        escena,foco=_v150_difuminar(escena,g,i)
         p=carpeta/f'cuerpo_115_{i:03}.jpg';escena.save(p,'JPEG',quality=96,subsampling=0)
         c={'archivo':p.name,'titulo':'Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada','pagina':'','url_original':'',
            'licencia':'Arte propio o autorizado para Deus Digitalis','licencia_url':'','autor':'Deus Digitalis / arte IA original',
@@ -53709,7 +53683,7 @@ def _v129_visual(d,carpeta):
            'postura_descripcion':pose,'localizacion_id':g,'pose_original':i,'paisaje_nombre':catalogo[g],
            'paisaje_id':g,'sin_cosmos_revisado':True,'resolucion_nativa':dim,'sha256_nativo':sha,
            'sha256_render':hashlib.sha256(p.read_bytes()).hexdigest(),'paisaje_nocturno':True,
-           'grupo_integrado_sha256':huella,'escena_integrada':True,'familia_nocturna':CATEGORIAS[g],'revision_paisaje':'14.5_noches_calidas','desenfoque_fondo_150':foco}
+           'grupo_integrado_sha256':huella,'escena_integrada':True,'familia_nocturna':CATEGORIAS[g],'revision_paisaje':'14.5_noches_calidas','acabado_visual_152':'14.5_original','desenfoque_adicional':False}
         _V115_CRED_ACTIVOS[c['sha256_render']]=dict(c)
         fotos.append(p);creditos.append(c)
     estado[eid]={'fondos':[g],'posturas':slots,'grupo_integrado_sha256':huella}
@@ -53723,7 +53697,7 @@ def _v129_visual(d,carpeta):
         'localizacion_nombre':catalogo[g],'localizacion_consistente':True,'localizaciones_completas':len(banco),
         'paisaje_nocturno':True,'grupo_integrado_sha256':huella,'escena_integrada':True,'capas_superpuestas':False,
         'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA,'identidad_visual_149':True,
-        'desenfoque_fondo_150':{'revision':'14.10','escenas':len(slots),'sujeto_nitido':True}})
+        'acabado_visual_152':{'revision':'14.5_original','escenas':len(slots),'desenfoque_adicional':False,'mascara_enfoque':False,'mezcla_color':0.20}})
     print(f'BANCO NOCTURNO 14.5 | {len(banco)}/50 localizaciones completas | {CATEGORIAS[g]} | {catalogo[g]} | {len(slots)} escenas IA íntegras, sin capas',flush=True)
     return fotos,creditos,[str(fotos[i%len(fotos)]) for i in range(len(d['escenas']))],[]
 
@@ -55138,17 +55112,7 @@ def _v150_test():
         assert _v148_primera(limpio['apertura'],caso) and _v150_coherencia(limpio['apertura'],caso)
         assert limpio['desarrollo'].startswith(ref['texto']+' ') and not _v146_huellas_repetidas([(k,limpio[k]) for k in ('apertura','desarrollo','cierre')])
         assert _ent_read(root/'REVISION_GUION_146.json',{})['perspectiva_149']['validada']
-    _,banco=_v129_banco();banco=_v149_banco_nordico(banco)
-    from PIL import ImageOps
-    assert set(_V150_FOCO)=={(g,i) for g,v in banco.items() for i in v}
-    for g,v in banco.items():
-        for i,datos in v.items():
-            with Image.open(io.BytesIO(datos[0])) as origen:
-                im=ImageOps.fit(origen.convert('RGB'),(960,540))
-            out,meta=_v150_difuminar(im,g,i);box=tuple(meta['zona_nitida'])
-            assert ImageChops.difference(im.crop(box),out.crop(box)).getbbox() is None
-            assert ImageChops.difference(im,out).getbbox() is not None and out.size==im.size
-    print('SELF-TEST 14.10 OK | fallo Short reproducido sin API, gancho temático, 17 paisajes difuminados con figura intacta.',flush=True)
+    print('SELF-TEST 14.10 OK | fallo Short reproducido sin API, gancho temático y perspectiva preservada.',flush=True)
 
 def _v151_test():
     import tempfile
@@ -55192,8 +55156,42 @@ def _v151_test():
     assert peticiones[1]['messages'][1]['content'].endswith('ENFOQUE BLOQUEADO: el reloj; JSON completo.')
     print('SELF-TEST 14.11 OK | portada reloj sin IA, rotación, subtítulo, gancho y Short local, presupuesto Groq sin recortar el enfoque.',flush=True)
 
+def _v152_test():
+    # Compare the actual production JPEGs against the exact 14.5 recipe,
+    # using all 17 approved Nordic poses and the original unmodified bank.
+    import io,tempfile
+    from PIL import Image,ImageOps
+    from unittest.mock import patch
+    catalogo,banco=_v129_banco()
+    banco=_v149_banco_nordico(banco)
+    assert len(banco)==4 and sum(map(len,banco.values()))==17
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        with patch(__name__+'._V129_STATE',root/'estado.json'):
+            for g,escenas in banco.items():
+                eid='ref145-'+str(g)
+                estado=_ent_read(_V129_STATE,{})
+                estado[eid]={'fondos':[g],'posturas':list(escenas)}
+                _cola_json(_V129_STATE,estado)
+                fotos,creditos,_,_=_v129_visual({'id':eid,'escenas':[{}]},root/str(g))
+                assert len(fotos)==len(escenas)
+                for f,c in zip(fotos,creditos):
+                    i=c['pose_original']
+                    with Image.open(io.BytesIO(escenas[i][0])) as raw:
+                        original=ImageOps.fit(raw.convert('RGB'),(1920,1080),method=Image.Resampling.LANCZOS)
+                    original=Image.blend(original,_v124_calidez(original),.20)
+                    ref=io.BytesIO();original.save(ref,'JPEG',quality=96,subsampling=0)
+                    assert f.read_bytes()==ref.getvalue(),(g,i,'imagen distinta de referencia 14.5')
+                    assert c['sha256_nativo']==escenas[i][1]
+                    assert c['desenfoque_adicional'] is False and c['acabado_visual_152']=='14.5_original'
+                meta=_ent_read(root/str(g)/'PLANOS_115.json',{})
+                assert meta['acabado_visual_152']=={'revision':'14.5_original','escenas':len(fotos),'desenfoque_adicional':False,'mascara_enfoque':False,'mezcla_color':0.20}
+                assert meta['identidad_visual_149'] and meta['capas_superpuestas'] is False
+    print('SELF-TEST 14.12 OK | 17 JPEG iguales byte a byte a la receta visual 14.5; cuatro localizaciones, rasgos nórdicos y profundidad nativa.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-empaque-151' in sys.argv:_v151_test()
+    if '--self-test-visual-152' in sys.argv:_v152_test()
+    elif '--self-test-empaque-151' in sys.argv:_v151_test()
     elif '--self-test-respaldo-150' in sys.argv:_v150_test()
     elif '--self-test-identidad-149' in sys.argv:_v149_test()
     elif '--self-test-gancho-148' in sys.argv:_v148_test()
