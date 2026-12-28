@@ -289,6 +289,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-bf7af78dd940cfcc": {
+      "largo": {
+        "cta_id": "continuidad-07",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete. En otra reflexión podremos explorar un nuevo dilema.",
+        "serie": "Contradicciones humanas",
+        "numero": 5,
+        "formato": "largo",
+        "secuencia": 14,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "curiosidad-07",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete y sigamos interrogando lo que parece evidente.",
+        "serie": "Contradicciones humanas",
+        "numero": 5,
+        "formato": "short",
+        "secuencia": 10,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

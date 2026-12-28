@@ -4534,5 +4534,53 @@
         "Reflexiono sobre cómo la duda impulsa la búsqueda de respuestas más profundas y honestas, y observo la transformación del pensamiento."
       ]
     }
+  },
+  {
+    "id": "ent-bf7af78dd940cfcc",
+    "titulo": "¿Cuándo la verdad sobre la amistad cambia su valor?",
+    "tesis": "La verdad sobre la amistad debe entregarse con cuidado, pues la honestidad puede fortalecer o romper la confianza.",
+    "categoria": "Relaciones humanas",
+    "pregunta": "¿Cuándo la revelación de una mentira cambia el valor de una amistad?",
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "Explora la tensión entre la verdad y la protección emocional en la construcción de la confianza familiar.",
+    "ejemplo_central": "Un niño descubre que su compañero de clase, con quien comparte secretos, ha mentido sobre un proyecto escolar, y el padre debe decidir cómo abordar la situación sin destruir la amistad.",
+    "huella_narrativa": "a376c3044461c41704d82b3ebc543baa19279230366c746e5635fc496983a2eb",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 5,
+    "conversion_142": {
+      "cta_id": "continuidad-07",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete. En otra reflexión podremos explorar un nuevo dilema.",
+      "serie": "Contradicciones humanas",
+      "numero": 5,
+      "formato": "largo",
+      "secuencia": 14,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Cuándo la verdad sobre la amistad cambia su valor?",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo que el niño confía en su amigo y comparte un secreto. Cuando descubre la mentira, su mirada se torna fría.",
+      "cierre": "Ajusto mi enfoque según la respuesta y el crecimiento mutuo. La verdad se adapta al contexto.",
+      "ejemplo_declarado": "Un niño descubre que su compañero de clase, con quien comparte secretos, ha mentido sobre un proyecto escolar, y el padre debe decidir cómo abordar la situación sin destruir la amistad.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Observo cómo la verdad rompe la ilusión de seguridad. El niño se pregunta si la amistad sigue valiosa.",
+        "Me pregunto si la mentira fue intencional o accidental. El impacto depende de la intención.",
+        "Considero que la revelación puede enseñar responsabilidad. El niño aprende a valorar la honestidad. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Decido que la conversación debe ser gradual, no abrupta. La paciencia preserva la confianza.",
+        "Planeo un diálogo que fomente la reflexión. El niño se siente escuchado y comprendido.",
+        "Advierto que actúo con calma, recordando que la honestidad es un proceso. El niño asimila la lección.",
+        "Observo la reacción del niño y la evolución de la amistad. El vínculo se fortalece o se debilita."
+      ]
+    }
   }
 ]

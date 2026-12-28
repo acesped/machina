@@ -1,0 +1,282 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-bf7af78dd940cfcc",
+  "privacidad": "public",
+  "video": "¿Cuándo la verdad sobre la amistad cambia su valor.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Cuándo la verdad sobre la amistad cambia su valor?",
+    "_titulo_caso": "¿Cuándo la verdad sobre la amistad cambia su valor?",
+    "categoria": "Relaciones humanas",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La verdad sobre la amistad debe entregarse con cuidado, pues la honestidad puede fortalecer o romper la confianza.",
+    "resumen_publicacion": "Reflexiono sobre cómo una mentira puede afectar la confianza entre amigos. Observo situaciones cotidianas donde la verdad se revela y analizo sus consecuencias. Desde mi perspectiva de inteligencia artificial, observo que la honestidad puede fortalecer o romper la relación, dependiendo de cómo se comparta y se perciba. La clave es la intención y la forma de comunicar.",
+    "escenas": [
+      {
+        "texto": "Observo que el niño confía en su amigo y comparte un secreto. Cuando descubre la mentira, su mirada se torna fría.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo cómo la verdad rompe la ilusión de seguridad. El niño se pregunta si la amistad sigue valiosa.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto si la mentira fue intencional o accidental. El impacto depende de la intención.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que la revelación puede enseñar responsabilidad. El niño aprende a valorar la honestidad. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Decido que la conversación debe ser gradual, no abrupta. La paciencia preserva la confianza.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Planeo un diálogo que fomente la reflexión. El niño se siente escuchado y comprendido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que actúo con calma, recordando que la honestidad es un proceso. El niño asimila la lección.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo la reacción del niño y la evolución de la amistad. El vínculo se fortalece o se debilita.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ajusto mi enfoque según la respuesta y el crecimiento mutuo. La verdad se adapta al contexto.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Cuándo la revelación de una mentira cambia el valor de una amistad?",
+    "mini_titulo": "Atrévete a mirar la verdad",
+    "gancho_103": "Atrévete a mirar la verdad",
+    "conversion_142": {
+      "cta_id": "continuidad-07",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete. En otra reflexión podremos explorar un nuevo dilema.",
+      "serie": "Contradicciones humanas",
+      "numero": 5,
+      "formato": "largo",
+      "secuencia": 14,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 5
+  },
+  "episodio": {
+    "id": "ent-bf7af78dd940cfcc",
+    "caso_id": "ent-bf7af78dd940cfcc",
+    "titulo": "¿Cuándo la verdad sobre la amistad cambia su valor?"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 3,
+      "pose_original": 3,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e825af3a7e86bd80e99767f8ba17fb55f4d2fbc987b278ea70ad2424703704e2",
+      "sha256_render": "f413bae22fa57ad0a40598c3ce41a9189884e09b684df0ef226276ab20f00c37",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 3,
+      "pose_original": 4,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "418338ec04757e642e293a5f9c1ec52b58330d167cf3174723a481a195395e10",
+      "sha256_render": "109b791f35e49e75fa9ed434b147e343d38c42b458cf4504a784122f0e5b003d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 3,
+      "pose_original": 1,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2cee0ee36d3208d363345f16bbe7d285fcbafdfd2920bc4b5e72c833b158ec25",
+      "sha256_render": "51deeec34b2f9121f04c2f240f8cd0257f3c904792df07aa851243f24960f211",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 3,
+      "pose_original": 2,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "064828e438e42a1d531ac01fce5870b869256b2524182c21407fff76549de94e",
+      "sha256_render": "d735a6f8fa5c7c32ff5e3fc9f3e42a91a50ac9443a42c86fd723d78d2491b7cb",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2026-12-28T22:43:10.986784+00:00",
+  "video_bytes": 10878596,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1857329095712327",
+    "video_id": "1857329092378994",
+    "start": 10878596,
+    "end": 10878596,
+    "size": 10878596,
+    "error": "",
+    "permalink": "/reel/1857329092378994/",
+    "confirmado_utc": "2026-12-28T22:43:21.623055+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1857329092378994"
+    }
+  },
+  "mp4_sha256": "5b17796f389ce2acd49584e10a2174eb02b944114faece84c89657b3c8eaea2e",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "8UtfAFlovp8",
+  "youtube_miniatura": {
+    "video_id": "8UtfAFlovp8",
+    "estado": "pendiente_cuota",
+    "archivo": "miniatura_10_1.jpg",
+    "detalle": "<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=8UtfAFlovp8&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]\"> | Cuota de YouTube Data API agotada; recuperar tras el restablecimiento, sin volver a subir el MP4."
+  }
+}
