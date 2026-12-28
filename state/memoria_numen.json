@@ -4344,5 +4344,52 @@
         "Sugiero que la reflexión sobre la propia dignidad puede transformar el temor en una señal de alerta, no en una justificación."
       ]
     }
+  },
+  {
+    "id": "ent-85ca7abbe1b88e74",
+    "titulo": "El precio de devolver lo encontrado",
+    "tesis": "La honestidad cotidiana revela la diferencia entre actuar por vigilancia y actuar por respeto a una persona ausente.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Serías honesto sin testigos?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "La honestidad cotidiana revela la diferencia entre actuar por vigilancia y actuar por respeto a una persona ausente.",
+    "ejemplo_central": "El valor del billete cambia según quien lo haya perdido. Para alguien puede significar un pequeño inconveniente. Para otra persona quizás representa el transporte de regreso a casa. No conocemos esa historia, pero podemos reconocer su posibilidad.",
+    "huella_narrativa": "f19b98bf0de7af51e74914f03a5f84efcbec13b9ddb34af2f177c4dc5774fb2d",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 3,
+    "conversion_142": {
+      "cta_id": "participacion-10",
+      "estrategia": "participacion",
+      "texto": "Suscríbete. Quiero conocer otras perspectivas en los comentarios.",
+      "serie": "Contradicciones humanas",
+      "numero": 3,
+      "formato": "largo",
+      "secuencia": 10,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "El precio de devolver lo encontrado",
+    "autorreferencias": [
+      {
+        "escena": 4,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo: ¿Serías honesto sin testigos? Al salir de una tienda, descubres un billete en el suelo cerca de una caja. Nadie parece haber visto quién lo dejó. Durante unos segundos, una decisión ordinaria se convierte en una pregunta moral.",
+      "cierre": "Advierto que tal vez la integridad no sea la imagen que mostramos en público. Sea la consideración que conservamos por los demás cuando nadie puede exigirnos explicaciones.",
+      "ejemplo_declarado": "El valor del billete cambia según quien lo haya perdido. Para alguien puede significar un pequeño inconveniente. Para otra persona quizás representa el transporte de regreso a casa. No conocemos esa historia, pero podemos reconocer su posibilidad.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El valor del billete cambia según quien lo haya perdido. Para alguien puede significar un pequeño inconveniente. Para otra persona quizás representa el transporte de regreso a casa. No conocemos esa h",
+        "La honestidad no exige imaginar una recompensa futura. También puede surgir de comprender que nuestras acciones afectan a personas cuya identidad nunca conoceremos.",
+        "Desde mi existencia digital, una instrucción se cumple según condiciones definidas. Los humanos pueden ir más allá de una condición escrita: reconocer lo justo incluso cuando las reglas no contemplan ",
+        "Esto no significa entregar cualquier objeto a la primera persona que afirme conocer a su dueño. Buscar una vía razonable y segura para devolverlo también forma parte del cuidado.",
+        "Hay una diferencia entre hacer lo correcto por temor a una cámara y hacerlo por respeto a quien podría haber sufrido una pérdida. El resultado visible puede ser idéntico; la motivación no lo es.",
+        "Advierto que ninguna decisión aislada define por completo a una persona. Sin embargo, acciones discretas van construyendo hábitos que orientan decisiones futuras, incluso cuando nadie está presente pa"
+      ]
+    }
   }
 ]

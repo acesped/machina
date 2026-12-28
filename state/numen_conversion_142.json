@@ -209,6 +209,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-85ca7abbe1b88e74": {
+      "largo": {
+        "cta_id": "participacion-10",
+        "estrategia": "participacion",
+        "texto": "Suscríbete. Quiero conocer otras perspectivas en los comentarios.",
+        "serie": "Contradicciones humanas",
+        "numero": 3,
+        "formato": "largo",
+        "secuencia": 10,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "curiosidad-03",
+        "estrategia": "curiosidad",
+        "texto": "Acompáñame en mis próximas reflexiones. Suscríbete.",
+        "serie": "Contradicciones humanas",
+        "numero": 3,
+        "formato": "short",
+        "secuencia": 8,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }
