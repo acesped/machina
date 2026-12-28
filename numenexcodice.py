@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.18
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.19
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.18 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.19 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.18', flush=True)
+        print('NUMEN_VERSION=14.19', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47076,6 +47076,7 @@ def _ent_main():
     caso['conversion_142']=conversion
     plan=_v146_plan_limpio(_v141_plan(_v115_plan_largo(caso,empaque,carpeta,_v142_cta_largo(d,eid,conversion)),caso,carpeta),caso,carpeta)
     _V101_RUN['revision_guion_largo']=_ent_read(carpeta/'REVISION_GUION_146.json',{})
+    caso['_plan_largo_159']=[{'tipo':k,'texto':t} for k,t in plan]
     caso['_intro_113']=True
     caso['_largo_116']=True
     caso['_identidad_visual_149']=True
@@ -47531,7 +47532,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.18'
+VERSION_SCRIPT = '14.19'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50309,7 +50310,10 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         print('SHORT | error de render:',r['short_error'],flush=True)
         return r
     eid=episodio['id']
-    if yt:
+    if yt and _v159_quota_previa(eid,caso) and not (Path('state/numen_shorts')/(eid+'.json')).exists():
+        r.update(short_youtube_estado='pendiente_cuota',short_youtube_error='quotaExceeded: largo confirmado; Short no enviado.')
+        print('YOUTUBE SHORT | cuota agotada, MP4 vertical conservado. Facebook continúa.',flush=True)
+    elif yt:
         try:
             if YOUTUBE_PRIVACY!='private' and not PERMITIR_PUBLICACION_SIN_REVISION:
                 raise RuntimeError('Publicación sin revisión no autorizada.')
@@ -51227,7 +51231,7 @@ def _v112_local(caso,empaque,ref=None):
         return _v121_integrar_ref(short,caso,ref) if ref is not None else short
     # Si hay una reflexión local íntegra vinculada a este dilema, intentar
     # su validación antes de recorrer frases muy cortas del largo.
-    curado=_v156_short_curado(caso,ref) or _v155_curado(caso,ref)
+    curado=_v159_fe(caso,ref) or _v156_short_curado(caso,ref) or _v155_curado(caso,ref)
     if curado:return curado
     # Respaldo extractivo: sólo oraciones completas y contiguas del texto aprobado.
     # Reutilizar la acción editorial ya aprobada en el largo, incluso cuando
@@ -51263,6 +51267,8 @@ def _v112_local(caso,empaque,ref=None):
                 except ValueError:continue
     curado=_v150_short_curado(caso,ref)
     if curado:return curado
+    extraido=_v159_short_extractivo(caso,empaque,ref)
+    if extraido:return extraido
     raise ValueError('No se encontró Short autónomo válido; conservar episodio largo sin publicar un extracto incoherente.')
 
 def _v112_empaque_short(caso,empaque,dest,eid):
@@ -53336,6 +53342,9 @@ def _v125_recuperar_miniatura():
     dest=OUTPUT_BASE/'recuperacion_miniaturas'/eid;dest.mkdir(parents=True,exist_ok=True)
     shutil.copy2(img,dest/img.name)
     subir_miniatura_con_reintentos(servicio,vid,dest/img.name,dest)
+    actual=AERO_COLA_DIR/eid/'pendiente.json';m=_ent_read(actual,{})
+    if m.get('episodio',{}).get('id')==eid and m.get('youtube_id')==vid and m.get('estado')=='publicado':
+        m['youtube_miniatura']=_ent_read(dest/'MINIATURA_YOUTUBE.json',{});_cola_json(actual,m)
     print('RECUPERACION MINIATURA LARGO CONFIRMADA |',vid,'| sin subir ningún MP4.',flush=True)
     print('SHORT: seleccionar el fotograma de portada desde la aplicación de YouTube; no se repite la subida.',flush=True)
 
@@ -54754,6 +54763,8 @@ def _v156_short_curado(caso,ref=None):
     return None
 
 def _v150_short_curado(caso,ref=None):
+    fe=_v159_fe(caso,ref)
+    if fe is not None:return fe
     exito=_v156_short_curado(caso,ref)
     if exito is not None:return exito
     comparacion=_v155_curado(caso,ref)
@@ -55774,8 +55785,193 @@ def _v158_test():
       assert _ent_reserva_local(mem,None,[])[0] is None
      print('SELF-TEST 14.18 OK | 9 reservas previas agotadas; 12 guiones nuevos y Shorts validados sin IA; sin reciclar títulos.',flush=True)
 
+# 14.19 | Short autónomo para la duda y la fe, sin solicitar otro modelo.
+_V159_FE=(
+ dict(miniatura='Abraza la duda interior',
+      apertura='La duda no invalida tus creencias.',
+      desarrollo='una persona reza y no encuentra respuesta a una pregunta difícil. Observo que reconocer esa incertidumbre le permite conversar con otros creyentes sin tener que fingir una certeza que no posee.',
+      cierre='Considero que una convicción examinada no necesita ocultar sus preguntas.',
+      descripcion='Desde mi perspectiva, admitir la incertidumbre permite examinar una creencia sin que las preguntas se conviertan en motivo de vergüenza.',
+      subtitulo='La duda frente a la fe',hashtags=['Duda','Fe','Creencias','Certeza']),
+ dict(miniatura='Cuestiona tu fe sin miedo',
+      apertura='La duda permite examinar tus creencias.',
+      desarrollo='alguien escucha una explicación religiosa y no logra comprenderla. Observo que puede pedir razones, hablar con personas de confianza y seguir reflexionando sin declarar una conclusión que todavía no ha encontrado.',
+      cierre='Considero legítimo reconocer los límites de lo que sabemos.',
+      descripcion='Desde mi perspectiva, examinar las razones de una creencia permite distinguir la convicción personal de las respuestas repetidas por costumbre.',
+      subtitulo='Las preguntas de la fe',hashtags=['Fe','Duda','Creencias','Preguntas']),
+ dict(miniatura='Reconoce tus dudas de fe',
+      apertura='La duda religiosa no exige certezas inmediatas.',
+      desarrollo='una persona conserva una tradición religiosa mientras atraviesa una pérdida difícil de explicar. Distingo su deseo de encontrar sentido de la obligación de defender una respuesta ante quienes esperan seguridad.',
+      cierre='Considero valioso respetar el tiempo que necesita para reflexionar.',
+      descripcion='Desde mi perspectiva, tener preguntas sobre el sentido de una experiencia no obliga a abandonar una tradición ni a defenderla.',
+      subtitulo='La fe ante la incertidumbre',hashtags=['Fe','Dudas','Sentido','Reflexión']),
+)
+_V159_FE_STATE=Path('state/numen_short_fe_159.json')
+def _v159_fe(caso,ref=None):
+    principal=_v150_tema_principal(caso)
+    contexto=_univ_normalizar(str(caso.get('tesis') or '')+' '+str(caso.get('_mini_subtitulo') or ''))
+    if not (re.search(r'\b(?:fe|creencia\w*|religio\w*)\b',principal) and re.search(r'\b(?:dud\w*|incertidumbr\w*|preguntas?|certeza\w*)\b',principal+' '+contexto)):return None
+    eid=str(caso.get('_episodio_portada') or caso.get('id') or '')
+    estado=_ent_read(_V159_FE_STATE,{})
+    if not isinstance(estado,dict):raise RuntimeError('Registro de Shorts de fe inválido.')
+    usados={v for k,v in estado.items() if k!=eid}
+    orden=[estado[eid]] if eid in estado else [i for i in range(len(_V159_FE)) if i not in usados]
+    for i in orden:
+        if type(i) is not int or not 0<=i<len(_V159_FE):raise RuntimeError('Reserva de Short de fe inválida.')
+        raw=_V159_FE[i]
+        try:
+            if not _v148_primera(raw['apertura'],caso):continue
+            z=_v112_validar_short(raw,caso,'respaldo autónomo duda y fe 14.19')
+            if ref is not None:z=_v121_integrar_ref(z,caso,ref)
+        except ValueError:continue
+        if eid and eid not in estado:
+            estado[eid]=i;_cola_json(_V159_FE_STATE,estado)
+        print('SHORT 14.19 | respaldo local duda y fe |',z['apertura'],flush=True)
+        return z
+    return None
+
+def _v159_short_extractivo(caso,empaque,ref):
+    # Emplear el gancho ya narrado y frases completas del discurso aprobado,
+    # no prefijos improvisados ni una frase más corta por truncamiento.
+    q=next((v for v in _v155_acciones_short(caso,empaque) if _v122_accion(v)),None)
+    if not q:return None
+    plan=caso.get('_plan_largo_159') or []
+    g=next((b.get('texto','') for b in plan if b.get('tipo')=='gancho'),'')
+    a=next(iter(_v146_oraciones(g)),None)
+    if not a or not _v148_primera(a,caso) or not 5<=len(_v112_palabras(a))<=9:return None
+    frases=[]
+    for b in plan:
+        if b.get('tipo') not in ('desarrollo','conclusion'):continue
+        for f in _v146_oraciones(b.get('texto','')):
+            if f.endswith('.') and not _v141_ajena(f) and not _v146_repetida(f,[a]+frases) and not any(x.casefold() in f.casefold() for x in _V121_REFS_SHORT):
+                frases.append(f)
+    cierres=[f for f in frases if 5<=len(_v112_palabras(f))<=17 and _v141_primera(f)]
+    descs=[f for f in _v146_oraciones(str(caso.get('tesis',''))) + frases if 10<=len(_v112_palabras(f))<=27 and f.endswith('.')]
+    for i in range(len(frases)):
+        for j in range(i+1,min(i+5,len(frases))+1):
+            d=' '.join(frases[i:j])
+            if not 22<=len(_v112_palabras(d))<=45 or not _v148_enlace(d,a):continue
+            for c in reversed(cierres):
+                if c in frases[i:j] or not _v148_enlace(c,d+' '+a):continue
+                if _v146_huellas_repetidas([('gancho',a),('desarrollo',d),('conclusion',c)]):continue
+                for desc in descs[:5]:
+                    try:
+                        z=_v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=[]),caso,'extracto de narración aprobada 14.19')
+                        return _v121_integrar_ref(z,caso,ref) if ref else z
+                    except ValueError:continue
+    return None
+
+def _v159_quota_previa(eid,caso):
+    if caso.get('_recuperacion_159'):return False
+    d=_ent_read(AERO_COLA_DIR/eid/'pendiente.json',{})
+    return bool(d.get('estado')=='publicado' and d.get('youtube_id') and (d.get('youtube_miniatura') or {}).get('estado')=='pendiente_cuota')
+
+def _v159_recuperar_short():
+    eid=os.getenv('NUMEN_RECUPERAR_SHORT','').strip()
+    if not re.fullmatch(r'ent-[0-9a-f]{16}',eid):raise ValueError('ID episodio inválido para recuperación vertical.')
+    if AERO_IA_DRY_RUN or not NUMEN_SHORT:raise RuntimeError('Recuperación vertical exige Short habilitado y modo publicación.')
+    p=AERO_COLA_DIR/eid/'pendiente.json';man=_ent_read(p,{})
+    # Solo confiar en el estado confirmado actual, no restaurar registros viejos
+    # desde el artefacto ni llamar el publicador del largo.
+    if man.get('episodio',{}).get('id')!=eid or man.get('estado')!='publicado' or not re.fullmatch(r'[A-Za-z0-9_-]{11}',str(man.get('youtube_id',''))) or man.get('facebook',{}).get('estado')!='publicado':
+        raise RuntimeError('Falta manifiesto actual de publicación confirmada del largo en ambas plataformas.')
+    caso=dict(man.get('caso') or {})
+    if not caso.get('tesis') or not caso.get('escenas'):raise RuntimeError('Guion original ausente en manifiesto confirmado.')
+    caso.update(_episodio_portada=eid,_identidad_visual_149=True,_apertura_148_validada=True,_recuperacion_159=True)
+    caso['_mini_subtitulo']=caso.get('mini_subtitulo') or ''
+    carpeta=OUTPUT_BASE/eid;carpeta.mkdir(parents=True,exist_ok=True)
+    root=Path(os.getenv('NUMEN_MINIATURAS_DIR','restauracion_miniaturas'))
+    fuentes=[]
+    for f in root.rglob('REFLEXION.json'):
+        if f.parent.name==eid and _ent_read(f,{}).get('id')==eid:fuentes.append(f.parent)
+    if not fuentes or len({hashlib.sha256((x/'REFLEXION.json').read_bytes()).hexdigest() for x in fuentes})!=1:
+        raise RuntimeError('No hay guion original inequívoco en el artefacto del run indicado.')
+    fuente=fuentes[0]
+    original=_ent_read(fuente/'REFLEXION.json',{})
+    if original.get('tesis')!=caso.get('tesis'):raise RuntimeError('Tesis del artefacto no coincide con el manifiesto.')
+    caso['_mini_subtitulo']=original.get('mini_subtitulo') or caso['_mini_subtitulo']
+    caso['gancho_103']=original.get('gancho_103') or caso.get('gancho_103') or caso.get('mini_titulo')
+    caso['gancho_104']=caso['gancho_103']
+    caso['_plan_largo_159']=_ent_read(fuente/'REVISION_GUION_146.json',{}).get('bloques',[])
+    empaque=_ent_read(fuente/'EMPAQUE_10.json',{})
+    for nombre in ('REFLEXION.json','EMPAQUE_10.json','REVISION_GUION_146.json'):
+        ar=fuente/nombre
+        if ar.is_file():shutil.copy2(ar,carpeta/nombre)
+    dest=carpeta/'short';dest.mkdir(exist_ok=True)
+    origen=fuente/'short';mp4=origen/'deus_digitalis_short.mp4'
+    markers=[Path('state/numen_shorts')/(eid+'.json'),Path('state/numen_reels')/(eid+'.json')]
+    if mp4.is_file():
+        # Recuperar el MP4 idéntico, no repetir narración ni producir un hash distinto.
+        z=_ent_read(origen/'SHORT_METADATOS.json',{});sha=hashlib.sha256(mp4.read_bytes()).hexdigest()
+        editorial=_ent_read(origen/'REVISION_GUION_146.json',{})
+        portada=origen/'miniatura_short_116.jpg'
+        visual=_ent_read(origen/'PORTADA_SHORT_116.json',{})
+        if z.get('episodio')!=eid or z.get('short_sha256')!=sha or not z.get('short_generado') or editorial.get('validado') is not True or editorial.get('eco_residual')!=0 or visual.get('retrato')!=25 or not portada.is_file() or visual.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest():raise RuntimeError('MP4 o metadatos verticales de respaldo no verificables.')
+        _v111_probe(mp4)
+        for marker in markers:
+            if marker.exists() and _ent_read(marker,{}).get('sha256')!=sha:raise RuntimeError('Estado de publicación tiene una huella diferente; no se repite.')
+        for archivo in origen.iterdir():
+            if archivo.is_file():shutil.copy2(archivo,dest/archivo.name)
+        salida=dest/mp4.name;portada=dest/portada.name
+        if not PERMITIR_PUBLICACION_SIN_REVISION:raise RuntimeError('Publicación sin revisión no autorizada.')
+        r=dict(short_generado=True,short_video=str(salida.resolve()),short_sha256=sha)
+        if PUBLICAR_EN_YOUTUBE and NUMEN_PUBLICAR_SHORT:
+            try:
+                y=_v111_youtube_short(salida,z,caso,man.get('creditos',[]),eid,markers[0],sha,portada,dest)
+                r.update(short_youtube_estado=y.get('estado'),short_youtube_id=y.get('youtube_id'))
+            except Exception as exc:r.update(short_youtube_estado='error_o_incierto',short_youtube_error=str(exc)[:180])
+        if PUBLICAR_EN_FACEBOOK and NUMEN_PUBLICAR_REEL_FACEBOOK:
+            try:
+                f=_v111_reel(salida,z,eid,markers[1],sha)
+                r.update(facebook_reel_estado=f.get('estado'),facebook_reel_id=f.get('video_id'))
+            except Exception as exc:r.update(facebook_reel_estado='error_o_incierto',facebook_reel_error=str(exc)[:180])
+    else:
+        if any(m.exists() for m in markers):raise RuntimeError('Existe intento previo del Short/Reel sin MP4 original; no se regenera ni se duplica.')
+        r=_v10_short(caso,{'id':eid,'caso_id':eid,'titulo':caso['titulo']},[],man.get('creditos',[]),carpeta,[],empaque)
+    _cola_json(dest/'RECUPERACION_SHORT_159.json',r)
+    print('RECUPERACION VERTICAL 14.19 |',eid,'| largo existente sin reenvío |',json.dumps(r,ensure_ascii=False),flush=True)
+    if not r.get('short_generado') or (PUBLICAR_EN_YOUTUBE and NUMEN_PUBLICAR_SHORT and (r.get('short_youtube_estado')!='subido' or not r.get('short_youtube_id'))) or (PUBLICAR_EN_FACEBOOK and NUMEN_PUBLICAR_REEL_FACEBOOK and (r.get('facebook_reel_estado')!='publicado' or not r.get('facebook_reel_id'))):
+        raise RuntimeError('Recuperación vertical parcial; revisar los registros confirmados antes de volver a intentar.')
+
+
+def _v159_test():
+    from unittest.mock import patch
+    from tempfile import TemporaryDirectory
+    from contextlib import ExitStack
+    with TemporaryDirectory() as td, ExitStack() as stack:
+        root=Path(td)
+        for key in ('_V159_FE_STATE','_V121_REF_STATE','_V142_ESTADO','AERO_COLA_DIR','OUTPUT_BASE'):
+            stack.enter_context(patch(__name__+'.'+key,root/key))
+        stack.enter_context(patch(__name__+'._v146_consultar',side_effect=AssertionError('No consultar modelos')))
+        stack.enter_context(patch(__name__+'._v112_empaque_short',side_effect=ValueError('Tres proveedores rechazados')))
+        for i in range(3):
+            eid='ent-e86bb9a2c2b44b0'+str(i)
+            if i==0:eid='ent-e86bb9a2c2b44b07'
+            c={'id':eid,'_episodio_portada':eid,'titulo':'¿La duda fortalece la fe? Descubre tu paradoja interior','_titulo_caso':'El peso de la duda en la fe','tesis':'La duda en la fe puede cuestionar la certeza y abrir una reflexión personal.','pregunta':'¿La duda fortalece la fe?','categoria':'Dios','gancho_103':'Abraza la duda interior','gancho_104':'Abraza la duda interior','_mini_subtitulo':'La duda como espejo de la fe','_apertura_148_validada':True,'escenas':[{'texto':'Observo que la incertidumbre puede despertar nuevas preguntas.'}]}
+            out=root/eid;out.mkdir()
+            sh=_v150_preparar_short(c,{},out,eid)
+            assert sh['apertura']==_V159_FE[i]['apertura'] and _v148_primera(sh['apertura'],c)
+            rev=_ent_read(out/'REVISION_GUION_146.json',{})
+            assert rev['validado'] and rev['eco_residual']==0 and rev['perspectiva_149']['validada']
+            assert sh['texto'].count(sh['autorreferencia_short']['texto'])==1
+        p=AERO_COLA_DIR/eid/'pendiente.json';p.parent.mkdir(parents=True)
+        man={'estado':'publicado','youtube_id':'L22tLNWSxc0','youtube_miniatura':{'estado':'pendiente_cuota'},'facebook':{'estado':'publicado','video_id':'2296073114310337'},'caso':c,'episodio':{'id':eid}}
+        _cola_json(p,man)
+        assert _v159_quota_previa(eid,c) and not _v159_quota_previa(eid,dict(c,_recuperacion_159=True))
+        fuente=root/'artefacto'/eid;fuente.mkdir(parents=True)
+        _cola_json(fuente/'REFLEXION.json',dict(c,mini_subtitulo=c['_mini_subtitulo']))
+        _cola_json(fuente/'EMPAQUE_10.json',{})
+        respuesta={'short_generado':True,'short_youtube_estado':'subido','short_youtube_id':'ABCDEFGHIJK','facebook_reel_estado':'publicado','facebook_reel_id':'123456789'}
+        with patch.dict(os.environ,{'NUMEN_RECUPERAR_SHORT':eid,'NUMEN_MINIATURAS_DIR':str(root/'artefacto')}),patch(__name__+'.AERO_IA_DRY_RUN',False),patch(__name__+'.NUMEN_SHORT',True),patch(__name__+'._v10_short',return_value=respuesta) as mock,patch(__name__+'._dual_publicar',side_effect=AssertionError('No subir largo')):
+            _v159_recuperar_short()
+            assert mock.call_count==1 and mock.call_args.args[0]['_recuperacion_159']
+            assert _ent_read(OUTPUT_BASE/eid/'short'/'RECUPERACION_SHORT_159.json',{})==respuesta
+            assert _ent_read(p,{})==man
+    print('SELF-TEST 14.19 OK | 3 Short temáticos sin IA, cuota confirmada y recuperación vertical sin publicar largo (simulada).',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-reserva-158' in sys.argv:_v158_test()
+    if '--self-test-short-159' in sys.argv:_v159_test()
+    elif '--self-test-reserva-158' in sys.argv:_v158_test()
     elif '--self-test-respaldo-156' in sys.argv:_v156_test()
     elif '--self-test-respaldo-155' in sys.argv:_v155_test()
     elif '--self-test-visual-152' in sys.argv:_v152_test()
@@ -55794,6 +55990,7 @@ if __name__=='__main__':
     elif '--catalogo-nocturno' in sys.argv:print(json.dumps(_v129_catalogo(),ensure_ascii=False,indent=2))
     elif '--self-test-127' in sys.argv:_v127_test()
     elif '--self-test-126' in sys.argv:_v126_test()
+    elif '--recuperar-short' in sys.argv:_v159_recuperar_short()
     elif '--recuperar-miniatura' in sys.argv:_v125_recuperar_miniatura()
     elif '--self-test-125' in sys.argv:_v125_test()
     elif '--self-test-calidez' in sys.argv:_v124_test()
