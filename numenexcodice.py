@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.2
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.3
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.2 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.3 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.2', flush=True)
+        print('NUMEN_VERSION=14.3', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47477,7 +47477,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.2'
+VERSION_SCRIPT = '14.3'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50196,7 +50196,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
-        if not salida.is_file() or render.get('version')!='13.0' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
+        if not salida.is_file() or render.get('version')!='13.0' or render.get('revision_tipografica')!='14.3_fuente_ampliada' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
             bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
             # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
@@ -50224,7 +50224,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=round(dur+.25,3)))
             _v111_probe(tmp)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_116.json',{'portada':portada.name,'duracion':dur,'version':'13.0','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha,'conversion_visual':overlay})
+            _cola_json(dest/'SHORT_RENDER_116.json',{'portada':portada.name,'duracion':dur,'version':'13.0','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha,'conversion_visual':overlay,'revision_tipografica':'14.3_fuente_ampliada'})
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
         if render.get('portada_sha256')==hashlib.sha256(portada.read_bytes()).hexdigest():
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=render['fotograma_respaldo_s']))
@@ -53252,23 +53252,24 @@ def _v127_layout(im,text,rect,title,center=False):
     x,y,w,h=rect;words=' '.join(str(text or '').split()).split()
     if not words or len(words)>12:raise ValueError('Texto de portada vacío o demasiado largo.')
     best=None
-    for n in range(2 if title and len(words)>1 else 1,min(3 if title else 2,len(words))+1):
+    for n in range(2 if title and len(words)>1 else 1,min(4 if title else 2,len(words))+1):
         for cuts in combinations(range(1,len(words)),n-1):
             ix=(0,)+cuts+(len(words),)
             lines=[' '.join(words[ix[i]:ix[i+1]]) for i in range(n)]
             # Keep articles/prepositions with the following word when possible.
             penalty=sum(_univ_normalizar(z).split()[-1] in {'de','del','a','la','el','los','las','tu','tus','y','en','por','para','con','sin'} for z in lines[:-1])
-            for px in range(round(w*(.39 if title else .085)),max(15,round(w*(.095 if title else .03)))-1,-3):
+            for px in range(round(w*(.48 if title else .12)),max(15,round(w*(.095 if title else .03)))-1,-2):
                 # Fast geometric measure before rasterization.
                 sizes=[round(px*(1.10 if title and j==n-1 else 1)) for j in range(n)]
                 dims=[]
                 for line,size in zip(lines,sizes):
                     f=_v126_font(size);b=f.getbbox(line,stroke_width=max(1,round(size*.033)) if title else 0)
                     dims.append((round((b[2]-b[0])*(.58 if title else 1)),b[3]-b[1]))
-                gap=max(6,round(px*.07 if title else px*.20))
+                gap=max(5,round(px*.045 if title else px*.12))
                 if max(a for a,b in dims)+5>w or sum(b for a,b in dims)+(n-1)*gap+5>h:continue
                 fullness=sum(a/w for a,b in dims)/n
-                score=px/w+.05*fullness-.06*penalty+.025*(n==2)-.026*(n==3)
+                # Prioridad a la legibilidad real; conservar palabras completas y evitar cortes sintácticos.
+                score=px/w+.025*fullness-.018*penalty-.005*max(0,n-2)
                 if best is None or score>best[0]:best=(score,lines,sizes,gap)
                 break
     if best is None:raise ValueError('Texto entero no cabe en zona segura: '+str(text))
@@ -53288,9 +53289,9 @@ def _v127_layout(im,text,rect,title,center=False):
 def _v126_portada_tipografia(im,titulo,subtitulo,vertical=False):
     w,h=im.size
     if vertical:
-        base=(1080,1920);a=(80,1045,900,405);b=(90,1460,880,130)
+        base=(1080,1920);a=(60,1008,960,448);b=(64,1474,952,160)
     else:
-        base=(1280,720);a=(38,86,595,430);b=(38,526,595,105)
+        base=(1280,720);a=(30,62,625,452);b=(30,526,625,128)
     scale=lambda r:tuple(round(v*(w/base[0] if i%2==0 else h/base[1])) for i,v in enumerate(r))
     a,b=scale(a),scale(b)
     t=' '.join(str(titulo).upper().split());sub=_v126_subtitulo_visual(subtitulo)
@@ -53299,7 +53300,7 @@ def _v126_portada_tipografia(im,titulo,subtitulo,vertical=False):
     minpx=min(i['fuente_px'] for i in title)
     if minpx<round((76 if vertical else 68)*w/base[0]):raise ValueError('Título demasiado largo para una miniatura legible.')
     assert ' '.join(i['texto'] for i in title)==t and ' '.join(i['texto'] for i in small)==sub
-    return {'estilo_tipografico':_V126_ESTILO,'familia_fuente':'Montserrat Bold condensada 58%', 'titulo_fuente_px':max(i['fuente_px'] for i in title),'titulo_fuente_min_px':minpx,'titulo_lineas':title,'subtitulo_lineas':small,'subtitulo_visual':sub,'paleta_texto':{'marfil':_V126_MARFIL,'oro':_V126_ORO},'zona_titulo':list(a),'zona_subtitulo':list(b),'calidad_tipografica_verificada':True,'titulo_piezas_completas':True}
+    return {'estilo_tipografico':_V126_ESTILO,'familia_fuente':'Montserrat Bold condensada 58%', 'titulo_fuente_px':max(i['fuente_px'] for i in title),'titulo_fuente_min_px':minpx,'titulo_lineas':title,'subtitulo_lineas':small,'subtitulo_visual':sub,'paleta_texto':{'marfil':_V126_MARFIL,'oro':_V126_ORO},'zona_titulo':list(a),'zona_subtitulo':list(b),'calidad_tipografica_verificada':True,'titulo_piezas_completas':True,'revision_tipografica':'14.3_fuente_ampliada','subtitulo_fuente_px':max(i['fuente_px'] for i in small)}
 def _v127_test():
     from PIL import Image
     assert _v122_accion('Protege tu intimidad') and _v122_accion('Acepta la frustración')
@@ -54028,8 +54029,33 @@ def _v142_test():
     print('SELF-TEST 14.2 OK | 50 CTA, reservas persistentes, serie, conversión real y animación ASS.',flush=True)
 
 
+
+def _v143_test():
+    from PIL import Image
+    titulos=('PROTEGE TU INTIMIDAD','ACEPTA LA FRUSTRACIÓN','DETENTE Y DISFRUTA LA PAUSA',
+             'ATRÉVETE A CAMBIAR SIN CULPA','RECUPERA TU LIBERTAD INTERIOR',
+             'NO CARGUES CON CULPAS AJENAS','ESCUCHA ANTES DE DAR RESPUESTAS')
+    sub='El permiso de cambiar sin perder'
+    for vertical,size in ((False,(1280,720)),(True,(1080,1920))):
+        for t in titulos:
+            im=Image.new('RGB',size,'#38271A')
+            d=_v126_portada_tipografia(im,t,sub,vertical)
+            assert d['revision_tipografica']=='14.3_fuente_ampliada'
+            assert ' '.join(x['texto'] for x in d['titulo_lineas'])==t
+            assert ' '.join(x['texto'] for x in d['subtitulo_lineas'])==d['subtitulo_visual']
+            assert d['titulo_lineas'][-1]['color']==_V126_ORO
+            for zona,li in ((d['zona_titulo'],d['titulo_lineas']),(d['zona_subtitulo'],d['subtitulo_lineas'])):
+                x,y,w,h=zona
+                for l in li:
+                    a,b,c,e=l['caja']
+                    assert x<=a<c<=x+w and y<=b<e<=y+h
+            print('FUENTE 14.3 |',size,t,'| título min/max:',d['titulo_fuente_min_px'],d['titulo_fuente_px'],'| subtítulo:',d['subtitulo_fuente_px'],flush=True)
+    print('SELF-TEST 14.3 OK | texto íntegro, fuente ampliada, colores y zonas seguras.',flush=True)
+
+
 if __name__=='__main__':
-    if '--self-test-conversion-142' in sys.argv:_v142_test()
+    if '--self-test-fuente-143' in sys.argv:_v143_test()
+    elif '--self-test-conversion-142' in sys.argv:_v142_test()
     elif '--self-test-primera-persona' in sys.argv:_v141_test()
     elif '--self-test-editorial-140' in sys.argv:_v140_test()
     elif '--self-test-nocturnos' in sys.argv:_v129_test()
