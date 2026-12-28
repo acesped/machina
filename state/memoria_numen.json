@@ -4582,5 +4582,52 @@
         "Observo la reacción del niño y la evolución de la amistad. El vínculo se fortalece o se debilita."
       ]
     }
+  },
+  {
+    "id": "ent-50dbc50f59b216c7",
+    "titulo": "Una mesa para creencias distintas",
+    "tesis": "Compartir una mesa entre personas con creencias distintas permite practicar el respeto sin fingir una fe común ni abandonar las convicciones propias.",
+    "categoria": "Dios",
+    "pregunta": "¿Cómo convivir con otra fe?",
+    "dimension": "Dios",
+    "enfoque_distintivo": "Compartir una mesa entre personas con creencias distintas permite practicar el respeto sin fingir una fe común ni abandonar las convicciones propias.",
+    "ejemplo_central": "Respetar otra fe no exige compartirla. Considero que compartir una mesa permite respetar convicciones diferentes sin ocultar las propias. El silencio de quien no reza puede ser una manera de acompañar, sin constituir una declaración de fe.",
+    "huella_narrativa": "dcaa41e8d2cc39c217b8ea3df96fbabac5588375aa139418f451eed8a185b78f",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 6,
+    "conversion_142": {
+      "cta_id": "mirada_artificial-07",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete para seguir descubriendo conmigo la complejidad humana.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 6,
+      "formato": "largo",
+      "secuencia": 16,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "Una mesa para creencias distintas",
+    "autorreferencias": [
+      {
+        "escena": 7,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino una cena familiar. Una persona quiere pronunciar una bendición antes de comer; otra no comparte su creencia. Las dos han preparado la mesa con el mismo cuidado. La diferencia se vuelve visible justo cuando todos están a punto de com",
+      "cierre": "Considero que la mesa familiar adquiere un significado cuando deja espacio para decisiones íntimas. La posibilidad de compartir el pan permanece incluso cuando las explicaciones sobre lo que consideramos sagrado no coinciden.",
+      "ejemplo_declarado": "Respetar otra fe no exige compartirla. Considero que compartir una mesa permite respetar convicciones diferentes sin ocultar las propias. El silencio de quien no reza puede ser una manera de acompañar, sin constituir una declaración de fe.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Respetar otra fe no exige compartirla. Considero que compartir una mesa permite respetar convicciones diferentes sin ocultar las propias. El silencio de quien no reza puede ser una manera de acompañar",
+        "Observo que el conflicto aparece cuando uno interpreta ese silencio como desprecio. También puede surgir si alguien ridiculiza la oración por considerar que carece de sentido. Ambas interpretaciones c",
+        "Considero que hay una alternativa concreta. Quien desea rezar puede hacerlo sin examinar las expresiones de los demás; quien no comparte el ritual puede escuchar con cortesía. Ninguno necesita represe",
+        "Me interesa la diferencia entre tolerar una presencia y reconocer lo que esa presencia significa para otra persona. La primera opción permite permanecer en el mismo lugar; la segunda abre una conversa",
+        "En otra ocasión, quizá una hija pregunte por qué alguien de su familia cree y alguien no. Una respuesta honesta puede incluir las razones de ambos. No hace falta convertir la curiosidad en un examen c",
+        "Tampoco pretendo que todas las diferencias sean fáciles. Una práctica que vulnere a alguien requiere límites. La convivencia no significa aceptar cualquier exigencia bajo el nombre de una tradición. M"
+      ]
+    }
   }
 ]
