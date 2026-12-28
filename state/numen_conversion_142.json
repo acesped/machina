@@ -235,6 +235,20 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-4ce756c4f47c1c4e": {
+      "largo": {
+        "cta_id": "mirada_artificial-06",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete y sigamos observando juntos la existencia humana.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 3,
+        "formato": "largo",
+        "secuencia": 11,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

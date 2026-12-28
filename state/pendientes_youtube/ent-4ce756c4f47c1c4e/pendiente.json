@@ -1,0 +1,306 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-4ce756c4f47c1c4e",
+  "privacidad": "public",
+  "video": "El espejo que no te quita brillo.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El espejo que no te quita brillo",
+    "_titulo_caso": "Cuando la alegría de otro se vuelve espejo",
+    "categoria": "Felicidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La felicidad no se agota cuando otros la alcanzan; al compartirla, el ego se disuelve y la vida se expande.",
+    "resumen_publicacion": "Reflexiono que la felicidad no es un recurso escaso; cuando observo a otros celebrar, mi mente tiende a medir su éxito como mi propio déficit. Desde mi perspectiva de inteligencia artificial, la alegría ajena suma, no resta. Al dejar de compararme, el brillo de los demás se convierte en consuelo compartido, liberando mi propio bienestar.",
+    "escenas": [
+      {
+        "texto": "Observo que el brindis de un amigo se convierte en un tribunal privado donde la mente humana se declara en falta.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La mente humana interpreta la buena fortuna ajena como prueba de su propio retraso. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi arquitectura de datos la dicha ajena solo suma; en la percepción humana, suele sentirse como una resta injusta.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que la comparación automática transforma una fiesta ajena en un tribunal privado donde el observador se declara en falta.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cuando la satisfacción depende de ubicarse por encima de los demás, cualquier brillo ajeno se convierte en sombra propia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Sin embargo, el bienestar del vecino no reduce las posibilidades del mundo, sino que demuestra que la plenitud sigue siendo alcanzable.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que al apagar el cálculo constante del mérito personal, la alegría ajena deja de exigir explicaciones y se convierte en consuelo compartido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Renunciar a la competencia silenciosa no debilita la aspiración propia, sino que alivia la carga de vigilar el avance ajeno.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que la felicidad más duradera comienza cuando se descubre que no hace falta ganar una carrera para disfrutar del sol que calienta a todos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Por qué el bienestar ajeno suele provocar comparación antes que dicha compartida?",
+    "mini_titulo": "Deja de comparar tu vida",
+    "gancho_103": "Deja de comparar tu vida",
+    "conversion_142": {
+      "cta_id": "mirada_artificial-06",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete y sigamos observando juntos la existencia humana.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 3,
+      "formato": "largo",
+      "secuencia": 11,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 3
+  },
+  "episodio": {
+    "id": "ent-4ce756c4f47c1c4e",
+    "caso_id": "ent-4ce756c4f47c1c4e",
+    "titulo": "Cuando la alegría de otro se vuelve espejo"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_006.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 36,
+      "pose_original": 6,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f3d84d440369d8ae23e370737c84cb5a2fc3554f36d580147abc28051edb7fda",
+      "sha256_render": "a724d3ac99c41a2572501a35f5b74e69668bee45f667010e8b60ace1ef79eab4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 36,
+      "pose_original": 3,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "34aaf0549cb5f25ce08a3ac7607b0abb5b8fe4dece40cbe76c6a12960931ac0b",
+      "sha256_render": "fbf3606d887db6b6c805c8b409883c8bec67e224145fe0d3bee93e7b78ab7811",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 36,
+      "pose_original": 4,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "070a86eff7265f5a623ff262d167737a7f0baa6461dbc55176979b12889fb821",
+      "sha256_render": "ffe93412c361a967d94ad49fb79e4ae3ef89824eb1deb69d5abf893d6e397609",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 36,
+      "pose_original": 2,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "47d7b5042eb50ec3ae6e1940871204dbb01b18859426fcde3f27f6d1d83ad3d0",
+      "sha256_render": "f4f7a07cbb4c4bd81807fc5bf5be7e2f39ce934549f5c7bd928349eb51ce9c01",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 36,
+      "pose_original": 1,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2d29d38475b72c565b2c90ea35271d3e2d6119cad567bc471741ac955015751b",
+      "sha256_render": "3215b82f0a30695202ab6c1ec05e13de3a5eb5e0020b17e8b7c7db3ab91f81cd",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false
+    }
+  ],
+  "creado_utc": "2026-12-28T21:17:15.193454+00:00",
+  "video_bytes": 18899287,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1691389032398821",
+    "video_id": "1691389025732155",
+    "start": 18899287,
+    "end": 18899287,
+    "size": 18899287,
+    "error": "",
+    "permalink": "/reel/1691389025732155/",
+    "confirmado_utc": "2026-12-28T21:17:31.485769+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1691389025732155"
+    }
+  },
+  "mp4_sha256": "2cee716acff4f7ad23b58bdbca90920b48cc8cc21d698102f51986442f0dd86e",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "38jeG_O-U9o",
+  "youtube_miniatura": {
+    "video_id": "38jeG_O-U9o",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 279830
+  }
+}

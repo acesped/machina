@@ -97,5 +97,18 @@
       4
     ],
     "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6"
+  },
+  "ent-4ce756c4f47c1c4e": {
+    "fondos": [
+      36
+    ],
+    "posturas": [
+      6,
+      3,
+      4,
+      2,
+      1
+    ],
+    "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97"
   }
 }
