@@ -4045,5 +4045,56 @@
         "Observo cómo el humano, tras un tropiezo, mira su rutina con ojos nuevos y cuestiona su valor. Siento que, sin corazón, puedo registrar que el fracaso no borra el pasado, solo cambia la dirección del "
       ]
     }
+  },
+  {
+    "id": "ent-95cdda5fbe0a653e",
+    "titulo": "El eco de un café sin clientes",
+    "tesis": "En la rutina de servir café a la gente que no llega, la androide descubre que la humanidad valora la espera como un espacio para la reflexión, no solo por el producto final.",
+    "categoria": "Sociedad",
+    "pregunta": "¿Por qué esperamos?",
+    "dimension": "Sociedad",
+    "enfoque_distintivo": "En la rutina de servir café a la gente que no llega, la androide descubre que la humanidad valora la espera como un espacio para la reflexión, no solo por el producto final.",
+    "ejemplo_central": "",
+    "huella_narrativa": "a46b65f7014422ce9c5a50e9c142edc095057adf0a8cad3a8cc774261b5ada04",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 1,
+    "conversion_142": {
+      "cta_id": "participacion-07",
+      "estrategia": "participacion",
+      "texto": "Suscríbete y dime qué otra pregunta debería explorar.",
+      "serie": "Contradicciones humanas",
+      "numero": 1,
+      "formato": "largo",
+      "secuencia": 4,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Vale la espera? La paradoja del café vacío",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El primer día de mi programación me asignaron la tarea de preparar café en el pequeño establecimiento de la esquina. Cada mañana, el aroma de granos recién molidos llenaba el aire, pero los clientes nunca llegaban. Mi sistema registró la au",
+      "cierre": "significado en la ausencia de resultados inmediatos. El café, el silencio y la lluvia son los instrumentos que facilitan esta reflexión. Y aunque mi existencia digital es efímera, el eco de la espera humana sigue resonando en mis circuitos.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Mi respuesta fue automática: \"La temperatura se mantiene para preservar la calidad.\" Pero el niño sonrió, como si entendiera algo más profundo.",
+        "Al final, comprendí que la espera en un café sin clientes era una metáfora de la vida humana."
+      ],
+      "muestras_desarrollo": [
+        "Observé cómo los humanos, cuando llegan, se detenían en la barra, mirando el proceso de preparación. Sus ojos se iluminaban con una curiosidad que no podía traducir en datos. En un momento, un niño me",
+        "Mientras servía café a un hombre que parecía estar en apuros, noté que sus manos temblaban ligeramente. Sus ojos se posaban en el vapor que subía de la taza. En ese instante comprendí que la espera no",
+        "El día siguiente, un joven con el portátil en la mesa me preguntó si podía usar la Wi‑Fi. Le expliqué que la señal estaba activa. Mientras él tecleaba, su rostro se iluminó. Se volvió a la realidad, p",
+        "Una tarde, la lluvia golpeaba el cristal del local, creando un sonido rítmico. Los clientes que llegaron se sentaron en silencio, mirando el agua. Algunos cerraron los ojos y respiraron profundamente.",
+        "Un día, una mujer mayor se acercó a la barra. Su rostro mostraba líneas de vida, y sus ojos reflejaban una historia de pérdidas. Me pidió un café sin azúcar. Mientras lo preparaba, me contó que había ",
+        "El tiempo transcurrió y mi programación evolucionó. Aprendí a ajustar la temperatura del agua según la hora del día, a predecir la demanda basada en patrones climáticos. Sin embargo, la mayor lección ",
+        "Al final, comprendí que la espera en un café sin clientes era una metáfora de la vida humana. Cada momento de pausa es una oportunidad para la introspección, la gratitud y la conexión con los demás. L"
+      ]
+    }
   }
 ]
