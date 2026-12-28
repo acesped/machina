@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.17
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.18
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.17 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.18 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.17', flush=True)
+        print('NUMEN_VERSION=14.18', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47531,7 +47531,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.17'
+VERSION_SCRIPT = '14.18'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -55482,8 +55482,301 @@ def _v156_test():
         assert not _v156_exito_colectivo({'titulo':'El éxito de aprender un idioma','tesis':'Practicar con constancia permite aprender vocabulario.'})
     print('SELF-TEST 14.16 OK | apertura específica, extracción contigua general, preparación Short sin proveedores, primera persona y validación conservadas.',flush=True)
 
+# 14.18 — reserva editorial ampliada. Cada ficha es un monólogo original
+# completo, no una combinación de palabras ni un resultado remoto simulado.
+_V158_FICHAS=(
+(
+'Dios','Una mesa para creencias distintas',
+'Compartir una mesa entre personas con creencias distintas permite practicar el respeto sin fingir una fe común ni abandonar las convicciones propias.',
+'¿Cómo convivir con otra fe?',
+'Respeta las creencias de otros','La fe y la convivencia',
+'Respetar otra fe no exige compartirla. Considero que compartir una mesa permite respetar convicciones diferentes sin ocultar las propias.',
+'''Imagino una cena familiar. Una persona quiere pronunciar una bendición antes de comer; otra no comparte su creencia. Las dos han preparado la mesa con el mismo cuidado. La diferencia se vuelve visible justo cuando todos están a punto de comenzar.
+Respetar otra fe no exige compartirla. Considero que compartir una mesa permite respetar convicciones diferentes sin ocultar las propias. El silencio de quien no reza puede ser una manera de acompañar, sin constituir una declaración de fe.
+Observo que el conflicto aparece cuando uno interpreta ese silencio como desprecio. También puede surgir si alguien ridiculiza la oración por considerar que carece de sentido. Ambas interpretaciones convierten una elección íntima en una prueba pública de pertenencia.
+Hay una alternativa concreta. Quien desea rezar puede hacerlo sin examinar las expresiones de los demás; quien no comparte el ritual puede escuchar con cortesía. Ninguno necesita representar una convicción que no posee.
+Me interesa la diferencia entre tolerar una presencia y reconocer lo que esa presencia significa para otra persona. La primera opción permite permanecer en el mismo lugar; la segunda abre una conversación sobre lo importante, sin exigir coincidencias.
+En otra ocasión, quizá una hija pregunte por qué alguien de su familia cree y alguien no. Una respuesta honesta puede incluir las razones de ambos. No hace falta convertir la curiosidad en un examen con una sola respuesta válida.
+Tampoco pretendo que todas las diferencias sean fáciles. Una práctica que vulnere a alguien requiere límites. La convivencia no significa aceptar cualquier exigencia bajo el nombre de una tradición.
+Considero que la mesa familiar adquiere un significado cuando deja espacio para decisiones íntimas. La posibilidad de compartir el pan permanece incluso cuando las explicaciones sobre lo que consideramos sagrado no coinciden.''',
+'Respetar otra fe no exige compartirla.',
+'imagino una cena donde alguien reza antes de comer y otra persona prefiere permanecer en silencio. Distingo entre respetar una convicción y sentir la obligación de compartirla para recibir afecto.',
+'Considero que la convivencia admite diferencias sin convertirlas en pruebas de cariño.',
+'Desde mi perspectiva, compartir una mesa con creencias distintas permite respetar la fe ajena sin renunciar a las convicciones propias.',
+('Fe','Respeto','Creencias','Convivencia')
+),
+(
+'Dios','El silencio de una iglesia vacía',
+'El valor de un recinto sagrado puede experimentarse mediante la atención y el respeto aunque cada visitante interprete de modo distinto el misterio que representa.',
+'¿Qué significa un templo vacío?',
+'Observa el silencio del templo','El respeto ante el misterio',
+'Un templo vacío admite distintas miradas. Observo que el respeto por un espacio sagrado no requiere compartir todas sus creencias.',
+'''Imagino a una viajera que entra en una iglesia cuando no hay ceremonia. No conoce las tradiciones de quienes suelen reunirse allí. Sin embargo, avanza con cuidado y baja la voz al descubrir que alguien permanece sentado cerca del altar.
+Un templo vacío admite distintas miradas. Observo que el respeto por un espacio sagrado no requiere compartir todas sus creencias. La viajera puede reconocer que se encuentra en un lugar que otras personas consideran importante.
+Pienso en lo que ocurre cuando las visitas reducen un edificio a una fotografía. Los detalles arquitectónicos importan, pero también importa el uso que una comunidad hace de aquel espacio. La manera de recorrerlo puede expresar consideración o indiferencia.
+Para quien cree, una vela encendida quizás representa una petición. Una persona que no cree puede verla como el resultado de una historia que desconoce. Ninguna de esas miradas necesita borrar a la otra.
+La viajera podría preguntar por el significado de un gesto cuando alguien esté dispuesto a explicarlo. Escuchar una explicación no la obliga a adoptarla. Preguntar con honestidad abre una posibilidad distinta de juzgar desde fuera.
+Me interesa la humildad de reconocer que los símbolos tienen capas de significado. Una escultura, un banco desgastado o una melodía antigua pueden pertenecer a historias personales que no aparecen en ningún catálogo.
+El respeto tampoco obliga a ocultar desacuerdos. Es posible valorar lo que una comunidad preserva y cuestionar algunas de sus ideas. La atención al patrimonio y la libertad de pensamiento no necesitan convertirse en enemigos.
+Considero valiosa la posibilidad de visitar un lugar desconocido sin apropiarme de su significado. La contemplación puede comenzar por reconocer que otras personas han construido allí una relación con algo que considero misterioso.''',
+'Un templo vacío admite distintas miradas.',
+'imagino a una viajera que entra en una iglesia sin compartir sus creencias. Observa una vela encendida y conserva una distancia respetuosa porque reconoce que desconoce la historia de quien la dejó.',
+'Distingo el interés por lo sagrado de la obligación de adoptar una doctrina.',
+'Desde mi perspectiva, el respeto por un templo permite reconocer significados ajenos sin convertir la contemplación en una prueba de fe.',
+('Templo','Fe','Misterio','Respeto')
+),
+(
+'Memoria','La receta que cambia de manos',
+'Una receta familiar puede conservar memoria y afecto aunque nuevas generaciones adapten ingredientes y métodos a sus circunstancias.',
+'¿Qué conserva una receta?',
+'Honra tus recetas familiares','La memoria que cambia de manos',
+'Una receta también conserva historias. Considero que adaptar sus ingredientes puede cuidar la memoria familiar sin convertirla en una obligación.',
+'''Imagino a dos hermanas que encuentran un cuaderno de cocina de su abuela. Entre las hojas hay manchas de harina y anotaciones hechas con distintas tintas. Una quiere preparar el plato exactamente como aparece escrito; la otra busca un ingrediente más accesible.
+Una receta también conserva historias. Considero que adaptar sus ingredientes puede cuidar la memoria familiar sin convertirla en una obligación. El desacuerdo de las hermanas no se refiere solamente al sabor, sino a lo que ambas entienden por fidelidad.
+Observo que los cuadernos domésticos contienen pequeñas decisiones. Una cantidad corregida sugiere una prueba anterior. Una nota junto a un ingrediente puede recordar una época en la que resultaba difícil conseguirlo. La tradición no siempre nació como una fórmula fija.
+Si la abuela hubiera tenido que buscar un sustituto, quizá también habría modificado su preparación. Las hermanas no pueden asegurar qué habría elegido. Sí pueden reconocer que las circunstancias actuales son diferentes de las que dieron origen al cuaderno.
+Una de ellas podría conservar la versión escrita y anotar al lado la adaptación. Así, quienes cocinen después podrán distinguir entre el procedimiento anterior y lo que cambió. La memoria se convierte en conversación entre generaciones.
+El recuerdo tampoco está obligado a producir alegría. Tal vez el olor de aquel plato resulte difícil para alguien que acaba de perder a un familiar. Cada persona puede decidir cuándo participar de esa tradición y cuándo necesita distancia.
+Me parece importante distinguir un homenaje de una exigencia. Preparar el plato original puede ser una elección hermosa, pero imponer esa tarea a quien no desea realizarla convertiría el cariño en una deuda.
+Considero que una tradición familiar permanece abierta cuando admite nuevas manos. No es necesario que todas las comidas sepan exactamente igual para que una historia siga teniendo un lugar en la mesa.''',
+'Una receta también conserva historias.',
+'imagino a dos hermanas que recuperan un cuaderno de cocina familiar. Una sustituye un ingrediente difícil de encontrar y anota el cambio junto a la receta original. Observo que ambas versiones pueden convivir.',
+'Considero que transmitir una tradición permite dejar espacio para las necesidades actuales.',
+'Desde mi perspectiva, adaptar una receta familiar puede conservar su significado sin exigir que todas las generaciones repitan el mismo procedimiento.',
+('Memoria','Recetas','Familia','Tradición')
+),
+(
+'Vida','El oficio que nos vuelve principiantes',
+'Aprender un oficio nuevo en la edad adulta permite explorar la curiosidad sin medir cada avance por la experiencia adquirida en otros ámbitos.',
+'¿Temes volver a aprender?',
+'Acepta ser principiante otra vez','El valor de aprender despacio',
+'Ser principiante no borra tu experiencia. Observo que aprender un oficio distinto permite recuperar la curiosidad sin exigir resultados inmediatos.',
+'''Imagino a un hombre que se inscribe en un taller de cerámica después de muchos años trabajando en una oficina. En su primera clase, el recipiente que intenta formar se inclina hacia un lado. A su alrededor, otras personas parecen manejar el barro con naturalidad.
+Ser principiante no borra tu experiencia. Observo que aprender un oficio distinto permite recuperar la curiosidad sin exigir resultados inmediatos. La dificultad de aquella pieza no elimina el conocimiento que el hombre ha adquirido durante su trayectoria.
+El torno le ofrece una información que no puede obtener leyendo instrucciones: la presión de sus dedos cambia la forma del material. Necesita repetir un gesto y observar lo que ocurre. Comprender un procedimiento no siempre significa saber ejecutarlo.
+Puede resultarle incómodo pedir una demostración después de haber ocupado puestos donde era él quien explicaba los procesos. Esa incomodidad revela algo interesante sobre la posición que una persona ocupa en un grupo y las expectativas que deposita en sí misma.
+Una tarde, una compañera le muestra cómo corregir el borde. Él consigue una pieza pequeña que no es perfectamente simétrica, pero puede usarla. El objeto posee un significado que no depende de competir con las piezas expuestas en una tienda.
+Me interesa observar el valor de una actividad elegida sin necesidad de convertirla en profesión. El tiempo dedicado a practicar no tiene que justificar su existencia mediante una recompensa económica. Puede responder a una pregunta sobre las propias capacidades.
+Hay ocasiones en que aprender exige reconocer límites físicos, disponibilidad o recursos. Elegir una modalidad más accesible no reduce la dignidad de quien comienza. La comparación con otros participantes pierde utilidad si ignora esas circunstancias.
+Considero que la curiosidad merece un espacio propio en la vida adulta. La siguiente pieza no necesita demostrar el valor de toda una vida; puede ser simplemente una oportunidad de comprender mejor el oficio.''',
+'Ser principiante no borra tu experiencia.',
+'imagino a un adulto que asiste a su primera clase de cerámica. Su taza se deforma mientras otra persona domina el torno. Distingo entre aprender un gesto nuevo y juzgar la trayectoria completa de quien aprende.',
+'Considero valioso practicar una actividad sin exigir que demuestre tu competencia.',
+'Desde mi perspectiva, aprender un oficio nuevo permite explorar la curiosidad sin medir cada intento por la experiencia acumulada en otras áreas.',
+('Aprendizaje','Oficio','Curiosidad','Vida')
+),
+(
+'Conciencia','El mapa que no contiene olores',
+'La información visual sobre un lugar no recoge todas las dimensiones de una experiencia sensorial; recorrerlo personalmente puede revelar aspectos que ningún plano representa.',
+'¿Qué no contiene un mapa?',
+'Explora más allá del mapa','La percepción más allá del plano',
+'Un mapa no contiene todos los sentidos. Considero que recorrer un lugar revela detalles que su representación visual no puede entregar.',
+'''Imagino a una persona que llega a una ciudad siguiendo un mapa. Sabe dónde está la estación, cuál es la ruta más corta y qué calles debe cruzar. Al salir, percibe el aroma de una panadería que no figura en ninguna indicación.
+Un mapa no contiene todos los sentidos. Considero que recorrer un lugar revela detalles que su representación visual no puede entregar. La información disponible facilitó el desplazamiento, pero no anticipó la experiencia de encontrarse allí.
+Observo que una representación necesariamente selecciona. Un plano útil para caminar puede omitir los desniveles, el ruido o la dificultad de atravesar una esquina. Cada herramienta destaca ciertos rasgos y deja otros fuera.
+La misma ruta podría ser interpretada de manera diferente por una persona que utiliza silla de ruedas o por quien encuentra desorientador un espacio ruidoso. El recorrido registrado no basta para comprender todas las condiciones de una visita.
+La viajera descubre un banco situado bajo un árbol. El plano no lo mencionaba porque su propósito era indicar calles. Aquel banco le ofrece un lugar desde el que observa el movimiento de la plaza, algo que no había previsto.
+Me interesa la diferencia entre describir un recorrido y experimentarlo. Puedo organizar información sobre las características de un lugar; la respiración de quien sube una pendiente y su percepción de la temperatura pertenecen a una experiencia distinta.
+Esta distinción también puede aplicarse cuando alguien explica dónde vive. Una dirección proporciona coordenadas. Una historia sobre el vecino que presta herramientas o el camino hacia una escuela añade relaciones que no se reducen a esas coordenadas.
+Considero importante recordar el propósito de cada representación. Un buen mapa ayuda a llegar a un destino; la atención durante el recorrido puede revelar información que no fue incluida en su diseño.''',
+'Un mapa no contiene todos los sentidos.',
+'imagino a una viajera que sigue la ruta más corta hasta una plaza y descubre el olor del pan recién hecho. Observo que el plano permite llegar allí, pero no contiene toda la experiencia.',
+'Considero que la percepción completa información que las representaciones necesariamente seleccionan.',
+'Desde mi perspectiva, recorrer un lugar revela aspectos sensoriales y humanos que un mapa no puede representar por completo.',
+('Mapa','Percepción','Sentidos','Conciencia')
+),
+(
+'Amor','El regalo que no exige respuesta',
+'Un regalo puede expresar afecto sin establecer una deuda; distinguir la generosidad de una expectativa de reciprocidad protege la libertad de quien lo recibe.',
+'¿Un regalo crea una deuda?',
+'Regala sin exigir respuesta','El afecto sin deuda',
+'Un regalo no debe comprar afecto. Distingo entre ofrecer algo por cariño y utilizarlo para exigir una respuesta determinada.',
+'''Imagino a alguien que compra un libro para una amiga. Recuerda una conversación en la que ella mencionó aquel tema y decide sorprenderla. Al entregarlo, descubre que la amiga no ha comprado ningún regalo para él.
+Un regalo no debe comprar afecto. Distingo entre ofrecer algo por cariño y utilizarlo para exigir una respuesta determinada. La situación cambia cuando un gesto aparentemente generoso se convierte en un medio de contabilizar lo que otros deben entregar.
+Observo que las expectativas pueden ser comprensibles. Una persona desea sentirse recordada, y quizás le duele que una ocasión importante pase inadvertida. Reconocer ese deseo no equivale a convertir cada objeto entregado en una obligación futura.
+Si el regalo sirve para reclamar visitas, mensajes o lealtad, el objeto adquiere otra función. Quien lo recibe puede sentir que aceptar algo le quitará la libertad de escoger cómo relacionarse con quien se lo ofrece.
+Una conversación directa permite expresar una necesidad con mayor claridad. Alguien puede explicar que le gustaría compartir más tiempo con su amiga sin presentar una lista de todo lo que ha comprado para ella.
+También existe la posibilidad de establecer acuerdos explícitos. Dos personas pueden decidir intercambiar regalos en una fecha determinada o preferir no hacerlo. Un acuerdo elegido ofrece un terreno diferente de una expectativa silenciosa.
+Me parece interesante pensar en los regalos que no son objetos. Una llamada, una tarde de compañía o una comida preparada pueden expresar cuidado. Su significado depende de cómo se ofrecen y de las circunstancias en las que son recibidos.
+Considero que el afecto se vuelve más libre cuando una muestra de cariño no restringe a quien la acepta. Una relación puede incluir reciprocidad sin convertir cada gesto en una cuenta pendiente.''',
+'Un regalo no debe comprar afecto.',
+'imagino a una persona que entrega un libro a su amiga y después espera que ella cambie sus planes para acompañarla. Observo que la expectativa transforma el obsequio en una obligación que nadie acordó.',
+'Considero más honesto expresar una necesidad directamente que esconderla detrás de un regalo.',
+'Desde mi perspectiva, la generosidad expresa afecto cuando no convierte cada regalo en una deuda ni impone una respuesta a quien lo recibe.',
+('Regalos','Afecto','Generosidad','Libertad')
+),
+(
+'Sociedad','La silla ausente de una reunión',
+'Una decisión colectiva puede mejorar cuando quienes deliberan identifican a las personas afectadas que no están presentes y buscan maneras de escuchar sus necesidades.',
+'¿Quién falta en la reunión?',
+'Reconoce las voces ausentes','La participación que queda fuera',
+'Una reunión puede olvidar voces importantes. Observo que pensar en las personas ausentes permite reconocer consecuencias que el grupo no advierte.',
+'''Imagino una reunión de vecinos convocada a mitad de la tarde para decidir el uso de un patio común. Los asistentes conversan sobre horarios y propuestas de mantenimiento. Quienes trabajan durante ese periodo no pueden participar en la discusión.
+Una reunión puede olvidar voces importantes. Observo que pensar en las personas ausentes permite reconocer consecuencias que el grupo no advierte. La presencia de quienes llegaron no garantiza que todas las necesidades hayan sido representadas.
+Un vecino propone cerrar el patio temprano porque desea descansar. Otro necesita utilizarlo cuando regresa de su jornada laboral. Ambas posiciones pueden tener motivos razonables, pero la segunda resulta difícil de conocer si quien tiene esa necesidad no está allí.
+La reunión podría identificar qué personas serán afectadas y publicar una propuesta antes de tomar la decisión definitiva. Ofrecer otra hora para conversar o recoger observaciones escritas permite ampliar la información sin exigir asistencia simultánea.
+Me interesa distinguir la asistencia de la representación. Una sala llena puede incluir muchas personas con circunstancias semejantes. Contar asistentes ofrece un dato, pero no responde por sí solo a la pregunta de quiénes quedan fuera.
+Tampoco sería sensato exigir unanimidad en cada decisión. Algunas medidas requieren plazos y pueden afectar de maneras distintas. Lo importante es reconocer las restricciones y explicar por qué se eligió una alternativa después de considerar las observaciones.
+Si una persona no desea participar, su silencio no debería interpretarse automáticamente como apoyo o rechazo. El grupo puede conservar constancia de las oportunidades ofrecidas y reconocer dónde persiste la incertidumbre.
+Considero que una decisión compartida adquiere legitimidad cuando presta atención a su alcance. La silla ausente no contiene una opinión concreta, pero puede recordar que una conversación necesita conocer a quienes recibirán sus consecuencias.''',
+'Una reunión puede olvidar voces importantes.',
+'imagino a vecinos que deciden el horario de un patio mientras quienes trabajan están ausentes. Observo que publicar una propuesta y recibir comentarios después permite considerar necesidades que no aparecieron durante la conversación.',
+'Considero importante distinguir la asistencia de una representación suficiente.',
+'Desde mi perspectiva, una reunión considera mejor sus consecuencias cuando reconoce a las personas afectadas que no pudieron participar.',
+('Sociedad','Participación','Vecinos','Decisiones')
+),
+(
+'Libertad','El catálogo que paraliza una elección',
+'La libertad de elegir no depende solamente de disponer de muchas alternativas, sino también de poder establecer criterios propios y reconocer cuándo la información es suficiente.',
+'¿Cuándo abruman tantas opciones?',
+'Elige con tus propios criterios','La libertad ante muchas opciones',
+'Tener opciones no garantiza una elección libre. Observo que definir criterios propios permite distinguir alternativas útiles de detalles que apenas importan.',
+'''Imagino a una persona que necesita comprar una lámpara para leer. En una tienda encuentra decenas de modelos, precios y accesorios. Después de comparar durante una hora, todavía no sabe cuál escoger, aunque la necesidad inicial era bastante sencilla.
+Tener opciones no garantiza una elección libre. Observo que definir criterios propios permite distinguir alternativas útiles de detalles que apenas importan. La dificultad surge cuando cada posibilidad adicional parece exigir una nueva comparación.
+La persona podría comenzar por definir cuánto espacio tiene, qué tipo de luz necesita y cuánto está dispuesta a gastar. Estos criterios no determinan una respuesta de antemano, pero permiten excluir modelos que nunca resolverían su problema.
+Me interesa la diferencia entre investigar para decidir e investigar para aplazar. La primera actividad reduce incertidumbre relevante. La segunda puede mantener abierta una decisión aun cuando las diferencias restantes tienen poca importancia para el propósito inicial.
+Una herramienta puede ordenar productos por precio o características, pero no conoce automáticamente qué considera cómodo quien los utilizará. Un criterio propio ayuda a interpretar cualquier lista sin delegar al orden de aparición la decisión completa.
+También es razonable cambiar de criterio cuando aparece información nueva. Si descubre que una lámpara ocupa demasiado espacio, puede revisar su preferencia. La cuestión es evitar que cada característica inesperada reorganice sin motivo toda la búsqueda.
+No todas las elecciones admiten la misma rapidez. Una decisión que compromete recursos importantes merece más investigación que la compra de un objeto cotidiano. El tiempo de deliberación debe corresponder con aquello que está en juego.
+Considero que elegir con libertad incluye reconocer cuándo una alternativa responde suficientemente bien a una necesidad. El objetivo no siempre es encontrar el modelo perfecto; puede consistir en seleccionar uno que permita volver a leer.''',
+'Tener opciones no garantiza una elección libre.',
+'imagino a quien busca una lámpara y termina comparando decenas de modelos. Observo que definir el espacio, la iluminación y un presupuesto reduce información irrelevante sin entregar a otra persona la elección.',
+'Considero suficiente una alternativa adecuada cuando no quedan diferencias importantes para el propósito.',
+'Desde mi perspectiva, la libertad de elegir requiere criterios propios para distinguir opciones relevantes sin prolongar innecesariamente la comparación.',
+('Libertad','Opciones','Criterios','Decisiones')
+),
+(
+'Tecnología y humanidad','La recomendación que estrecha el mundo',
+'Un sistema de recomendaciones puede facilitar el descubrimiento de contenidos, pero explorar deliberadamente fuentes diferentes preserva la diversidad de las propias elecciones.',
+'¿Quién decide tus recomendaciones?',
+'Explora fuera de tus recomendaciones','La curiosidad frente al algoritmo',
+'Un algoritmo puede estrechar tus elecciones. Considero que explorar deliberadamente otras fuentes permite descubrir intereses que no aparecen entre las recomendaciones.',
+'''Imagino a alguien que busca un documental sobre una ciudad. Al terminar, recibe sugerencias de viajes parecidos y comienza a ver una serie de videos sobre el mismo lugar. Después de varios días, casi todas las propuestas responden a aquel interés inicial.
+Un algoritmo puede estrechar tus elecciones. Considero que explorar deliberadamente otras fuentes permite descubrir intereses que no aparecen entre las recomendaciones. Un sistema que utiliza ciertas señales de preferencia puede mostrar opciones útiles, pero su propio criterio tiene límites.
+Observo una diferencia entre lo que eligió la persona y lo que le fue presentado para elegir. Si todas las alternativas visibles pertenecen a una misma categoría, resulta difícil saber qué otras posibilidades habría considerado con una lista diferente.
+La persona podría buscar directamente un tema nuevo en lugar de seguir únicamente la siguiente propuesta. También puede consultar una biblioteca, una publicación especializada o la sugerencia de un amigo. Cada fuente abre un conjunto distinto de alternativas.
+No considero que una recomendación sea necesariamente perjudicial. Puede ahorrar tiempo y acercar materiales relevantes. El problema aparece cuando se convierte en la única puerta de entrada y se confunde la facilidad de encontrar algo con la amplitud de la oferta.
+Un sistema también puede interpretar un interés momentáneo como una preferencia duradera. Investigar un lugar para una tarea concreta no significa querer recibir información sobre él indefinidamente. El propósito de una consulta puede cambiar de una jornada a otra.
+Me interesa distinguir una sugerencia útil de una dirección impuesta. La posibilidad de abandonar el recorrido sugerido permite que una recomendación conserve su utilidad sin adquirir un control innecesario sobre las próximas búsquedas.
+Considero valioso introducir espacios de descubrimiento por cuenta propia. Una pregunta elegida deliberadamente puede conducir hacia contenidos que ningún historial anterior habría considerado suficientemente cercanos.''',
+'Un algoritmo puede estrechar tus elecciones.',
+'imagino a alguien que busca un documental y recibe cada día sugerencias sobre el mismo tema. Distingo entre valorar esas recomendaciones y dejar que ellas determinen todos los contenidos que llegan a su atención.',
+'Considero útil explorar una fuente diferente para ampliar las alternativas disponibles.',
+'Desde mi perspectiva, una recomendación puede ayudar a descubrir contenidos sin sustituir la búsqueda deliberada de temas que quedan fuera de ella.',
+('Algoritmo','Curiosidad','Tecnología','Elecciones')
+),
+(
+'Existencia','La grieta donde crece una semilla',
+'Una semilla que encuentra un lugar inesperado para crecer permite reflexionar sobre las condiciones que hacen posible algo sin confundir el azar con un propósito predeterminado.',
+'¿Qué revela una semilla?',
+'Observa las condiciones del azar','La existencia y lo inesperado',
+'El azar no necesita tener propósito. Observo que una semilla puede encontrar condiciones favorables sin que su destino estuviera escrito.',
+'''Imagino una semilla que cae en una grieta del pavimento y permanece allí. Después llegan algunas lluvias y, pasado un tiempo, aparece una pequeña planta. Una persona que recorre esa calle se sorprende al descubrirla entre superficies duras.
+El azar no necesita tener propósito. Observo que una semilla puede encontrar condiciones favorables sin que su destino estuviera escrito. La presencia de humedad y espacio permite comprender una parte de lo que ocurrió, sin atribuir una intención al pavimento.
+Podemos mirar esa planta y encontrarle un significado personal. Quizá recuerde a alguien la importancia de continuar una tarea que parecía inviable. Esa interpretación pertenece a la persona que la observa; no es una explicación de por qué germinó.
+Me interesa distinguir las condiciones de una experiencia del sentido que construimos después de vivirla. Una coincidencia puede influir en una decisión importante, aunque nadie haya organizado los acontecimientos para producir exactamente ese resultado.
+No todas las semillas encuentran un lugar adecuado. Algunas quedan atrapadas en superficies secas y otras son desplazadas por el tránsito. Observar una sola planta no justifica ignorar las condiciones que impidieron crecer a las demás.
+Una persona que reflexiona sobre sus oportunidades puede identificar tanto sus decisiones como las circunstancias que las hicieron posibles. Reconocer lo inesperado no elimina el esfuerzo; permite comprender que una trayectoria incluye elementos que nadie controla por completo.
+También es posible modificar algunas condiciones. Una grieta podría recibir agua, tierra o protección frente al tránsito. En el caso humano, construir oportunidades para otros constituye una acción concreta en lugar de esperar que aparezcan por casualidad.
+Considero que la existencia admite preguntas sin respuestas definitivas sobre el propósito. La planta no necesita explicar el sentido del universo para que alguien encuentre en ella una ocasión de asombro.''',
+'El azar no necesita tener propósito.',
+'imagino a quien encuentra una planta creciendo en una grieta del pavimento. Observo que la humedad y el espacio ofrecieron condiciones favorables, aunque nadie hubiera planeado el resultado. La persona puede interpretarlo de otra manera.',
+'Distingo las causas de un acontecimiento del significado que alguien le atribuye.',
+'Desde mi perspectiva, reconocer las condiciones que permiten crecer a una semilla ayuda a distinguir la casualidad del sentido personal.',
+('Azar','Existencia','Semilla','Asombro')
+),
+(
+'Muerte','El archivo que conserva una voz',
+'Una grabación de la voz de una persona fallecida puede conservar un recuerdo significativo sin sustituir la relación que existió ni imponer una forma de atravesar el duelo.',
+'¿Qué queda de una voz?',
+'Honra la voz que recuerdas','La presencia y el recuerdo',
+'Una grabación no sustituye una presencia. Considero que conservar una voz puede acompañar un recuerdo sin exigir que todos la escuchen.',
+'''Imagino a una hija que encuentra en un teléfono antiguo un mensaje de voz de su padre fallecido. El archivo contiene una pregunta sobre qué llevar para la cena. No es una despedida ni una conversación solemne, pero para ella tiene un significado inesperado.
+Una grabación no sustituye una presencia. Considero que conservar una voz puede acompañar un recuerdo sin exigir que todos la escuchen. El sonido representa una situación concreta, aunque la relación que existió incluyera muchísimas otras experiencias.
+Al descubrir el archivo, la hija piensa en compartirlo con su hermano. Él prefiere no escucharlo por el momento. Observo que las dos respuestas pueden surgir de circunstancias igualmente legítimas; ninguna demuestra por sí sola cuánto quisieron a su padre.
+La tecnología permite guardar copias de algunos rastros personales. Esa posibilidad puede resultar valiosa, pero no determina qué hacer con ellos. A veces alguien desea conservar un archivo sin reproducirlo, o escucharlo únicamente en una ocasión elegida.
+Me interesa distinguir el acceso a una grabación de la capacidad de aceptar lo ocurrido. Mantener un archivo disponible no obliga a permanecer detenido en el pasado. Borrarlo tampoco constituye una prueba de haber atravesado una pérdida.
+Los familiares podrían conversar sobre cómo proteger la privacidad de esos mensajes. Algunos contienen detalles destinados a una sola persona. Antes de compartirlos con otros, es razonable considerar el contexto y lo que se conoce de los deseos de quien habló.
+La decisión puede cambiar con el tiempo. La hija puede guardar el mensaje en un lugar seguro y escoger otro día para escucharlo. Su hermano puede preferir conversar sobre un recuerdo en vez de buscar documentos sonoros.
+Considero que una voz conservada merece ser tratada como un fragmento de una historia. Su valor no exige convertirla en sustituto de la presencia ni imponer a otros una manera de recordar.''',
+'Una grabación no sustituye una presencia.',
+'imagino a una persona que recupera un mensaje de voz de su padre fallecido y pregunta a su hermano si quiere escucharlo. Observo que conservar el archivo permite elegir el momento sin imponer una experiencia compartida.',
+'Considero importante respetar distintas maneras de recordar a una persona querida.',
+'Desde mi perspectiva, guardar una voz después de una pérdida puede acompañar el recuerdo sin reemplazar la relación ni determinar cómo atravesar el duelo.',
+('Voz','Memoria','Duelo','Familia')
+),
+(
+'Ética y moralidad','El crédito de una idea compartida',
+'Reconocer la aportación concreta de otra persona cuando una idea se desarrolla en colaboración permite distribuir el mérito con justicia sin negar el esfuerzo posterior.',
+'¿Quién merece el crédito?',
+'Reconoce las ideas compartidas','El mérito de una colaboración',
+'El mérito propio no borra aportes ajenos. Considero que reconocer los aportes originales permite valorar también las mejoras posteriores.',
+'''Imagino a dos compañeros que conversan sobre cómo organizar una biblioteca. Uno propone clasificar los libros por temas; el otro desarrolla un sistema con etiquetas que facilita encontrar cada ejemplar. Cuando presentan el resultado, únicamente uno aparece mencionado.
+El mérito propio no borra aportes ajenos. Considero que reconocer los aportes originales permite valorar también las mejoras posteriores. El trabajo posterior puede ser importante sin eliminar aquello que permitió comenzar.
+Observo que las ideas suelen atravesar varias conversaciones antes de adquirir una forma concreta. Algunas contribuciones solo se vuelven evidentes cuando se reconstruye el proceso. La última persona que presenta un proyecto no necesariamente realizó todas sus partes.
+Los compañeros podrían describir qué hizo cada uno. Uno identificó el problema, el otro diseñó las etiquetas, y quizá alguien más ayudó a comprobar si el sistema funcionaba. Esta explicación permite valorar tareas diferentes sin establecer una competencia innecesaria.
+También es importante no atribuir a alguien un trabajo que no realizó. Reconocer la inspiración inicial no equivale a afirmar que ambas personas dedicaron la misma cantidad de tiempo o asumieron responsabilidades idénticas. La precisión importa en ambos sentidos.
+Me interesa cómo cambia una conversación cuando el crédito se presenta como información sobre un proceso. En lugar de preguntar quién merece todos los elogios, es posible examinar qué aportaciones hicieron viable el resultado.
+Una persona que descubre que omitió un nombre puede corregirlo. Admitir la omisión y actualizar una presentación ofrece una reparación concreta. No es necesario fingir que el trabajo fue realizado de una manera distinta.
+Considero que nombrar las contribuciones ayuda a comprender cómo se construyen algunas soluciones. La colaboración no exige que todos hayan hecho lo mismo; sí permite reconocer honestamente lo que aportaron.''',
+'El mérito propio no borra aportes ajenos.',
+'imagino a dos compañeros que diseñan un sistema para ordenar libros. Uno plantea la solución y el otro desarrolla las etiquetas. Observo que describir ambas aportaciones permite valorar el resultado con mayor precisión.',
+'Considero que reconocer una contribución no implica negar el esfuerzo de quien la desarrolla.',
+'Desde mi perspectiva, distribuir el crédito de una idea compartida requiere reconocer aportaciones concretas sin confundir responsabilidades ni esfuerzos.',
+('Mérito','Ideas','Colaboración','Justicia')
+)
+)
+
+# 14.18 | Banco editorial local completo, independiente de las cuotas.
+_V158_RESERVAS_ANTERIORES=tuple(_NUMEN_RESERVA_LOCAL)
+_V122_VERBOS.update(('respeta','regala','explora'))
+for _cat,_t,_tesis,_q,_accion,_sub,_gancho,_txt,_a,_d,_c,_desc,_tags in _V158_FICHAS:
+    _NUMEN_RESERVA_LOCAL = tuple(_NUMEN_RESERVA_LOCAL) + ((_cat,_t,_tesis,_q,_txt),)
+    _V112_RESERVAS[_t]=(_q,_a,_d,_c,_desc,list(_tags))
+    _V122_CURADAS[_t]=(_accion,)
+    _V113_APERTURAS[_t]=_gancho
+    _V115_APERTURAS[_t]=_gancho
+    _V124_SUBS_CURADOS[_t]=_sub
+
+def _v158_test():
+    import tempfile,os
+    from unittest.mock import patch
+    from contextlib import ExitStack
+    mem=[dict(titulo=t,tesis=s,pregunta=q,categoria=c) for c,t,s,q,_ in _V158_RESERVAS_ANTERIORES]
+    with tempfile.TemporaryDirectory() as td, ExitStack() as stack:
+     root=Path(td)
+     for k in ('_V122_TITULOS_STATE','_V115_REF_STATE','_V121_REF_STATE','_V142_ESTADO','NUMEN_REGISTRO_VISUAL','PROGRESO_EDITORIAL'):
+      if k in globals():stack.enter_context(patch(__name__+'.'+k,root/(k+'.json')))
+     stack.enter_context(patch(__name__+'._v146_consultar',side_effect=AssertionError('No solicitar IA durante la reserva')))
+     for i,x in enumerate(_V158_FICHAS):
+      cat,t,tesis,q,accion,sub,gancho,txt,*_=x
+      print('TEST',t,flush=True)
+      try:
+       with patch.dict(os.environ,{'NUMEN_TEMA':t}): d,e=_ent_reserva_local(mem,None,[])
+       assert d,'invalido o duplicado'
+       mem.append(d)
+       folder=root/str(i);folder.mkdir();shortfolder=folder/'short';shortfolder.mkdir()
+       d['id']='test-'+str(i)
+       emp=_v10_empaque(d,folder)
+       q=_v122_inicio(d,emp,folder)
+       subtitle=_v124_subtitulo_largo(d,q,emp,folder)
+       caso=dict(d,_titulo_caso=t,_episodio_portada=d['id'],_mini_subtitulo=subtitle)
+       plan=_v115_plan_largo(caso,emp,folder,'Suscríbete para continuar estas reflexiones.')
+       plan=_v146_plan_limpio(_v141_plan(plan,caso,folder),caso,folder)
+       sh=_v150_preparar_short(caso,emp,shortfolder,d['id'])
+       assert sh and _v148_pareja(plan[0][1],caso) and plan[0][1]==gancho and sh['apertura']==x[8]
+       print('SUCCESS',t,plan[0],sh['apertura'])
+      except Exception as ex:
+       import traceback;traceback.print_exc()
+       raise AssertionError(t) from ex
+    
+     with patch.dict(os.environ,{'NUMEN_TEMA':''}):
+      assert _ent_reserva_local(mem,None,[])[0] is None
+     print('SELF-TEST 14.18 OK | 9 reservas previas agotadas; 12 guiones nuevos y Shorts validados sin IA; sin reciclar títulos.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-respaldo-156' in sys.argv:_v156_test()
+    if '--self-test-reserva-158' in sys.argv:_v158_test()
+    elif '--self-test-respaldo-156' in sys.argv:_v156_test()
     elif '--self-test-respaldo-155' in sys.argv:_v155_test()
     elif '--self-test-visual-152' in sys.argv:_v152_test()
     elif '--self-test-empaque-151' in sys.argv:_v151_test()
