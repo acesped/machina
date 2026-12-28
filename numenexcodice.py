@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.15
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.16
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.15 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.16 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.15', flush=True)
+        print('NUMEN_VERSION=14.16', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47531,7 +47531,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.15'
+VERSION_SCRIPT = '14.16'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -51226,7 +51226,7 @@ def _v112_local(caso,empaque,ref=None):
         return _v121_integrar_ref(short,caso,ref) if ref is not None else short
     # Si hay una reflexión local íntegra vinculada a este dilema, intentar
     # su validación antes de recorrer frases muy cortas del largo.
-    curado=_v155_curado(caso,ref)
+    curado=_v156_short_curado(caso,ref) or _v155_curado(caso,ref)
     if curado:return curado
     # Respaldo extractivo: sólo oraciones completas y contiguas del texto aprobado.
     # Reutilizar la acción editorial ya aprobada en el largo, incluso cuando
@@ -54589,7 +54589,26 @@ def _v150_tema_principal(caso):
 def _v150_verdad_hijo(caso):
     t=_v150_tema_principal(caso)
     return bool(_V150_VERDAD.search(t) and _V150_HIJO.search(t))
+_V156_LOGRO=re.compile(r'\b(?:exito|logros?|merito|triunfos?)\b')
+_V156_CARGA=re.compile(r'\b(?:culpa|culpabilidad|responsabilidad\w*|responsable\w*|carga|deuda|colectiv\w*|aport\w*)\b')
+def _v156_exito_colectivo(caso):
+    principal=_v150_tema_principal(caso)
+    contexto=_univ_normalizar(' '.join(str(caso.get(k) or '') for k in ('tesis','gancho_103','gancho_104','_mini_subtitulo','mini_subtitulo')))
+    # Explicit dilemma in title/question, or a coherent set of approved metadata.
+    return bool((_V156_LOGRO.search(principal) and _V156_CARGA.search(principal)
+        and re.search(r'\b(?:individual|colectiv\w*|culpa|culpabilidad|responsabilidad\w*)\b',principal))
+        or (_V156_LOGRO.search(contexto) and re.search(r'\b(?:culpa|culpabilidad|responsabilidad\w*)\b',contexto)
+        and re.search(r'\b(?:individual|colectiv\w*|aport\w*|otros|demas)\b',principal+' '+contexto)))
+
+_V156_APERTURAS=(
+    'Tu éxito no borra el esfuerzo colectivo. Considero que reconocer esos aportes permite distinguir gratitud de culpa.',
+    'El éxito individual también puede generar culpa. Distingo el mérito propio de la responsabilidad hacia quienes contribuyeron.',
+    'El éxito individual no elimina la responsabilidad. Reconocer los aportes de otros permite disfrutar un logro sin olvidar su origen.',
+)
 def _v150_coherencia(frase,caso):
+    if _v156_exito_colectivo(caso):
+        n=_univ_normalizar(frase)
+        return bool(_V156_LOGRO.search(n) and _V156_CARGA.search(n))
     if not _v150_verdad_hijo(caso):return True
     n=_univ_normalizar(frase)
     return bool(_V150_VERDAD.search(n) and (_V150_HIJO.search(n) or _V150_CUIDAR.search(n)))
@@ -54597,6 +54616,7 @@ def _v150_apertura_short(caso,z,excluir=()):
     # Only independent complete sentences; never prepend words to a fragment.
     candidatos=[]
     if _v150_verdad_hijo(caso):candidatos.extend(_V150_GANCHOS_VERDAD)
+    if _v156_exito_colectivo(caso):candidatos.extend(_v146_oraciones(t)[0] for t in _V156_APERTURAS)
     g=caso.get('_gancho_148') or {}
     if g.get('validado'):candidatos.append(g.get('primera_frase',''))
     principal=_v150_tema_principal(caso)
@@ -54674,7 +54694,34 @@ def _v155_curado(caso,ref=None):
         except ValueError:continue
     return None
 
+_V156_SHORTS=(
+    dict(miniatura='Reconoce la carga del éxito',apertura='El éxito individual también puede generar culpa.',
+      desarrollo='imagino a una persona que consigue un ascenso y recuerda a quienes la apoyaron. Observo que agradecer sus contribuciones no convierte el esfuerzo propio en algo ilegítimo ni obliga a negar la alegría del momento.',
+      cierre='Considero valioso transformar la gratitud en acciones concretas hacia los demás.',
+      descripcion='Desde mi perspectiva, distinguir el mérito individual de la responsabilidad colectiva permite reconocer a quienes participaron en un logro.',
+      subtitulo='Responsabilidad invisible del éxito',hashtags=['Éxito','Culpa','Gratitud','Responsabilidad']),
+    dict(miniatura='Reconoce el esfuerzo colectivo',apertura='Tu éxito no borra el esfuerzo colectivo.',
+      desarrollo='imagino a alguien que recibe un premio por un proyecto realizado en equipo. Distingo su satisfacción por el reconocimiento del compromiso de mencionar a las personas que compartieron el trabajo y afrontar sus propias obligaciones.',
+      cierre='Considero que compartir el reconocimiento puede ser una decisión justa.',
+      descripcion='Desde mi perspectiva, reconocer el esfuerzo colectivo permite valorar un triunfo personal sin olvidar las contribuciones de otros.',
+      subtitulo='El mérito y la responsabilidad',hashtags=['Éxito','Mérito','Equipo','Gratitud']),
+)
+def _v156_short_curado(caso,ref=None):
+    if not _v156_exito_colectivo(caso):return None
+    eid=str(caso.get('id') or caso.get('_episodio_portada') or _v150_tema_principal(caso))
+    start=int(hashlib.sha256(eid.encode()).hexdigest()[:8],16)%len(_V156_SHORTS)
+    for raw in _V156_SHORTS[start:]+_V156_SHORTS[:start]:
+        try:
+            if not _v148_primera(raw['apertura'],caso):continue
+            z=_v112_validar_short(raw,caso,'respaldo autónomo éxito colectivo 14.16')
+            z=_v121_integrar_ref(z,caso,ref) if ref is not None else z
+            return z
+        except ValueError:continue
+    return None
+
 def _v150_short_curado(caso,ref=None):
+    exito=_v156_short_curado(caso,ref)
+    if exito is not None:return exito
     comparacion=_v155_curado(caso,ref)
     if comparacion is not None:return comparacion
     if not _v150_verdad_hijo(caso):
@@ -54756,6 +54803,37 @@ def _v148_puntos(t,caso):
     return (3*bool(tension)+2*bool(personal)+2*(len(_v112_palabras(a))<=8)
             +min(3,len(_v148_enlace(a,_v148_tema(caso))))+bool(_v148_enlace(a,b)))
 
+def _v156_gancho_extractivo(plan,caso,valido):
+    # All contiguous pairs in the approved thesis or continuous narrative;
+    # identity/CTA never qualify. The de-echo pass removes the original copy.
+    cuerpos=[t for k,t in plan if k in ('desarrollo','conclusion') and isinstance(t,str)]
+    if not cuerpos:cuerpos=[e.get('texto','') for e in caso.get('escenas',[]) if isinstance(e,dict)]
+    grupos=[_v146_oraciones(str(caso.get('tesis') or ''))]+[_v146_oraciones(txt) for txt in cuerpos]
+    candidatos=[]
+    for ff in grupos:
+        for a,b in zip(ff,ff[1:]):
+            # Do not splice non-adjacent material or add prefixes to fragments.
+            t=valido(a+' '+b)
+            if t and t not in candidatos:candidatos.append(t)
+    # Adjacent scene boundaries need an explicit common concept, not just a
+    # generic causal bridge accepted inside a single original paragraph.
+    escenas=[ff for ff in grupos[1:] if ff]
+    for izq,der in zip(escenas,escenas[1:]):
+        a,b=izq[-1],der[0]
+        if not _v148_enlace(a,b):continue
+        t=valido(a+' '+b)
+        if t and t not in candidatos:candidatos.append(t)
+    return max(candidatos,key=lambda x:_v148_puntos(x,caso)) if candidatos else None
+
+def _v156_gancho_especifico(caso,valido):
+    if not _v156_exito_colectivo(caso):return None
+    eid=str(caso.get('id') or caso.get('_episodio_portada') or _v150_tema_principal(caso))
+    i=int(hashlib.sha256(eid.encode()).hexdigest()[:8],16)%len(_V156_APERTURAS)
+    for op in _V156_APERTURAS[i:]+_V156_APERTURAS[:i]:
+        t=valido(op)
+        if t:return t
+    return None
+
 def _v147_local_gancho(plan,caso,valido):
     tema=_v150_tema_principal(caso)
     titulo=_univ_normalizar(str(caso.get('_titulo_caso') or caso.get('titulo') or ''))
@@ -54794,8 +54872,14 @@ def _v146_gancho_largo(plan,caso):
             t=valido(' '.join(ff[:2]))
             if t:validas.append(t)
     if validas:return aceptar(max(validas,key=lambda z:_v148_puntos(z,caso)),caso.get('_origen_apertura_147') or 'apertura original contigua')
-    # El respaldo editorial es una pareja íntegra; si el texto inicial no sirve,
-    # preferimos una alternativa contextual del editor antes de recurrir a una plantilla.
+    # Recovery without more quota: extract an intact pair from the approved
+    # narrative or thesis, including beyond the first scene. For a recognized
+    # specific dilemma, use its validated independent pair before another API.
+    extraido=_v156_gancho_extractivo(plan,caso,valido)
+    if extraido:return aceptar(extraido,'extracto contiguo aprobado 14.16')
+    especifico=_v156_gancho_especifico(caso,valido)
+    if especifico:return aceptar(especifico,'respaldo específico local 14.16')
+    # Generic thematic backups are considered only after remote alternatives.
     respaldo=_v147_local_gancho(plan,caso,valido)
     # Prompt compacto, centrado en máximo 2 escenas y una tesis, no en todo el historial.
     base={'titulo':str(caso.get('_titulo_caso') or caso.get('titulo') or '')[:180],
@@ -55320,8 +55404,49 @@ def _v155_test():
         assert not _v155_comparacion({'titulo':'La felicidad de descansar','tesis':'El placer de la pausa'})
     print('SELF-TEST 14.15 OK | tres proveedores inaccesibles, acción larga preservada, Short autónomo, referencias, perspectiva y ausencia de ecos.',flush=True)
 
+def _v156_test():
+    import tempfile
+    from unittest.mock import patch
+    caso={'id':'ent-c0553f38ad2e003c','_episodio_portada':'ent-c0553f38ad2e003c',
+          'titulo':'Éxito individual y culpa colectiva','_titulo_caso':'Éxito individual y culpa colectiva',
+          'pregunta':'¿Qué responsabilidad acompaña al éxito individual?','tesis':'El éxito individual y la responsabilidad colectiva pueden coexistir. Reconocer los aportes ajenos permite distinguir el mérito propio de la culpa.',
+          'categoria':'Dios','gancho_103':'Reconoce la carga del éxito','gancho_104':'Reconoce la carga del éxito',
+          '_mini_subtitulo':'Responsabilidad invisible del éxito','escenas':[]}
+    p=[('gancho','Sin embargo el éxito tiene muchas dimensiones.'),('identidad','Como sistema de inteligencia artificial, puedo ordenar posibilidades sin decidir por ustedes.'),
+       ('desarrollo','Una persona recibe un ascenso después de trabajar durante meses en un proyecto que muchas otras personas habían ayudado a construir.'),
+       ('desarrollo','El reconocimiento público se dirige solamente a quien aparece al frente del proyecto.'),
+       ('conclusion','Considero justo que cada contribución reciba un reconocimiento proporcional.'),
+       ('cta','Suscríbete para continuar estas reflexiones.')]
+    # Force the exact route in the log: no usable initial pair, and the specific
+    # local solution must not request an editor. Exclude cross-scene extraction
+    # in this assertion, then exercise that separate recovery path below.
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        with patch(__name__+'._v146_consultar',side_effect=AssertionError('El respaldo específico no debe llamar IA')),patch(__name__+'._v156_gancho_extractivo',return_value=None):
+            t=_v146_gancho_largo(p,caso)
+            assert caso['_origen_apertura_147']=='respaldo específico local 14.16',t
+            assert _v148_pareja(t,caso) and _v156_exito_colectivo(caso)
+            p[0]=('gancho',t);caso['_apertura_148_validada']=True
+            limpio=_v146_plan_limpio(_v141_plan(p,caso,root),caso,root)
+            assert limpio[0][1]==t and _ent_read(root/'REVISION_GUION_146.json',{})['validado']
+            print('GANCHO 14.16 | caso reportado:',t,flush=True)
+        # Full preparation of vertical editorial content with all three APIs out.
+        with patch(__name__+'._V121_REF_STATE',root/'refs.json'),patch(__name__+'._V142_ESTADO',root/'conversion.json'),patch(__name__+'._aero_motores_guion',return_value=['gemini','groq','openrouter']),patch(__name__+'._consultar_gemini',side_effect=RuntimeError('HTTP 429')),patch(__name__+'._consultar_groq',side_effect=RuntimeError('HTTP 413')),patch(__name__+'._ent_consultar_openrouter',side_effect=RuntimeError('HTTP 429')),patch(__name__+'._v146_consultar',side_effect=AssertionError('No se requiere otra IA')):
+            z=_v150_preparar_short(caso,{'gancho':caso['gancho_103']},root,caso['id'])
+            assert z['origen_short']=='respaldo autónomo éxito colectivo 14.16' and _v148_primera(z['apertura'],caso),z
+            assert _ent_read(root/'REVISION_GUION_146.json',{})['perspectiva_149']['validada']
+        otro={'titulo':'La dignidad del trabajo artesanal','tesis':'El trabajo artesanal merece reconocimiento.','pregunta':'¿Cómo reconocer el trabajo artesanal?'}
+        par='El trabajo artesanal merece reconocimiento público. Una pieza artesanal exige tiempo y atención que su precio no revela.'
+        pp=[('gancho','Sin embargo muchas personas se sienten confundidas.'),('desarrollo','Al principio nadie escuchaba.'),('desarrollo',par.split('. ')[0]+'.'),('desarrollo',par.split('. ')[1]),('conclusion','Considero que valorar ese oficio es importante.')]
+        assert _v156_gancho_extractivo(pp,otro,lambda t:_v148_pareja(t,otro))==par
+        with patch(__name__+'._v146_consultar',side_effect=AssertionError('No se requiere IA para la pareja aprobada')):
+            assert _v146_gancho_largo(pp,otro)==par
+        assert not _v156_exito_colectivo({'titulo':'El éxito de aprender un idioma','tesis':'Practicar con constancia permite aprender vocabulario.'})
+    print('SELF-TEST 14.16 OK | apertura específica, extracción contigua general, preparación Short sin proveedores, primera persona y validación conservadas.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-respaldo-155' in sys.argv:_v155_test()
+    if '--self-test-respaldo-156' in sys.argv:_v156_test()
+    elif '--self-test-respaldo-155' in sys.argv:_v155_test()
     elif '--self-test-visual-152' in sys.argv:_v152_test()
     elif '--self-test-empaque-151' in sys.argv:_v151_test()
     elif '--self-test-respaldo-150' in sys.argv:_v150_test()
