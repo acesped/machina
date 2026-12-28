@@ -1139,5 +1139,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=kpwM2ZGY5cw",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-95cdda5fbe0a653e/¿Vale la espera La paradoja del café vacío.mp4"
+  },
+  {
+    "episodio": "ent-4b9a533f8c54d9f7",
+    "caso": "ent-4b9a533f8c54d9f7",
+    "titulo": "El silencio del espejo",
+    "fecha_utc": "2026-12-28T18:20:06.738886+00:00",
+    "youtube_id": "4Iz9m8Zf-bs",
+    "youtube_url": "https://www.youtube.com/watch?v=4Iz9m8Zf-bs",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-4b9a533f8c54d9f7/¿Qué refleja tu rostro.mp4"
   }
 ]

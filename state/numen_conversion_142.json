@@ -91,6 +91,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-4b9a533f8c54d9f7": {
+      "largo": {
+        "cta_id": "mirada_artificial-10",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete si te interesa continuar este diálogo conmigo.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 1,
+        "formato": "largo",
+        "secuencia": 5,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "pertenencia-06",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete si encuentras sentido en pensar juntos.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 1,
+        "formato": "short",
+        "secuencia": 4,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }
