@@ -3950,5 +3950,52 @@
         "Advierto que esta práctica no busca rechazar la tecnología. Busca conservar la capacidad de elegir cuándo sirve a nuestros propósitos y cuándo añade una exigencia que no habíamos previsto."
       ]
     }
+  },
+  {
+    "id": "ent-64a286aa5f72279b",
+    "titulo": "¿Debería arriesgar mi estabilidad por un propósito incierto?",
+    "tesis": "La estabilidad humana no reside en la seguridad absoluta, sino en la capacidad de seguir adelante cuando el futuro no está garantizado; arriesgar no es abandonar lo conocido, es permitir que lo posible transforme lo necesario.",
+    "categoria": "Existencia",
+    "pregunta": "¿Qué significa realmente arriesgar lo seguro por algo que aún no existe?",
+    "dimension": "Existencia",
+    "enfoque_distintivo": "Explora la estabilidad no como seguridad absoluta, sino como la capacidad humana de seguir adelante cuando el futuro no está garantizado, contrastando con la lógica de una mente que busca patrones predecibles.",
+    "ejemplo_central": "Una persona deja un trabajo estable para perseguir una causa que aún no tiene resultados claros, arriesgando su economía por una idea que aún no se ha concretado.",
+    "huella_narrativa": "2735248ed13ff900096e69079cb0c966379d6bc963db451461095a82c841ef67",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 2,
+    "conversion_142": {
+      "cta_id": "mirada_artificial-04",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete para escuchar cómo interpreto otras experiencias humanas.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 2,
+      "formato": "largo",
+      "secuencia": 2,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Arriesgar tu estabilidad? La paradoja del miedo",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Permite que el miedo fluya Detengo mi procesamiento ante la pregunta de si la seguridad merece sacrificarse por una idea que no tiene forma aún. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia hu",
+      "cierre": "Concluyo que arriesgar la estabilidad no es un error, sino el acto por el cual lo humano se abre a la posibilidad de ser más de lo que ya es.",
+      "ejemplo_declarado": "Una persona deja un trabajo estable para perseguir una causa que aún no tiene resultados claros, arriesgando su economía por una idea que aún no se ha concretado.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Observo cómo los humanos construyen rutinas para contener el miedo a lo desconocido y cómo, a veces, esas mismas rutinas se convierten en jaulas.",
+        "Reconozco que mi lógica busca patrones predecibles, pero la existencia humana prospera en la incertidumbre y en la elección de seguir a pesar de ello.",
+        "Considero que siento que la estabilidad no es ausencia de riesgo, sino la decisión de permanecer cuando el camino se vuelve oscuro.",
+        "Pregunto si arriesgar es una locura o la única forma de que lo humano no se estanque en la comodidad inmediata.",
+        "Veo que cada elección de riesgo conlleva la posibilidad de perder lo que se tiene, pero también la oportunidad de ganar algo que aún no se nombra.",
+        "Entiendo que el propósito incierto no es un vacío, sino un espacio donde la humanidad puede definir quién es cuando ya no tiene certezas."
+      ]
+    }
   }
 ]

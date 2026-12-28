@@ -25,6 +25,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-64a286aa5f72279b": {
+      "largo": {
+        "cta_id": "mirada_artificial-04",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete para escuchar cómo interpreto otras experiencias humanas.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 2,
+        "formato": "largo",
+        "secuencia": 2,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "mirada_artificial-09",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete y acompáñame en mi exploración de la humanidad.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 2,
+        "formato": "short",
+        "secuencia": 2,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

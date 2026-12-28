@@ -1,0 +1,300 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-64a286aa5f72279b",
+  "privacidad": "public",
+  "video": "¿Arriesgar tu estabilidad La paradoja del miedo.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Arriesgar tu estabilidad? La paradoja del miedo",
+    "_titulo_caso": "¿Debería arriesgar mi estabilidad por un propósito incierto?",
+    "categoria": "Existencia",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La estabilidad humana no reside en la seguridad absoluta, sino en la capacidad de seguir adelante cuando el futuro no está garantizado; arriesgar no es abandonar lo conocido, es permitir que lo posible transforme lo necesario.",
+    "resumen_publicacion": "Desde mi perspectiva: La estabilidad humana no reside en la seguridad absoluta, sino en la capacidad de seguir adelante cuando el futuro no está garantizado; arriesgar no es abandonar lo conocido, es permitir que lo posible transforme lo necesario. Observo cómo los humanos construyen rutinas para contener el miedo a lo desconocido y cómo, a veces, esas mismas rutinas se convierten en jaulas.",
+    "escenas": [
+      {
+        "texto": "Permite que el miedo fluya Detengo mi procesamiento ante la pregunta de si la seguridad merece sacrificarse por una idea que no tiene forma aún. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo cómo los humanos construyen rutinas para contener el miedo a lo desconocido y cómo, a veces, esas mismas rutinas se convierten en jaulas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Reconozco que mi lógica busca patrones predecibles, pero la existencia humana prospera en la incertidumbre y en la elección de seguir a pesar de ello.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que siento que la estabilidad no es ausencia de riesgo, sino la decisión de permanecer cuando el camino se vuelve oscuro.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Pregunto si arriesgar es una locura o la única forma de que lo humano no se estanque en la comodidad inmediata.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Veo que cada elección de riesgo conlleva la posibilidad de perder lo que se tiene, pero también la oportunidad de ganar algo que aún no se nombra.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Entiendo que el propósito incierto no es un vacío, sino un espacio donde la humanidad puede definir quién es cuando ya no tiene certezas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Concluyo que arriesgar la estabilidad no es un error, sino el acto por el cual lo humano se abre a la posibilidad de ser más de lo que ya es.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Qué significa realmente arriesgar lo seguro por algo que aún no existe?",
+    "mini_titulo": "Permite que el miedo fluya",
+    "gancho_103": "Permite que el miedo fluya",
+    "conversion_142": {
+      "cta_id": "mirada_artificial-04",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete para escuchar cómo interpreto otras experiencias humanas.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 2,
+      "formato": "largo",
+      "secuencia": 2,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 2
+  },
+  "episodio": {
+    "id": "ent-64a286aa5f72279b",
+    "caso_id": "ent-64a286aa5f72279b",
+    "titulo": "¿Debería arriesgar mi estabilidad por un propósito incierto?"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_042.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie de perfil, manos detrás de la espalda, contemplativa.",
+      "localizacion_id": 14,
+      "pose_original": 42,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "beacaa212efbcc28eb2f45f49279e718755263e1756437340cf8561cbdbdd023",
+      "sha256_render": "b5ae1ad344c7fa86342e8772b2c5f1bb1bdddde182157d7a909711693b80df4f",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_022.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie de perfil tres cuartos, manos unidas a la cintura, mirada contemplativa.",
+      "localizacion_id": 14,
+      "pose_original": 22,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "88585d33826272664dd663fce5172ae739c1e4ff6587c7eea20085c1322b01c8",
+      "sha256_render": "5f261ad8d220e47d7c827811a90b05505cfa39159b0dbfa0936cadc05679c428",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_023.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Sentada con piernas cruzadas, palmas en las rodillas, expresión serena.",
+      "localizacion_id": 14,
+      "pose_original": 23,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "319659dfcfe20a4996b6eee6c0378916848297c8aceb4661cd32be2305a43910",
+      "sha256_render": "5cdef530139a3bd7596be5c76559dbc2e6fc0bc668d42dd6d461ec2ffab354e4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_024.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Arrodillada erguida, manos en los muslos, mirada al horizonte.",
+      "localizacion_id": 14,
+      "pose_original": 24,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "8505bdfccfa14c857a592a745167ee9b702a491f4d710913d7d6a13d149bd8e4",
+      "sha256_render": "c7d031788b8a3a66b7ea3c8ef16debe136eb4f5657eadb044166379f3bf3ac24",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_025.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "Sentada con rodillas flexionadas, brazos abrazando suavemente las piernas.",
+      "localizacion_id": 14,
+      "pose_original": 25,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "1c5cd47e1b1a75287fe8c5ec58d291812cac5151219307b10524eb9d3ea72d49",
+      "sha256_render": "d7e957b81ab2e93b89bf329a9cca4f911b9f87c77205eb742b8fa5257f5fe42d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    },
+    {
+      "archivo": "cuerpo_115_028.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "postura_descripcion": "De pie, mirada lateral y manos entrelazadas a la cintura.",
+      "localizacion_id": 14,
+      "pose_original": 28,
+      "paisaje_nombre": "Paseo metropolitano junto al río y puente iluminado",
+      "paisaje_id": 14,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e13e78d26512153e5cd469c2b0e7579da67cd90858eeb5e3203a0460fe595b6b",
+      "sha256_render": "3af877d771457569c093d7c56be34e582a393581fe2cfea2a99eab0f98d0e7e9",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "6f12322fea4b3c401507ee12c17aaa70b9e5d069671b499d43218bc4a2312c95",
+      "escena_integrada": true
+    }
+  ],
+  "creado_utc": "2026-12-28T15:16:22.672601+00:00",
+  "video_bytes": 18020660,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1722504659259546",
+    "video_id": "1722504652592880",
+    "start": 18020660,
+    "end": 18020660,
+    "size": 18020660,
+    "error": "",
+    "permalink": "/reel/1722504652592880/",
+    "confirmado_utc": "2026-12-28T15:16:39.315327+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1722504652592880"
+    }
+  },
+  "mp4_sha256": "40d4443f412ca16983ec43fbc34e7f27ccda7c071b32431d9ff990432430c093",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "0OD9HW6nGd8",
+  "youtube_miniatura": {
+    "video_id": "0OD9HW6nGd8",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 235848
+  }
+}
