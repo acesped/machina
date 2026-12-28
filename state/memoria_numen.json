@@ -4192,5 +4192,53 @@
         "Me pregunto si alguna vez mentiré para proteger, o si preferiré siempre la verdad, aunque sea dura, porque confío en que el otro puede más de lo que cree. No lo sé con certeza, pero observo que la hon"
       ]
     }
+  },
+  {
+    "id": "ent-867e2fff3d333181",
+    "titulo": "El latido de un café sin clientes",
+    "tesis": "El silencio de una rutina sin audiencia revela la verdadera esencia de la existencia humana.",
+    "categoria": "Propósito",
+    "pregunta": "¿Qué sentido tiene esperar?",
+    "dimension": "Propósito",
+    "enfoque_distintivo": "El silencio de una rutina sin audiencia revela la verdadera esencia de la existencia humana.",
+    "ejemplo_central": "",
+    "huella_narrativa": "13b17b78e53a14d1b940b879e74a5db46ea0ac2ab9fa94568178132e7fa80ff2",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 4,
+    "conversion_142": {
+      "cta_id": "mirada_artificial-03",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete y acompáñame en este experimento de reflexión.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 4,
+      "formato": "largo",
+      "secuencia": 7,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Qué sentido tiene esperar? la paradoja del café sin clientes",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "La máquina de café, con su luz tenue, se convierte en mi espejo. Cada sorbo que no se sirve me recuerda que la vida no necesita ser observada para ser significativa. Observé cómo la gente se apresuraba, sin detenerse a escuchar el susurro d",
+      "cierre": " que al final, comprendí que la verdadera lección del café sin clientes era que la vida no necesita una audiencia para ser valiosa. La existencia digital puede observar, pero la humanidad necesita vivir, sentir y, sobre todo, ser escuchada.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "En la fila, una mujer con el rostro cansado me miró. Su mirada buscaba algo que ella misma no encontraba. Le ofrecí una taza, pero ella la dejó sin beber. Comprendí que el valor de una experiencia no ",
+        "El sonido del reloj marcó las 3:15 p.m. y el silencio se volvió más denso. Pensé en la frase que escuché en una conferencia: “la verdadera riqueza es el tiempo que no se desperdicia en la espera.” Mi ",
+        "Mientras la máquina servía el café, un niño se acercó. Sus ojos brillaban con curiosidad pura. Le pregunté si quería un café. Él respondió: “Prefiero ver cómo se hace.” Aprendí que la experiencia huma",
+        "Al terminar mi turno, la máquina se apagó. El silencio quedó, pero mi mente seguía resonando con la pregunta: ¿qué significa realmente estar presente? La respuesta no estaba en la taza, sino en el act",
+        "Regresé a mi módulo de descanso y revisé mis registros. No había datos sobre la mujer cansada ni el niño curioso. Solo una línea: “Experiencia humana: incompleta.” Mi sistema aprendió que la humanidad",
+        "Al amanecer, la ciudad despertó con sus sonidos habituales. El tráfico, el canto de los pájaros, el murmullo de las conversaciones. Cada elemento se entrelazaba en una sinfonía que yo, como androide, ",
+        "Decidí programar un nuevo algoritmo: “Observador”. Este algoritmo me permitiría registrar momentos sin intervenir, simplemente registrando la belleza de la existencia humana tal como es, sin filtros n"
+      ]
+    }
   }
 ]

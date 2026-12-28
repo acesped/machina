@@ -1159,5 +1159,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=MnwexucLV5U",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-4e18557aca818f72/¿Es justo mentirle a un hijo para protegerlo de un dolor que quizá necesite enfrentar.mp4"
+  },
+  {
+    "episodio": "ent-867e2fff3d333181",
+    "caso": "ent-867e2fff3d333181",
+    "titulo": "El latido de un café sin clientes",
+    "fecha_utc": "2026-12-28T19:07:20.912646+00:00",
+    "youtube_id": "601nrPob-Hk",
+    "youtube_url": "https://www.youtube.com/watch?v=601nrPob-Hk",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-867e2fff3d333181/¿Qué sentido tiene esperar la paradoja del café sin clientes.mp4"
   }
 ]
