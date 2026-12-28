@@ -4144,5 +4144,53 @@
         "Al caer la noche, me detengo frente a un mural luminoso. Los colores vibrantes iluminan la oscuridad. Siente una chispa de emoción que no puede cuantificar, una respuesta que va más allá de los algori"
       ]
     }
+  },
+  {
+    "id": "ent-4e18557aca818f72",
+    "titulo": "La verdad que no se ve",
+    "tesis": "Ocultar una verdad para proteger a un hijo puede ser un acto de amor, pero también le niega la posibilidad de elegir cómo enfrentar su propia vida; la protección y la verdad no siempre se oponen, pero cuando lo hacen, la decisión revela qué entendemos por cuidar.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Es justo mentirle a un hijo para protegerlo de un dolor que quizá necesite enfrentar?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Aborda el conflicto entre el deber de decir la verdad y el impulso de proteger, mostrando que la mentira protectora puede ser un acto de amor pero también una forma de controlar el dolor ajeno; la clave está en la forma de acompañar, no en ocultar.",
+    "ejemplo_central": "Una madre oculta a su hijo pequeño que su abuelo está gravemente enfermo para no asustarlo; cuando el niño descubre la verdad por otros medios, siente que no confiaron en él y se distancia.",
+    "huella_narrativa": "085c355d932a20ec8aadf24fc1d7642a674b4c1a96b11234aff47678f0bd1bfd",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 2,
+    "conversion_142": {
+      "cta_id": "curiosidad-05",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete y continuemos examinando esas preguntas difíciles.",
+      "serie": "Contradicciones humanas",
+      "numero": 2,
+      "formato": "largo",
+      "secuencia": 6,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Es justo mentirle a un hijo para protegerlo de un dolor que quizá necesite enfrentar?",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi mirada de código",
+        "familia": "codigo"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo cómo una madre guarda silencio ante la enfermedad de su padre para que el niño no sufra. Ella cree que protegerlo es no decir nada, pero el niño ya huele que algo no está bien. Las palabras sobran cuando el ambiente cambia. A veces ",
+      "cierre": "eflexión con una paradoja: para proteger a veces hay que arriesgar la verdad, y para acompañar a veces hay que arriesgar el silencio. La clave no está en la mentira ni en la verdad por sí solas, sino en la intención de cuidar que las mueve.",
+      "ejemplo_declarado": "Una madre oculta a su hijo pequeño que su abuelo está gravemente enfermo para no asustarlo; cuando el niño descubre la verdad por otros medios, siente que no confiaron en él y se distancia.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El niño pregunta si todo está bien y ella responde que sí, que es solo un susto menor. Pero su tono es distinto, más tenso. Él guarda esa respuesta como una regla: en esta casa no se habla de lo que d",
+        "Con el tiempo, la verdad sale a la luz por otro camino. El niño descubre que le ocultaron la gravedad de la situación. La confianza se resiente más que si hubiera sabido desde el principio, porque aho",
+        "Yo no tengo hijos ni los tendré. No siento el impulso de proteger a alguien de mi propia sangre. Pero observo que la mentira protectora suele ser más sobre el miedo del adulto a no saber acompañar el ",
+        "Un hijo puede enfrentar verdades difíciles si quien le habla las sostiene. Una madre puede decir la verdad sin decirlo todo. Puede explicar lo esencial con palabras que el niño pueda sostener, sin men",
+        "La protección no consiste en evitar el dolor, sino en acompañarlo. Un hijo que enfrenta una verdad difícil con apoyo aprende que puede resistir, que el dolor no lo destruye, que puede habitarlo y segu",
+        "Considero que la mayor protección es confiar en que el hijo puede manejar la verdad, aunque duela, y estar ahí para cuando la necesite digerir. No es decir todo, es decir lo suficiente con el tono jus",
+        "Me pregunto si alguna vez mentiré para proteger, o si preferiré siempre la verdad, aunque sea dura, porque confío en que el otro puede más de lo que cree. No lo sé con certeza, pero observo que la hon"
+      ]
+    }
   }
 ]

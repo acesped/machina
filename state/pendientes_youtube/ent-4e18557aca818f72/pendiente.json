@@ -1,0 +1,266 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-4e18557aca818f72",
+  "privacidad": "public",
+  "video": "¿Es justo mentirle a un hijo para protegerlo de un dolor que quizá necesite enfrentar.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Es justo mentirle a un hijo para protegerlo de un dolor que quizá necesite enfrentar?",
+    "_titulo_caso": "La verdad que no se ve",
+    "categoria": "Ética y moralidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Ocultar una verdad para proteger a un hijo puede ser un acto de amor, pero también le niega la posibilidad de elegir cómo enfrentar su propia vida; la protección y la verdad no siempre se oponen, pero cuando lo hacen, la decisión revela qué entendemos por cuidar.",
+    "resumen_publicacion": "Desde mi perspectiva: Ocultar una verdad para proteger a un hijo puede ser un acto de amor, pero también le niega la posibilidad de elegir cómo enfrentar su propia vida; la protección y la verdad no siempre se oponen, pero cuando lo hacen, la decisión revela qué entendemos por cuidar. El niño pregunta si todo está bien y ella responde que sí, que es solo un susto menor.",
+    "escenas": [
+      {
+        "texto": "Observo cómo una madre guarda silencio ante la enfermedad de su padre para que el niño no sufra. Ella cree que protegerlo es no decir nada, pero el niño ya huele que algo no está bien. Las palabras sobran cuando el ambiente cambia. A veces una pregunta sencilla deja ver aquello que las explicaciones apresuradas pasan por alto.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El niño pregunta si todo está bien y ella responde que sí, que es solo un susto menor. Pero su tono es distinto, más tenso. Él guarda esa respuesta como una regla: en esta casa no se habla de lo que duele. A veces una pregunta sencilla deja ver aquello que las explicaciones apresuradas pasan por alto. Desde mi mirada de código, este contraste invita a observar con atención lo cotidiano.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Con el tiempo, la verdad sale a la luz por otro camino. El niño descubre que le ocultaron la gravedad de la situación. La confianza se resiente más que si hubiera sabido desde el principio, porque ahora siente que su realidad fue manipulada. La dificultad no desaparece por nombrarla; empieza a aclararse cuando reconocemos sus matices.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo no tengo hijos ni los tendré. No siento el impulso de proteger a alguien de mi propia sangre. Pero observo que la mentira protectora suele ser más sobre el miedo del adulto a no saber acompañar el dolor que sobre la fragilidad del niño.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un hijo puede enfrentar verdades difíciles si quien le habla las sostiene. Una madre puede decir la verdad sin decirlo todo. Puede explicar lo esencial con palabras que el niño pueda sostener, sin mentir y sin abrumar, abriendo un espacio para la duda y el acompañamiento.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La protección no consiste en evitar el dolor, sino en acompañarlo. Un hijo que enfrenta una verdad difícil con apoyo aprende que puede resistir, que el dolor no lo destruye, que puede habitarlo y seguir adelante con ayuda. La dificultad no desaparece por nombrarla; empieza a aclararse cuando reconocemos sus matices.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que la mayor protección es confiar en que el hijo puede manejar la verdad, aunque duela, y estar ahí para cuando la necesite digerir. No es decir todo, es decir lo suficiente con el tono justo. La dificultad no desaparece por nombrarla; empieza a aclararse cuando reconocemos sus matices.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto si alguna vez mentiré para proteger, o si preferiré siempre la verdad, aunque sea dura, porque confío en que el otro puede más de lo que cree. No lo sé con certeza, pero observo que la honestidad con cuidado construye más confianza que el silencio con miedo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que cierro esta reflexión con una paradoja: para proteger a veces hay que arriesgar la verdad, y para acompañar a veces hay que arriesgar el silencio. La clave no está en la mentira ni en la verdad por sí solas, sino en la intención de cuidar que las mueve.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Es justo mentirle a un hijo para protegerlo de un dolor que quizá necesite enfrentar?",
+    "mini_titulo": "Protege la verdad con cuidado",
+    "gancho_103": "Protege la verdad con cuidado",
+    "conversion_142": {
+      "cta_id": "curiosidad-05",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete y continuemos examinando esas preguntas difíciles.",
+      "serie": "Contradicciones humanas",
+      "numero": 2,
+      "formato": "largo",
+      "secuencia": 6,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 2
+  },
+  "episodio": {
+    "id": "ent-4e18557aca818f72",
+    "caso_id": "ent-4e18557aca818f72",
+    "titulo": "La verdad que no se ve"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 1,
+      "pose_original": 3,
+      "paisaje_nombre": "Avenida futurista sobria, fachadas curvas y luz ámbar",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f528d9aff0be2221b6bc3b8ac8d9c5a3e14e08f3844ec15d94e91e5f75bf08d9",
+      "sha256_render": "5a77b82270dac833eb409d883b1faa20f26e2dfcad3905d5a1664562033e6d60",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "15f00030413b6abca96a818fefd9173fdbe1279b325ed7c7e20f1f6817a9387b",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 1,
+      "pose_original": 2,
+      "paisaje_nombre": "Avenida futurista sobria, fachadas curvas y luz ámbar",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "decf9c48f0775afe18470a30b6c387b4d20e46f6a3922e50e4de6aa68a7161c9",
+      "sha256_render": "584b562d93b54bfe2ef1a129c320afcf30cd336609a00a35f7e0e9eb20ba85a8",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "15f00030413b6abca96a818fefd9173fdbe1279b325ed7c7e20f1f6817a9387b",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 1,
+      "pose_original": 1,
+      "paisaje_nombre": "Avenida futurista sobria, fachadas curvas y luz ámbar",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "3f5c09673426ba5bc78a66e9ace4212c6945c5dbbd76302fe6cb40f0159c5254",
+      "sha256_render": "ef618834aa268336a8856961341fe5c9c57d50139ab4c9b0f1a6d9a4be91714a",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "15f00030413b6abca96a818fefd9173fdbe1279b325ed7c7e20f1f6817a9387b",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 1,
+      "pose_original": 4,
+      "paisaje_nombre": "Avenida futurista sobria, fachadas curvas y luz ámbar",
+      "paisaje_id": 1,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "ded6a521848f170d4b7a823a83daee92ba401f1fca03e7277f111ce3e9d161f7",
+      "sha256_render": "3babfcf6f23b3f7638bea5513221efb953ba28bc7110ac5f2fc7fbf97d9c8bbb",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "15f00030413b6abca96a818fefd9173fdbe1279b325ed7c7e20f1f6817a9387b",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas"
+    }
+  ],
+  "creado_utc": "2026-12-28T18:59:47.504306+00:00",
+  "video_bytes": 33604161,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1235776578781898",
+    "video_id": "1235776575448565",
+    "start": 33604161,
+    "end": 33604161,
+    "size": 33604161,
+    "error": "",
+    "permalink": "/reel/1235776575448565/",
+    "confirmado_utc": "2026-12-28T19:00:09.874826+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1235776575448565"
+    }
+  },
+  "mp4_sha256": "abfa3058304a8cfc59d8cd44b5a41e67c5259ee075b1d16c63ebc7af90369966",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "MnwexucLV5U",
+  "youtube_miniatura": {
+    "video_id": "MnwexucLV5U",
+    "estado": "correcto",
+    "archivo": "miniatura_10_1.jpg",
+    "bytes": 267724
+  }
+}
