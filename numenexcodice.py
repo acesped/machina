@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.19
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.20
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.19 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.20 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.19', flush=True)
+        print('NUMEN_VERSION=14.20', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47132,6 +47132,7 @@ def _ent_main():
         _v101_fase('publicacion_youtube_facebook',eid)
         print('Publicación de pareja NUEVA | episodio:',eid,'| archivo:',Path(video).name,'| ambos destinos en la misma ejecución',flush=True)
         completo=_dual_publicar(video,thumb,srt,caso,episodio,[],creditos,carpeta,historial)
+        _v160_largo(eid,thumb)
         _cola_json(OUTPUT_BASE/'ULTIMO_INFORME_EJECUCION.json',{'estado':'publicado' if completo else 'publicacion_aplazada','episodio':eid})
     else:anotar_historial(historial,{'episodio':eid,'titulo':d['titulo'],'salida':str(video),'estado':'generado_local'})
     _v101_fase('short_vertical_y_reel',eid)
@@ -47532,7 +47533,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.19'
+VERSION_SCRIPT = '14.20'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50014,7 +50015,7 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
             hd.convert('RGB').save(carpeta/'portada_video_110.jpg','JPEG',quality=96,subsampling=0,optimize=True)
         salidas.append(out)
         meta.append({'archivo':out.name,'titulo':titulo,'subtitulo':sub,'formato':'1280x720',
-                     'retrato_banco':slot,'retrato_original':slot,'recorte':list(caja),
+                     'portada_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'retrato_banco':slot,'retrato_original':slot,'recorte':list(caja),
                      'postura':postura,'primer_plano':True,**estilo,
                      'retrato_sha256':_v122_huella_retrato(slot) if caso.get('_largo_116') else None,
                      'banco_retratos':len(_V149_PORTADAS) if nordica else (len(_V122_RETRATOS) if caso.get('_largo_116') else len(_V109_CENTROS)),
@@ -50063,12 +50064,12 @@ def _v102_short_api(servicio,vid,portada,dest,espera=180):
             if estado in ('failed','terminated') or time.monotonic()>=limite:
                 raise RuntimeError('Procesamiento Short no confirmado: '+str(estado))
             time.sleep(min(10,max(0,limite-time.monotonic())))
-        servicio.thumbnails().set(videoId=vid,media_body=MediaFileUpload(str(portada),mimetype='image/jpeg',resumable=False)).execute(num_retries=2)
+        servicio.thumbnails().set(videoId=vid,media_body=MediaFileUpload(str(portada),mimetype='image/jpeg',resumable=False)).execute(num_retries=0)
         info.update(estado='correcto')
         print('Miniatura Short personalizada aceptada por YouTube |',vid,flush=True)
     except Exception as exc:
-        info.update(estado='pendiente_cuota' if 'quotaExceeded' in str(exc) else 'pendiente_o_no_disponible',error_tipo=type(exc).__name__,http=getattr(getattr(exc,'resp',None),'status',None),detalle=str(exc)[:650])
-        print('Miniatura Short no confirmada por API | seleccionar fotograma de respaldo en app YouTube:',info.get('fotograma_respaldo_s'),'s |',info['estado'],flush=True)
+        info.update(estado='pendiente_cuota' if 'quotaExceeded' in str(exc) else ('pendiente_procesamiento' if 'Procesamiento Short no confirmado' in str(exc) else 'pendiente_o_no_disponible'),error_tipo=type(exc).__name__,http=getattr(getattr(exc,'resp',None),'status',None),detalle=str(exc)[:650])
+        print('Miniatura Short pendiente por API | respaldo disponible para recuperación o Studio:',info.get('fotograma_respaldo_s'),'s |',info['estado'],flush=True)
     _cola_json(p,info)
     return info
 
@@ -50328,6 +50329,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             r.update(facebook_reel_estado=f.get('estado'),facebook_reel_id=f.get('video_id'))
         except Exception as exc:
             r.update(facebook_reel_estado='error_o_incierto',facebook_reel_error=type(exc).__name__)
+    _v160_vertical(eid,portada,r)
     _cola_json(dest/'PUBLICACIONES_SHORT_114.json',r)
     print('SHORT Y REEL RESULTADO |',json.dumps(r,ensure_ascii=False),flush=True)
     return r
@@ -55928,6 +55930,7 @@ def _v159_recuperar_short():
     else:
         if any(m.exists() for m in markers):raise RuntimeError('Existe intento previo del Short/Reel sin MP4 original; no se regenera ni se duplica.')
         r=_v10_short(caso,{'id':eid,'caso_id':eid,'titulo':caso['titulo']},[],man.get('creditos',[]),carpeta,[],empaque)
+    if mp4.is_file():_v160_vertical(eid,portada,r)
     _cola_json(dest/'RECUPERACION_SHORT_159.json',r)
     print('RECUPERACION VERTICAL 14.19 |',eid,'| largo existente sin reenvío |',json.dumps(r,ensure_ascii=False),flush=True)
     if not r.get('short_generado') or (PUBLICAR_EN_YOUTUBE and NUMEN_PUBLICAR_SHORT and (r.get('short_youtube_estado')!='subido' or not r.get('short_youtube_id'))) or (PUBLICAR_EN_FACEBOOK and NUMEN_PUBLICAR_REEL_FACEBOOK and (r.get('facebook_reel_estado')!='publicado' or not r.get('facebook_reel_id'))):
@@ -55969,8 +55972,230 @@ def _v159_test():
             assert _ent_read(p,{})==man
     print('SELF-TEST 14.19 OK | 3 Short temáticos sin IA, cuota confirmada y recuperación vertical sin publicar largo (simulada).',flush=True)
 
+# 14.20 | Portadas durables y reconciliación exclusivamente por ID confirmado.
+# Se conservan los JPEG originales sin regenerar retratos ni cambiar tipografía.
+_V160_COLA=Path('state/numen_miniaturas_160')
+_V160_SHORTS=Path('state/numen_shorts')
+_V160_REELS=Path('state/numen_reels')
+_V160_DESTINOS=('yt_largo','yt_short','fb_largo','fb_reel')
+
+def _v160_publicacion(eid,tipo):
+    if not re.fullmatch(r'ent-[0-9a-f]{16}',eid) or tipo not in _V160_DESTINOS:
+        raise ValueError('Episodio o destino de portada inválido.')
+    p=AERO_COLA_DIR/eid/'pendiente.json'
+    if tipo=='yt_short':p=_V160_SHORTS/(eid+'.json')
+    if tipo=='fb_reel':p=_V160_REELS/(eid+'.json')
+    man=_ent_read(p,{})
+    if not isinstance(man,dict):return p,{},None
+    if tipo.endswith('largo') and man.get('episodio',{}).get('id')!=eid:return p,{},None
+    if not tipo.endswith('largo') and man.get('episodio')!=eid:return p,{},None
+    d=man.get('facebook',{}) if tipo=='fb_largo' else man
+    estado='subido' if tipo=='yt_short' else 'publicado'
+    vid=str(d.get('youtube_id' if tipo.startswith('yt') else 'video_id') or '')
+    if d.get('estado')!=estado or not re.fullmatch(r'[A-Za-z0-9_-]{11}' if tipo.startswith('yt') else r'\d+',vid):vid=None
+    return p,man,vid
+
+def _v160_info(man,tipo):
+    if tipo=='yt_largo':return man.get('youtube_miniatura') or {}
+    if tipo=='fb_largo':return (man.get('facebook') or {}).get('miniatura') or {}
+    return man.get('miniatura') or {}
+
+def _v160_jpeg(path,tipo):
+    from PIL import Image
+    path=Path(path);data=path.read_bytes()
+    if not 4<=len(data)<=1850000:raise ValueError('Portada original fuera del tamaño seguro.')
+    with Image.open(path) as im:
+        if im.format!='JPEG' or im.size!=((1280,720) if tipo.endswith('largo') else (1080,1920)):raise ValueError('Portada original tiene formato inesperado.')
+        im.verify()
+    return data
+
+def _v160_guardar(eid,tipo,path,forzar=False):
+    import base64
+    # Solo un ID registrado y publicado puede recibir una portada.
+    p,man,vid=_v160_publicacion(eid,tipo)
+    if not vid:return None
+    q=_V160_COLA/(eid+'-'+tipo+'.json')
+    info=_v160_info(man,tipo)
+    if info.get('estado')=='correcto' and not forzar:
+        q.unlink(missing_ok=True);return None
+    data=_v160_jpeg(path,tipo);sha=hashlib.sha256(data).hexdigest()
+    previo=_ent_read(q,{})
+    if previo and (previo.get('video_id')!=vid or previo.get('sha256')!=sha):raise RuntimeError('Portada pendiente no coincide con ID o JPEG original.')
+    rec={'version':'14.20','episodio':eid,'tipo':tipo,'video_id':vid,'archivo':Path(path).name,
+         'sha256':sha,'jpeg_b64':base64.b64encode(data).decode('ascii'),
+         'estado':'pendiente','intentos':int(previo.get('intentos',0)),
+         'desde':previo.get('desde',time.time()),'reintentar_desde':previo.get('reintentar_desde',0)}
+    if info.get('estado')=='pendiente_cuota' and not forzar:rec['reintentar_desde']=max(rec['reintentar_desde'],time.time()+21600)
+    _cola_json(q,rec)
+    print('PORTADA 14.20 | conservada para recuperación:',tipo,vid,flush=True)
+    return q
+
+def _v160_fb_portada(vid,ruta):
+    info={'video_id':vid,'archivo':Path(ruta).name,'estado':'pendiente'}
+    try:
+        _fb_validar()
+        with Path(ruta).open('rb') as im:
+            j=_fb_peticion('POST',str(vid)+'/thumbnails',data={'is_preferred':'true'},files={'source':(Path(ruta).name,im,'image/jpeg')})
+        if j.get('success') is not True and not j.get('id'):
+            raise RuntimeError('Meta no confirmó miniatura personalizada.')
+        info['estado']='correcto'
+        print('MINIATURA FACEBOOK 14.20 | aceptada |',vid,flush=True)
+    except Exception as e:
+        info.update(estado='no_confirmada',error_tipo=type(e).__name__,http=getattr(e,'http',None),codigo=getattr(e,'code',None))
+    return info
+
+def _v160_actualizar(eid,tipo,vid,info):
+    p,man,actual=_v160_publicacion(eid,tipo)
+    if actual!=vid:raise RuntimeError('ID de publicación cambiado, no se modifica el registro.')
+    if tipo=='yt_largo':man['youtube_miniatura']=info
+    elif tipo=='fb_largo':man['facebook']['miniatura']=info
+    else:man['miniatura']=info
+    _cola_json(p,man)
+
+def _v160_reparar(q,forzar=False):
+    import tempfile,base64
+    rec=_ent_read(q,{})
+    eid,tipo,vid=(rec.get(k) for k in ('episodio','tipo','video_id'))
+    _,man,actual=_v160_publicacion(eid,tipo)
+    if actual!=vid:raise RuntimeError('ID pendiente no coincide con estado actual; no enviar portada.')
+    if not forzar and _v160_info(man,tipo).get('estado')=='correcto':
+        q.unlink(missing_ok=True);return 'correcto'
+    if not forzar and time.time()<rec.get('reintentar_desde',0):return 'diferido'
+    data=base64.b64decode(rec['jpeg_b64'],validate=True)
+    if hashlib.sha256(data).hexdigest()!=rec['sha256']:raise RuntimeError('Huella de portada pendiente incorrecta.')
+    with tempfile.TemporaryDirectory() as td:
+        dest=Path(td);ruta=dest/'miniatura_original.jpg';ruta.write_bytes(data)
+        _v160_jpeg(ruta,tipo)
+        info={'estado':'pendiente','video_id':vid,'archivo':rec['archivo']}
+        try:
+            if tipo.startswith('yt'):
+                servicio=youtube_servicio();canal=validar_canal_youtube(servicio)
+                items=servicio.videos().list(part='snippet',id=vid).execute().get('items',[])
+                if len(items)!=1 or items[0].get('id')!=vid or items[0].get('snippet',{}).get('channelId')!=canal:
+                    raise RuntimeError('Video no pertenece al canal verificado.')
+                if tipo=='yt_short':
+                    info=_v102_short_api(servicio,vid,ruta,dest,espera=30)
+                else:
+                    subir_miniatura_con_reintentos(servicio,vid,ruta,dest)
+                    info=_ent_read(dest/'MINIATURA_YOUTUBE.json',{})
+            else:info=_v160_fb_portada(vid,ruta)
+        except Exception as exc:
+            info.update(estado='pendiente_cuota' if 'quotaExceeded' in str(exc) else 'no_confirmada',error_tipo=type(exc).__name__)
+        info.update(video_id=vid,archivo=rec['archivo'],sha256=rec['sha256'])
+    _v160_actualizar(eid,tipo,vid,info)
+    if info.get('estado')=='correcto':
+        q.unlink(missing_ok=True)
+        print('PORTADA RECUPERADA 14.20 |',tipo,vid,'| sin subir MP4',flush=True)
+    else:
+        rec.update(estado=info.get('estado','pendiente'),intentos=rec['intentos']+1,reintentar_desde=time.time()+(21600 if info.get('estado')=='pendiente_cuota' else 3600))
+        _cola_json(q,rec)
+        print('::warning::PORTADA 14.20 pendiente: '+tipo+' '+vid+' '+rec['estado'],flush=True)
+    return info.get('estado','pendiente')
+
+def _v160_largo(eid,thumb):
+    for tipo in ('yt_largo','fb_largo'):
+        if (tipo.startswith('yt') and PUBLICAR_EN_YOUTUBE) or (tipo.startswith('fb') and PUBLICAR_EN_FACEBOOK):
+            _v160_guardar(eid,tipo,thumb)
+
+def _v160_vertical(eid,portada,r):
+    # El Reel no tenía llamada a thumbnails; conservar su misma portada vertical.
+    if r.get('short_youtube_estado')=='subido':
+        _v160_guardar(eid,'yt_short',portada)
+    if r.get('facebook_reel_estado')=='publicado':
+        q=_v160_guardar(eid,'fb_reel',portada)
+        if q:_v160_reparar(q)
+        _,m,_=_v160_publicacion(eid,'fb_reel')
+        r['facebook_reel_miniatura']=_v160_info(m,'fb_reel')
+
+def _v160_pendientes():
+    # Solo portadas pendientes, nunca videos. Máximo cuatro intentos por ejecución.
+    bloqueados=set();n=0
+    for q in sorted(_V160_COLA.glob('*.json'),key=lambda p:_ent_read(p,{}).get('desde',0)):
+        if n>=4:break
+        r=_ent_read(q,{});tipo=r.get('tipo','');plataforma=tipo[:2]
+        if plataforma in bloqueados or r.get('reintentar_desde',0)>time.time():continue
+        try:
+            estado=_v160_reparar(q);n+=1
+            if estado=='pendiente_cuota':bloqueados.add(plataforma)
+        except Exception as e:
+            print('::warning::Portada pendiente requiere revisión: '+q.name+' '+type(e).__name__,flush=True);n+=1
+    print('PORTADAS PENDIENTES 14.20 | intentos:',n,flush=True)
+
+def _v160_recuperar_miniaturas():
+    eid=os.getenv('NUMEN_MINIATURAS_EPISODIO','').strip()
+    if not re.fullmatch(r'ent-[0-9a-f]{16}',eid):raise ValueError('ID episodio inválido.')
+    root=Path(os.getenv('NUMEN_MINIATURAS_DIR','restauracion_miniaturas'))
+    pendientes=[];bloqueados=set();n=0
+    for tipo in _V160_DESTINOS:
+        _,man,vid=_v160_publicacion(eid,tipo)
+        if not vid:continue
+        q=_V160_COLA/(eid+'-'+tipo+'.json')
+        # El artefacto proporciona el JPEG ya generado, no una imagen nueva.
+        if not q.is_file():
+            opciones=[]
+            if tipo.endswith('largo'):
+                for j in root.rglob('PORTADAS_102.json'):
+                    if j.parent.name!=eid:continue
+                    meta=_ent_read(j,{})
+                    nombre=meta.get('seleccionada')
+                    if not isinstance(nombre,str) or Path(nombre).name!=nombre:continue
+                    img=j.parent/nombre
+                    h=next((x.get('portada_sha256') for x in meta.get('candidatos',[]) if x.get('archivo')==nombre),None)
+                    if img.is_file() and nombre==man.get('miniatura') and (not h or h==hashlib.sha256(img.read_bytes()).hexdigest()):opciones.append(img)
+            else:
+                for j in root.rglob('PORTADA_SHORT_116.json'):
+                    if j.parent.name!='short' or j.parent.parent.name!=eid:continue
+                    meta=_ent_read(j,{})
+                    img=j.parent/'miniatura_short_116.jpg'
+                    shortmeta=_ent_read(j.parent/'SHORT_METADATOS.json',{})
+                    if img.is_file() and shortmeta.get('episodio')==eid and shortmeta.get('short_sha256')==man.get('sha256') and meta.get('portada_sha256')==hashlib.sha256(img.read_bytes()).hexdigest():opciones.append(img)
+            if not opciones or len({hashlib.sha256(x.read_bytes()).hexdigest() for x in opciones})!=1:
+                print('::warning::JPEG original no localizado inequívocamente: '+tipo,flush=True);pendientes.append(tipo);continue
+            q=_v160_guardar(eid,tipo,opciones[0],forzar=True)
+        if not q:continue
+        if tipo[:2] in bloqueados:pendientes.append(tipo);continue
+        est=_v160_reparar(q,forzar=True);n+=1
+        if est!='correcto':pendientes.append(tipo)
+        if est=='pendiente_cuota':bloqueados.add(tipo[:2])
+    if not n:raise RuntimeError('No se encontró ninguna portada recuperable de una publicación confirmada.')
+    if pendientes:print('::warning::Recuperación parcial de portadas: '+', '.join(pendientes),flush=True)
+    print('RECUPERACION EXCLUSIVA DE PORTADAS |',eid,'| intentadas:',n,'| pendientes:',pendientes,'| ningún MP4 enviado',flush=True)
+
+def _v160_test():
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch,MagicMock
+    from PIL import Image
+    with TemporaryDirectory() as tmp, patch(__name__+'._V160_COLA',Path(tmp)/'portadas'),patch(__name__+'.AERO_COLA_DIR',Path(tmp)/'cola'),patch(__name__+'._V160_SHORTS',Path(tmp)/'shorts'),patch(__name__+'._V160_REELS',Path(tmp)/'reels'):
+        root=Path(tmp);eid='ent-e86bb9a2c2b44b07'
+        horizontal=root/'miniatura_10_1.jpg';vertical=root/'miniatura_short_116.jpg'
+        Image.new('RGB',(1280,720),(174,100,67)).save(horizontal);Image.new('RGB',(1080,1920),(174,100,67)).save(vertical)
+        long=AERO_COLA_DIR/eid/'pendiente.json'
+        _cola_json(long,{'episodio':{'id':eid},'estado':'publicado','youtube_id':'L22tLNWSxc0','youtube_miniatura':{'estado':'pendiente_cuota'},'facebook':{'estado':'publicado','video_id':'1234'},'miniatura':horizontal.name})
+        _cola_json(_V160_SHORTS/(eid+'.json'),{'episodio':eid,'estado':'subido','youtube_id':'ABCDEFGHIJK'})
+        _cola_json(_V160_REELS/(eid+'.json'),{'episodio':eid,'estado':'publicado','video_id':'5678'})
+        cola=[_v160_guardar(eid,t,horizontal if t.endswith('largo') else vertical) for t in _V160_DESTINOS]
+        assert all(q.is_file() for q in cola)
+        horizontal.unlink();vertical.unlink() # las portadas siguen disponibles sin artefacto
+        with patch(__name__+'.youtube_servicio',side_effect=RuntimeError('quotaExceeded')):
+            assert _v160_reparar(cola[0],forzar=True)=='pendiente_cuota'
+            assert cola[0].exists() and _ent_read(cola[0],{})['jpeg_b64']
+            assert _v160_reparar(cola[0])=='diferido'
+        svc=MagicMock()
+        def lista(**kw):
+            x=MagicMock();x.execute.return_value={'items':[{'id':kw['id'],'snippet':{'channelId':'canal'}}]};return x
+        svc.videos.return_value.list.side_effect=lista
+        def portada_larga(serv,vid,ruta,dest):
+            assert _v160_jpeg(ruta,'yt_largo')
+            _cola_json(dest/'MINIATURA_YOUTUBE.json',{'estado':'correcto','video_id':vid})
+        with patch(__name__+'.youtube_servicio',return_value=svc),patch(__name__+'.validar_canal_youtube',return_value='canal'),patch(__name__+'.subir_miniatura_con_reintentos',side_effect=portada_larga),patch(__name__+'._v102_short_api',return_value={'estado':'correcto'}),patch(__name__+'._v160_fb_portada',return_value={'estado':'correcto'}),patch(__name__+'._dual_publicar',side_effect=AssertionError('No subir largo')),patch(__name__+'._v111_youtube_short',side_effect=AssertionError('No subir Short')):
+            for q in cola:assert _v160_reparar(q,forzar=True)=='correcto' and not q.exists()
+            for t in _V160_DESTINOS:assert _v160_info(_v160_publicacion(eid,t)[1],t)['estado']=='correcto'
+        print('SELF-TEST 14.20 OK | cuatro portadas recuperadas por ID y JPEG íntegro, sin MP4, con cuota simulada.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-short-159' in sys.argv:_v159_test()
+    if '--self-test-miniaturas-160' in sys.argv:_v160_test()
+    elif '--miniaturas-pendientes' in sys.argv:_v160_pendientes()
+    elif '--self-test-short-159' in sys.argv:_v159_test()
     elif '--self-test-reserva-158' in sys.argv:_v158_test()
     elif '--self-test-respaldo-156' in sys.argv:_v156_test()
     elif '--self-test-respaldo-155' in sys.argv:_v155_test()
@@ -55991,7 +56216,7 @@ if __name__=='__main__':
     elif '--self-test-127' in sys.argv:_v127_test()
     elif '--self-test-126' in sys.argv:_v126_test()
     elif '--recuperar-short' in sys.argv:_v159_recuperar_short()
-    elif '--recuperar-miniatura' in sys.argv:_v125_recuperar_miniatura()
+    elif '--recuperar-miniatura' in sys.argv:_v160_recuperar_miniaturas()
     elif '--self-test-125' in sys.argv:_v125_test()
     elif '--self-test-calidez' in sys.argv:_v124_test()
     elif '--self-test-miniaturas-largo' in sys.argv:_v122_test()
