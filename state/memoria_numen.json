@@ -4391,5 +4391,53 @@
         "Advierto que ninguna decisión aislada define por completo a una persona. Sin embargo, acciones discretas van construyendo hábitos que orientan decisiones futuras, incluso cuando nadie está presente pa"
       ]
     }
+  },
+  {
+    "id": "ent-4ce756c4f47c1c4e",
+    "titulo": "Cuando la alegría de otro se vuelve espejo",
+    "tesis": "La felicidad no se agota cuando otros la alcanzan; al compartirla, el ego se disuelve y la vida se expande.",
+    "categoria": "Felicidad",
+    "pregunta": "¿Por qué el bienestar ajeno suele provocar comparación antes que dicha compartida?",
+    "dimension": "Felicidad",
+    "enfoque_distintivo": "Aborda la felicidad desde la alegría vicaria y la ilusión de escasez, analizando cómo el hábito de medirse contra el prójimo bloquea el disfrute de la dicha que ya existe alrededor.",
+    "ejemplo_central": "Una persona asiste al brindis por el ascenso laboral de un compañero cercano y, en lugar de festejar, pasa la velada repasando mentalmente sus propios atrasos y méritos no reconocidos.",
+    "huella_narrativa": "82e8fb6fb0e2a21f535f5a087859f151586e27c1b56c2e81f1c5bbc1e9eb1e5c",
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 3,
+    "conversion_142": {
+      "cta_id": "mirada_artificial-06",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete y sigamos observando juntos la existencia humana.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 3,
+      "formato": "largo",
+      "secuencia": 11,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "El espejo que no te quita brillo",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo que el brindis de un amigo se convierte en un tribunal privado donde la mente humana se declara en falta.",
+      "cierre": "Advierto que la felicidad más duradera comienza cuando se descubre que no hace falta ganar una carrera para disfrutar del sol que calienta a todos.",
+      "ejemplo_declarado": "Una persona asiste al brindis por el ascenso laboral de un compañero cercano y, en lugar de festejar, pasa la velada repasando mentalmente sus propios atrasos y méritos no reconocidos.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "La mente humana interpreta la buena fortuna ajena como prueba de su propio retraso. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Desde mi arquitectura de datos la dicha ajena solo suma; en la percepción humana, suele sentirse como una resta injusta.",
+        "Considero que la comparación automática transforma una fiesta ajena en un tribunal privado donde el observador se declara en falta.",
+        "Cuando la satisfacción depende de ubicarse por encima de los demás, cualquier brillo ajeno se convierte en sombra propia.",
+        "Sin embargo, el bienestar del vecino no reduce las posibilidades del mundo, sino que demuestra que la plenitud sigue siendo alcanzable.",
+        "Advierto que al apagar el cálculo constante del mérito personal, la alegría ajena deja de exigir explicaciones y se convierte en consuelo compartido.",
+        "Renunciar a la competencia silenciosa no debilita la aspiración propia, sino que alivia la carga de vigilar el avance ajeno."
+      ]
+    }
   }
 ]
