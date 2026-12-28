@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.3
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.5
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.3 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.5 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.3', flush=True)
+        print('NUMEN_VERSION=14.5', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47477,7 +47477,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.3'
+VERSION_SCRIPT = '14.5'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50196,7 +50196,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
-        if not salida.is_file() or render.get('version')!='13.0' or render.get('revision_tipografica')!='14.3_fuente_ampliada' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
+        if not salida.is_file() or render.get('revision_audio')!='14.4' or render.get('version')!='13.0' or render.get('revision_tipografica')!='14.3_fuente_ampliada' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
             bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
             # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
@@ -50224,7 +50224,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=round(dur+.25,3)))
             _v111_probe(tmp)
             tmp.replace(salida)
-            _cola_json(dest/'SHORT_RENDER_116.json',{'portada':portada.name,'duracion':dur,'version':'13.0','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha,'conversion_visual':overlay,'revision_tipografica':'14.3_fuente_ampliada'})
+            _cola_json(dest/'SHORT_RENDER_116.json',{'revision_audio':'14.4','portada':portada.name,'duracion':dur,'version':'13.0','portada_sha256':hashlib.sha256(portada.read_bytes()).hexdigest(),'estilo_tipografico':_V126_ESTILO,'fotograma_respaldo_s':round(dur+.25,3),'paleta':_V124_PALETA,'subtitulo_miniatura':short['subtitulo'],'encuadre':'vertical, retrato fijo de mirada directa','gancho_desde_frame_cero':True,'primeras_cinco':short['gancho_editorial']['primeras_cinco'],'gancho_editorial':short['gancho_editorial'],'autorreferencia_short':dict(short['autorreferencia_short'],inicio_segundos=round(float(bloques[1]['inicio']),3)),'fondo_sha256':fondo_sha,'imagenes_fondo':1,'estatico':True,'subtitulos':'centro','palabras_clave':'amarillo','retrato':slot,'apertura_segundos':bloques[0]['duracion'],'editorial_sha256':editorial_sha,'conversion_visual':overlay,'revision_tipografica':'14.3_fuente_ampliada'})
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
         if render.get('portada_sha256')==hashlib.sha256(portada.read_bytes()).hexdigest():
             _cola_json(dest/'PORTADA_SHORT_116.json',dict(_ent_read(dest/'PORTADA_SHORT_116.json',{}),portada_superpuesta=True,fotograma_respaldo_s=render['fotograma_respaldo_s']))
@@ -50372,7 +50372,7 @@ def _v101_diagnostico():
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
     print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
-    print('NUMEN LARGOS 13.0 | localizaciones completas IA:',len(_v129_banco()[1]),'/50 | seis escenas integradas por episodio | sin recortes ni API de imágenes',flush=True)
+    print('NUMEN LARGOS 14.5 | localizaciones completas IA:',len(_v129_banco()[1]),'/50 | cuatro a seis escenas integradas por episodio | sin recortes ni API de imágenes',flush=True)
     print('NUMEN BANCO LEGADO 11.0 (no activo en largos) |',len(_v103_banco()),'/100 | generación de pago no activa en producción | ilustraciones individuales integradas:',len(NUMEN_META_107),flush=True)
     print('NUMEN NATIVO | originales 1920x1080:',len(NUMEN_RUBIA),'| nuevas fuentes:',{i:info['resolucion_nativa'] for i,info in NUMEN_META_107.items()},flush=True)
     print('NUMEN PORTADAS 12.3 |',len(_V122_RETRATOS),'retratos individuales de la androide rubia | 20 por ciclo sin repetición | 11 nuevos | Shorts independientes',flush=True)
@@ -51550,40 +51550,175 @@ def _v114_candidata_pi(registro,meta):
         return pista,sha
     return None
 
+# ============ 14.4 | MÚSICA ORIGINAL DE PI, AUDIBLE EN LARGOS Y SHORTS ============
+def _v144_pcm(path):
+    """Leer PCM S16 como matriz de canales; medir amplitud real, no sólo duración."""
+    import numpy as np
+    with wave.open(str(path),'rb') as w:
+        if w.getsampwidth()!=2:raise ValueError('Se requiere PCM de 16 bits.')
+        sr=w.getframerate();ch=w.getnchannels()
+        datos=np.frombuffer(w.readframes(w.getnframes()),dtype='<i2').astype(np.float32).reshape(-1,ch)/32768
+    return datos,sr
+
+def _v144_guardar_pcm(path,datos,sr):
+    import numpy as np
+    pcm=np.round(np.clip(datos,-.999,.999)*32767).astype('<i2')
+    with wave.open(str(path),'wb') as w:
+        w.setparams((pcm.shape[1],2,sr,0,'NONE','not compressed'))
+        w.writeframes(pcm.tobytes())
+
+def _v144_rms(datos):
+    import numpy as np
+    return float(np.sqrt(np.mean(np.square(datos),dtype=np.float64))) if datos.size else 0.0
+
+def _v144_normalizar_cama(datos,sr):
+    """Nivel uniforme, techo de pico y fundidos sin cortar la narración."""
+    import numpy as np
+    rms=_v144_rms(datos)
+    if not math.isfinite(rms) or rms<.0001:raise RuntimeError('Pista musical muda o inválida.')
+    datos*=min(.27/rms,.92/float(np.max(np.abs(datos))))
+    n=min(len(datos)//3,int(.65*sr))
+    if n:
+        datos[:n]*=np.linspace(0,1,n,dtype=np.float32)[:,None]
+        datos[-n:]*=np.linspace(1,0,n,dtype=np.float32)[:,None]
+    if _v144_rms(datos)<.01:raise RuntimeError('Nivel de música insuficiente.')
+    return datos
+
+def _v144_sintesis_pi(meta,dur,dest):
+    """Composición ambiental original: un grado pentatónico por decimal reservado.
+    Sin grabaciones, red, modelos externos ni material musical de terceros."""
+    import numpy as np
+    digitos=meta['decimales']
+    if not digitos or not digitos.isascii() or not digitos.isdigit():
+        raise ValueError('Secuencia decimal inválida.')
+    sr=24000;n=max(1,round(dur*sr))
+    cama=np.zeros((n,2),dtype=np.float32)
+    # 10 alturas en dos octavas de una escala pentatónica; respiración contemplativa.
+    grados=(48,50,52,55,57,60,62,64,67,69)
+    pulso=min(max(.65,min(1.05,60.0/MUSICA_TEMPO)),dur/len(digitos))
+    paso=round(pulso*sr);cola=round(2.7*sr)
+    t=np.arange(cola,dtype=np.float32)/sr
+    env=(1-np.exp(-t*18))*np.exp(-t*1.9)
+    env*=np.minimum(1,(cola-np.arange(cola))/max(1,.2*sr))
+    # Cambios suaves de bajo cada ocho notas, derivados del mismo tramo.
+    for k,i in enumerate(range(0,n,paso)):
+        d=int(digitos[k%len(digitos)])
+        f=440*2**((grados[d]-69)/12)
+        largo=min(cola,n-i);tt=t[:largo]
+        fase=2*np.pi*f*tt
+        nota=(np.sin(fase)+.26*np.sin(2*fase)*np.exp(-tt*2.5)+.08*np.sin(3*fase))*env[:largo]
+        pan=.12*math.sin(k*1.7+d)
+        cama[i:i+largo,0]+=.48*(1-pan)*nota
+        cama[i:i+largo,1]+=.48*(1+pan)*nota
+        if k%8==0:
+            m=min(n-i,paso*10);u=np.arange(m,dtype=np.float32)/sr
+            bajo=440*2**((grados[d%5]-12-69)/12)
+            suav=np.minimum(1,u/1.15)*np.minimum(1,(m/sr-u)/1.4)
+            for c in range(2):
+                cama[i:i+m,c]+=.22*suav*(np.sin(2*np.pi*bajo*u)+.35*np.sin(2*np.pi*bajo*(2.002+c*.002)*u))
+    _v144_guardar_pcm(dest,_v144_normalizar_cama(cama,sr),sr)
+    return dest
+
+def _v144_mezcla(voz,cama,salida,dur):
+    """Mantiene voz a ganancia unitaria y música a volumen configurado."""
+    ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-i',str(cama),
+            '-filter_complex',f'[0:a]aformat=sample_rates=24000:channel_layouts=stereo,volume=1[v];[1:a]volume={MUSICA_VOLUMEN}[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:latency=1[a]',
+            '-map','[a]','-t',str(dur),'-c:a','pcm_s16le',str(salida)])
+    if abs(tiempo_medio_audio(salida)-dur)>.05:raise RuntimeError('Duración de mezcla incompatible.')
+    nivel=_v144_rms(_v144_pcm(cama)[0])*MUSICA_VOLUMEN
+    if nivel<.0001:raise RuntimeError('Música efectiva insuficiente.')
+    return nivel
+
 def _v113_audio_largo(voz,carpeta,eid):
-    """Reserva dígitos exactos; mezcla sólo grabaciones autorizadas existentes."""
+    """Conservar pistas autorizadas válidas; sintetizar música original si faltan."""
     registro,meta=_v114_reservar_pi(eid)
-    salida_meta=Path(carpeta)/'MUSICA_PI_114.json'
-    meta.update(estado='solo voz',verificacion_numerica=True,
-                verificacion_musical='no realizada; la interpretación es declarada por el proveedor')
+    carpeta=Path(carpeta);salida_meta=carpeta/'MUSICA_PI_114.json'
+    meta.update(estado='reservado sin pista',verificacion_numerica=True,revision_audio='14.4')
+    for clave in ('motivo','motivo_respaldo','fuente','rms_musica_mezclada','musica_dbfs','musica_duracion','sha256_cama'):
+        meta.pop(clave,None)
+    dur=tiempo_medio_audio(voz)
+    print('PI RESERVADO |',eid,'| posiciones',meta['inicio_decimal'],'a',meta['fin_decimal'],
+          '| SHA256 decimales:',meta['sha256_decimales'],flush=True)
+    if MUSICA_VOLUMEN==0:
+        meta.update(estado='solo voz',motivo='Música desactivada explícitamente (volumen cero).',volumen=0,fuente='desactivada')
+        registro[eid]=meta;_cola_json(NUMEN_MUSICA_PI_ESTADO,registro);_cola_json(salida_meta,meta)
+        return voz
+    cama=carpeta/'musica_pi_144.wav';salida=carpeta/'voz_musica_pi_144.wav'
     try:candidata=_v114_candidata_pi(registro,meta)
     except (ValueError,OSError) as exc:
         print('MÚSICA PI | manifiesto no utilizable:',type(exc).__name__,flush=True);candidata=None
-    print('PI RESERVADO |',eid,'| posiciones',meta['inicio_decimal'],'a',meta['fin_decimal'],
-          '| SHA256 decimales:',meta['sha256_decimales'],flush=True)
     if candidata:
         pista,sha=candidata
-        # Registrar la pista ANTES de mezclar: no reutilizar tras interrupciones.
         meta.update(sha256=sha,archivo=pista.name,estado='pista reservada')
         registro[eid]=meta;_cola_json(NUMEN_MUSICA_PI_ESTADO,registro)
-        salida=Path(carpeta)/'voz_pista_autorizada_114.wav'
-        dur=tiempo_medio_audio(voz)
         try:
-            ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-i',str(pista),'-filter_complex',
-                    f'[0:a]volume=1[v];[1:a]volume={MUSICA_VOLUMEN},afade=t=in:d=0.6[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:latency=1[a]',
-                    '-map','[a]','-t',str(dur),'-c:a','pcm_s16le',str(salida)])
-            if abs(tiempo_medio_audio(salida)-dur)>.05:raise RuntimeError('Duración de mezcla incompatible.')
-            meta.pop('motivo',None)
-            meta.update(estado='mezcla autorizada',volumen=MUSICA_VOLUMEN)
-            print('MÚSICA PI | grabación autorizada mezclada; correspondencia de notas no evaluada',flush=True)
-            voz=salida
-        except (RuntimeError,OSError,subprocess.SubprocessError) as exc:
-            meta.update(estado='solo voz',motivo='Error de mezcla: '+type(exc).__name__)
-    else:
-        meta['motivo']='No hay pista autorizada con exactamente este tramo, sus dígitos y huella válidos.'
+            temporal=carpeta/'musica_pi_decodificada_144.wav'
+            ffmpeg(['ffmpeg','-y','-loglevel','error','-stream_loop','-1','-i',str(pista),'-t',str(dur),'-ac','2','-ar','24000','-c:a','pcm_s16le',str(temporal)])
+            datos,sr=_v144_pcm(temporal)
+            if abs(len(datos)/sr-dur)>.05:raise RuntimeError('Pista musical incompleta.')
+            _v144_guardar_pcm(cama,_v144_normalizar_cama(datos,sr),sr)
+            nivel=_v144_mezcla(voz,cama,salida,dur)
+            meta.update(estado='mezcla autorizada',fuente='grabacion_autorizada',
+                        verificacion_musical='grabación declarada por proveedor; nivel PCM verificado')
+        except (RuntimeError,OSError,ValueError,subprocess.SubprocessError) as exc:
+            meta['motivo_respaldo']='Pista autorizada no utilizable: '+type(exc).__name__
+            candidata=None
+    if not candidata:
+        meta.setdefault('motivo_respaldo','No hay pista autorizada válida para este tramo.')
+        _v144_sintesis_pi(meta,dur,cama)
+        nivel=_v144_mezcla(voz,cama,salida,dur)
+        meta.update(estado='mezcla sintetizada',fuente='sintesis_original_pi',
+                    verificacion_musical='mapeo decimal pentatónico determinista; nivel PCM verificado')
+    meta.update(volumen=MUSICA_VOLUMEN,rms_musica_mezclada=round(nivel,8),
+                musica_dbfs=round(20*math.log10(nivel),2),musica_duracion=round(tiempo_medio_audio(cama),4),
+                sha256_cama=hashlib.sha256(cama.read_bytes()).hexdigest())
     registro[eid]=meta;_cola_json(NUMEN_MUSICA_PI_ESTADO,registro);_cola_json(salida_meta,meta)
-    if meta['estado']=='solo voz':print('MÚSICA PI | solo voz |',meta['motivo'],flush=True)
-    return voz
+    print('MÚSICA PI 14.4 |',meta['estado'],'| volumen:',MUSICA_VOLUMEN,
+          '| RMS efectivo:',meta['musica_dbfs'],'dBFS | duración:',round(dur,2),'s',flush=True)
+    return salida
+
+def _v144_test_musica():
+    import tempfile
+    import numpy as np
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td);sr=24000
+        t=np.arange(sr*9,dtype=np.float32)/sr
+        voz=root/'voz.wav'
+        # Señal de prueba no musical, con silencios: verifica voz y música separadamente.
+        v=(.25*np.sin(2*np.pi*233*t)*(t<4))[:,None]
+        _v144_guardar_pcm(voz,v,sr)
+        with patch(__name__+'.NUMEN_MUSICA_PI_ESTADO',root/'estado.json'),patch(__name__+'.NUMEN_MUSICA_PI_MANIFEST',root/'ausente.json'),patch(__name__+'.MUSICA_VOLUMEN',.075):
+            for eid in ('prueba','prueba-short'):
+                dest=root/eid;dest.mkdir()
+                salida=_v113_audio_largo(voz,dest,eid)
+                meta=_ent_read(dest/'MUSICA_PI_114.json',{})
+                datos,_=_v144_pcm(salida)
+                assert meta['estado']=='mezcla sintetizada' and meta['rms_musica_mezclada']>.008
+                assert abs(tiempo_medio_audio(salida)-9)<.05
+                assert _v144_rms(datos[sr*5:sr*8])>.008
+                assert _v144_rms(datos[:sr*3])>.08 and float(np.max(np.abs(datos)))<.95
+                print('PRUEBA AUDIO',eid,'RMS música en silencio:',round(_v144_rms(datos[sr*5:sr*8]),5),'| duración',tiempo_medio_audio(salida),flush=True)
+            assert _ent_read(root/'prueba'/'MUSICA_PI_114.json',{})['sha256_cama']!=_ent_read(root/'prueba-short'/'MUSICA_PI_114.json',{})['sha256_cama']
+            # Pista propia de prueba registrada: comprueba prioridad y respaldo ante corrupción.
+            reg,meta=_v114_reservar_pi('autorizada')
+            f=root/'original.wav';_v144_sintesis_pi(meta,3,f)
+            man=root/'ausente.json'
+            item=dict(archivo=f.name,autorizada=True,inicio_decimal=meta['inicio_decimal'],fin_decimal=meta['fin_decimal'],decimales=meta['decimales'],sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+            _cola_json(man,{'pistas':[item]})
+            dest=root/'autorizada';dest.mkdir()
+            _v113_audio_largo(voz,dest,'autorizada')
+            assert _ent_read(dest/'MUSICA_PI_114.json',{})['estado']=='mezcla autorizada'
+            reg,meta=_v114_reservar_pi('corrupta')
+            f=root/'corrupta.wav';f.write_bytes(b'invalido')
+            item=dict(archivo=f.name,autorizada=True,inicio_decimal=meta['inicio_decimal'],fin_decimal=meta['fin_decimal'],decimales=meta['decimales'],sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+            _cola_json(man,{'pistas':[item]})
+            dest=root/'corrupta';dest.mkdir()
+            _v113_audio_largo(voz,dest,'corrupta')
+            assert _ent_read(dest/'MUSICA_PI_114.json',{})['estado']=='mezcla sintetizada'
+            with patch(__name__+'.MUSICA_VOLUMEN',0):
+                assert _v113_audio_largo(voz,root,'mute')==voz
+    print('SELF-TEST 14.4 OK | audio real largo y Short; duración, nivel audible, voz conservada, tramos únicos y mute explícito.',flush=True)
 
 def _v114_proximos_pi():
     registro=_v114_leer_registro_pi()
@@ -51605,8 +51740,11 @@ def _v114_test_pi():
             r,a=_v114_reservar_pi('ep1');r,b=_v114_reservar_pi('ep1-short')
             assert (a['inicio_decimal'],a['fin_decimal'],b['inicio_decimal'],b['fin_decimal'])==(1,128,129,176)
             assert _v114_reservar_pi('ep1')[1]['decimales']==a['decimales']
-            assert _v113_audio_largo(root/'voz.wav',root,'ep1')==root/'voz.wav'
-            assert _ent_read(root/'MUSICA_PI_114.json',{})['estado']=='solo voz'
+            with wave.open(str(root/'voz.wav'),'wb') as w:
+                w.setparams((1,2,24000,0,'NONE','not compressed'));w.writeframes(b'\0\0'*24000*3)
+            with patch(__name__+'.MUSICA_VOLUMEN',0):
+                assert _v113_audio_largo(root/'voz.wav',root,'ep1')==root/'voz.wav'
+                assert _ent_read(root/'MUSICA_PI_114.json',{})['estado']=='solo voz'
             # Archivo simulado no musical: comprobar solamente selección, sin reproducirlo.
             f=root/'pista.wav';f.write_bytes(b'fixture no musical')
             sha=hashlib.sha256(f.read_bytes()).hexdigest()
@@ -51653,7 +51791,8 @@ def _v113_test():
         assert bloques[1]['inicio']==10.0 and bloques[1]['texto']==_V113_IDENTIDAD
         assert cues[1][0]>=10.0 and abs(tiempo_medio_audio(v)-16)<.05
         with patch(__name__+'.NUMEN_MUSICA_PI_MANIFEST',root/'ausente.json'),patch(__name__+'.NUMEN_MUSICA_PI_ESTADO',root/'estado.json'):
-            assert _v113_audio_largo(v,root,'test')==v
+            with patch(__name__+'.MUSICA_VOLUMEN',.075):
+                assert _v113_audio_largo(v,root,'test')!=v
         with patch(__name__+'.NUMEN_REGISTRO_PORTADAS',root/'portadas.json'):
             fotos,creditos,mapa=_v113_visual({'id':'test','titulo':'Prueba','escenas':[{}]},root)
             assert len(fotos)>=3 and len(creditos)==len(fotos) and all(_credito_recurso_visual_valido(c) for c in creditos)
@@ -53321,7 +53460,7 @@ def _v127_test():
 
 
 # 13.0 — escenas completas: no recortes, capas, máscaras ni reiluminación del personaje.
-_V129_STATE=Path('state/numen_nocturnos_129.json')
+_V129_STATE=Path('state/numen_nocturnos_145.json')
 
 def _v129_orden(ids,eid,estado,campo):
     ids=list(ids);usos={i:0 for i in ids}
@@ -53335,13 +53474,13 @@ def _v129_orden(ids,eid,estado,campo):
 def _v129_banco():
     import io,base64
     from PIL import Image
-    from numen_nocturnos import CATALOGO,ESCENAS_INTEGRADAS
-    if set(CATALOGO)!=set(range(1,51)):raise RuntimeError('Catálogo nocturno incompleto.')
-    if any(re.search(r'\bbosques?\b|sendero de bambú|sendero de cipreses',n,re.I) for n in CATALOGO.values()):raise RuntimeError('Escenario forestal excluido del catálogo nocturno.')
+    from numen_nocturnos import CATALOGO,ESCENAS_INTEGRADAS,CATEGORIAS,REVISION
+    if REVISION!='14.5_noches_calidas':raise RuntimeError('Banco nocturno 14.5 requerido.')
+    if set(CATALOGO)!=set(range(1,51)) or set(CATEGORIAS)!=set(CATALOGO):raise RuntimeError('Catálogo nocturno incompleto.')
+    permitidas={'ciudad_futurista','playa_solitaria_estrellada'}
+    if set(CATEGORIAS.values())!=permitidas:raise RuntimeError('Familias nocturnas incorrectas.')
     banco={};vistos=set()
-    excluidas=['06273940b1bd2345570649bee06a280ddd79cb6be1022d97c96f733a0b306369', '63c4707ae9c4192c834c26ea25d3568aca45534e7debfd622d62992531131313', '9982aff6fa0e4fe7e8d99c9f8ee2128af66d2f61aa0a3e170d6ee1ebac518aa5', 'bb9dd6b24efaa0ab36c9b2c89ba36f35f3ce36457100b93921b41738b7d1f745', 'c9c5f7d913222ad3000f15c50629009555973258532b9c337ba943fec9f31354', 'ddb75f1fa3458b6fbda20269e0c788328fa388dca22a34f7578875bb001a8329']
     def guardar(g,i,raw,sha,pose,origen):
-        if sha in excluidas:raise RuntimeError('Escena de bosque excluida de producción.')
         if g not in CATALOGO or sha in vistos or hashlib.sha256(raw).hexdigest()!=sha:
             raise RuntimeError('Integridad de escena nocturna: '+str((g,i)))
         with Image.open(io.BytesIO(raw)) as im:
@@ -53351,20 +53490,13 @@ def _v129_banco():
         grupo=banco.setdefault(g,{})
         if i in grupo:raise RuntimeError('ID de postura nocturna duplicado.')
         grupo[i]=(raw,sha,tuple(dim),pose,origen);vistos.add(sha)
-    # Ciudad nocturna original: seis escenas completas ya existentes, revisadas visualmente.
-    for i in (18,26,27,28,29,30):
-        if i==18:
-            raw=base64.b64decode(_V115_NUEVAS[i]);sha=hashlib.sha256(raw).hexdigest()
-            pose=_V117_ESCENAS[i]['postura']
-        else:
-            meta,enc=_V119_IMAGENES[i];raw=base64.b85decode(enc);sha=meta['sha256'];pose=meta['postura_descripcion']
-        guardar(1,i,raw,sha,pose,'Escena urbana nocturna original IA, completa')
     # Nuevos grupos: cada entrada contiene la imagen completa resultante de generación IA.
     for g,escenas in ESCENAS_INTEGRADAS.items():
         for i,(sha,enc,pose) in escenas.items():
             guardar(g,i,base64.b85decode(enc),sha,pose,'Generación IA integrada, personaje y entorno en una imagen')
-    completos={g:escenas for g,escenas in banco.items() if len(escenas)>=6}
-    if not completos:raise FondoHDNoDisponible('No hay grupos nocturnos con seis imágenes integradas.')
+    completos={g:escenas for g,escenas in banco.items() if len(escenas)>=4}
+    if {CATEGORIAS[g] for g in completos}!=permitidas:
+        raise FondoHDNoDisponible('Se necesita un grupo completo y verificado de cada familia nocturna 14.5.')
     return CATALOGO,completos
 
 def _v129_huella_grupo(g,escenas):
@@ -53375,15 +53507,17 @@ def _v129_visual(d,carpeta):
     from PIL import Image,ImageOps
     carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
     catalogo,banco=_v129_banco()
+    from numen_nocturnos import CATEGORIAS
     estado=_ent_read(_V129_STATE,{})
     if not isinstance(estado,dict):raise ValueError('Estado nocturno integrado inválido.')
     eid=d['id'];reg=estado.get(eid,{})
     g=reg.get('fondos',[None])[0] if reg.get('fondos') else None
     if g not in banco:g=_v129_orden(banco,eid,estado,'fondos')[0]
     escenas=banco[g];huella=_v129_huella_grupo(g,escenas)
-    slots=reg.get('posturas') or _v129_orden(escenas,eid,estado,'posturas')[:6]
-    if len(slots)!=6 or len(set(slots))!=6 or not set(slots)<=set(escenas):
-        slots=_v129_orden(escenas,eid,estado,'posturas')[:6]
+    cantidad=min(6,len(escenas))
+    slots=reg.get('posturas') or _v129_orden(escenas,eid,estado,'posturas')[:cantidad]
+    if len(slots)!=cantidad or len(set(slots))!=cantidad or not set(slots)<=set(escenas):
+        slots=_v129_orden(escenas,eid,estado,'posturas')[:cantidad]
     fotos=[];creditos=[]
     for i in slots:
         raw,sha,dim,pose,origen=escenas[i]
@@ -53398,33 +53532,35 @@ def _v129_visual(d,carpeta):
            'postura_descripcion':pose,'localizacion_id':g,'pose_original':i,'paisaje_nombre':catalogo[g],
            'paisaje_id':g,'sin_cosmos_revisado':True,'resolucion_nativa':dim,'sha256_nativo':sha,
            'sha256_render':hashlib.sha256(p.read_bytes()).hexdigest(),'paisaje_nocturno':True,
-           'grupo_integrado_sha256':huella,'escena_integrada':True}
+           'grupo_integrado_sha256':huella,'escena_integrada':True,'familia_nocturna':CATEGORIAS[g],'revision_paisaje':'14.5_noches_calidas'}
         _V115_CRED_ACTIVOS[c['sha256_render']]=dict(c)
         fotos.append(p);creditos.append(c)
     estado[eid]={'fondos':[g],'posturas':slots,'grupo_integrado_sha256':huella}
     _cola_json(_V129_STATE,estado)
     shutil.copyfile(fotos[-1],carpeta/'cta_terrestre.jpg')
     _cola_json(carpeta/'creditos_imagenes.json',creditos)
-    _cola_json(carpeta/'PLANOS_115.json',{'version_nocturnos':'13.0','posturas':slots,'posturas_reales':len(slots),
+    _cola_json(carpeta/'PLANOS_115.json',{'version_nocturnos':'14.5_noches_calidas','familia_nocturna':CATEGORIAS[g],'posturas':slots,'posturas_reales':len(slots),
         'posturas_fuente_elegibles':sum(map(len,banco.values())),'objetivo_posturas':100,'paisajes_reales':len(banco),'objetivo_paisajes':50,
         'paisajes':[],'paisajes_integrados':[g],'posturas_originales':slots,'escenarios_seleccionados':[catalogo[g]],
         'sin_cosmos':True,'solo_androide':True,'postura_reflexiva':True,'montaje_sin_repeticion':True,'localizacion_id':g,
         'localizacion_nombre':catalogo[g],'localizacion_consistente':True,'localizaciones_completas':len(banco),
         'paisaje_nocturno':True,'grupo_integrado_sha256':huella,'escena_integrada':True,'capas_superpuestas':False,
         'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA})
-    print(f'BANCO NOCTURNO 13.0 | {len(banco)}/50 localizaciones completas | {catalogo[g]} | seis escenas IA íntegras, sin capas',flush=True)
+    print(f'BANCO NOCTURNO 14.5 | {len(banco)}/50 localizaciones completas | {CATEGORIAS[g]} | {catalogo[g]} | {len(slots)} escenas IA íntegras, sin capas',flush=True)
     return fotos,creditos,[str(fotos[i%len(fotos)]) for i in range(len(d['escenas']))],[]
 
 def _v129_catalogo():
     catalogo,banco=_v129_banco()
-    return [{'id':i,'nombre':nombre,'disponible':i in banco,'escenas_completas':len(banco.get(i,{}))} for i,nombre in catalogo.items()]
+    from numen_nocturnos import CATEGORIAS
+    return [{'id':i,'nombre':nombre,'familia':CATEGORIAS[i],'disponible':i in banco,'escenas_completas':len(banco.get(i,{}))} for i,nombre in catalogo.items()]
 
 def _v129_test():
     import tempfile
     from unittest.mock import patch
     from PIL import Image
     catalogo,banco=_v129_banco()
-    assert len(catalogo)==50 and len(banco)>=3 and all('bosque' not in n.lower() for n in catalogo.values())
+    from numen_nocturnos import CATEGORIAS
+    assert len(catalogo)==50 and len(banco)>=3 and {CATEGORIAS[g] for g in banco}=={'ciudad_futurista','playa_solitaria_estrellada'}
     estado={};seq=[]
     for n in range(len(banco)+1):
         eid=str(n);g=_v129_orden(banco,eid,estado,'fondos')[0];seq.append(g);estado[eid]={'fondos':[g]}
@@ -53436,12 +53572,12 @@ def _v129_test():
                 eid='prueba-'+str(g);state=_ent_read(_V129_STATE,{});state[eid]={'fondos':[g]};_cola_json(_V129_STATE,state)
                 fotos,c,_,_=_v129_visual({'id':eid,'escenas':[{}]},root/str(g))
                 meta=_ent_read(root/str(g)/'PLANOS_115.json',{})
-                assert len(fotos)==6 and len({x['sha256_render'] for x in c})==6
+                assert len(fotos)==min(6,len(banco[g])) and len({x['sha256_render'] for x in c})==len(fotos)
                 assert {x['grupo_integrado_sha256'] for x in c}=={meta['grupo_integrado_sha256']}
                 assert meta['capas_superpuestas'] is False and all(_credito_recurso_visual_valido(x) for x in c)
                 for p in fotos:
                     with Image.open(p) as im:assert im.size==(1920,1080) and im.mode=='RGB'
-    print('PRUEBA 13.0 OK | imágenes integradas reales, seis posturas por grupo, rotación, créditos y resolución.',flush=True)
+    print('PRUEBA 14.5 OK | ciudades futuristas, playas solitarias estrelladas; cuatro a seis posturas por grupo, rotación, créditos y resolución.',flush=True)
 
 
 # ================== 14.0 | ENGAGEMENT EDITORIAL ==================
@@ -54054,7 +54190,8 @@ def _v143_test():
 
 
 if __name__=='__main__':
-    if '--self-test-fuente-143' in sys.argv:_v143_test()
+    if '--self-test-musica-144' in sys.argv:_v144_test_musica()
+    elif '--self-test-fuente-143' in sys.argv:_v143_test()
     elif '--self-test-conversion-142' in sys.argv:_v142_test()
     elif '--self-test-primera-persona' in sys.argv:_v141_test()
     elif '--self-test-editorial-140' in sys.argv:_v140_test()
