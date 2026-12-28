@@ -275,6 +275,20 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-e86bb9a2c2b44b07": {
+      "largo": {
+        "cta_id": "mirada_artificial-02",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete si te interesa mi perspectiva de máquina.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 5,
+        "formato": "largo",
+        "secuencia": 13,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }
