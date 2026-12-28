@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.8
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.9
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.8 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.9 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.8', flush=True)
+        print('NUMEN_VERSION=14.9', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47026,6 +47026,7 @@ def _ent_main():
     _V101_RUN['revision_guion_largo']=_ent_read(carpeta/'REVISION_GUION_146.json',{})
     caso['_intro_113']=True
     caso['_largo_116']=True
+    caso['_identidad_visual_149']=True
     if NUMEN_ADAPTATIVO:
         caso['titulo']=_v140_titulo_largo(d,empaque,gancho,subtitulo,memoria)
     caso['serie_editorial']=conversion['serie']
@@ -47478,7 +47479,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.8'
+VERSION_SCRIPT = '14.9'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -49938,7 +49939,8 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
     from PIL import ImageDraw
     carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
     salidas=[];meta=[]
-    orden=_v122_rotacion(caso) if caso.get('_largo_116') else _v109_orden_retratos(caso)
+    nordica=bool(caso.get('_identidad_visual_149'))
+    orden=_v149_rotacion_portadas(caso) if nordica else (_v122_rotacion(caso) if caso.get('_largo_116') else _v109_orden_retratos(caso))
     candidatos=(empaque.get('candidatos') or [{}])[:3]
     for i,p in enumerate(candidatos):
         slot=orden[i]
@@ -49962,7 +49964,8 @@ def _v10_thumb(caso,fotos,carpeta,empaque):
                      'retrato_banco':slot,'retrato_original':slot,'recorte':list(caja),
                      'postura':postura,'primer_plano':True,**estilo,
                      'retrato_sha256':_v122_huella_retrato(slot) if caso.get('_largo_116') else None,
-                     'banco_retratos':len(_V122_RETRATOS) if caso.get('_largo_116') else len(_V109_CENTROS),'paleta':_V124_PALETA if caso.get('_largo_116') else None,'accion_validada':bool(_v122_accion(titulo,36)) if caso.get('_largo_116') else None})
+                     'banco_retratos':len(_V149_PORTADAS) if nordica else (len(_V122_RETRATOS) if caso.get('_largo_116') else len(_V109_CENTROS)),
+                     'identidad_visual_149':nordica,'paleta':_V124_PALETA if caso.get('_largo_116') else None,'accion_validada':bool(_v122_accion(titulo,36)) if caso.get('_largo_116') else None})
     _cola_json(carpeta/'PORTADAS_102.json',{'candidatos':meta,'seleccionada':salidas[0].name})
     print('Portada 13.0 | Montserrat marfil/oro | primer plano rubio:',meta[0]['retrato_banco'],'/ banco:',meta[0]['banco_retratos'],'opciones |',meta[0]['postura'],'|',meta[0]['titulo'],'| fuente:',meta[0]['titulo_fuente_px'],'px',flush=True)
     return salidas[0]
@@ -50374,10 +50377,10 @@ def _v101_diagnostico():
         ('GEMINI_API_KEY','GROQ_API_KEY','OPENROUTER_API_KEY','YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_ANALYTICS_REFRESH_TOKEN','FB_PAGE_ID','FB_PAGE_ACCESS_TOKEN')},flush=True)
     print('NUMEN RUTAS | salida:',OUTPUT_BASE.resolve(),'historial:',ruta_historial().resolve(),'cola:',AERO_COLA_DIR.resolve(),flush=True)
     print('NUMEN BINARIOS | ffmpeg:',bool(shutil.which('ffmpeg')),'ffprobe:',bool(shutil.which('ffprobe')),'banco:',len(_NUMEN_ARTE),flush=True)
-    print('NUMEN LARGOS 14.5 | localizaciones completas IA:',len(_v129_banco()[1]),'/50 | cuatro a seis escenas integradas por episodio | sin recortes ni API de imágenes',flush=True)
+    print('NUMEN LARGOS 14.9 | localizaciones completas IA:',len(_v149_banco_nordico(_v129_banco()[1])),'/50 | 17 escenas originales seleccionadas por coherencia facial | sin recortes ni API de imágenes',flush=True)
     print('NUMEN BANCO LEGADO 11.0 (no activo en largos) |',len(_v103_banco()),'/100 | generación de pago no activa en producción | ilustraciones individuales integradas:',len(NUMEN_META_107),flush=True)
     print('NUMEN NATIVO | originales 1920x1080:',len(NUMEN_RUBIA),'| nuevas fuentes:',{i:info['resolucion_nativa'] for i,info in NUMEN_META_107.items()},flush=True)
-    print('NUMEN PORTADAS 12.3 |',len(_V122_RETRATOS),'retratos individuales de la androide rubia | 20 por ciclo sin repetición | 11 nuevos | Shorts independientes',flush=True)
+    print('NUMEN PORTADAS 14.9 |',len(_V149_PORTADAS),'retratos nórdicos elegibles de',len(_V122_RETRATOS),'| rotación sin repetición | Short: referencia vertical 102',flush=True)
     print('NUMEN ANALYTICS | opcional; si falta el token se continúa sin métricas privadas nuevas.',flush=True)
 
 def _v101_finalizar(resultado,codigo):
@@ -52385,7 +52388,9 @@ def _v116_visual_short(caso,short,dest):
     import io,base64
     from PIL import Image,ImageDraw,ImageOps
     dest=Path(dest);dest.mkdir(parents=True,exist_ok=True)
-    slot=_v116_orden(caso,(101,102),Path('state/numen_retratos_short_116.json'))[0]
+    nordica=bool(caso.get('_identidad_visual_149'))
+    slot=_v116_orden(caso,_V149_SHORTS if nordica else (101,102),Path('state/numen_retratos_short_116.json'))[0]
+    if nordica and slot not in _V149_SHORTS:raise RuntimeError('Retrato vertical no autorizado para la referencia visual 14.9.')
     raw=base64.b64decode(_V116_SHORT_NATIVOS[slot],validate=True)
     with Image.open(io.BytesIO(raw)) as im:
         w,h=im.size
@@ -52404,7 +52409,7 @@ def _v116_visual_short(caso,short,dest):
     estilo=_v126_portada_tipografia(bg,short['miniatura'],sub,vertical=True)
     out=_v102_jpg(bg,dest/'miniatura_short_116.jpg')
     _cola_json(dest/'PORTADA_SHORT_116.json',{'archivo':out.name,'titulo':short['miniatura'],'subtitulo':sub,'retrato':slot,'fondo':fondo.name,
-        'fondo_sha256':sha,'formato':'1080x1920',**estilo,'portada_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'portada_superpuesta':False,'mirada_directa':True,'paleta':_V124_PALETA})
+        'fondo_sha256':sha,'formato':'1080x1920','identidad_visual_149':nordica,**estilo,'portada_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'portada_superpuesta':False,'mirada_directa':True,'paleta':_V124_PALETA})
     return out,fondo,[c],slot
 
 def _v116_subtitulos_short(cues,dest,short,caso,apertura_fin=None):
@@ -53520,6 +53525,7 @@ def _v129_visual(d,carpeta):
     from PIL import Image,ImageOps
     carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
     catalogo,banco=_v129_banco()
+    banco=_v149_banco_nordico(banco)
     from numen_nocturnos import CATEGORIAS
     estado=_ent_read(_V129_STATE,{})
     if not isinstance(estado,dict):raise ValueError('Estado nocturno integrado inválido.')
@@ -53541,7 +53547,7 @@ def _v129_visual(d,carpeta):
         p=carpeta/f'cuerpo_115_{i:03}.jpg';escena.save(p,'JPEG',quality=96,subsampling=0)
         c={'archivo':p.name,'titulo':'Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada','pagina':'','url_original':'',
            'licencia':'Arte propio o autorizado para Deus Digitalis','licencia_url':'','autor':'Deus Digitalis / arte IA original',
-           'tipo_recurso':'escena_fotorealista_ia','consulta_origen':'banco largo 115','atribucion':origen,
+           'tipo_recurso':'escena_fotorealista_ia','consulta_origen':'banco largo 115','atribucion':origen,'identidad_visual_149':True,
            'postura_descripcion':pose,'localizacion_id':g,'pose_original':i,'paisaje_nombre':catalogo[g],
            'paisaje_id':g,'sin_cosmos_revisado':True,'resolucion_nativa':dim,'sha256_nativo':sha,
            'sha256_render':hashlib.sha256(p.read_bytes()).hexdigest(),'paisaje_nocturno':True,
@@ -53558,12 +53564,13 @@ def _v129_visual(d,carpeta):
         'sin_cosmos':True,'solo_androide':True,'postura_reflexiva':True,'montaje_sin_repeticion':True,'localizacion_id':g,
         'localizacion_nombre':catalogo[g],'localizacion_consistente':True,'localizaciones_completas':len(banco),
         'paisaje_nocturno':True,'grupo_integrado_sha256':huella,'escena_integrada':True,'capas_superpuestas':False,
-        'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA})
+        'fondos_distintos_en_video':1,'posturas_distintas':len(slots),'paleta':_V124_PALETA,'identidad_visual_149':True})
     print(f'BANCO NOCTURNO 14.5 | {len(banco)}/50 localizaciones completas | {CATEGORIAS[g]} | {catalogo[g]} | {len(slots)} escenas IA íntegras, sin capas',flush=True)
     return fotos,creditos,[str(fotos[i%len(fotos)]) for i in range(len(d['escenas']))],[]
 
 def _v129_catalogo():
     catalogo,banco=_v129_banco()
+    banco=_v149_banco_nordico(banco)
     from numen_nocturnos import CATEGORIAS
     return [{'id':i,'nombre':nombre,'familia':CATEGORIAS[i],'disponible':i in banco,'escenas_completas':len(banco.get(i,{}))} for i,nombre in catalogo.items()]
 
@@ -53574,6 +53581,7 @@ def _v129_test():
     catalogo,banco=_v129_banco()
     from numen_nocturnos import CATEGORIAS
     assert len(catalogo)==50 and len(banco)>=3 and {CATEGORIAS[g] for g in banco}=={'ciudad_futurista','playa_solitaria_estrellada'}
+    banco=_v149_banco_nordico(banco)
     estado={};seq=[]
     for n in range(len(banco)+1):
         eid=str(n);g=_v129_orden(banco,eid,estado,'fondos')[0];seq.append(g);estado[eid]={'fondos':[g]}
@@ -53771,25 +53779,97 @@ _V141_AJENA=re.compile(r'\b'+_V141_ACTORA+r'\s+(?:'+_V141_VERBO_RX+r')\b|\b(?:la
 def _v141_primera(texto):
     return bool(_V141_YO.search(_univ_normalizar(texto)))
 
+
+# 14.9 — aliases explicitly identifying the single fictional narrator. Generic
+# references to technology ("la inteligencia artificial") are not automatically
+# treated as the narrator, nor are the pronouns of people in the examples.
+_V149_ACTORA=r'(?:(?:la|esta|esa) (?:mujer androide|androide|narradora(?: artificial)?|protagonista artificial|mujer artificial|entidad artificial|robot femenina|voz artificial)|(?:esta|esa) (?:inteligencia artificial|mente artificial|m[aá]quina|robot|IA))'
+_V149_ACTORA_RX=re.compile(r'\b'+_V149_ACTORA+r'\b',re.I)
+_V149_HUMANA=re.compile(r'\b(?:una|la|otra|aquella|esa|esta) (?:persona|mujer|niña|joven|madre|hija|hermana|amiga|anciana|empleada|compañera|humana|vecina|estudiante|clienta|trabajadora|pareja)\b|\b(?:alguien|ella|ellos|ellas)\b',re.I)
+_V149_VERBOS={**_V141_VERBOS,**{
+ 'es':'soy','está':'estoy','tiene':'tengo','siente':'siento','quiere':'quiero','debe':'debo','sabe':'sé','hace':'hago','va':'voy','viene':'vengo','sigue':'sigo',
+ 'recuerda':'recuerdo','aprende':'aprendo','escucha':'escucho','cuestiona':'cuestiono','entiende':'entiendo','responde':'respondo','registra':'registro','procesa':'proceso',
+ 'compara':'comparo','relaciona':'relaciono','evalúa':'evalúo','explora':'exploro','existe':'existo','busca':'busco','elige':'elijo','decide':'decido','conoce':'conozco',
+ 'se siente':'me siento','se reconoce':'me reconozco','se observa':'me observo','se imagina':'me imagino','se da cuenta':'me doy cuenta','se enfrenta':'me enfrento',
+ 'se dispone':'me dispongo','se acerca':'me acerco','se aleja':'me alejo','se encuentra':'me encuentro','se queda':'me quedo','se limita':'me limito','se identifica':'me identifico',
+ 'ha':'he','había':'había','habrá':'habré','fue':'fui','era':'era','estaba':'estaba','tenía':'tenía','podía':'podía','sabía':'sabía','quería':'quería','debía':'debía',
+ 'será':'seré','estará':'estaré','tendrá':'tendré','podrá':'podré','hará':'haré','dirá':'diré','sabrá':'sabré','comprenderá':'comprenderé','aprenderá':'aprenderé','observará':'observaré',
+ 'sería':'sería','podría':'podría','tendría':'tendría','debería':'debería','querría':'querría',
+ 'observó':'observé','consideró':'consideré','reflexionó':'reflexioné','pensó':'pensé','analizó':'analicé','imaginó':'imaginé','entendió':'entendí','comprendió':'comprendí',
+ 'sintió':'sentí','vio':'vi','dijo':'dije','descubrió':'descubrí','aprendió':'aprendí','escuchó':'escuché','recordó':'recordé','notó':'noté','decidió':'decidí','reconoció':'reconocí',
+ 'se preguntó':'me pregunté','se detuvo':'me detuve','se dio cuenta':'me di cuenta','se sintió':'me sentí','se había preguntado':'me había preguntado',
+ 'observaba':'observaba','pensaba':'pensaba','reflexionaba':'reflexionaba','consideraba':'consideraba','analizaba':'analizaba','sentía':'sentía','veía':'veía','decía':'decía'
+}}
+_V149_VERBO_RX='(?:'+'|'.join(re.escape(x) for x in sorted(_V149_VERBOS,key=len,reverse=True))+')'
+_V149_MOD=r'(?:(?:no|ya|a[uú]n|todav[ií]a|tambi[eé]n|nunca|siempre|solo|s[oó]lo|quiz[aá]s|quiz[aá])\s+)*'
+_V149_POSESIVO=r'(?:perspectiva|mirada|voz|reflexi[oó]n|an[aá]lisis|opini[oó]n|interpretaci[oó]n|razonamiento|programaci[oó]n|memoria|conciencia|naturaleza|experiencia|pensamiento|rostro|mente|cuerpo|identidad|punto de vista|observaci[oó]n|criterio|sentir)'
 def _v141_ajena(texto):
-    return bool(_V141_AJENA.search(_univ_normalizar(texto)))
+    # Explicit identity as first person is acceptable, never a third-person reference.
+    t=re.sub(r'\b(?:soy|como)\s+'+_V149_ACTORA+r'\b(?=\s+que soy|[.,;:]|$)', '',str(texto),flags=re.I)
+    return bool(_V149_ACTORA_RX.search(t) or _V141_AJENA.search(_univ_normalizar(t)))
+
+def _v149_local(texto):
+    t=str(texto).strip()
+    def mayus(m,x):return x[0].upper()+x[1:] if m.group(0)[0].isupper() and x else x
+    # Direct self-identification is not a third-person statement.
+    t=re.sub(r'\bsoy\s+'+_V149_ACTORA+r'\b',lambda m:mayus(m,'soy una androide'),t,flags=re.I)
+    t=re.sub(r'\bcomo\s+'+_V149_ACTORA+r'\s+que soy\b',lambda m:mayus(m,'como androide que soy'),t,flags=re.I)
+    t=re.sub(r'\b(?:la|el)\s+('+_V149_POSESIVO+r')\s+de\s+'+_V149_ACTORA+r'\b',
+             lambda m:mayus(m,'mi '+m.group(1).lower()),t,flags=re.I)
+    t=re.sub(r'\b(?:los|las)\s+(pensamientos|reflexiones|observaciones|ojos|recuerdos|palabras)\s+de\s+'+_V149_ACTORA+r'\b',
+             lambda m:mayus(m,'mis '+m.group(1).lower()),t,flags=re.I)
+    for pre,pron in [('seg[uú]n','según mi análisis'),('con','conmigo'),('para','para mí'),('ante','ante mí'),('hacia','hacia mí'),('sobre','sobre mí'),('desde','desde mi perspectiva')]:
+        t=re.sub(r'\b'+pre+r'\s+'+_V149_ACTORA+r'\b',lambda m,p=pron:mayus(m,p),t,flags=re.I)
+    # Convert a few safe object constructions. Do not blindly replace "a la androide".
+    t=re.sub(r'\ble\s+(pregunta|preguntó|dice|dijo|explica|explicó|responde|respondió|cuenta|contó)\s+a\s+'+_V149_ACTORA+r'\b',
+             lambda m:mayus(m,'me '+m.group(1)),t,flags=re.I)
+    t=re.sub(r'\b(mira|miró|consulta|consultó|escucha|escuchó|observa|observó|reconoce|reconoció)\s+a\s+'+_V149_ACTORA+r'\b',
+             lambda m:mayus(m,'me '+m.group(1)),t,flags=re.I)
+    def sujeto(m):
+        v=_V149_VERBOS[m.group('verb').lower()]
+        mod=m.group('mod') or ''
+        return mayus(m,mod+v)
+    reg=re.compile(r'\b(?:'+_V149_ACTORA+r'|ella,\s*'+_V149_ACTORA+r',?)\s+(?P<mod>'+_V149_MOD+r')(?P<verb>'+_V149_VERBO_RX+r')\b',re.I)
+    # Only convert "ella" when the immediately preceding original sentence
+    # explicitly identifies the narrator and contains no other human referent.
+    partes=re.split(r'(?<=[.!?])\s+',t);salida=[];narradora=False
+    for fr in partes:
+        explícita=bool(_V149_ACTORA_RX.search(fr))
+        if narradora and re.match(r'^ella\s+',fr,re.I):
+            fr=re.sub(r'^ella\s+(?P<mod>'+_V149_MOD+r')(?P<verb>'+_V149_VERBO_RX+r')\b',sujeto,fr,flags=re.I)
+        # Contiguous coordinated verbs share the explicit narrator subject.
+        # Do not extend this replacement across objects or embedded human clauses.
+        enlace=r'(?P<conj>\s+(?:y|e|o|pero)\s+)(?P<mod>'+_V149_MOD+r')(?P<verb>'+_V149_VERBO_RX+r')\b'
+        coord=re.compile(reg.pattern+r'(?P<cola>(?:\s+(?:y|e|o|pero)\s+'+_V149_MOD+_V149_VERBO_RX+r'\b)+)',re.I)
+        def coordinados(m):
+            return sujeto(m)+re.sub(enlace,lambda n:n.group('conj')+(n.group('mod') or '')+_V149_VERBOS[n.group('verb').lower()],m.group('cola'),flags=re.I)
+        convertido=reg.sub(sujeto,coord.sub(coordinados,fr))
+        if explícita and convertido!=fr:
+            # Reflexive possessions that identify the narrator's own artificial experience.
+            convertido=re.sub(r'\bsu (propia|propio)\b',r'mi \1',convertido,flags=re.I)
+            convertido=re.sub(r'\bsu (programaci[oó]n|c[oó]digo|naturaleza artificial|memoria digital|perspectiva artificial)\b',r'mi \1',convertido,flags=re.I)
+        salida.append(convertido)
+        narradora=explícita and not _V149_HUMANA.search(fr) and not _v141_ajena(convertido)
+    return ' '.join(salida)
 
 def _v141_reparar(texto):
-    # No cambiar "ella" a "yo" indiscriminadamente: puede ser una persona observada.
-    t=str(texto).strip()
-    def sujeto(m):
-        v=_V141_VERBOS[m.group(1).lower()]
-        return v.capitalize() if m.group(0)[0].isupper() else v
-    t=re.sub(r'\b'+_V141_ACTORA+r'\s+('+_V141_VERBO_RX+r')\b',sujeto,t,flags=re.I)
-    def posesivo(m):
-        termino=m.group(1)
-        retorno='mi '+termino
-        return retorno.capitalize() if m.group(0)[0].isupper() else retorno
-    t=re.sub(r'\b(?:la|el) (perspectiva|mirada|voz|reflexión|análisis) de '+_V141_ACTORA+r'\b',posesivo,t,flags=re.I)
-    # Conservar el borrador si una referencia externa no admite corrección segura.
-    if _v141_ajena(t):
-        raise EpisodioRecuperable('Perspectiva externa de la androide sin corrección gramatical segura; borrador conservado.')
-    return t
+    t=_v149_local(texto)
+    if not _v141_ajena(t):return t
+    # A genuinely ambiguous or unsupported inflection may be repaired on a single passage.
+    # If no provider can do so, preserve the draft; never deliver outsider narration.
+    prompt=('Corrige exclusivamente las referencias a la narradora androide de tercera persona a primera persona singular. '
+            'La propia androide habla: yo, me, mi, observo, analizo; conserva las terceras personas que identifican a humanos, ejemplos, contenido y tiempos verbales. '
+            'No añadas una presentación, no inventes, no repitas ni cambies la reflexión. Devuelve JSON {"texto":"..."}: '+json.dumps(t,ensure_ascii=False))
+    for r in _v146_consultar(prompt):
+        candidato=r.get('texto')
+        if not isinstance(candidato,str) or not candidato.strip():continue
+        candidato=_v149_local(candidato)
+        a=len(_v112_palabras(t));b=len(_v112_palabras(candidato))
+        if .65*a<=b<=1.4*a and not _v141_ajena(candidato) and _v141_primera(candidato):
+            print('PERSPECTIVA 14.9 | pasaje ambiguo reparado',flush=True)
+            return candidato
+    raise EpisodioRecuperable('Perspectiva externa sin reparación gramatical segura; borrador conservado.')
+
 
 def _v141_anclar(texto,prefijo='Observo que'):
     t=_v141_reparar(texto)
@@ -54443,7 +54523,7 @@ def _v146_gancho_largo(plan,caso):
 
 
 def _v146_plan_limpio(plan,caso,carpeta):
-    plan=list(plan);plan[0]=('gancho',_v146_gancho_largo(plan,caso))
+    plan=[(k,_v141_reparar(t)) for k,t in plan];plan[0]=('gancho',_v146_gancho_largo(plan,caso))
     original=list(plan)
     salida,descartes=_v146_depurar(plan)
     def valido(p):
@@ -54475,7 +54555,7 @@ def _v146_plan_limpio(plan,caso,carpeta):
         for r in _v146_consultar(prompt):
             partes=r.get('desarrollo');c=r.get('conclusion')
             if not isinstance(partes,list) or not all(isinstance(x,str) and x.strip() for x in partes) or not isinstance(c,str) or not c.strip():continue
-            candidato=original[:2]+[('desarrollo',x) for x in partes]+[('conclusion',c),original[-1]]
+            candidato=original[:2]+[('desarrollo',_v149_local(x)) for x in partes]+[('conclusion',_v149_local(c)),original[-1]]
             candidato,removidas=_v146_depurar(candidato)
             if valido(candidato):
                 salida=candidato;descartes.extend(removidas);break
@@ -54484,6 +54564,8 @@ def _v146_plan_limpio(plan,caso,carpeta):
             raise EpisodioRecuperable('Guion con eco residual o cierre insuficiente; se conserva el borrador sin publicarlo.')
     meta={'revision':'14.6','validado':True,'origen_apertura':caso.get('_origen_apertura_147','aprobada'),'gancho_148':dict(caso.get('_gancho_148') or {}),'repeticiones_eliminadas':len(descartes),'descartes':descartes,
           'bloques':[{'tipo':k,'texto':t} for k,t in salida],'eco_residual':0}
+    meta['perspectiva_149']={'validada':not any(_v141_ajena(t) for _,t in salida),'bloques':len(salida)}
+    if not meta['perspectiva_149']['validada']:raise EpisodioRecuperable('Narradora externa detectada en guion definitivo.')
     _cola_json(Path(carpeta)/'REVISION_GUION_146.json',meta)
     _cola_json(Path(carpeta)/'NARRACION_PRIMERA_PERSONA_141.json',{'perspectiva':'primera persona singular','bloques':meta['bloques']})
     print('GUION 14.6 | largo | ecos eliminados:',len(descartes),'| bloques:',len(salida),flush=True)
@@ -54491,6 +54573,7 @@ def _v146_plan_limpio(plan,caso,carpeta):
 
 def _v146_short_limpio(short,caso,dest):
     z=dict(short)
+    for k in ('apertura','desarrollo','cierre'):z[k]=_v141_reparar(z[k])
     if not _v148_primera(z['apertura'],caso):
         prompt=('Reescribe solo la primera frase de este Short filosófico en una afirmación de 5–9 palabras, máximo 60 caracteres, en español hablado. '
                 'Debe revelar un conflicto específico y enlazar con el desarrollo ya aprobado, sin conector inicial, pronombre sin antecedente, pregunta ni presentación. No inventes hechos. '
@@ -54523,7 +54606,7 @@ def _v146_short_limpio(short,caso,dest):
                 +json.dumps({'tesis':caso.get('tesis'),'gancho':z['apertura'],'desarrollo':z['desarrollo'],'cierre':z['cierre'],'autorreferencia':ref},ensure_ascii=False))
         for raw in _v146_consultar(prompt):
             if not all(isinstance(raw.get(k),str) and raw[k].strip() for k in ('desarrollo','cierre')):continue
-            p=[plan[0],('desarrollo',raw['desarrollo']),('conclusion',raw['cierre'])]
+            p=[plan[0],('desarrollo',_v149_local(raw['desarrollo'])),('conclusion',_v149_local(raw['cierre']))]
             p,removidas=_v146_depurar(p)
             if valido(p):salida=p;descartes.extend(removidas);break
         else:raise EpisodioRecuperable('Short con repetición no reparada; no publicar audio repetitivo.')
@@ -54537,6 +54620,8 @@ def _v146_short_limpio(short,caso,dest):
         _cola_json(Path(dest)/'EDITORIAL_SHORT_140.json',editorial)
     meta={'revision':'14.6','validado':True,'repeticiones_eliminadas':len(descartes),'descartes':descartes,
           'bloques':[{'tipo':k,'texto':t} for k,t in salida],'eco_residual':0}
+    meta['perspectiva_149']={'validada':not any(_v141_ajena(t) for _,t in salida),'bloques':len(salida)}
+    if not meta['perspectiva_149']['validada']:raise EpisodioRecuperable('Narradora externa detectada en Short definitivo.')
     _cola_json(Path(dest)/'REVISION_GUION_146.json',meta)
     _cola_json(Path(dest)/'NARRACION_PRIMERA_PERSONA_141.json',{'perspectiva':'primera persona singular','bloques':{'apertura':z['apertura'],'desarrollo':z['desarrollo'],'cierre':z['cierre']}})
     print('GUION 14.6 | Short | ecos eliminados:',len(descartes),flush=True)
@@ -54546,6 +54631,7 @@ def _v146_voces_largo(plan,carpeta):
     """Verifica primera afirmación con PCM real, mantiene identidad al segundo 10."""
     carpeta=Path(carpeta);introdir=carpeta/'intro_113';introdir.mkdir(exist_ok=True)
     cuerpodir=carpeta/'cuerpo_113';cuerpodir.mkdir(exist_ok=True)
+    if any(_v141_ajena(t) for _,t in plan):raise EpisodioRecuperable('Narradora externa detectada antes de TTS.')
     oraciones=_v146_oraciones(plan[0][1]);primera=oraciones[0];resto=' '.join(oraciones[1:])
     if not resto:raise EpisodioRecuperable('La apertura debe incluir dos afirmaciones completas.')
     def preparar(tipo,txt,folder):
@@ -54645,7 +54731,9 @@ def _ent_prompt(memoria,metricas,enfoque):
        'Escribe las dos primeras oraciones consecutivas como un solo pensamiento: la primera aporta valor y la segunda explica o concreta, sin cambiar de tema. '
        'No inicies con conectores, pronombres sin antecedente, una cita, una metáfora opaca ni una autopresentación; no fuerces un prefijo de primera persona. '
        'Evita aperturas y cierres formularios, no insertes títulos, preguntas de miniatura ni CTA en la narración. '
-       'Habla en primera persona sin repetir la presentación artificial; el montaje añade una sola identidad y una invitación. ')
+       'Habla en primera persona sin repetir la presentación artificial; el montaje añade una sola identidad y una invitación. '
+       'En TODOS los pasajes, incluso ejemplos y conclusiones, la propia androide dice yo, me, mi, observo, considero, analizo, nunca la androide, esta máquina o ella en referencia a sí misma. '
+       'Puedes describir a personas humanas en tercera persona y dirigirte al espectador en segunda persona: no cambies sus pronombres. ')
 
 
 def _v147_test():
@@ -54702,8 +54790,79 @@ def _v148_test():
         assert _ent_read(root/'REVISION_GUION_146.json',{})['gancho_148']['validado']
     print('SELF-TEST 14.8 OK | fragmentos rechazados, párrafo integrado, sin prefijo forzado, sin repetición.',flush=True)
 
+
+# 14.9: curatorial selection, not an ethnicity classifier or a face swap.
+# Original face anchors 23/25/26/27; exclude portraits with divergent facial
+# proportions or lighting. Retain the original artwork, native resolution and pose.
+_V149_PORTADAS=(23,25,26,27,201,202,203,204,205,206,207,210,211,212,213,214)
+_V149_SHORTS=(102,)
+_V149_ESCENAS={1:(1,2,3,4),2:(1,2,3,4),3:(1,2,3,4),36:(1,2,3,4,6)}
+_V149_PORTADAS_STATE=Path('state/numen_portadas_nordicas_149.json')
+
+def _v149_rotacion_portadas(caso):
+    # Persist a separate eligibility-aware rotation; seed with usable previous
+    # reservations to avoid unnecessary repetition across the upgrade.
+    if not _V149_PORTADAS_STATE.exists():
+        previo=_ent_read(_V123_PORTADAS_STATE,{}).get('episodios',{})
+        _cola_json(_V149_PORTADAS_STATE,{k:v for k,v in previo.items() if v in _V149_PORTADAS})
+    return _v116_orden(caso,_V149_PORTADAS,_V149_PORTADAS_STATE)
+
+def _v149_banco_nordico(banco):
+    # Filtering uses only the reviewed IDs of the already hash-verified bank.
+    # Keep all four locations and at least four different whole poses per location.
+    result={}
+    for g,ids in _V149_ESCENAS.items():
+        if g not in banco or not set(ids)<=set(banco[g]):
+            raise FondoHDNoDisponible('Falta una escena aprobada de la referencia facial 14.9.')
+        result[g]={i:banco[g][i] for i in ids}
+    return result
+
+def _v149_test():
+    import tempfile
+    from unittest.mock import patch
+    from PIL import Image
+    casos={
+       'La androide no entiende el miedo.':'No entiendo el miedo.',
+       'La androide observa y analiza el silencio.':'Observo y analizo el silencio.',
+       'Esta IA recuerda y reflexiona.':'Recuerdo y reflexiono.',
+       'La narradora tiene una opinión.':'Tengo una opinión.',
+       'Esta inteligencia artificial se pregunta cómo actúan las personas.':'Me pregunto cómo actúan las personas.',
+       'La androide ha observado el silencio. Ella considera que es valioso.':'He observado el silencio. Considero que es valioso.',
+       'La androide imagina una persona. Ella decide cambiar de trabajo.':'Imagino una persona. Ella decide cambiar de trabajo.',
+       'Desde la mirada de la androide, el pasado tiene valor.':'Desde mi mirada, el pasado tiene valor.',
+       'La persona le pregunta a la androide cómo gestionar el tiempo.':'La persona me pregunta cómo gestionar el tiempo.',
+       'Para la androide, la duda abre otra posibilidad.':'Para mí, la duda abre otra posibilidad.',
+       'La androide recordó su programación.':'Recordé mi programación.',
+       'Una persona observa a su hija. Ella decide.':'Una persona observa a su hija. Ella decide.',
+       'La inteligencia artificial puede ayudar a organizar ideas.':'La inteligencia artificial puede ayudar a organizar ideas.',
+    }
+    with patch(__name__+'._v146_consultar',side_effect=AssertionError('Estas correcciones deben ser locales')):
+        for original,esperado in casos.items():
+            t=_v141_reparar(original)
+            assert t==esperado,(original,t,esperado)
+            assert not _v141_ajena(t)
+    catalogo,banco=_v129_banco()
+    filtrado=_v149_banco_nordico(banco)
+    assert len(filtrado)==4 and sum(map(len,filtrado.values()))==17 and min(map(len,filtrado.values()))>=4
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        with patch(__name__+'._V149_PORTADAS_STATE',root/'portadas149.json'),patch(__name__+'._V123_PORTADAS_STATE',root/'previo.json'):
+            orden=[_v149_rotacion_portadas({'_episodio_portada':str(i)})[0] for i in range(len(_V149_PORTADAS))]
+            assert len(set(orden))==len(_V149_PORTADAS) and set(orden)==set(_V149_PORTADAS)
+            d={'_episodio_portada':'0','_largo_116':True,'_identidad_visual_149':True,'titulo':'La calma','gancho_103':'Abraza la calma','_mini_subtitulo':'El valor de la calma'}
+            img=_v10_thumb(d,[],root,{'candidatos':[{'titulo':'La calma'}]})
+            with Image.open(img) as im:assert im.size==(1280,720)
+            mm=_ent_read(root/'PORTADAS_102.json',{})['candidatos'][0]
+            assert mm['identidad_visual_149'] and mm['banco_retratos']==len(_V149_PORTADAS) and mm['retrato_banco'] in _V149_PORTADAS
+        with patch(__name__+'._v116_orden',return_value=[102]):
+            img,fondo,creditos,slot=_v116_visual_short(d,{'miniatura':'Abraza la calma','subtitulo':'El valor de la calma'},root)
+            assert slot==102 and _ent_read(root/'PORTADA_SHORT_116.json',{})['identidad_visual_149']
+            with Image.open(img) as im:assert im.size==(1080,1920)
+    print('SELF-TEST 14.9 OK | perspectiva de narradora, humanos preservados, 16 portadas, retrato vertical fijo y 17 escenas revisadas.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-gancho-148' in sys.argv:_v148_test()
+    if '--self-test-identidad-149' in sys.argv:_v149_test()
+    elif '--self-test-gancho-148' in sys.argv:_v148_test()
     elif '--self-test-respaldo-147' in sys.argv:_v147_test()
     elif '--self-test-guion-146' in sys.argv:_v146_test_guion()
     elif '--self-test-musica-144' in sys.argv:_v144_test_musica()
