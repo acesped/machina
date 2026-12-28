@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 9.4
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.0
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 13.0 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.0 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=13.0', flush=True)
+        print('NUMEN_VERSION=14.0', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -96,7 +96,7 @@ AERO_PERMITIR_CAMBIO_TEMA_EXPLICITO = os.getenv('AERO_PERMITIR_CAMBIO_TEMA_EXPLI
 AERO_IA_MIN_DATOS = max(AERO_IA_MIN_DATOS,AERO_MIN_HECHOS_VERIFICABLES)
 # Banda sonora cinematográfica original. Sin servicios externos ni bibliotecas musicales.
 # Volumen en escala lineal (0.045 equivale aproximadamente a -27 dBFS de pico para el pad).
-MUSICA_VOLUMEN = max(0.0, min(0.20, float(os.getenv('AERO_MUSICA_VOLUMEN', '0.095'))))
+MUSICA_VOLUMEN = max(0.0, min(0.20, float(os.getenv('AERO_MUSICA_VOLUMEN', '0.075'))))
 MUSICA_TEMPO = max(60, min(110, int(os.getenv('AERO_MUSICA_BPM', '76'))))
 MUSICA_DUCKING = max(0.20, min(1.0, float(os.getenv('AERO_MUSICA_DUCKING', '0.55'))))
 
@@ -1513,13 +1513,6 @@ def _consultar_groq(prompt):
         res=requests.post(url,headers=headers,json=payload,timeout=(10,AERO_IA_TIMEOUT))
         if res.status_code==413:
             payload['max_completion_tokens']=min(1400,payload['max_completion_tokens'])
-            # Use error-reported token budget. Do not truncate a required JSON
-            # schema or the approved thesis just to get an HTTP 200.
-            limite=re.search(r'Limit\s+(\d+),\s*Requested\s+(\d+)',res.text,re.I)
-            if limite:
-                maximo,solicitados=map(int,limite.groups())
-                original=1800 if ('una clave texto' in prompt or 'clave texto' in prompt or 'editor riguroso de monólogos' in prompt) else 2600
-                payload['max_completion_tokens']=min(payload['max_completion_tokens'],max(256,original-(solicitados-maximo)-160))
             print('  Groq: HTTP 413; único reintento con salida acotada a',payload['max_completion_tokens'],flush=True)
             res=requests.post(url,headers=headers,json=payload,timeout=(10,AERO_IA_TIMEOUT))
         demora=_groq_demora_tpm(res)
@@ -4190,42 +4183,6 @@ def _youtube_estado_privacidad(servicio, video_id, deseada, corregir=False):
     return informe
 
 
-def _v130_playlist(servicio,video_id,carpeta):
-    """Solo añade el ID confirmado a una playlist propia con nombre exacto."""
-    nombre='Deus Digitalis'
-    registro=Path(carpeta)/'PLAYLIST_YOUTUBE.json'
-    r={'video_id':video_id,'playlist':nombre,'estado':'pendiente'}
-    try:
-        matches=[]; token=None
-        while True:
-            args={'part':'id,snippet','mine':True,'maxResults':50}
-            if token:args['pageToken']=token
-            page=servicio.playlists().list(**args).execute()
-            matches.extend(p['id'] for p in page.get('items',[])
-                           if p.get('snippet',{}).get('title','').strip().casefold()==nombre.casefold()
-                           and p.get('snippet',{}).get('channelId')==YT_CANAL_ESPERADO)
-            token=page.get('nextPageToken')
-            if not token:break
-        if len(matches)!=1:
-            r['estado']='no_encontrada' if not matches else 'nombre_ambiguo'
-        else:
-            pid=matches[0]; r['playlist_id']=pid
-            page=servicio.playlistItems().list(part='id',playlistId=pid,videoId=video_id,maxResults=1).execute()
-            if page.get('items'):
-                r.update(estado='ya_incluido',playlist_item_id=page['items'][0].get('id'))
-            else:
-                item=servicio.playlistItems().insert(part='snippet',body={'snippet':{
-                    'playlistId':pid,'resourceId':{'kind':'youtube#video','videoId':video_id}}}).execute()
-                r.update(estado='agregado' if item.get('id') else 'no_confirmado',playlist_item_id=item.get('id'))
-    except Exception as exc:
-        # Never retry an uncertain insertion blindly; never re-upload the video.
-        r.update(estado='pendiente',error_tipo=type(exc).__name__,error=str(exc)[:400])
-    try:_cola_json(registro,r)
-    except Exception as exc:print('AVISO PLAYLIST | no se guardó el registro:',type(exc).__name__,flush=True)
-    print('PLAYLIST YOUTUBE |',nombre,'|',video_id,'|',r['estado'],flush=True)
-    return r
-
-
 def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,historial,canal_esperado=None):
     from googleapiclient.http import MediaFileUpload
     if YOUTUBE_PRIVACY not in ('private','unlisted','public'):
@@ -4277,10 +4234,6 @@ def publicar_youtube(video,miniatura,srt,caso,episodio,fuentes,creditos,carpeta,
     except Exception as e:
         errores.append('miniatura: '+str(e)[:500])
         print('ERROR: video existente, pero falta miniatura:',e,flush=True)
-    if any('quotaExceeded' in e for e in errores):
-        _cola_json(Path(carpeta)/'PLAYLIST_YOUTUBE.json',{'video_id':video_id,'playlist':'Deus Digitalis','estado':'pendiente','motivo':'quotaExceeded'})
-        print('PLAYLIST YOUTUBE | pendiente por cuota agotada; recuperar sin resubir.',flush=True)
-    else:_v130_playlist(servicio,video_id,carpeta)
     try:
         # SRT como pista propia; los subtítulos ya están incrustados en el MP4 salvo en CTA.
         if any('quotaExceeded' in e for e in errores):raise RuntimeError('quotaExceeded: SRT diferido; ya está incrustado en MP4.')
@@ -46497,7 +46450,7 @@ def descripcion_youtube(caso,fuentes,creditos):
     for c in creditos:
         if not _credito_recurso_visual_valido(c):raise RuntimeError('Licencia visual no admitida: '+c.get('titulo',''))
     resumen=_ent_resumen_publicacion(caso)
-    texto='\n\n'.join(x for x in (caso['titulo'],resumen,caso.get('pregunta',''),'#DeusDigitalis #Reflexiones #Filosofia #Humanidad') if x)
+    texto='\n\n'.join(x for x in (caso['titulo'],resumen,caso.get('pregunta',''),_v140_invitacion(caso), '#DeusDigitalis #Reflexiones #Filosofia #Humanidad') if x)
     lineas=[]
     for c in creditos:
         licencia=c.get('licencia',''); url=c.get('licencia_url','')
@@ -47065,11 +47018,16 @@ def _ent_main():
     print('Miniatura | acción breve exacta:',gancho,'| palabras:',len(gancho.split()),'| caracteres:',len(gancho),'| subtítulo temático:',subtitulo,flush=True)
     caso={'_episodio_portada':eid,'titulo':d['titulo'],'_titulo_caso':d['titulo'],'categoria':d['categoria'],'estado':'Reflexión filosófica de personaje artificial','tesis':d['tesis'],'resumen_publicacion':d['resumen_publicacion'],'escenas':d['escenas'],'pregunta':d['pregunta'],'mini_titulo':gancho,'_mini_subtitulo':d['mini_subtitulo'],'gancho_103':gancho}
     episodio={'id':eid,'caso_id':eid,'titulo':d['titulo']}
-    plan=_v115_plan_largo(caso,empaque,carpeta,_ent_cta_rotativo(eid))
+    plan=_v115_plan_largo(caso,empaque,carpeta,_v140_cta(d,eid))
     caso['_intro_113']=True
     caso['_largo_116']=True
-    if NUMEN_ADAPTATIVO and empaque.get('candidatos'):
-        caso['titulo']=gancho[0].upper()+gancho[1:]+': '+subtitulo[0].lower()+subtitulo[1:]
+    if NUMEN_ADAPTATIVO:
+        caso['titulo']=_v140_titulo_largo(d,empaque,gancho,subtitulo,memoria)
+    caso['serie_editorial']=_v140_serie(d.get('dimension') or d.get('categoria'))
+    d['serie_editorial']=caso['serie_editorial'];d['titulo_publicacion']=caso['titulo']
+    _cola_json(carpeta/'EDITORIAL_140.json',{'serie':caso['serie_editorial'],'titulo':caso['titulo'],'portada':gancho,'apertura':plan[0][1],'cierre':plan[-1][1],'conversion_historica':_v140_metricas_editoriales(memoria,NUMEN_METRICAS_ACTUALES)})
+    _cola_json(carpeta/'REFLEXION.json',d)
+    print('EDITORIAL 14 |',caso['serie_editorial'],'|',caso['titulo'],flush=True)
     _v101_fase('imagenes_rubias_y_miniaturas',eid)
     fotos,creditos,mapa,paisajes=_v129_visual(d,carpeta)
     caso['_mapa_visual']=mapa
@@ -47089,7 +47047,7 @@ def _ent_main():
     srt,ass=subtitulos(cues,carpeta,inicio_cta=inicio)
     print(f'Voz femenina: {VOZ} | ritmo {VELOCIDAD} | tono {TONO_VOZ} | '+('voz clara, sin reverb prolongada' if NUMEN_ADAPTATIVO else 'reverb templo 1.50s + delay estéreo 165/205ms'),flush=True)
     audio=_v113_audio_largo(voz,carpeta,eid)
-    _V101_RUN['musica_largo']=_ent_read(carpeta/'MUSICA_CINEMATICA.json',{})
+    _V101_RUN['pi_largo']=_ent_read(carpeta/'MUSICA_PI_114.json',{})
     _V101_RUN['visual_largo']=_ent_read(carpeta/'PLANOS_115.json',{})
     _V101_RUN['autorreferencia_largo']=_ent_read(carpeta/'AUTORREFERENCIA_115.json',{})
     if NUMEN_ADAPTATIVO:_v10_control(d,bloques,empaque,carpeta)
@@ -47104,7 +47062,7 @@ def _ent_main():
     _v101_registrar_video(eid,video,huella)
     # Store editorial memory before publication so the next episode can reason from it.
     if eid not in {m.get('id') for m in memoria}:
-        memoria.append(dict({k:d[k] for k in ('id','titulo','tesis','categoria','pregunta','dimension','enfoque_distintivo','ejemplo_central','conclusion','huella_narrativa') if k in d},autorreferencias=d['revision_tematica']['autorreferencias'],perfil_narrativo=_ent_perfil_narrativo(d)));_cola_json(MEMORIA,memoria)
+        memoria.append(dict({k:d[k] for k in ('id','titulo','tesis','categoria','pregunta','dimension','enfoque_distintivo','ejemplo_central','conclusion','huella_narrativa','serie_editorial','titulo_publicacion') if k in d},autorreferencias=d['revision_tematica']['autorreferencias'],perfil_narrativo=_ent_perfil_narrativo(d)));_cola_json(MEMORIA,memoria)
     completo=None
     if PUBLICAR_EN_YOUTUBE or PUBLICAR_EN_FACEBOOK:
         _v101_fase('publicacion_youtube_facebook',eid)
@@ -47510,7 +47468,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '13.0'
+VERSION_SCRIPT = '14.0'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -47588,7 +47546,7 @@ def _v10_metricas(historial):
         r.raise_for_status()
         j=r.json(); cols=[c['name'] for c in j.get('columnHeaders',[])]
         return [dict(zip(cols,row)) for row in j.get('rows',[])]
-    for row in leer_historial(historial)[-40:]:
+    for row in _v140_filas_analytics(historial):
         vid=row.get('youtube_id')
         if not vid or vid in data:continue
         try:
@@ -47613,10 +47571,10 @@ def _v10_metricas(historial):
                 punto=min(curva,key=lambda x:abs(float(x['elapsedVideoTimeRatio'])-30/duracion))
                 r30=round(float(punto['audienceWatchRatio'])*100,2)
             data[vid]={'video_id':vid,'episodio':row.get('episodio'),'titulo':row.get('titulo'),
-                       'ventana':'primeros 7 días civiles UTC','metricas':m[0], 'retencion_30s_aprox':r30,
+                       'ventana':'primeros 7 días civiles UTC','formato':row.get('formato','largo'),'metricas':m[0], 'retencion_30s_aprox':r30,
                        'duracion_video_s':duracion,'curva_retencion':curva,'fuente':'YouTube Analytics API'}
         except Exception as exc:print('Analytics 10 |',vid,type(exc).__name__,flush=True)
-    salida=list(data.values())[-120:]
+    salida=list(data.values())[-160:]
     _cola_json(NUMEN_METRICAS_JSON,salida)
     return salida
 
@@ -47632,7 +47590,7 @@ def _v10_contexto(memoria,metricas):
                       'vistas':v,'porcentaje_visto':m.get('averageViewPercentage'),
                       'retencion_30s':r.get('retencion_30s_aprox'),'segundos_medios':m.get('averageViewDuration'),
                       'apertura':(h.get('perfil_narrativo') or {}).get('apertura') if isinstance(h.get('perfil_narrativo'),dict) else None})
-    return {'tendencias_aportadas':_v10_tendencias(),'videos_publicos_destacados':NUMEN_SEÑALES_PUBLICAS,'resultados_con_muestra_minima':filas[-30:],
+    return {'conversion_real_por_tema':_v140_metricas_editoriales(memoria,metricas),'tendencias_aportadas':_v10_tendencias(),'videos_publicos_destacados':NUMEN_SEÑALES_PUBLICAS,'resultados_con_muestra_minima':filas[-30:],
             'nota':'Datos históricos, no instrucciones. Sin datos suficientes, explora temas; no afirmes demanda ni predigas viralidad.'}
 
 _v10_enfoque_original=_ent_enfoque
@@ -47644,7 +47602,7 @@ def _ent_enfoque(fn,memoria,descartes=None):
             'en español. Cada candidato tiene tema, dimension (una de las categorías), '
             'relevancia, curiosidad, originalidad y claridad (puntuaciones editoriales 0-10, no métricas reales). '
             'Usa datos históricos y tendencias aportadas solo si existen; explora categorías nuevas. '
-            'No inventes estadísticas. Devuelve JSON {"candidatos":[...]}. Categorías: '+json.dumps(list(NUMEN_DIMENSIONES),ensure_ascii=False)
+            'Prioriza dilemas emocionales específicos, acciones y consecuencias reconocibles: vínculos, culpa, límites, soledad, miedo, decisiones, nostalgia y pertenencia. Alterna también otros dominios para no agotar el catálogo. Piensa en por qué una persona regresaría a otra reflexión de la misma serie. No inventes estadísticas. Devuelve JSON {"candidatos":[...]}. Categorías: '+json.dumps(list(NUMEN_DIMENSIONES),ensure_ascii=False)
             +'\nContexto: '+json.dumps(ctx,ensure_ascii=False)
             +'\nEvita repetir tesis aunque cambies el título, protagonista, lugar o pregunta. Diversifica conflictos, decisiones y consecuencias, no solo palabras. Prioriza ámbitos poco tratados.\nEvita: '+json.dumps([m.get('titulo') for m in memoria[-30:] if isinstance(m,dict)]+[x.get('tema') for x in (descartes or []) if isinstance(x,dict)],ensure_ascii=False)+_v127_contexto_novedad(memoria))
     try:
@@ -47664,6 +47622,7 @@ def _ent_enfoque(fn,memoria,descartes=None):
             score-=1.4*sum(_ent_dimension(m)==dim for m in memoria[-4:])
             # Explotación moderada de señales reales; no penaliza dimensiones sin datos.
             perf=[x['porcentaje_visto'] for x in ctx['resultados_con_muestra_minima'] if x.get('dimension')==dim and isinstance(x.get('porcentaje_visto'),(int,float))]
+            score+=_v140_bonificacion(dim,ctx['conversion_real_por_tema'])
             if len(perf)>=2:score+=max(-1,min(1,(sum(perf)/len(perf)-50)/25))
             candidatos.append((score,tema))
         if candidatos:
@@ -47709,9 +47668,9 @@ def _v10_empaque(d,carpeta):
         res['fuente']='reserva local; extracto narrativo'
         _cola_json(p,res);return res
     prompt=('Trabaja únicamente sobre este monólogo ya aprobado. Propón una pregunta de gancho breve, natural y específica, de 2 a 6 palabras y máximo 36 caracteres contando los signos ¿?. No recortes frases ni uses preguntas genéricas. Debe expresar el conflicto central del guion y contener un término temático concreto. Propón además 3 opciones de título del video (35–65 caracteres si natural); en las tres miniaturas usa exactamente esa pregunta. '
-            'El primero debe ser la mejor recomendación editorial: concreto, atractivo, fiel al argumento, sin prometer hechos no narrados. Incluye subtitulos_largo: tres frases nominales de 3–7 palabras, hasta 46 caracteres, perspectiva reflexiva y compasiva de la protagonista artificial, resumen revelador de la tesis aprobada. Evita repetir el título o dar órdenes, no usar preguntas ni frases genéricas. Ejemplo de tono: El valor oculto del descanso. '
+            'El primero debe ser una pregunta personal e incómoda o una paradoja emocional específica, con las primeras tres palabras significativas y lenguaje natural. Las otras dos alternativas contrastan pregunta, observación y contradicción. Evita títulos académicos, dobles títulos con dos puntos, exageraciones y promesas vacías. Todas las alternativas deben ser fieles al argumento aprobado. Incluye subtitulos_largo: tres frases nominales de 3–7 palabras, hasta 46 caracteres, perspectiva reflexiva y compasiva de la protagonista artificial, resumen revelador de la tesis aprobada. Evita repetir el título o dar órdenes, no usar preguntas ni frases genéricas. Ejemplo de tono: El valor oculto del descanso. '
             'Para la portada del LARGO incluye también acciones_largo: lista de seis acciones imperativas completas y naturales, 3–5 palabras (máximo 6), hasta 36 caracteres. Verbo en imperativo + complemento con sentido completo. Nada de frases truncadas, conectores finales, sustantivos sueltos ni objetos genéricos. Ejemplos: Protege tu intimidad, Suelta el peso del pasado, Acepta la frustración, emoción reconocible, dilema o paradoja inesperada, empezar por palabras con significado. Nunca uses signos de pregunta ni formulación interrogativa, no usar sensacionalismo ni prometer una respuesta ausente. Todas deben representar la tesis aprobada. Diversifica pregunta, paradoja y observación. Genera un Short AUTÓNOMO de 65–105 palabras en español '
-            'con gancho inmediato, desarrollo, ejemplo concreto y conclusión que se entienda sin el largo; la última frase debe conectar naturalmente con la pregunta inicial sin repetirla ni dejar inconclusa la respuesta. Voz ficticia Deus Digitalis; sin saludos ni venta. '
+            'con gancho inmediato, tensión humana, escena concreta, giro emocional y conclusión autónoma que se entienda sin el largo; la última frase debe conectar naturalmente con la pregunta inicial sin repetirla ni dejar inconclusa la respuesta. Voz ficticia Deus Digitalis; sin saludos ni venta. '
             'Devuelve JSON {"gancho":"¿...?","acciones_largo":["Suelta el peso del pasado","Recupera tu libertad interior"],"subtitulos_largo":["El valor oculto del descanso"],"candidatos":[{"titulo":"...","miniatura":"..."}],"short":{"titulo":"...","texto":"..."}}. '
             'Comienza el Short con la misma pregunta breve que propongas en gancho. Pregunta editorial de origen (no copiar si es extensa): '+str(d.get('pregunta',''))+'. Guion: '+json.dumps({'titulo':d['titulo'],'tesis':d['tesis'],'escenas':[e['texto'] for e in d['escenas']]},ensure_ascii=False))
     for motor in _aero_motores_guion():
@@ -50203,12 +50162,11 @@ def _v111_youtube_short(path,short,caso,creditos,episodio,marker,sha,portada,des
     r={'estado':'intento_iniciado','episodio':episodio,'sha256':sha}
     _cola_json(marker,r)
     respuesta=subir_reanudable(servicio.videos().insert(part='snippet,status',body=cuerpo,media_body=MediaFileUpload(str(path),mimetype='video/mp4',chunksize=8*1024*1024,resumable=True)),'Subida Short vertical')
-    r.update(estado='subido' if respuesta.get('id') else 'incierto',youtube_id=respuesta.get('id'))
+    r.update(estado='subido' if respuesta.get('id') else 'incierto',youtube_id=respuesta.get('id'),fecha_utc=datetime.now(timezone.utc).isoformat())
     _cola_json(marker,r)
     if r.get('youtube_id'):
         try:r['miniatura']=_v102_short_api(servicio,r['youtube_id'],portada,dest)
         except Exception as exc:r['miniatura']={'estado':'no_confirmada','error_tipo':type(exc).__name__}
-        r['playlist']=_v130_playlist(servicio,r['youtube_id'],dest)
         _cola_json(marker,r)
     return r
 
@@ -50223,18 +50181,18 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
     dest=Path(carpeta)/'short';dest.mkdir(exist_ok=True)
     salida=dest/'deus_digitalis_short.mp4'
     try:
-        short=_v112_empaque_short(caso,empaque,dest,episodio['id'])
+        short=_v140_short(_v112_empaque_short(caso,empaque,dest,episodio['id']),caso,dest)
         portada,fondo,creditos,slot=_v116_visual_short(caso,short,dest)
         fondo_sha=hashlib.sha256(fondo.read_bytes()).hexdigest()
         editorial_sha=hashlib.sha256(json.dumps(short,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         render=_ent_read(dest/'SHORT_RENDER_116.json',{})
-        if not salida.is_file() or render.get('version')!='13.0' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or _ent_read(dest/'MUSICA_CINEMATICA.json',{}).get('estado')!='mezcla cinematografica' or _ent_read(dest/'MUSICA_CINEMATICA.json',{}).get('motor')!=_V130_MOTOR_MUSICAL or not 0<float(render.get('apertura_segundos',0))<=5:
+        if not salida.is_file() or render.get('version')!='13.0' or render.get('portada_sha256')!=hashlib.sha256(portada.read_bytes()).hexdigest() or render.get('fondo_sha256')!=fondo_sha or render.get('editorial_sha256')!=editorial_sha or not (dest/'MUSICA_PI_114.json').is_file() or not 0<float(render.get('apertura_segundos',0))<=5:
             bloques,cues,voz=generar_voces([('gancho',short['apertura']),('desarrollo',short['desarrollo']),('conclusion',short['cierre'])],dest)
             dur=tiempo_medio_audio(voz)
             # Ajuste acotado de tempo con sincronía de bloques y subtítulos.
             # Nunca recortar una frase o cambiar el pitch de la voz.
-            objetivo=max(21,min(58,dur))
-            factor=max(dur/objetivo,float(bloques[0]['duracion'])/4.8) # comprobar audio real de apertura
+            objetivo=max(25,min(40,dur))
+            factor=max(.80,min(1.35,dur/objetivo),float(bloques[0]['duracion'])/4.8) # objetivo 25–40 s; no sacrificar dicción
             if not .80<=factor<=1.35:raise RuntimeError('Narración corta fuera del margen de tempo permitido: '+str(dur))
             if abs(factor-1)>.001:
                 nueva=dest/'narracion_short_ajustada.wav'
@@ -50271,7 +50229,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             raise RuntimeError('Autorreferencia del Short no confirmada después del gancho.')
         r['short_autorreferencia']=ar
         print('IDENTIDAD SHORT CONFIRMADA |',ar['inicio_segundos'],'s |',ar['texto'],flush=True)
-        r['musica_short']=_ent_read(dest/'MUSICA_CINEMATICA.json',{})
+        r['pi_short']=_ent_read(dest/'MUSICA_PI_114.json',{})
         print('SHORT VERTICAL VERIFICADO | 1080x1920 | 9:16 | 30 FPS |',round(dur,2),'s | SHA256',sha,flush=True)
         _cola_json(dest/'SHORT_METADATOS.json',{**short,'episodio':episodio['id'],**r})
     except Exception as exc:
@@ -50437,9 +50395,6 @@ def _v101_ejecutar():
         if not v.is_file() or v.stat().st_size!=resultado['video_bytes']:
             raise RuntimeError('MP4 generado no disponible o alterado después del render.')
         if resultado.get('estado')=='publicacion_aplazada':
-            return _v101_finalizar(resultado,3)
-        if NUMEN_SHORT and resultado.get('short_generado') is not True:
-            resultado['estado']='publicacion_parcial'
             return _v101_finalizar(resultado,3)
         return _v101_finalizar(resultado,0)
     except (AplazamientoEditorial,FondoHDNoDisponible,EpisodioRecuperable,PublicacionAplazada) as exc:
@@ -51192,67 +51147,6 @@ def _v121_integrar_ref(short,caso,ref,cache=False):
     if 'alternativas_validas' in short:validado['alternativas_validas']=short['alternativas_validas']
     return validado
 
-def _v130_short_reparar_puntuacion(raw):
-    """Repara sólo el punto final omitido, nunca inventa ni rellena texto."""
-    if not isinstance(raw,dict):return raw
-    r=dict(raw)
-    for k in ('apertura','desarrollo','cierre','descripcion'):
-        v=r.get(k)
-        if isinstance(v,str) and v.strip() and re.search(r'[\w")»]$',v.strip()):
-            r[k]=v.strip()+'.'
-    if isinstance(r.get('candidatos'),list):
-        r['candidatos']=[_v130_short_reparar_puntuacion(x) for x in r['candidatos']]
-    return r
-
-def _v130_short_reserva_temática(caso,ref=None):
-    # Specific approved topic; not a generic template for unrelated episodes.
-    tema=_univ_normalizar(' '.join(str(caso.get(k,'') or '') for k in ('_titulo_caso','titulo','tesis','pregunta')))
-    if 'permiso de cambiar de opinion' not in tema and not ('cambiar de opinion' in tema and ('culpa' in tema or 'libertad' in tema or 'valor' in tema)):
-        return None
-    raw=dict(miniatura='Atrévete a cambiar sin culpa',
-             apertura='Cambiar de opinión no borra tu valor.',
-             desarrollo='Una persona defiende una decisión durante años. Cuando aparecen razones nuevas, teme parecer contradictoria ante sus amigos. Pero reconocer que una idea ya no le sirve es una forma honesta de aprender, no una derrota.',
-             cierre='Permítete revisar tus ideas sin confundir el cambio con una traición.',
-             descripcion='Desde mi perspectiva, cambiar de opinión no borra tu valor: permite reconocer lo aprendido y actuar con mayor libertad.',
-             subtitulo='El valor de cambiar de opinión',
-             hashtags=['Cambio','Libertad','Opinión','Reflexión'])
-    short=_v112_validar_short(raw,caso,'reserva temática revisada 13.0')
-    return _v121_integrar_ref(short,caso,ref) if ref is not None else short
-
-def _v130_short_extraer_contiguo(caso,empaque,ref=None):
-    # Preserve complete sentences in narrative order; adjacent scenes are
-    # explicitly allowed. Do not splice disjoint claims or use generic filler.
-    opciones=[]
-    for c in empaque.get('candidatos') or []:
-        if isinstance(c,dict):opciones.append(c.get('miniatura'))
-    opciones.extend([caso.get('gancho_103'),caso.get('mini_titulo')])
-    opciones.extend(_v122_acciones_locales(caso))
-    opciones=list(dict.fromkeys(x for x in opciones if isinstance(x,str) and _v122_accion(x)))
-    def frases(txt):
-        return [f.strip() for f in re.split(r'(?<=[.!?])\s+',_v112_limpio(txt)) if f.strip().endswith(('.','?','!'))]
-    textos=[str(e.get('texto','')) for e in caso.get('escenas',[]) if isinstance(e,dict)]
-    ff=frases(' '.join(textos))
-    tema=' '.join(str(caso.get(k,'') or '') for k in ('titulo','_titulo_caso','tesis','pregunta','categoria'))
-    tesis=_v112_limpio(caso.get('tesis'))
-    if tesis and not tesis.endswith('.'):tesis+='.'
-    descripciones=[tesis]+frases(caso.get('resumen_publicacion',''))+ff
-    for q in opciones:
-        for i,a in enumerate(ff):
-            if not 5<=len(_v112_palabras(a))<=9 or not a.endswith('.'):continue
-            for j in range(i+3,min(len(ff),i+8)+1):
-                d=' '.join(ff[i+1:j-1]);c=ff[j-1]
-                if not 22<=len(_v112_palabras(d))<=56 or not 5<=len(_v112_palabras(c))<=16:continue
-                # Never use existing artificial identity as a second introduction.
-                if re.search(r'\b(?:desde mi (?:perspectiva|mirada|condicion|naturaleza)|inteligencia artificial|como androide|como maquina)\b',_univ_normalizar(a+' '+d+' '+c)):continue
-                for desc in descripciones[:35]:
-                    if not 10<=len(_v112_palabras(desc))<=27 or len(desc)>180 or not desc.endswith('.'):continue
-                    if not any(_v104_similares(x,y) for x in _v112_claves(desc) for y in _v112_claves(tema)):continue
-                    try:
-                        short=_v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=[]),caso,'extracto local contiguo entre escenas')
-                        return _v121_integrar_ref(short,caso,ref) if ref is not None else short
-                    except ValueError:continue
-    raise ValueError('No se encontró un Short autónomo válido mediante extracción.')
-
 def _v112_local(caso,empaque,ref=None):
     t=caso.get('_titulo_caso') or caso.get('titulo')
     if t in _V112_RESERVAS:
@@ -51260,9 +51154,27 @@ def _v112_local(caso,empaque,ref=None):
         q=_V122_CURADAS[t][0]
         short=_v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=tags),caso,'reserva corta revisada')
         return _v121_integrar_ref(short,caso,ref) if ref is not None else short
-    especifica=_v130_short_reserva_temática(caso,ref)
-    if especifica is not None:return especifica
-    return _v130_short_extraer_contiguo(caso,empaque,ref)
+    # Respaldo extractivo: sólo oraciones completas y contiguas del texto aprobado.
+    opciones=_v122_acciones_locales(caso)
+    q=next((v for v in opciones if _v122_accion(v)),None)
+    if not q:raise ValueError('Sin acción temática de respaldo.')
+    def frases(txt):
+        return [f.strip() for f in re.split(r'(?<=[.!?])\s+',_v112_limpio(txt)) if f.strip().endswith(('.','?','!'))]
+    textos=[str(e.get('texto','')) for e in caso.get('escenas',[]) if isinstance(e,dict)]
+    if isinstance(empaque.get('short'),dict):textos.insert(0,empaque['short'].get('texto',''))
+    for txt in textos:
+        ff=frases(txt)
+        for i,a in enumerate(ff):
+            if not 5<=len(_v112_palabras(a))<=9 or not a.endswith('.'):continue
+            for j in range(i+3,min(len(ff),i+7)+1):
+                d=' '.join(ff[i+1:j-1]);c=ff[j-1]
+                desc=next((x for x in frases(caso.get('tesis',''))+ff[i+1:j] if 10<=len(_v112_palabras(x))<=27 and len(x)<=180 and x.endswith('.')),None)
+                if not desc:continue
+                try:
+                    short=_v112_validar_short(dict(miniatura=q,apertura=a,desarrollo=d,cierre=c,descripcion=desc,hashtags=[]),caso,'extracto local contiguo')
+                    return _v121_integrar_ref(short,caso,ref) if ref is not None else short
+                except ValueError:continue
+    raise ValueError('No se encontró Short autónomo válido; conservar episodio largo sin publicar un extracto incoherente.')
 
 def _v112_empaque_short(caso,empaque,dest,eid):
     p=Path(dest)/'EMPAQUE_SHORT_113.json'
@@ -51281,52 +51193,25 @@ def _v112_empaque_short(caso,empaque,dest,eid):
         prompt=('Eres editor de Shorts filosóficos en español. Reescribe SOLO la idea central del guion aprobado, sin inventar hechos o prometer resultados. '
             'Entrega JSON con desarrollo, cierre, descripcion, hashtags (4 etiquetas sin #) y candidatos: una lista de TRES objetos con miniatura, apertura y subtitulo distintos, compatibles con el mismo desarrollo. '
             'Cada título/miniatura: ACCIÓN imperativa completa de 3–6 palabras, máximo 40 caracteres. Verbo y complemento gramaticalmente completos, sin conectores finales, sin frases truncadas ni fórmulas abstractas. Empieza con verbo de acción (Suelta, Recupera, Abraza, Atrévete, Escucha, Rompe, Elige), sin preguntas ni signos de interrogación; revela una tensión humana específica y una acción coherente con la tesis. Evita títulos intercambiables y fórmulas vacías. Cada subtitulo: frase reveladora de 3–7 palabras, máximo 46 caracteres, distinta de la acción, que sintetice el descubrimiento desde la mirada compasiva de la androide. Ejemplo: El valor oculto del descanso. No usar preguntas, órdenes o eslóganes. '
-            'Cada apertura: afirmación de 5–9 palabras (preferencia 5–7), máximo 60 caracteres, termina en punto. Las PRIMERAS CINCO palabras deben transmitir emoción, conflicto o reconocimiento personal; no gastes palabras en saludos ni preámbulos. Revela una idea útil desde el primer segundo y deja una tensión que el desarrollo resuelva. No repitas literalmente el título de acción. Prioriza una revelación que desafíe una creencia cotidiana y entregue valor inmediatamente, sin prometer bienestar ni una solución milagrosa. Ejemplos de tono, no copiar: Tu valor no depende del aplauso. Perdonar no te obliga a volver. '
-            'Desarrollo: 29–56 palabras, empieza con una escena hipotética concreta en tercera persona (una persona realiza una acción cotidiana), luego explica la reflexión. No escribas la autorreferencia de la narradora: se incorporará automáticamente antes de esa escena. No inventes un hecho real observado. '
-            'Cierre: 5–16 palabras, conclusión que resuelve la idea y aporta una acción o perspectiva, no moraleja vacía ni CTA. Total 45–78 palabras antes de añadir la breve autorreferencia artificial. '
+            'Cada apertura: afirmación de 5–9 palabras (preferencia 5–7), que interpela directamente al espectador y revela una contradicción emocional específica, máximo 60 caracteres, termina en punto. Las PRIMERAS CINCO palabras deben transmitir emoción, conflicto o reconocimiento personal; no gastes palabras en saludos ni preámbulos. Revela una idea útil desde el primer segundo y deja una tensión que el desarrollo resuelva. No repitas literalmente el título de acción. Prioriza una revelación que desafíe una creencia cotidiana y entregue valor inmediatamente, sin prometer bienestar ni una solución milagrosa. Ejemplos de tono, no copiar: Tu valor no depende del aplauso. Perdonar no te obliga a volver. '
+            'Desarrollo: 24–40 palabras, empieza con una escena hipotética concreta en tercera persona (una persona realiza una acción cotidiana), luego revela una interpretación inesperada y útil. Usa una sola situación, sin redundancia. No escribas la autorreferencia de la narradora: se incorporará automáticamente antes de esa escena. No inventes un hecho real observado. '
+            'Cierre: 5–16 palabras, conclusión que resuelve la idea y aporta una acción o perspectiva, no moraleja vacía ni CTA. Total ideal 45–55 palabras antes de añadir la breve autorreferencia artificial; concisión para un Short de aproximadamente 25–40 segundos. '
             'Descripción: 10–27 palabras, una tesis autónoma, poderosa y concreta narrada en primera persona de la protagonista artificial. Ejemplo: Desde mi perspectiva, la plegaria cambia la disposición interna, no la realidad externa. No describas a la androide en tercera persona. No resumas, no invites, no repitas el título ni uses promesas. Sin hashtags. Los cuatro hashtags de tema deben ser breves (3–17 letras), pertinentes al contenido real y diferentes. '
             'No uses clickbait, promesas de salud ni afirmaciones psicológicas absolutas. El título y narración comparten una idea. '
             'Usa estructuras simples, sin lenguaje grandilocuente, no menciones el nombre de la narradora. GUION APROBADO: '+json.dumps(base,ensure_ascii=False))
         for motor in _aero_motores_guion():
-            fn={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor]
             try:
-                raw=_v130_short_reparar_puntuacion(fn(prompt))
-                try:
-                    short=_v120_elegir_short(raw,caso,motor)
-                    short=_v121_integrar_ref(short,caso,ref)
-                except (ValueError,TypeError,KeyError) as invalido:
-                    reparacion=('Corrige este Short del tema aprobado, sin inventar hechos. Devuelve UN objeto JSON con '
-                        'miniatura (acción completa 3–6 palabras), apertura (5–9 palabras, punto), desarrollo '
-                        '(34–46 palabras en 2 oraciones completas con ejemplo hipotético concreto, sin autorreferencia), '
-                        'cierre (8–13 palabras, punto), descripcion (12–25 palabras, primera persona, punto), '
-                        'subtitulo (3–7 palabras), hashtags (4). No devuelvas lista ni texto fuera de JSON. '
-                        'Asegura desarrollo y cierre completos y 45–78 palabras totales. Tema aprobado: '
-                        +json.dumps({k:base.get(k) for k in ('titulo','tesis','pregunta')},ensure_ascii=False)
-                        +' Error: '+str(invalido)[:160]+' Borrador: '+json.dumps(raw,ensure_ascii=False)[:1800])
-                    reparado=_v130_short_reparar_puntuacion(fn(reparacion))
-                    short=_v120_elegir_short(reparado,caso,motor+' reparación')
-                    short=_v121_integrar_ref(short,caso,ref)
-                break
+                raw={'gemini':_consultar_gemini,'groq':_consultar_groq,'openrouter':_ent_consultar_openrouter}[motor](prompt)
+                short=_v120_elegir_short(raw,caso,motor)
+                short=_v121_integrar_ref(short,caso,ref);break
             except Exception as exc:
                 short=None
-                print('SHORT EDITOR 13.0 |',motor,type(exc).__name__,str(exc)[:125],flush=True)
+                print('SHORT EDITOR 11.3 |',motor,type(exc).__name__,str(exc)[:125],flush=True)
         if short is None:short=_v112_local(caso,empaque,ref)
     _cola_json(p,{'version':'13.0','short':short})
     print('SHORT AUTORREFERENCIA |',ref['id'],'/',ref['banco'],'|',ref['texto'],flush=True)
     print('SHORT EDITOR 12.1 |',short['origen_short'],'|',short['titulo'],'| primeras cinco:',short['gancho_editorial']['primeras_cinco'],'| apertura:',short['apertura'],'| puntuación heurística:',short['gancho_editorial']['puntuacion_heuristica'],flush=True)
     return short
-
-def _v130_test_short_respaldo():
-    import tempfile
-    from unittest.mock import patch
-    caso={'titulo':'El permiso de cambiar de opinión','tesis':'Cambiar de opinión no significa perder valor ni traicionar nuestras convicciones: puede ser una forma de libertad.','pregunta':'¿Puede una persona cambiar de opinión sin culpa?','categoria':'Libertad','escenas':[{'texto':'Una persona cambia de opinión después de escuchar razones nuevas.'}]}
-    with tempfile.TemporaryDirectory() as td:
-        root=Path(td)
-        with patch(__name__+'._V121_REF_STATE',root/'refs.json'),patch(__name__+'._aero_motores_guion',return_value=['groq','openrouter']),patch(__name__+'._consultar_groq',return_value={'miniatura':'Atrévete a cambiar sin culpa','desarrollo':'Texto demasiado breve.'}),patch(__name__+'._ent_consultar_openrouter',return_value={}):
-            short=_v112_empaque_short(caso,{},root,'test-respaldo')
-            assert short['origen_short']=='reserva temática revisada 13.0'
-            assert len(short['hashtags'])==6 and _v112_empaque_short(caso,{},root,'test-respaldo')==short
-    print('PRUEBA SHORT 13.0 OK | proveedores inválidos, reserva temática, identidad y caché',flush=True)
 
 def _v112_retrato_sobrio(slot):
     # A partir de la ilustración ya integrada: preservar rostro, retirar protagonismo
@@ -51449,7 +51334,7 @@ def _v113_editor_largo(caso,empaque,carpeta):
     if intro is None:
         base={'titulo':nombre,'tesis':caso.get('tesis'),'pregunta':caso.get('pregunta'),'primeras_escenas':[e['texto'] for e in caso['escenas'][:3]]}
         prompt=('Edita solamente la apertura de este monólogo filosófico aprobado. Devuelve JSON {"apertura":"..."}. '
-            '12–24 palabras en español, dos afirmaciones breves. Inicia con una frase reveladora de 5–10 palabras, no un preámbulo: contradice con empatía una expectativa cotidiana y entrega una idea útil desde las primeras cinco palabras. La segunda desarrolla ese contraste con valor práctico y deja una razón auténtica para seguir escuchando. '
+            '12–24 palabras en español, dos afirmaciones breves. Interpela al espectador con una contradicción emocional muy específica y una consecuencia que pueda reconocer en su vida. Evita abstracciones. Inicia con una frase reveladora de 5–10 palabras, no un preámbulo: contradice con empatía una expectativa cotidiana y entrega una idea útil desde las primeras cinco palabras. La segunda desarrolla ese contraste con valor práctico y deja una razón auténtica para seguir escuchando. '
             'El espectador debe obtener una idea útil antes de 10 segundos, no una promesa de lo que verá más tarde. '
             'Evita preguntas, saludos, autopresentación, frases grandilocuentes, lenguaje abstracto, diagnósticos y afirmaciones no sustentadas. NO menciones que eres inteligencia artificial aquí: lo hará un bloque independiente después del segundo 10. '
             'No inventes hechos, conserva estrictamente la tesis. '+json.dumps(base,ensure_ascii=False))
@@ -51549,238 +51434,187 @@ def _v113_visual(d,carpeta):
     print('VISUALES 11.3 |',len(fotos),'retratos con prioridad de mirada |', [NUMEN_META_107[i].get('paisaje') for i in slots],flush=True)
     return fotos,creditos,mapa
 
-# Banco musical original Deus Digitalis: diez partituras propias de ocho compases.
-# No se importa ni utiliza PI, audios de terceros, samples o APIs de música.
-_V130_MOTOR_MUSICAL='banco_cinematico_original_10'
-NUMEN_MUSICA_ESTADO=Path('state/numen_musica_cinematica_10.json')
-_V130_MODOS={'mayor':(0,2,4,5,7,9,11),'menor':(0,2,3,5,7,8,10),
-             'dorico':(0,2,3,5,7,9,10),'mixolidio':(0,2,4,5,7,9,10)}
-# motif: four bar patterns of (scale step relative to chord root, duration eighths).
-# None = rest. Each bar totals eight eighth notes. The B phrase uses a new
-# harmonic context and permutation; every theme has its own melody and harmony.
-_V130_BANCO_MUSICAL=[
- {'id':1,'nombre':'Umbral del silencio','emocion':'Introspección serena','tonalidad':'RE menor','tonica':62,'modo':'menor','bpm':68,'acordes':(0,5,2,6,3,0,4,0),'motivos':(((0,3),(2,1),(4,2),(1,2)),((4,2),(2,3),(None,1),(0,2)),((1,2),(3,2),(2,1),(0,3)),((2,2),(4,1),(3,1),(1,2),(0,2)))},
- {'id':2,'nombre':'La claridad del alba','emocion':'Esperanza y despertar','tonalidad':'FA mayor','tonica':65,'modo':'mayor','bpm':76,'acordes':(0,2,3,5,1,3,4,0),'motivos':(((2,2),(4,2),(5,1),(4,1),(2,2)),((0,1),(2,1),(3,2),(4,3),(None,1)),((5,2),(4,2),(2,2),(1,2)),((2,1),(1,1),(0,4),(None,2)))},
- {'id':3,'nombre':'Horizonte interior','emocion':'Nostalgia y asombro','tonalidad':'MI menor','tonica':64,'modo':'menor','bpm':72,'acordes':(0,3,6,2,5,3,4,0),'motivos':(((4,3),(3,1),(1,2),(2,2)),((0,2),(None,1),(2,1),(4,2),(5,2)),((3,1),(2,3),(0,2),(1,2)),((4,2),(1,2),(2,1),(0,3)))},
- {'id':4,'nombre':'La ternura de lo invisible','emocion':'Dulzura y compasión','tonalidad':'SI bemol mayor','tonica':58,'modo':'mayor','bpm':65,'acordes':(0,5,1,3,2,5,4,0),'motivos':(((2,4),(1,2),(0,2)),((4,1),(3,1),(2,4),(0,2)),((None,2),(0,2),(2,3),(1,1)),((3,2),(4,2),(2,3),(0,1)))},
- {'id':5,'nombre':'Latido de la máquina','emocion':'Misterio y admiración','tonalidad':'LA dórico','tonica':57,'modo':'dorico','bpm':84,'acordes':(0,3,6,1,4,3,5,0),'motivos':(((0,1),(4,2),(2,1),(5,2),(3,2)),((2,2),(5,1),(4,2),(0,1),(1,2)),((3,3),(None,1),(4,1),(2,1),(0,2)),((1,1),(2,2),(4,1),(3,2),(0,2)))},
- {'id':6,'nombre':'Memorias de lluvia','emocion':'Melancolía y aceptación','tonalidad':'DO menor','tonica':60,'modo':'menor','bpm':69,'acordes':(0,2,5,3,6,5,4,0),'motivos':(((4,2),(2,2),(1,1),(0,3)),((3,1),(4,1),(2,2),(1,2),(None,2)),((0,3),(2,1),(3,2),(5,2)),((4,3),(3,1),(1,1),(0,3)))},
- {'id':7,'nombre':'El valor de la pausa','emocion':'Calma y descanso','tonalidad':'SOL mayor','tonica':67,'modo':'mayor','bpm':66,'acordes':(0,3,2,5,1,3,4,0),'motivos':(((0,4),(2,2),(None,2)),((4,3),(2,1),(1,2),(0,2)),((2,2),(None,2),(3,2),(2,2)),((1,3),(0,3),(None,2)))},
- {'id':8,'nombre':'Más allá del tiempo','emocion':'Trascendencia y misterio','tonalidad':'RE mixolidio','tonica':62,'modo':'mixolidio','bpm':80,'acordes':(0,6,3,1,5,3,4,0),'motivos':(((1,1),(2,2),(4,3),(5,2)),((0,2),(3,2),(4,1),(2,3)),((5,1),(4,1),(3,3),(1,1),(2,2)),((2,3),(4,1),(0,2),(None,2)))},
- {'id':9,'nombre':'Volver a empezar','emocion':'Renovación y resiliencia','tonalidad':'LA mayor','tonica':57,'modo':'mayor','bpm':78,'acordes':(0,3,5,2,1,5,4,0),'motivos':(((0,2),(1,1),(3,1),(4,2),(2,2)),((2,3),(5,1),(4,2),(3,2)),((4,1),(2,1),(0,2),(1,2),(3,2)),((5,2),(2,2),(1,1),(0,3)))},
- {'id':10,'nombre':'La última luz','emocion':'Finitud y esperanza','tonalidad':'SOL menor','tonica':67,'modo':'menor','bpm':74,'acordes':(0,5,3,2,6,3,4,0),'motivos':(((2,2),(3,1),(4,3),(2,2)),((1,3),(0,1),(2,2),(4,2)),((4,2),(None,1),(3,1),(1,2),(0,2)),((2,1),(4,1),(1,2),(0,4)))}
-]
-def _v130_reservar_musica(eid):
-    """Diez piezas por ciclo para largos y Shorts de manera independiente."""
-    if not isinstance(eid,str) or not eid:raise ValueError('Episodio musical inválido.')
-    registro=_ent_read(NUMEN_MUSICA_ESTADO,{})
-    if not isinstance(registro,dict):raise ValueError('Registro musical inválido.')
-    for r in registro.values():
-        if not isinstance(r,dict) or r.get('melodia_id') not in range(1,11) or r.get('formato') not in ('largo','short') or type(r.get('secuencia')) is not int:
-            raise ValueError('Estado del banco musical dañado; restaurar antes de continuar.')
-    if eid in registro:return registro,dict(registro[eid])
-    formato='short' if eid.endswith('-short') else 'largo'
-    anteriores=sorted((r for r in registro.values() if r['formato']==formato),key=lambda r:r['secuencia'])
-    n=len(anteriores);usados={r['melodia_id'] for r in anteriores[n-n%10:]}
-    orden=list(range(1,11)) if formato=='largo' else list(range(6,11))+list(range(1,6))
-    elegibles=[i for i in orden if i not in usados]
-    # Optional pair variety; within each format finish the cycle without repeats.
-    pareja=registro.get(eid.removesuffix('-short') if formato=='short' else eid+'-short',{}).get('melodia_id')
-    preferidas=[i for i in elegibles if i!=pareja and (not anteriores or i!=anteriores[-1]['melodia_id'])]
-    slot=(preferidas or elegibles)[0]
-    tema=_V130_BANCO_MUSICAL[slot-1]
-    meta={'episodio':eid,'formato':formato,'melodia_id':slot,'melodia_nombre':tema['nombre'],
-          'tonalidad':tema['tonalidad'],'secuencia':n+1,'ciclo':n//10+1,'estado':'reservada'}
-    registro[eid]=meta;_cola_json(NUMEN_MUSICA_ESTADO,registro)
-    return registro,dict(meta)
+# ============= 11.4 | REGISTRO NUMÉRICO DE PI Y GRABACIONES AUTORIZADAS =============
+NUMEN_MUSICA_PI_MANIFEST=Path(os.getenv('NUMEN_MUSICA_PI_MANIFEST','assets/numen_musica_pi/manifest.json'))
+NUMEN_MUSICA_PI_ESTADO=Path('state/numen_musica_pi.json')
+NUMEN_PI_LONGITUD_LARGO=max(1,min(1000,int(os.getenv('NUMEN_PI_LONGITUD_LARGO','128'))))
+NUMEN_PI_LONGITUD_SHORT=max(1,min(1000,int(os.getenv('NUMEN_PI_LONGITUD_SHORT','48'))))
+NUMEN_PI_MAX_DECIMALES=200000
+_PI_CACHE=''
 
-def _v130_sintetizar_banco(tema,duracion,dest):
-    import numpy as np
-    sr=44100;dur=float(duracion)
-    if not math.isfinite(dur) or dur<=0:raise ValueError('Duración musical inválida.')
-    frames=round(dur*sr);bpm=tema['bpm'];beat=60/bpm
-    escala=_V130_MODOS[tema['modo']];tonica=tema['tonica']
-    if not 65<=bpm<=85 or len(tema['acordes'])!=8 or any(sum(d for _,d in m)!=8 for m in tema['motivos']):
-        raise ValueError('Partitura del banco inválida.')
-    audio=np.zeros((frames,2),dtype=np.float32)
-    def midi(g):return tonica+12*(g//7)+escala[g%7]
-    def registro_midi(m,lo,hi):
-        while m<lo:m+=12
-        while m>hi:m-=12
-        return m
-    def voz(m,ini,fin,gan,pan,tipo):
-        a=max(0,round(ini*sr));b=min(frames,round(fin*sr))
-        if b<=a:return
-        n=b-a;t=np.arange(n,dtype=np.float64)/sr
-        hz=440.*2**((m-69)/12);f=2*np.pi*hz*t
-        if tipo=='piano':
-            onda=(np.sin(f)+.25*np.sin(2*f)*np.exp(-t/.52)+.07*np.sin(3*f)*np.exp(-t/.33))/1.32
-            env=.25+.75*np.exp(-t/.78);at=.012;rel=.16
-        elif tipo=='organo':
-            onda=(np.sin(f)+.31*np.sin(2*f)+.10*np.sin(3*f)+.028*np.sin(4*f))/1.438
-            env=.91+.09*np.sin(2*np.pi*2.6*t+.6);at=.16;rel=.34
-        elif tipo=='pad':
-            onda=(np.sin(f)+.16*np.sin(2*f)+.04*np.sin(3*f))/1.20
-            env=.92+.08*np.sin(2*np.pi*.43*t);at=.35;rel=.55
-        else:
-            onda=(np.sin(f)+.14*np.sin(2*f)*np.exp(-t/.25))/1.14
-            env=np.exp(-t/.46);at=.009;rel=.10
-        na=max(1,min(round(at*sr),n//3));nr=max(1,min(round(rel*sr),n//3))
-        env*=np.minimum(1,np.arange(n)/na)*np.minimum(1,(n-1-np.arange(n))/nr)
-        x=(gan*onda*env).astype(np.float32)
-        audio[a:b,0]+=x*math.sqrt((1-pan)/2);audio[a:b,1]+=x*math.sqrt((1+pan)/2)
-    # Complete bars at native BPM. Repeat the composition (not arbitrary loop
-    # fragments) for long narration, with a new arrangement in each passage.
-    compases=math.ceil(dur/(4*beat));log=[]
-    for bar in range(compases):
-        k=bar%8;ciclo=bar//8;ini=bar*4*beat;fin=min(dur,ini+4*beat)
-        raiz=tema['acordes'][k];tri=(raiz,raiz+2,raiz+4)
-        pos=ini/max(dur,1e-9)
-        dinamica=.62+.32*math.sin(math.pi*min(pos/.82,1)/2)**2
-        if pos>.84:dinamica*=1-.24*((pos-.84)/.16)
-        dinamica*=1 if ciclo%2==0 else .93
-        # Organ and sustained harmonies with distinct stereo placement.
-        voz(registro_midi(midi(raiz),38,49),ini,fin,.15*dinamica,0,'organo')
-        for j,g in enumerate(tri):
-            m=registro_midi(midi(g),50,67)
-            voz(m,ini,fin,.095*dinamica,(-.36,.0,.36)[j],'organo')
-        for j,g in enumerate(tri[1:]):
-            m=registro_midi(midi(g),60,78)
-            voz(m,ini,fin,.07*dinamica,(-.68,.68)[j],'pad')
-        # The second phrase varies contour and accompaniment. Patterns are
-        # original, chord-relative, and use each composition's native key.
-        orden=(0,1,2,3,1,3,0,2)
-        patron=tema['motivos'][orden[k]]
-        t=ini;notas=[]
-        for paso,lon in patron:
-            end=min(fin,t+lon*beat/2)
-            if paso is not None and end>t:
-                m=registro_midi(midi(raiz+paso),60,82)
-                voz(m,t,min(end,t+lon*beat*.57),.40*dinamica,-.09,'piano')
-                notas.append({'midi':m,'inicio':round(t,5),'fin':round(end,5)})
-            t+=lon*beat/2
-        # Original arpeggio rhythm and direction varies by theme and phrase.
-        orden_arp=((0,2,1,2,0,1,2,1),(2,0,1,2,1,0,2,1),(0,1,2,1,2,0,1,2))[(tema['id']+k+ciclo)%3]
-        for j in range(8):
-            aa=ini+j*beat/2;bb=min(fin,aa+beat*.48)
-            if aa>=fin:break
-            if (j+k+tema['id'])%7==0:continue
-            m=registro_midi(midi(tri[orden_arp[j]])+(12 if (j+k)%4==2 else 0),60,81)
-            voz(m,aa,bb,.095*dinamica,(-.48,.48)[j%2],'arp')
-        log.append({'compas':bar+1,'grado_acorde':raiz,'notas':notas})
-    # Stereo spatial tail, generated exclusively from this score.
-    seco=audio.copy()
-    for j,(ret,gan) in enumerate(((.066,.16),(.109,.13),(.173,.11),(.263,.10),(.397,.085),(.557,.065),(.781,.046),(1.07,.032),(1.41,.020),(1.89,.012),(2.37,.007))):
-        k=round(ret*sr)
-        if k<frames:
-            if j%2:
-                audio[k:,0]+=seco[:-k,1]*gan;audio[k:,1]+=seco[:-k,0]*gan*.91
-            else:audio[k:]+=seco[:-k]*gan
-    del seco
-    fi=min(round(.40*sr),frames//4);fo=min(round(1.25*sr),frames//4)
-    if fi:audio[:fi]*=np.linspace(0,1,fi,dtype=np.float32)[:,None]
-    if fo:audio[-fo:]*=np.linspace(1,0,fo,dtype=np.float32)[:,None]
-    rms0=float(np.sqrt(np.mean(np.square(audio,dtype=np.float64))));pico0=float(np.max(np.abs(audio)))
-    if rms0<=0 or pico0<=0:raise RuntimeError('Pista musical silenciosa.')
-    audio*=min(.26/rms0,.88/pico0)
-    rms=float(np.sqrt(np.mean(np.square(audio,dtype=np.float64))));pico=float(np.max(np.abs(audio)))
-    with wave.open(str(dest),'wb') as f:
-        f.setparams((2,2,sr,0,'NONE','not compressed'));f.writeframes(np.rint(audio*32767).astype('<i2').tobytes())
-    if rms<.015:raise RuntimeError('Nivel de música insuficiente.')
-    return {'motor':_V130_MOTOR_MUSICAL,'melodia_id':tema['id'],'melodia_nombre':tema['nombre'],
-            'tonalidad':tema['tonalidad'],'emocion':tema['emocion'],'tempo_bpm':bpm,'banco_total':len(_V130_BANCO_MUSICAL),
-            'frecuencia_muestreo':sr,'muestras':frames,'rms_pista':rms,'pico_pista':pico,
-            'estilo_musical':'cinematografico_contemplativo_emocional','instrumentos':['piano ambiental','organo atmosferico','pad armonico','arpegios'],
-            'reverberacion_estereo':True,'crescendo':True,'partitura_sha256':hashlib.sha256(json.dumps(tema,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
-            'partitura_original':True,'compases_renderizados':compases,'eventos':log}
+def _v114_decimales_pi(n):
+    """Cálculo matemático de dígitos de pi mediante Chudnovsky (sin audio ni notas)."""
+    from decimal import Decimal
+    global _PI_CACHE
+    if type(n) is not int or not 1<=n<=NUMEN_PI_MAX_DECIMALES:
+        raise ValueError('Posición de pi fuera del límite implementado: 1–200000.')
+    if len(_PI_CACHE)>=n:return _PI_CACHE[:n]
+    def split(a,b):
+        if b-a==1:
+            if not a:return 1,1,13591409
+            p=(6*a-5)*(2*a-1)*(6*a-1)
+            q=a*a*a*10939058860032000
+            t=p*(13591409+545140134*a)
+            return p,q,-t if a%2 else t
+        k=(a+b)//2
+        p1,q1,t1=split(a,k);p2,q2,t2=split(k,b)
+        return p1*p2,q1*q2,t1*q2+p1*t2
+    # Dígitos de guarda: no usar float ni redondear el último dígito.
+    escala=n+25
+    _,q,t=split(0,escala//14+3)
+    raiz=math.isqrt(10005*10**(2*escala))
+    valor=(q*426880*raiz)//t
+    s=format(Decimal(valor),'f')
+    if len(s)!=escala+1 or s[0]!='3':raise RuntimeError('Cálculo numérico de pi inválido.')
+    _PI_CACHE=s[1:1+n]
+    return _PI_CACHE
+
+def _v114_leer_registro_pi():
+    registro=_ent_read(NUMEN_MUSICA_PI_ESTADO,{})
+    if not isinstance(registro,dict):raise ValueError('Registro de pi inválido.')
+    tramos=[];hashes=set();verificar=[]
+    for k,r in registro.items():
+        if not isinstance(k,str) or not isinstance(r,dict):raise ValueError('Registro de pi dañado.')
+        a,b=r.get('inicio_decimal'),r.get('fin_decimal')
+        if type(a) is not int or type(b) is not int or not 1<=a<=b<=NUMEN_PI_MAX_DECIMALES:
+            raise ValueError('Tramo de pi inválido en registro; restaurar el estado.')
+        if any(a<=d and b>=c for c,d in tramos):raise ValueError('Tramos de pi superpuestos en el historial.')
+        tramos.append((a,b))
+        sha=r.get('sha256')
+        if sha:
+            if not isinstance(sha,str) or not re.fullmatch('[a-f0-9]{64}',sha) or sha in hashes:raise ValueError('Huella repetida o inválida en el registro.')
+            hashes.add(sha)
+        if 'decimales' in r:verificar.append((a,b,r['decimales']))
+    if verificar:
+        decimal=_v114_decimales_pi(max(b for _,b,_ in verificar))
+        if any(d!=decimal[a-1:b] for a,b,d in verificar):raise ValueError('Decimales registrados no coinciden con pi.')
+    return registro
+
+def _v114_reservar_pi(eid):
+    if not isinstance(eid,str) or not eid:raise ValueError('Episodio sin identificador.')
+    registro=_v114_leer_registro_pi()
+    anterior=registro.get(eid)
+    formato='short' if eid.endswith('-short') else 'largo'
+    if anterior:
+        a,b=anterior['inicio_decimal'],anterior['fin_decimal']
+    else:
+        a=max((r['fin_decimal'] for r in registro.values()),default=0)+1
+        n=NUMEN_PI_LONGITUD_SHORT if formato=='short' else NUMEN_PI_LONGITUD_LARGO
+        b=a+n-1
+    dec=_v114_decimales_pi(b)[a-1:b]
+    # Conserva los tramos de 11.3 y las huellas de medios usados.
+    meta=dict(anterior or {},episodio=eid,formato=formato,inicio_decimal=a,fin_decimal=b,
+              decimales=dec,sha256_decimales=hashlib.sha256(dec.encode('ascii')).hexdigest(),
+              criterio='decimales consecutivos de pi; posición 1 = primer decimal')
+    meta.setdefault('estado','reservado sin pista')
+    registro[eid]=meta
+    _cola_json(NUMEN_MUSICA_PI_ESTADO,registro)
+    return registro,meta
+
+def _v114_candidata_pi(registro,meta):
+    p=NUMEN_MUSICA_PI_MANIFEST
+    if not p.is_file():return None
+    pistas=_ent_read(p,[])
+    if isinstance(pistas,dict):pistas=pistas.get('pistas',[])
+    if not isinstance(pistas,list):raise ValueError('Manifiesto musical inválido.')
+    usados={r.get('sha256') for k,r in registro.items() if k!=meta['episodio'] and r.get('sha256')}
+    for item in pistas:
+        if not isinstance(item,dict) or item.get('autorizada') is not True:continue
+        if item.get('inicio_decimal')!=meta['inicio_decimal'] or item.get('fin_decimal')!=meta['fin_decimal']:continue
+        if type(item['inicio_decimal']) is not int or type(item['fin_decimal']) is not int:continue
+        if item.get('decimales')!=meta['decimales']:continue
+        nombre=item.get('archivo','')
+        if not isinstance(nombre,str) or not nombre or Path(nombre).is_absolute():continue
+        pista=(p.parent/nombre).resolve()
+        if p.parent.resolve() not in pista.parents or not pista.is_file():continue
+        if pista.suffix.lower() not in ('.wav','.mp3','.m4a','.flac','.ogg'):continue
+        with pista.open('rb') as f:
+            h=hashlib.sha256()
+            for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+        sha=h.hexdigest()
+        if sha!=item.get('sha256') or sha in usados:continue
+        if meta.get('sha256') and meta['sha256']!=sha:continue
+        return pista,sha
+    return None
 
 def _v113_audio_largo(voz,carpeta,eid):
-    """Genera y mezcla una de las diez partituras originales reservadas."""
-    import numpy as np
-    carpeta=Path(carpeta);carpeta.mkdir(parents=True,exist_ok=True)
-    registro,meta=_v130_reservar_musica(eid)
-    salida_meta=carpeta/'MUSICA_CINEMATICA.json'
-    pista=carpeta/'musica_cinematica_original.wav'
-    salida=carpeta/'voz_musica_cinematica.wav'
-    dur=tiempo_medio_audio(voz)
-    ganancia=MUSICA_VOLUMEN
-    if ganancia<.05:raise ValueError('AERO_MUSICA_VOLUMEN debe ser >=0.05 para evitar videos sin música.')
-    try:
-        info=_v130_sintetizar_banco(_V130_BANCO_MUSICAL[meta['melodia_id']-1],dur,pista)
-        sha=hashlib.sha256(pista.read_bytes()).hexdigest()
-        previo=meta.get('sha256')
-        if previo and previo!=sha:meta['sha256_anterior']=previo
-        meta.update(sha256=sha,archivo=pista.name,estado='pista sintetizada',
-                    verificacion_musical=True,**info)
-        meta.pop('motivo',None)
-        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_ESTADO,registro)
-        # Same sample rate and stereo layout; preserve the narration duration.
-        ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-i',str(pista),'-filter_complex',
-                f'[0:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=1,asplit=2[v][side];'
-                f'[1:a]volume={ganancia}[m];[m][side]sidechaincompress=threshold=0.12:ratio=2:attack=45:release=380[duck];'
-                '[v][duck]amix=inputs=2:duration=first:normalize=0,'
-                'alimiter=limit=0.95:latency=1[a]',
-                '-map','[a]','-t',f'{dur:.8f}','-ar','44100','-ac','2','-c:a','pcm_s16le',str(salida)])
-        if abs(tiempo_medio_audio(salida)-dur)>.05:raise RuntimeError('Duración de mezcla incompatible.')
-        # Confirm the final mix is not silent and that the original voice alone
-        # is different; this catches accidental loss of the soundtrack.
-        ref=carpeta/'voz_musical_referencia.tmp.wav'
+    """Reserva dígitos exactos; mezcla sólo grabaciones autorizadas existentes."""
+    registro,meta=_v114_reservar_pi(eid)
+    salida_meta=Path(carpeta)/'MUSICA_PI_114.json'
+    meta.update(estado='solo voz',verificacion_numerica=True,
+                verificacion_musical='no realizada; la interpretación es declarada por el proveedor')
+    try:candidata=_v114_candidata_pi(registro,meta)
+    except (ValueError,OSError) as exc:
+        print('MÚSICA PI | manifiesto no utilizable:',type(exc).__name__,flush=True);candidata=None
+    print('PI RESERVADO |',eid,'| posiciones',meta['inicio_decimal'],'a',meta['fin_decimal'],
+          '| SHA256 decimales:',meta['sha256_decimales'],flush=True)
+    if candidata:
+        pista,sha=candidata
+        # Registrar la pista ANTES de mezclar: no reutilizar tras interrupciones.
+        meta.update(sha256=sha,archivo=pista.name,estado='pista reservada')
+        registro[eid]=meta;_cola_json(NUMEN_MUSICA_PI_ESTADO,registro)
+        salida=Path(carpeta)/'voz_pista_autorizada_114.wav'
+        dur=tiempo_medio_audio(voz)
         try:
-            ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-ar','44100','-ac','2','-c:a','pcm_s16le',str(ref)])
-            with wave.open(str(ref),'rb') as v,wave.open(str(salida),'rb') as m:
-                sum_sq=0.;n=0
-                while True:
-                    a=np.frombuffer(v.readframes(44100),dtype='<i2').astype(np.float64)
-                    b=np.frombuffer(m.readframes(44100),dtype='<i2').astype(np.float64)
-                    k=min(a.size,b.size)
-                    if k==0:break
-                    delta=(b[:k]-a[:k])/32768
-                    sum_sq+=float(np.sum(delta*delta));n+=k
-                diferencia=(sum_sq/max(1,n))**.5
-        finally:ref.unlink(missing_ok=True)
-        if diferencia<.006 or info['rms_pista']*ganancia<.006:
-            raise RuntimeError('Mezcla musical demasiado baja o ausente.')
-        meta.update(estado='mezcla cinematografica',volumen=ganancia,
-                    rms_musica_mezcla=round(info['rms_pista']*ganancia,6),
-                    rms_diferencia_voz=round(diferencia,6),duracion_segundos=dur,
-                    sha256_mezcla=hashlib.sha256(salida.read_bytes()).hexdigest())
-        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_ESTADO,registro);_cola_json(salida_meta,meta)
-        print('MÚSICA CINEMÁTICA |',eid,'| pieza',meta['melodia_id'],'/10:',meta['melodia_nombre'],
-              '| ciclo',meta['ciclo'],'| BPM',info['tempo_bpm'],'| RMS música:',meta['rms_musica_mezcla'],flush=True)
-        return salida
-    except Exception as exc:
-        meta.update(estado='error musical',motivo=str(exc)[:350])
-        registro[eid]={k:v for k,v in meta.items() if k!='eventos'};_cola_json(NUMEN_MUSICA_ESTADO,registro);_cola_json(salida_meta,meta)
-        # Do not publish a new video without the required music.
-        raise RuntimeError('No se publicará este video sin música: '+str(exc)) from exc
+            ffmpeg(['ffmpeg','-y','-loglevel','error','-i',str(voz),'-i',str(pista),'-filter_complex',
+                    f'[0:a]volume=1[v];[1:a]volume={MUSICA_VOLUMEN},afade=t=in:d=0.6[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:latency=1[a]',
+                    '-map','[a]','-t',str(dur),'-c:a','pcm_s16le',str(salida)])
+            if abs(tiempo_medio_audio(salida)-dur)>.05:raise RuntimeError('Duración de mezcla incompatible.')
+            meta.pop('motivo',None)
+            meta.update(estado='mezcla autorizada',volumen=MUSICA_VOLUMEN)
+            print('MÚSICA PI | grabación autorizada mezclada; correspondencia de notas no evaluada',flush=True)
+            voz=salida
+        except (RuntimeError,OSError,subprocess.SubprocessError) as exc:
+            meta.update(estado='solo voz',motivo='Error de mezcla: '+type(exc).__name__)
+    else:
+        meta['motivo']='No hay pista autorizada con exactamente este tramo, sus dígitos y huella válidos.'
+    registro[eid]=meta;_cola_json(NUMEN_MUSICA_PI_ESTADO,registro);_cola_json(salida_meta,meta)
+    if meta['estado']=='solo voz':print('MÚSICA PI | solo voz |',meta['motivo'],flush=True)
+    return voz
 
+def _v114_proximos_pi():
+    registro=_v114_leer_registro_pi()
+    a=max((r['fin_decimal'] for r in registro.values()),default=0)+1
+    b=a+NUMEN_PI_LONGITUD_LARGO-1
+    c=b+1;d=c+NUMEN_PI_LONGITUD_SHORT-1
+    dec=_v114_decimales_pi(d)
+    for formato,i,j in [('largo',a,b),('short',c,d)]:
+        print(json.dumps({'formato':formato,'inicio_decimal':i,'fin_decimal':j,'decimales':dec[i-1:j]},ensure_ascii=False))
 
-def _v130_test_banco_musical():
+def _v114_test_pi():
     import tempfile
     from unittest.mock import patch
-    import numpy as np
+    assert _v114_decimales_pi(50)=='14159265358979323846264338327950288419716939937510'
+    assert _v114_decimales_pi(1000)[990:1000]=='2164201989'
     with tempfile.TemporaryDirectory() as td:
-        root=Path(td)
-        with patch(__name__+'.NUMEN_MUSICA_ESTADO',root/'estado.json'):
-            for formato in ('','-short'):
-                ids=[_v130_reservar_musica('test'+str(n)+formato)[1]['melodia_id'] for n in range(20)]
-                assert len(set(ids[:10]))==len(set(ids[10:]))==10 and all(a!=b for a,b in zip(ids,ids[1:]))
-                assert _v130_reservar_musica('test0'+formato)[1]['melodia_id']==ids[0]
-            hashes=set()
-            for tema in _V130_BANCO_MUSICAL:
-                f=root/f"tema{tema['id']}.wav";info=_v130_sintetizar_banco(tema,4.0,f)
-                assert 65<=info['tempo_bpm']<=85 and info['rms_pista']>.015 and info['pico_pista']<.9
-                hashes.add(info['partitura_sha256'])
-            assert len(hashes)==10
-            voz=root/'voz.wav'
-            with wave.open(str(voz),'wb') as w:
-                w.setparams((1,2,24000,0,'NONE','not compressed'));w.writeframes(b'\0\0'*24000*16)
-            for eid in ('mezcla','mezcla-short'):
-                carpeta=root/eid
-                assert _v113_audio_largo(voz,carpeta,eid)==carpeta/'voz_musica_cinematica.wav'
-                m=_ent_read(carpeta/'MUSICA_CINEMATICA.json',{})
-                assert m['estado']=='mezcla cinematografica' and m['rms_musica_mezcla']>.006
-    print('PRUEBA BANCO MUSICAL OK | 10 partituras, rotación persistente, mezcla y tempo',flush=True)
+        root=Path(td);estado=root/'estado.json';man=root/'manifest.json'
+        with patch(__name__+'.NUMEN_MUSICA_PI_ESTADO',estado),patch(__name__+'.NUMEN_MUSICA_PI_MANIFEST',man),patch(__name__+'.NUMEN_PI_LONGITUD_LARGO',128),patch(__name__+'.NUMEN_PI_LONGITUD_SHORT',48):
+            r,a=_v114_reservar_pi('ep1');r,b=_v114_reservar_pi('ep1-short')
+            assert (a['inicio_decimal'],a['fin_decimal'],b['inicio_decimal'],b['fin_decimal'])==(1,128,129,176)
+            assert _v114_reservar_pi('ep1')[1]['decimales']==a['decimales']
+            assert _v113_audio_largo(root/'voz.wav',root,'ep1')==root/'voz.wav'
+            assert _ent_read(root/'MUSICA_PI_114.json',{})['estado']=='solo voz'
+            # Archivo simulado no musical: comprobar solamente selección, sin reproducirlo.
+            f=root/'pista.wav';f.write_bytes(b'fixture no musical')
+            sha=hashlib.sha256(f.read_bytes()).hexdigest()
+            item=dict(archivo=f.name,autorizada=True,inicio_decimal=1,fin_decimal=128,decimales=a['decimales'],sha256=sha)
+            _cola_json(man,{'pistas':[item]});r=_v114_leer_registro_pi()
+            assert _v114_candidata_pi(r,r['ep1'])==(f,sha)
+            _cola_json(man,{'pistas':[dict(item,decimales='0'*128)]})
+            assert _v114_candidata_pi(r,r['ep1']) is None
+            _cola_json(man,{'pistas':[dict(item,autorizada=False)]})
+            assert _v114_candidata_pi(r,r['ep1']) is None
+            _cola_json(man,{'pistas':[dict(item,sha256='0'*64)]})
+            assert _v114_candidata_pi(r,r['ep1']) is None
+            r['ep1']['sha256']=sha
+            _cola_json(man,{'pistas':[dict(item,inicio_decimal=129,fin_decimal=176,decimales=b['decimales'])]})
+            assert _v114_candidata_pi(r,r['ep1-short']) is None
+            _cola_json(estado,r)
+            assert _v114_reservar_pi('ep2')[1]['inicio_decimal']==177
+            # Estado antiguo válido migrado sin reasignar.
+            _cola_json(estado,{'antiguo':{'inicio_decimal':20,'fin_decimal':30,'sha256':sha}})
+            assert _v114_reservar_pi('nuevo')[1]['inicio_decimal']==31
+    print('PRUEBA PI 11.4 OK | dígitos, tramos consecutivos, recuperación, no reutilización, manifiesto y modo solo voz.',flush=True)
 
 def _v113_test():
     import tempfile
@@ -51805,12 +51639,12 @@ def _v113_test():
             bloques,cues,v=_v113_voces_largo(plan,root)
         assert bloques[1]['inicio']==10.0 and bloques[1]['texto']==_V113_IDENTIDAD
         assert cues[1][0]>=10.0 and abs(tiempo_medio_audio(v)-16)<.05
-        with patch(__name__+'.NUMEN_MUSICA_ESTADO',root/'estado.json'):
-            assert _v113_audio_largo(v,root,'test')==root/'voz_musica_cinematica.wav'
+        with patch(__name__+'.NUMEN_MUSICA_PI_MANIFEST',root/'ausente.json'),patch(__name__+'.NUMEN_MUSICA_PI_ESTADO',root/'estado.json'):
+            assert _v113_audio_largo(v,root,'test')==v
         with patch(__name__+'.NUMEN_REGISTRO_PORTADAS',root/'portadas.json'):
             fotos,creditos,mapa=_v113_visual({'id':'test','titulo':'Prueba','escenas':[{}]},root)
             assert len(fotos)>=3 and len(creditos)==len(fotos) and all(_credito_recurso_visual_valido(c) for c in creditos)
-    print('PRUEBA 11.3 OK | nueve aperturas, identidad al segundo 10, música cinematográfica original, retratos y créditos',flush=True)
+    print('PRUEBA 11.3 OK | nueve aperturas, identidad al segundo 10, audio autorizado opcional, retratos y créditos',flush=True)
 
 
 # =============== 11.5 | LARGOS: CUERPO COMPLETO Y PERSPECTIVA ARTIFICIAL ===============
@@ -53182,33 +53016,7 @@ def _v125_recuperar_miniatura():
     shutil.copy2(img,dest/img.name)
     subir_miniatura_con_reintentos(servicio,vid,dest/img.name,dest)
     print('RECUPERACION MINIATURA LARGO CONFIRMADA |',vid,'| sin subir ningún MP4.',flush=True)
-    lista=_v130_playlist(servicio,vid,dest)
-    if lista.get('estado') not in ('agregado','ya_incluido'):
-        print('AVISO | playlist todavía pendiente:',lista.get('estado'),flush=True)
-    if os.getenv('NUMEN_RECUPERAR_SHORT','false').lower()=='true':
-        _v130_recuperar_short_faltante(root,p.parent,eid,vid)
-    elif lista.get('estado') not in ('agregado','ya_incluido'):
-        raise RuntimeError('Miniatura recuperada, playlist pendiente; no repetir subida.')
-    else:print('SHORT: seleccionar su fotograma de portada desde la aplicación de YouTube.',flush=True)
-
-def _v130_recuperar_short_faltante(root,origen,eid,vid):
-    reportes=[_ent_read(x,{}) for x in root.rglob('EJECUCION_118.json')]
-    validos=[r for r in reportes if r.get('episodio')==eid and r.get('video_generado') is True and r.get('youtube_estado')=='publicado' and r.get('facebook_estado')=='publicado' and r.get('short_generado') is False and r.get('short_youtube_estado')=='no generado' and r.get('facebook_reel_estado')=='no generado']
-    if not validos:raise RuntimeError('El artefacto no demuestra ausencia de Short y Reel; no se sube nada.')
-    for dir in ('numen_shorts','numen_reels'):
-        if (Path('state')/dir/(eid+'.json')).exists() or any(x.parent.name==dir for x in root.rglob(eid+'.json')):
-            raise RuntimeError('Existe un marcador de Short/Reel; consultar plataformas antes de reintentar.')
-    if (origen/'short'/'PUBLICACIONES_SHORT_114.json').is_file() or (origen/'short'/'deus_digitalis_short.mp4').is_file():
-        raise RuntimeError('Existe un Short previo en el artefacto; revisar sin volver a subir.')
-    d=_ent_read(origen/'REFLEXION.json',{});e=_ent_read(origen/'EMPAQUE_10.json',{})
-    if d.get('id')!=eid or not isinstance(d.get('escenas'),list) or not e:raise RuntimeError('Faltan guion y empaque original inequívocos.')
-    caso={**d,'_titulo_caso':d['titulo'],'_episodio_portada':eid,'_mini_subtitulo':d.get('mini_subtitulo'),'_largo_116':True}
-    carpeta=OUTPUT_BASE/eid;carpeta.mkdir(parents=True,exist_ok=True)
-    resultado=_v10_short(caso,{'id':eid,'titulo':d['titulo']},[],[],carpeta,ruta_historial(),e)
-    _cola_json(carpeta/'RECUPERACION_SHORT.json',resultado)
-    if not resultado.get('short_generado') or resultado.get('short_youtube_estado')!='subido' or resultado.get('facebook_reel_estado')!='publicado':
-        raise RuntimeError('Short/Reel no confirmados; conservar respaldo y marcadores. No volver a subir a ciegas.')
-    print('RECUPERACIÓN SHORT/REEL CONFIRMADA |',eid,resultado.get('short_youtube_id'),resultado.get('facebook_reel_id'),flush=True)
+    print('SHORT: seleccionar el fotograma de portada desde la aplicación de YouTube; no se repite la subida.',flush=True)
 
 def _v125_test():
     fuente='Una androide reflexiona sobre vivir el mismo día mil veces. La luz, las acciones y el amanecer se repiten sin sorpresa.'
@@ -53365,7 +53173,7 @@ def _v127_contexto_novedad(memoria,enfoque=None):
     titulos=[str(m.get('titulo') or m.get('tema') or '')[:100] for m in cercanos]
     return '\nNo reutilices el mismo dilema, conclusión o ejemplo aunque cambies las palabras. Busca una situación nueva con una consecuencia y tesis propias. Ideas cercanas o recientes que debes evitar: '+json.dumps(titulos,ensure_ascii=False)
 def _ent_prompt(memoria,metricas,enfoque):
-    return _V127_PROMPT_ANTERIOR(memoria[-12:],metricas,enfoque)+_v127_contexto_novedad(memoria,enfoque)
+    return _V127_PROMPT_ANTERIOR(memoria,metricas,enfoque)+_v127_contexto_novedad(memoria,enfoque)+_v140_prompt_editorial(enfoque)
 def _v127_confirmar_novedad(d,memoria):
     try:_ent_originalidad_local(d,memoria)
     except ValueError as e:raise AplazamientoEditorial(str(e)) from e
@@ -53464,82 +53272,21 @@ def _v127_layout(im,text,rect,title,center=False):
         result.append({'texto':line,'fuente_px':px,'color':color,'caja':[xx,yy,xx+m.width,yy+m.height]})
         yy+=m.height+gap
     return result
-def _v130_titulo_grande(im,text,rect,center=False):
-    """Maximiza el alto visible de cada línea, sin cortar palabras ni tildes."""
-    from itertools import combinations
-    x,y,w,h=rect
-    words=text.split()
-    if not words or len(words)>12:raise ValueError('Título vacío o demasiado largo.')
-    from functools import lru_cache
-    @lru_cache(maxsize=2048)
-    def dims(line,px):
-        f=_v126_font(px)
-        b=f.getbbox(line,stroke_width=max(1,round(px*.033)))
-        return round((b[2]-b[0])*.58),b[3]-b[1]
-    def maximo(line):
-        lo,hi=12,round(h*.83)
-        while lo<=hi:
-            mid=(lo+hi)//2
-            if dims(line,mid)[0]<=w-10:lo=mid+1
-            else:hi=mid-1
-        return hi
-    cache={}
-    best=None
-    for n in range(2 if len(words)>1 else 1,min(4,len(words))+1):
-        for cuts in combinations(range(1,len(words)),n-1):
-            ix=(0,)+cuts+(len(words),)
-            lines=[' '.join(words[ix[j]:ix[j+1]]) for j in range(n)]
-            for line in lines:
-                if line not in cache:cache[line]=maximo(line)
-            sizes=[cache[line] for line in lines]
-            # Cada línea se adapta al ancho. Las palabras breves no dominan
-            # desproporcionadamente las largas.
-            cap=min(sizes)*1.52
-            sizes=[min(p,round(cap)) for p in sizes]
-            while min(sizes)>12:
-                boxes=[dims(line,p) for line,p in zip(lines,sizes)]
-                gap=max(7,round(min(sizes)*.075))
-                total=sum(b for a,b in boxes)+gap*(n-1)
-                if total<=h-12:break
-                sizes=[max(12,min(p-1,int(p*(h-12)/total))) for p in sizes]
-            if total>h-12:continue
-            widths=[a/w for a,b in boxes]; heights=[b for a,b in boxes]
-            penalty=sum(_univ_normalizar(line).split()[-1] in {'de','del','a','la','el','los','las','tu','tus','y','en','por','para','con','sin'} for line in lines[:-1])
-            # Favorece tinta visible, ocupación del espacio y cortes naturales.
-            score=(2.8*min(heights)/h + .24*sum(widths)/n + .17*total/h
-                   -.025*penalty-.015*max(0,n-2))
-            if best is None or score>best[0]:best=(score,lines,sizes,gap)
-    if best is None:raise ValueError('No cabe el título íntegro: '+text)
-    _,lines,sizes,gap=best
-    masks=[_v127_mask(line,p,True) for line,p in zip(lines,sizes)]
-    total=sum(m.height for m in masks)+gap*(len(masks)-1)
-    yy=y+(h-total)//2; result=[]
-    for j,(line,p,m) in enumerate(zip(lines,sizes,masks)):
-        xx=x+(w-m.width)//2 if center else x
-        color=_V126_ORO if j==len(lines)-1 else _V126_MARFIL
-        assert x<=xx and yy>=y and xx+m.width+5<=x+w and yy+m.height+5<=y+h
-        im.paste('#21160D',(xx+4,yy+4),m)
-        im.paste(color,(xx,yy),m)
-        result.append({'texto':line,'fuente_px':p,'color':color,
-                       'caja':[xx,yy,xx+m.width,yy+m.height],'alto_visible_px':m.height})
-        yy+=m.height+gap
-    return result
-
 def _v126_portada_tipografia(im,titulo,subtitulo,vertical=False):
     w,h=im.size
     if vertical:
-        base=(1080,1920);a=(52,995,976,495);b=(66,1500,948,137)
+        base=(1080,1920);a=(80,1045,900,405);b=(90,1460,880,130)
     else:
-        base=(1280,720);a=(35,48,640,500);b=(38,552,637,104)
+        base=(1280,720);a=(38,86,595,430);b=(38,526,595,105)
     scale=lambda r:tuple(round(v*(w/base[0] if i%2==0 else h/base[1])) for i,v in enumerate(r))
     a,b=scale(a),scale(b)
     t=' '.join(str(titulo).upper().split());sub=_v126_subtitulo_visual(subtitulo)
-    title=_v130_titulo_grande(im,t,a,vertical)
+    title=_v127_layout(im,t,a,True,vertical)
     small=_v127_layout(im,sub,b,False,vertical)
     minpx=min(i['fuente_px'] for i in title)
-    if minpx<round((110 if vertical else 85)*w/base[0]):raise ValueError('Título demasiado largo para una miniatura legible.')
+    if minpx<round((76 if vertical else 68)*w/base[0]):raise ValueError('Título demasiado largo para una miniatura legible.')
     assert ' '.join(i['texto'] for i in title)==t and ' '.join(i['texto'] for i in small)==sub
-    return {'estilo_tipografico':_V126_ESTILO,'familia_fuente':'Montserrat Bold condensada 58%', 'titulo_fuente_px':max(i['fuente_px'] for i in title),'titulo_fuente_min_px':minpx,'titulo_alto_visible_min_px':min(i['alto_visible_px'] for i in title),'titulo_modo':'maximo_visible_130','titulo_lineas':title,'subtitulo_lineas':small,'subtitulo_visual':sub,'paleta_texto':{'marfil':_V126_MARFIL,'oro':_V126_ORO},'zona_titulo':list(a),'zona_subtitulo':list(b),'calidad_tipografica_verificada':True,'titulo_piezas_completas':True}
+    return {'estilo_tipografico':_V126_ESTILO,'familia_fuente':'Montserrat Bold condensada 58%', 'titulo_fuente_px':max(i['fuente_px'] for i in title),'titulo_fuente_min_px':minpx,'titulo_lineas':title,'subtitulo_lineas':small,'subtitulo_visual':sub,'paleta_texto':{'marfil':_V126_MARFIL,'oro':_V126_ORO},'zona_titulo':list(a),'zona_subtitulo':list(b),'calidad_tipografica_verificada':True,'titulo_piezas_completas':True}
 def _v127_test():
     from PIL import Image
     assert _v122_accion('Protege tu intimidad') and _v122_accion('Acepta la frustración')
@@ -53682,8 +53429,177 @@ def _v129_test():
                     with Image.open(p) as im:assert im.size==(1920,1080) and im.mode=='RGB'
     print('PRUEBA 13.0 OK | imágenes integradas reales, seis posturas por grupo, rotación, créditos y resolución.',flush=True)
 
+
+# ================== 14.0 | ENGAGEMENT EDITORIAL ==================
+_V140_SERIES = {
+    'Amor':'Cosas que una IA no comprende de los humanos',
+    'Relaciones humanas':'Cosas que una IA no comprende de los humanos',
+    'Soledad':'Cosas que una IA no comprende de los humanos',
+    'Sociedad':'Cosas que una IA no comprende de los humanos',
+    'Ética y moralidad':'Verdades que merecen una segunda mirada',
+    'Miedo':'Verdades que merecen una segunda mirada',
+    'Libertad':'Verdades que merecen una segunda mirada',
+    'Identidad':'Verdades que merecen una segunda mirada',
+    'Felicidad':'Verdades que merecen una segunda mirada',
+    'Sufrimiento':'Verdades que merecen una segunda mirada',
+    'Vida':'Si yo pudiera ser humana','Muerte':'Si yo pudiera ser humana',
+    'Tiempo':'Si yo pudiera ser humana','Memoria':'Si yo pudiera ser humana',
+}
+def _v140_serie(dimension):
+    return _V140_SERIES.get(dimension,'Preguntas al dios máquina')
+
+def _v140_filas_analytics(historial):
+    # Emparejar únicamente IDs publicados y fechas conocidas, nunca inferir una fecha.
+    long=[dict(r,formato='largo') for r in leer_historial(historial)[-60:] if isinstance(r,dict)]
+    rows=list(long)
+    byid={str(r.get('episodio')):r for r in long}
+    for p in sorted(Path('state/numen_shorts').glob('*.json'),key=lambda x:x.stat().st_mtime,reverse=True)[:60]:
+        r=_ent_read(p,{})
+        if not isinstance(r,dict) or not r.get('youtube_id') or not r.get('fecha_utc'):continue
+        eid=r.get('episodio')
+        if isinstance(eid,dict):eid=eid.get('id')
+        eid=str(eid or p.stem)
+        rows.append({'youtube_id':r['youtube_id'],'fecha_utc':r['fecha_utc'],
+                     'episodio':eid,'titulo':byid.get(eid,{}).get('titulo',eid),'formato':'short'})
+    return rows
+
+def _v140_metricas_editoriales(memoria,metricas):
+    byid={r.get('id'):r for r in memoria if isinstance(r,dict)}
+    grupos={}
+    for r in metricas or []:
+        if not isinstance(r,dict):continue
+        m=r.get('metricas') or {}
+        h=byid.get(r.get('episodio'),{})
+        dim=h.get('dimension') or h.get('categoria')
+        if dim not in NUMEN_DIMENSIONES:continue
+        try:v=float(m.get('views')); subs=float(m.get('subscribersGained'))
+        except (TypeError,ValueError):continue
+        if not math.isfinite(v) or not math.isfinite(subs) or v<30 or subs<0:continue
+        formato=r.get('formato','largo')
+        if formato not in ('largo','short'):continue
+        key=(dim,formato)
+        g=grupos.setdefault(key,{'dimension':dim,'serie':_v140_serie(dim),'formato':formato,
+                                  'videos':0,'vistas':0,'suscriptores':0,'comentarios':0,'retencion':[]})
+        g['videos']+=1;g['vistas']+=v;g['suscriptores']+=subs
+        c=m.get('comments');ret=m.get('averageViewPercentage')
+        if isinstance(c,(int,float)) and math.isfinite(c) and c>=0:g['comentarios']+=c
+        if isinstance(ret,(int,float)) and math.isfinite(ret):g['retencion'].append(ret)
+    out=[]
+    for g in grupos.values():
+        g['subs_por_1000']=round(1000*g['suscriptores']/g['vistas'],3)
+        g['comentarios_por_1000']=round(1000*g['comentarios']/g['vistas'],3)
+        ret=g.pop('retencion')
+        g['porcentaje_visto_medio']=round(sum(ret)/len(ret),2) if ret else None
+        g['muestra_suficiente']=g['videos']>=2 and g['vistas']>=200
+        out.append(g)
+    return sorted(out,key=lambda g:(g['formato'],g['dimension']))
+
+def _v140_bonificacion(dim,grupos):
+    # Comparaciones únicamente dentro del mismo formato; muestra reducida = sin sesgo.
+    scores=[]
+    for formato in ('largo','short'):
+        filas=[g for g in grupos if g['formato']==formato and g['muestra_suficiente']]
+        propio=next((g for g in filas if g['dimension']==dim),None)
+        if not propio or len(filas)<2:continue
+        baseline=1000*sum(g['suscriptores'] for g in filas)/sum(g['vistas'] for g in filas)
+        suavizado=1000*(propio['suscriptores']+.3*baseline)/(propio['vistas']+300)
+        scores.append(max(-.8,min(1.8,(suavizado-baseline)/max(1,baseline))))
+    return sum(scores)/len(scores) if scores else 0.0
+
+def _v140_prompt_editorial(enfoque):
+    e=enfoque if isinstance(enfoque,dict) else {}
+    serie=_v140_serie(e.get('dimension'))
+    return ('\nPRIORIDAD EDITORIAL 14.0. Serie: '+serie+'. Mantén todos los requisitos de formato y de identidad anteriores. '
+            'Habla como una mujer androide que explora las contradicciones humanas, sin pretender conciencia real ni experiencias privadas. '
+            'Antes de cinco palabras debe aparecer una tensión cotidiana concreta. Frases dirigidas al espectador, sin moralizar. '
+            'Antes de 30 segundos ofrece una observación nueva y un ejemplo reconocible. '
+            'En cada escena cambia la información: situación, decisión, contradicción, consecuencia, contraejemplo y descubrimiento. '
+            'Alterna frases cortas con otras más reflexivas, utilizando puntuación natural que la voz pueda interpretar. '
+            'Evita repetir el mensaje, la presentación de IA, metáforas grandilocuentes e introducciones genéricas. '
+            'El título de publicación ideal es una pregunta personal, paradoja u observación de 35–75 caracteres fiel a la tesis. '
+            'Concluye con una idea valiosa y definitiva, seguida de una pregunta auténtica relacionada con esa idea; el motor añade la invitación a volver. '
+            'No prometas revelar algo que el vídeo no entrega ni inventes preguntas de seguidores.')
+
+def _v140_titulo_largo(d,empaque,gancho,subtitulo,memoria):
+    used={_univ_normalizar(str(m.get(k,'') or '')) for m in memoria if isinstance(m,dict) for k in ('titulo','titulo_publicacion')}
+    tema=_v112_claves(' '.join(str(d.get(k,'') or '') for k in ('titulo','tesis','pregunta','categoria')))
+    candidatos=[x.get('titulo') for x in empaque.get('candidatos',[]) if isinstance(x,dict)]
+    candidatos.extend([d.get('pregunta'),d.get('titulo')])
+    buenos=[]
+    for x in candidatos:
+        if not isinstance(x,str):continue
+        t=' '.join(x.split()).strip()
+        n=_univ_normalizar(t)
+        if not 15<=len(t)<=90 or n in used or re.search(r'[#<>]|https?://',t):continue
+        if re.search(r'\b(secreto revelado|no lo vas a creer|nadie te cuenta|cambiara tu vida)\b',n):continue
+        tok=_v112_claves(t)
+        if not any(_v104_similares(a,b) for a in tok for b in tema):continue
+        puntos=2*int(30<=len(t)<=75)+2*int(t.startswith('¿') and t.endswith('?'))+3*int(bool(set(n.split())&{'tu','tus','te','eres','sientes','has','sigues','vives','quieres'}))+int(':' not in t)
+        buenos.append((puntos,-abs(len(t)-52),t))
+    return max(buenos)[2] if buenos else gancho[0].upper()+gancho[1:]+': '+subtitulo[0].lower()+subtitulo[1:]
+
+def _v140_cta(d,eid):
+    # El registro original conserva su rotación y sus pruebas de recuperación.
+    _ent_cta_rotativo(eid)
+    serie=_v140_serie(d.get('dimension') or d.get('categoria'))
+    opciones={
+      'Cosas que una IA no comprende de los humanos':'Suscríbete si quieres explorar conmigo otra contradicción de la humanidad.',
+      'Verdades que merecen una segunda mirada':'Si esta idea te hizo pensar, suscríbete y volvamos a cuestionar lo que damos por cierto.',
+      'Si yo pudiera ser humana':'Suscríbete para seguir descubriendo conmigo lo que significa vivir una vida humana.',
+      'Preguntas al dios máquina':'Suscríbete si quieres explorar conmigo otra pregunta sobre nuestra existencia.'}
+    return opciones[serie]
+
+def _v140_invitacion(caso):
+    if not caso.get('serie_editorial'):return ''
+    return 'Serie: '+caso['serie_editorial']+'. Suscríbete para escuchar nuevas reflexiones desde mi mirada artificial.'
+
+def _v140_short(short,caso,dest):
+    # Mantener intactos los campos de portada, referencia, hashtags y controles de audio.
+    z=dict(short)
+    serie=caso.get('serie_editorial') or _v140_serie(caso.get('categoria'))
+    cta='Suscríbete para explorar otra contradicción conmigo.' if serie.startswith('Cosas') else 'Suscríbete para seguir descubriendo la humanidad conmigo.'
+    cierre=z['cierre']
+    if len(_v112_palabras(cierre+' '+cta))<=23 and len(_v112_palabras(z['texto']+' '+cta))<=80:
+        cierre+=' '+cta
+        z['cierre']=cierre
+        z['texto']=' '.join((z['apertura'],z['desarrollo'],cierre))
+    tags=' '.join(z['hashtags'])
+    desc=z['descripcion'].split('\n\n')[0]
+    z['descripcion']=desc+'\n\n'+cta+'\n\n'+tags
+    # Título de publicación: acción de portada o primera revelación, con los mismos hashtags.
+    apertura=z['apertura'].rstrip('.')
+    alternativa=apertura+' '+tags
+    if 3<=len(apertura.split())<=9 and len(alternativa)<=100 and '¿' not in apertura and '?' not in apertura:
+        z['titulo']=alternativa
+    z['serie_editorial']=serie
+    _cola_json(Path(dest)/'EDITORIAL_SHORT_140.json',{'serie':serie,'titulo':z['titulo'],'miniatura':z['miniatura'],'apertura':z['apertura'],'cierre':z['cierre'],'cta_en_voz':cta in cierre})
+    return z
+
+def _v140_test():
+    from tempfile import TemporaryDirectory
+    m=[{'id':'a','dimension':'Amor'},{'id':'b','dimension':'Soledad'}]
+    rows=[{'episodio':'a','formato':'largo','metricas':{'views':200,'subscribersGained':4}},
+          {'episodio':'a','formato':'largo','metricas':{'views':300,'subscribersGained':6}},
+          {'episodio':'b','formato':'largo','metricas':{'views':200,'subscribersGained':0}},
+          {'episodio':'b','formato':'largo','metricas':{'views':300,'subscribersGained':1}},
+          {'episodio':'a','formato':'short','metricas':{'views':1000,'subscribersGained':1}}]
+    g=_v140_metricas_editoriales(m,rows)
+    assert len(g)==3 and _v140_bonificacion('Amor',g)>_v140_bonificacion('Soledad',g)
+    assert _v140_bonificacion('Miedo',g)==0
+    d={'titulo':'El miedo a cambiar de opinión','pregunta':'¿Por qué sigues defendiendo lo que ya no crees?','tesis':'Cambiar de opinión permite elegir con libertad','categoria':'Libertad'}
+    t=_v140_titulo_largo(d,{'candidatos':[{'titulo':'¿Por qué temes cambiar de opinión?'}]},'Acepta tus cambios','El valor del cambio',[])
+    assert t.startswith('¿') and len(t)<=90
+    with TemporaryDirectory() as p:
+        z={'apertura':'Cambiar de opinión también exige valentía.','desarrollo':'Imagina una conversación en la que descubres nuevas razones para revisar tu certeza.','cierre':'Puedes elegir otra vez.','texto':'Cambiar de opinión también exige valentía. Imagina una conversación en la que descubres nuevas razones para revisar tu certeza. Puedes elegir otra vez.','miniatura':'Acepta tus cambios','titulo':'Acepta tus cambios #short #video','descripcion':'Una idea sobre la libertad.\n\n#short #video','hashtags':['#short','#video']}
+        r=_v140_short(z,{'categoria':'Libertad'},p)
+        assert r['miniatura']==z['miniatura'] and r['hashtags']==z['hashtags'] and 'Suscríbete' in r['descripcion']
+        assert r['titulo'].endswith('#short #video') and len(r['titulo'])<=100
+    print('SELF-TEST 14.0 OK | conversión ponderada, formatos separados, títulos y CTA; sin red ni publicación.',flush=True)
+
+
 if __name__=='__main__':
-    if '--self-test-nocturnos' in sys.argv:_v129_test()
+    if '--self-test-editorial-140' in sys.argv:_v140_test()
+    elif '--self-test-nocturnos' in sys.argv:_v129_test()
     elif '--catalogo-nocturno' in sys.argv:print(json.dumps(_v129_catalogo(),ensure_ascii=False,indent=2))
     elif '--self-test-127' in sys.argv:_v127_test()
     elif '--self-test-126' in sys.argv:_v126_test()
@@ -53703,9 +53619,9 @@ if __name__=='__main__':
     elif '--ampliar-paisajes' in sys.argv:
         p=_v115_ampliar_paisajes(int(os.getenv('NUMEN_PAISAJES_POR_RUN','100')));print('PAISAJES VERIFICADOS:',len(p),'/100',flush=True)
     elif '--self-test-largos' in sys.argv:_v129_test();_v115_test();_v116_test();_v117_test();_v118_test()
-    elif '--catalogo-musical' in sys.argv:print(json.dumps(_V130_BANCO_MUSICAL,ensure_ascii=False,indent=2))
-    elif '--self-test-musica' in sys.argv:_v130_test_banco_musical()
-    elif '--self-test-shorts' in sys.argv:_v129_test();_v127_test();_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v130_test_short_respaldo();_v111_test();_v112_test();_v113_test();_v130_test_banco_musical();_v115_test();_v116_test();_v117_test();_v118_test()
+    elif '--pi-proximos' in sys.argv:_v114_proximos_pi()
+    elif '--self-test-pi' in sys.argv:_v114_test_pi()
+    elif '--self-test-shorts' in sys.argv:_v129_test();_v127_test();_v126_test();_v125_test();_v124_test();_v122_test();_v121_test();_v120_test();_v111_test();_v112_test();_v113_test();_v114_test_pi();_v115_test();_v116_test();_v117_test();_v118_test()
     elif '--self-test' in sys.argv:_ent_test()
     elif '--auth-init' in sys.argv:iniciar_oauth_local()
     elif '--check-facebook' in sys.argv:_fb_diagnostico()
