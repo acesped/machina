@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.22
+Deus Digitalis · Motor autónomo de reflexión filosófica · versión 14.23
 Actualización adaptativa 10.0; conserva los componentes originales.
 Proyecto independiente. Reutiliza componentes audiovisuales del motor anterior;
 la entrada NumenExCodice no activa los catálogos documentales heredados.
@@ -8,9 +8,9 @@ Ejecución: python numenexcodice.py. Proveedores externos sujetos a sus cuotas.
 """
 import os,sys,subprocess,importlib.util,random,re,json,math,time,asyncio,threading,html,shutil,wave,hashlib
 if __name__ == '__main__':
-    print(f'DEUS DIGITALIS 14.22 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
+    print(f'DEUS DIGITALIS 14.23 | ARRANQUE | archivo={os.path.abspath(__file__)} | Python={sys.version.split()[0]}', flush=True)
     if '--version' in sys.argv:
-        print('NUMEN_VERSION=14.22', flush=True)
+        print('NUMEN_VERSION=14.23', flush=True)
         raise SystemExit(0)
 from pathlib import Path
 from urllib.parse import urlparse
@@ -46843,7 +46843,13 @@ def _dual_intento(p,d,historial):
                 _numen_comprobar_mp4_16_9(p.parent/d['video'],d,p)
                 validar_canal_youtube(youtube_servicio())
             _cola_intento(p,d,historial)
-        except Exception as exc:print('YouTube pendiente:',str(exc)[:400],flush=True)
+        except Exception as exc:
+            if _v163_cuota(exc):
+                d['youtube_cuota']=True
+                d['youtube_error']='quotaExceeded'
+                _cola_json(p,d)
+                print('YOUTUBE 14.23 | cuota agotada; estado conservado:',d.get('estado'),flush=True)
+            print('YouTube pendiente:',str(exc)[:400],flush=True)
     if PUBLICAR_EN_FACEBOOK and 'facebook' in d:
         f=d['facebook']; estado=f.get('estado','listo')
         cupo='fb_verificar' if estado in ('enviado','fin_incierto') else 'fb_subir'
@@ -47093,7 +47099,7 @@ def _ent_main():
             'episodio':eid,'video_generado':True,'video':str(Path(video).resolve()),'video_bytes':Path(video).stat().st_size,
             'sha256':huella,'youtube_estado':manifiesto.get('estado') if PUBLICAR_EN_YOUTUBE else 'no solicitado',
             'facebook_estado':fb.get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado',
-            'facebook_miniatura':(fb.get('miniatura') or {}).get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado','youtube_miniatura':manifiesto.get('youtube_miniatura',{}),**resultado_short}
+            'facebook_miniatura':(fb.get('miniatura') or {}).get('estado') if PUBLICAR_EN_FACEBOOK else 'no solicitado','youtube_cuota':bool(manifiesto.get('youtube_cuota') or (manifiesto.get('youtube_miniatura') or {}).get('estado')=='pendiente_cuota'),'youtube_miniatura':manifiesto.get('youtube_miniatura',{}),**resultado_short}
 
 
 def _ent_test_recuperacion_59():
@@ -47479,7 +47485,7 @@ VERSION_SCRIPT = '9.5'
 # =================== DEUS DIGITALIS 10.0 | ADAPTIVE ENGINE ===================
 # Esta sección conserva el motor 9.5 y amplía su flujo real. Los objetivos
 # editoriales no son predicciones de viralidad ni umbrales del algoritmo.
-VERSION_SCRIPT = '14.22'
+VERSION_SCRIPT = '14.23'
 NUMEN_ADAPTATIVO = os.getenv('NUMEN_ADAPTATIVO','true').lower() == 'true'
 NUMEN_SHORT = os.getenv('NUMEN_SHORT','true').lower() == 'true'
 NUMEN_PUBLICAR_SHORT = os.getenv('NUMEN_PUBLICAR_SHORT','false').lower() == 'true'
@@ -50265,7 +50271,7 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
         return r
     eid=episodio['id']
     if yt and _v159_quota_previa(eid,caso) and not (Path('state/numen_shorts')/(eid+'.json')).exists():
-        r.update(short_youtube_estado='pendiente_cuota',short_youtube_error='quotaExceeded: largo confirmado; Short no enviado.')
+        r.update(short_youtube_estado='pendiente_cuota',short_youtube_error='quotaExceeded: cuota YouTube agotada; Short no enviado.')
         print('YOUTUBE SHORT | cuota agotada, MP4 vertical conservado. Facebook continúa.',flush=True)
     elif yt:
         try:
@@ -50274,7 +50280,9 @@ def _v10_short(caso,episodio,fotos,creditos,carpeta,historial,empaque):
             y=_v111_youtube_short(salida,short,caso,creditos,eid,Path('state/numen_shorts')/(eid+'.json'),sha,portada,dest)
             r.update(short_youtube_estado=y.get('estado'),short_youtube_id=y.get('youtube_id'),short_youtube_miniatura=y.get('miniatura',{}),short_youtube_privacidad_real=y.get('privacidad_real'))
         except Exception as exc:
-            r.update(short_youtube_estado='error_o_incierto',short_youtube_error=type(exc).__name__)
+            if _v163_cuota(exc) and not (_V160_SHORTS/(eid+'.json')).exists() and not _v162_ruta(eid,'yt_short').exists():
+                r.update(short_youtube_estado='pendiente_cuota',short_youtube_error='quotaExceeded: preflight sin carga')
+            else:r.update(short_youtube_estado='error_o_incierto',short_youtube_error=type(exc).__name__)
     if fb:
         try:
             if not PERMITIR_PUBLICACION_SIN_REVISION:raise RuntimeError('Publicación sin revisión no autorizada.')
@@ -55822,7 +55830,7 @@ def _v159_short_extractivo(caso,empaque,ref):
 def _v159_quota_previa(eid,caso):
     if caso.get('_recuperacion_159'):return False
     d=_ent_read(AERO_COLA_DIR/eid/'pendiente.json',{})
-    return bool(d.get('youtube_id') and ((d.get('youtube_miniatura') or {}).get('estado')=='pendiente_cuota' or (_ent_read(_v162_ruta(eid,'yt_largo'),{}).get('cuota') is True and d.get('estado')!='publicado')))
+    return bool(d.get('youtube_cuota') is True or (d.get('youtube_id') and ((d.get('youtube_miniatura') or {}).get('estado')=='pendiente_cuota' or (_ent_read(_v162_ruta(eid,'yt_largo'),{}).get('cuota') is True and d.get('estado')!='publicado'))))
 
 def _v159_recuperar_short():
     eid=os.getenv('NUMEN_RECUPERAR_SHORT','').strip()
@@ -56565,8 +56573,164 @@ def _v162_test():
             assert svc.videos.return_value.insert.call_count==n and eventos==['miniatura','publicar']
         print('SELF-TEST 14.22 OK | cuota, Short privado hasta procesar, respuesta vacía rechazada, JPEG persistido, publicar únicamente tras confirmar miniatura, recuperación sin reenvío.',flush=True)
 
+# 14.23: Recuperación explícita de una pareja ya renderizada cuando YouTube
+# no pudo iniciar la carga. Jamás llama a publicadores de Facebook.
+def _v163_cuota(exc):
+    return any(x in str(exc) for x in ('quotaExceeded','dailyLimitExceeded'))
+
+def _v163_sha(p):
+    h=hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+    return h.hexdigest()
+
+def _v163_original(eid,run,root,man):
+    opciones=[]
+    for f in root.rglob('EJECUCION_118.json'):
+        j=_ent_read(f,{})
+        if j.get('episodio')==eid and str(j.get('run_id','')).startswith(run+'-') and j.get('video_generado') is True and j.get('short_generado') is True:
+            opciones.append((f.parent/eid,j))
+    if len(opciones)!=1:raise RuntimeError('Artefacto original ausente o ambiguo; no regenerar ni publicar.')
+    src,j=opciones[0]
+    if j.get('facebook_estado')!='publicado' or j.get('facebook_reel_estado')!='publicado':
+        raise RuntimeError('El informe original no confirma ambas publicaciones Facebook.')
+    if any(Path(man[k]).name!=man[k] for k in ('video','miniatura','srt')):raise RuntimeError('Nombre de archivo inválido.')
+    v=src/man['video'];thumb=src/man['miniatura'];srt=src/man['srt']
+    portada=j.get('miniatura_largo') or {}
+    if not all(x.is_file() for x in (v,thumb,srt)) or _v163_sha(v)!=j.get('sha256') or _v163_sha(v)!=man.get('mp4_sha256') or _v163_sha(thumb)!=portada.get('portada_sha256'):
+        raise RuntimeError('MP4 o miniatura larga no coinciden con el informe original.')
+    _v160_jpeg(thumb,'yt_largo')
+    short=src/'short';mp4=short/'deus_digitalis_short.mp4';foto=short/'miniatura_short_116.jpg'
+    z=_ent_read(short/'SHORT_METADATOS.json',{});meta=_ent_read(short/'PORTADA_SHORT_116.json',{})
+    rev=_ent_read(short/'REVISION_GUION_146.json',{})
+    if not mp4.is_file() or not foto.is_file() or not z.get('short_generado') or z.get('episodio')!=eid or rev.get('validado') is not True or rev.get('eco_residual')!=0:
+        raise RuntimeError('Short original incompleto o sin revisión.')
+    sha=_v163_sha(mp4);ph=_v163_sha(foto)
+    if sha!=j.get('short_sha256') or sha!=z.get('short_sha256') or ph!=meta.get('portada_sha256') or ph!=(j.get('short_portada') or {}).get('portada_sha256'):
+        raise RuntimeError('MP4 o miniatura vertical no coinciden con el informe original.')
+    _v160_jpeg(foto,'yt_short');_v111_probe(mp4)
+    return dict(j=j,v=v,thumb=thumb,srt=srt,short=mp4,foto=foto,z=z,sha=sha,src=short)
+
+def _v163_recuperar(eid,run,root):
+    if not re.fullmatch(r'ent-[0-9a-f]{16}',eid) or not re.fullmatch(r'\d+',run):raise ValueError('Indicar ID del episodio y run original.')
+    if AERO_IA_DRY_RUN or not PUBLICAR_EN_YOUTUBE or not NUMEN_PUBLICAR_SHORT or not PERMITIR_PUBLICACION_SIN_REVISION:
+        raise RuntimeError('Recuperación requiere YouTube largo y Short autorizados.')
+    p=AERO_COLA_DIR/eid/'pendiente.json';m=_ent_read(p,{})
+    if m.get('episodio',{}).get('id')!=eid or m.get('canal_id')!=YT_CANAL_ESPERADO or m.get('facebook',{}).get('estado')!='publicado':
+        raise RuntimeError('No hay manifiesto actual fiable; restaurar estado Git, no usar estado histórico a ciegas.')
+    reel=_ent_read(_V160_REELS/(eid+'.json'),{})
+    if reel.get('episodio')!=eid or reel.get('estado')!='publicado' or not reel.get('video_id'):
+        raise RuntimeError('Falta registro confirmado del Reel Facebook.')
+    a=_v163_original(eid,run,root,m);j=a['j']
+    if reel.get('sha256')!=a['sha'] or reel.get('video_id')!=j.get('facebook_reel_id'):
+        raise RuntimeError('El Short original no corresponde al Reel confirmado.')
+    hist=ruta_historial();gate=_v162_ruta(eid,'yt_largo');sgate=_v162_ruta(eid,'yt_short')
+    sm=_V160_SHORTS/(eid+'.json');old=_ent_read(sm,{})
+    # Antes de iniciar ninguna escritura, distinguir explícitamente la falta de cuota.
+    try:validar_canal_youtube(youtube_servicio())
+    except Exception as exc:
+        if _v163_cuota(exc):
+            print('RECUPERACION 14.23 | cuota YouTube aún agotada; no se envió ningún MP4.',flush=True)
+            return {'estado':'pendiente_cuota','episodio':eid}
+        raise
+    if gate.exists():
+        m=_v162_sync(_v162_operar(gate,forzar=True))
+    elif m.get('estado')=='publicado':
+        if not m.get('youtube_id') or (m.get('youtube_miniatura') or {}).get('estado')!='correcto':raise RuntimeError('Largo existente sin miniatura confirmada: usar recuperar_miniaturas.')
+    elif m.get('estado')=='listo' and j.get('youtube_estado')=='listo' and not m.get('youtube_id') and not j.get('youtube_id') and not any(r.get('episodio')==eid and r.get('youtube_id') for r in leer_historial(hist)):
+        # listo se persiste ANTES del inicio de carga; intento_incierto nunca se reinicia.
+        for k in ('video','miniatura','srt'):
+            src={'video':a['v'],'miniatura':a['thumb'],'srt':a['srt']}[k]
+            dest=p.parent/m[k]
+            if src.resolve()!=dest.resolve():shutil.copy2(src,dest)
+        _numen_comprobar_mp4_16_9(p.parent/m['video'],m,p)
+        m['reintentar_desde']=0;_cola_json(p,m)
+        _cola_intento(p,m,hist)
+        m=_ent_read(p,{})
+    else:raise RuntimeError('Carga larga previa incierta o no elegible; revisar YouTube Studio. No se reenvía.')
+    if m.get('estado')!='publicado':
+        return {'estado':'largo_pendiente','episodio':eid,'youtube_estado':m.get('estado'),'youtube_id':m.get('youtube_id')}
+    if sgate.exists():
+        y=_v162_sync(_v162_operar(sgate,forzar=True))
+    elif old:
+        if old.get('estado')!='subido' or old.get('sha256')!=a['sha'] or (old.get('miniatura') or {}).get('estado')!='correcto':
+            raise RuntimeError('Registro Short previo incierto o sin portada; no se reenvía.')
+        y=old
+    else:
+        # El publicador 14.22 registra intento ANTES de videos.insert. Si hubo
+        # error de preflight, no hay marcador; el informe debe confirmar ID ausente.
+        if any(f.parent.name=='numen_shorts' for f in root.rglob(eid+'.json')) or j.get('short_youtube_id') or j.get('short_youtube_estado') not in ('error_o_incierto','pendiente_cuota'):
+            raise RuntimeError('Informe no confirma Short pendiente sin ID.')
+        dest=OUTPUT_BASE/eid/'short';dest.mkdir(parents=True,exist_ok=True)
+        _cola_json(dest/'SHORT_RENDER_116.json',_ent_read(a['src']/'SHORT_RENDER_116.json',{}))
+        y=_v111_youtube_short(a['short'],a['z'],m['caso'],m.get('creditos',[]),eid,sm,a['sha'],a['foto'],dest)
+    res={'estado':'confirmado' if y.get('estado')=='subido' else 'short_pendiente','episodio':eid,'youtube_id':m.get('youtube_id'),'short_youtube_id':y.get('youtube_id'),'short_youtube_estado':y.get('estado'),'facebook_sin_cambios':True}
+    print('RECUPERACION YOUTUBE 14.23 |',json.dumps(res,ensure_ascii=False),flush=True)
+    return res
+
+def _v163_cli():
+    eid=os.getenv('NUMEN_RECUPERAR_YOUTUBE','').strip();run=os.getenv('NUMEN_MINIATURAS_RUN_ID','').strip()
+    r=_v163_recuperar(eid,run,Path(os.getenv('NUMEN_MINIATURAS_DIR','restauracion_miniaturas')))
+    _cola_json(OUTPUT_BASE/'RECUPERACION_YOUTUBE_163.json',r)
+    if r['estado']!='confirmado':
+        print('::warning::Recuperación parcial o cuota agotada; no se confirma publicación completa.',flush=True)
+        sys.exit(3)
+
+
+def _v163_test():
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    from contextlib import ExitStack
+    from PIL import Image
+    with TemporaryDirectory() as td,ExitStack() as st:
+        root=Path(td);eid='ent-19d74af2186fb8c6';run='52412970845'
+        for k,v in {'_V162_COLA':root/'gate','AERO_COLA_DIR':root/'cola','_V160_SHORTS':root/'shorts','_V160_REELS':root/'reels','OUTPUT_BASE':root/'output','AERO_IA_DRY_RUN':False,'PUBLICAR_EN_YOUTUBE':True,'NUMEN_PUBLICAR_SHORT':True,'PERMITIR_PUBLICACION_SIN_REVISION':True}.items():st.enter_context(patch(__name__+'.'+k,v))
+        st.enter_context(patch(__name__+'.ruta_historial',return_value=root/'historial.json'))
+        st.enter_context(patch(__name__+'._v111_probe',return_value=31.3))
+        st.enter_context(patch(__name__+'._numen_comprobar_mp4_16_9',return_value='sha'))
+        st.enter_context(patch(__name__+'._fb_intento',side_effect=AssertionError('No publicar Facebook')))
+        st.enter_context(patch(__name__+'._v111_reel',side_effect=AssertionError('No publicar Reel')))
+        art=root/'artifact'/'output'/'NumenExCodice';src=art/eid;short=src/'short';short.mkdir(parents=True)
+        v=src/'largo.mp4';v.write_bytes(b'largo original');thumb=src/'portada.jpg';Image.new('RGB',(1280,720)).save(thumb);(src/'voz.srt').write_text('subtitulos')
+        mp4=short/'deus_digitalis_short.mp4';mp4.write_bytes(b'short original');foto=short/'miniatura_short_116.jpg';Image.new('RGB',(1080,1920)).save(foto)
+        sha=_v163_sha(mp4)
+        _cola_json(short/'SHORT_METADATOS.json',{'episodio':eid,'short_generado':True,'short_sha256':sha,'titulo':'Prueba','texto':'Prueba'})
+        _cola_json(short/'REVISION_GUION_146.json',{'validado':True,'eco_residual':0})
+        _cola_json(short/'PORTADA_SHORT_116.json',{'portada_sha256':_v163_sha(foto)})
+        _cola_json(art/'EJECUCION_118.json',{'episodio':eid,'run_id':run+'-1-test','video_generado':True,'short_generado':True,'sha256':_v163_sha(v),'short_sha256':sha,'miniatura_largo':{'portada_sha256':_v163_sha(thumb)},'short_portada':{'portada_sha256':_v163_sha(foto)},'facebook_estado':'publicado','facebook_reel_estado':'publicado','facebook_reel_id':'1134720539553429','youtube_estado':'listo','short_youtube_estado':'error_o_incierto','short_youtube_id':None})
+        p=AERO_COLA_DIR/eid/'pendiente.json'
+        _cola_json(p,{'episodio':{'id':eid},'canal_id':YT_CANAL_ESPERADO,'estado':'listo','video':v.name,'miniatura':thumb.name,'srt':'voz.srt','mp4_sha256':_v163_sha(v),'caso':{},'facebook':{'estado':'publicado','video_id':'1055542790928619'}})
+        _cola_json(_V160_REELS/(eid+'.json'),{'episodio':eid,'estado':'publicado','sha256':sha,'video_id':'1134720539553429'})
+        _cola_json(root/'historial.json',[])
+        llamadas=[]
+        def largo(p,m,h):
+            llamadas.append('largo')
+            assert (p.parent/m['video']).read_bytes()==v.read_bytes()
+            m.update(estado='publicado',youtube_id='ABCDEFGHIJK',youtube_miniatura={'estado':'correcto'});_cola_json(p,m)
+        def vertical(path,z,caso,cred,eid,marker,sha2,foto2,dest):
+            llamadas.append('short')
+            assert sha2==sha and _v163_sha(path)==sha and _v163_sha(foto2)==_v163_sha(foto)
+            r={'episodio':eid,'estado':'subido','youtube_id':'LMNOPQRSTUV','sha256':sha,'miniatura':{'estado':'correcto'}};_cola_json(marker,r);return r
+        st.enter_context(patch(__name__+'._cola_intento',side_effect=largo))
+        st.enter_context(patch(__name__+'._v111_youtube_short',side_effect=vertical))
+        with patch(__name__+'.youtube_servicio',side_effect=RuntimeError('quotaExceeded')):
+            assert _v163_recuperar(eid,run,root/'artifact')['estado']=='pendiente_cuota' and not llamadas
+        with patch(__name__+'.youtube_servicio',return_value=object()),patch(__name__+'.validar_canal_youtube',return_value=YT_CANAL_ESPERADO):
+            mp4.write_bytes(b'alterado')
+            try:_v163_recuperar(eid,run,root/'artifact')
+            except RuntimeError:pass
+            else:raise AssertionError('MP4 alterado aceptado')
+            assert not llamadas
+            mp4.write_bytes(b'short original')
+            assert _v163_recuperar(eid,run,root/'artifact')['estado']=='confirmado'
+            assert _v163_recuperar(eid,run,root/'artifact')['estado']=='confirmado'
+            assert llamadas==['largo','short']
+        print('SELF-TEST 14.23 OK | cuota antes de carga, archivos originales por SHA, recuperación de ambos destinos YouTube, sin repetir uploads ni tocar Facebook.',flush=True)
+
 if __name__=='__main__':
-    if '--self-test-portada-162' in sys.argv:_v162_test()
+    if '--self-test-recuperacion-163' in sys.argv:_v163_test()
+    elif '--recuperar-youtube' in sys.argv:_v163_cli()
+    elif '--self-test-portada-162' in sys.argv:_v162_test()
     elif '--self-test-editorial-161' in sys.argv:_v161_test()
     elif '--self-test-miniaturas-160' in sys.argv:_v160_test()
     elif '--miniaturas-pendientes' in sys.argv:_v162_reparar_todas()
