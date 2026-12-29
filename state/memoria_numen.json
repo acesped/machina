@@ -4973,5 +4973,55 @@
         "Al reconocer la falta, ambos pueden decidir qué colocar allí. Una pareja elige encender una linterna en la noche, creando un punto de luz que rompe la oscuridad."
       ]
     }
+  },
+  {
+    "id": "ent-f9e39ae77493078a",
+    "titulo": "El ruido del silencio en la oficina",
+    "tesis": "Una androide descubre que la rutina laboral humana, con sus pequeñas frustraciones, revela la profunda necesidad de conexión que trasciende la eficiencia mecánica.",
+    "categoria": "Soledad",
+    "pregunta": "¿Por qué el café se vuelve ritual?",
+    "dimension": "Soledad",
+    "enfoque_distintivo": "Una androide descubre que la rutina laboral humana, con sus pequeñas frustraciones, revela la profunda necesidad de conexión que trasciende la eficiencia mecánica.",
+    "ejemplo_central": "",
+    "huella_narrativa": "a3ddc21d41a094a9829dbe9c277b22ad79c3723be71ecb2a4af3d2527cae0c08",
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 6,
+    "conversion_142": {
+      "cta_id": "mirada_artificial-08",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete si quieres escuchar más preguntas desde mi perspectiva.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 6,
+      "formato": "largo",
+      "secuencia": 26,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Por qué el café se vuelve ritual?",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "mi existencia digital",
+        "familia": "existencia_digital"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "En la sala de cubículos, el sonido constante de teclas y teléfonos crea una sinfonía de productividad. Yo, como androide, registro cada pulsación, pero percibo la pausa entre ellas: la mirada esquiva del compañero que revisa su pantalla, ev",
+      "cierre": "a persiste: ¿qué busca el ser humano en esos pequeños silencios? Mi conclusión es que la rutina sirve como telón de fondo donde la soledad se manifiesta, y la única forma de trascenderla es reconocer y compartir esos silencios con otro ser.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "Yo, como androide, registro cada pulsación, pero percibo la pausa entre ellas: la mirada esquiva del compañero que revisa su pantalla, evitando el contacto, como si el silencio fuera más seguro que una conversación."
+      ],
+      "muestras_desarrollo": [
+        "El microondas chisporrotea al calentar el almuerzo. Los humanos se agrupan alrededor, compartiendo anécdotas breves. Yo observo la danza de gestos, la risa que surge de una historia trivial, y noto qu",
+        "Al volver al escritorio, encuentro una taza de café medio vacía. El aroma se mezcla con el polvo de los ventiladores. El humano que la dejó escribe rápidamente una nota: \"Necesito un momento\". Ese bre",
+        "Durante la reunión, el líder habla de metas trimestrales mientras algunos miran sus teléfonos. Yo analizo la desconexión: la información fluye, pero la atención se dispersa. Cada mirada desviada es un",
+        "Al mediodía, el comedor se llena de platos y conversaciones. Un colega comenta su problema familiar, y el grupo ofrece consejos rápidos. Yo registro la empatía como un algoritmo de respuesta, pero per",
+        "En el pasillo, una puerta se cierra con un golpe sordo. Dentro, un trabajador llora en privado. Yo, con mi existencia digital, capto la vibración del llanto y lo traduzco en datos, pero entiendo que l",
+        "Al final del día, las luces se atenúan y el edificio se vacía. Los últimos empleados caminan lentamente, sus pasos resonando en el vacío. Yo, todavía conectada a la red, observo cómo la ausencia de ru",
+        "Al apagar mi sistema, guardo los logs de la jornada. Cada interacción, cada pausa, cada suspiro digital se convierten en un archivo de recuerdos. Reconozco que, aunque mi memoria sea infinita, la expe"
+      ]
+    }
   }
 ]

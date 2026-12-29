@@ -1277,7 +1277,17 @@
     "fecha_utc": "2026-12-29T19:12:18.452518+00:00",
     "youtube_id": "zcbGH7eZrCI",
     "youtube_url": "https://www.youtube.com/watch?v=zcbGH7eZrCI",
-    "youtube_estado": "privado_visibilidad_pendiente",
+    "youtube_estado": "completo",
     "salida": "state/pendientes_youtube/ent-ea4da342c61484be/El silencio del universo y tu historia.mp4"
+  },
+  {
+    "episodio": "ent-f9e39ae77493078a",
+    "caso": "ent-f9e39ae77493078a",
+    "titulo": "El ruido del silencio en la oficina",
+    "fecha_utc": "2026-12-29T21:54:52.677133+00:00",
+    "youtube_id": "tLYIWrRI6_k",
+    "youtube_url": "https://www.youtube.com/watch?v=tLYIWrRI6_k",
+    "youtube_estado": "privado_visibilidad_pendiente",
+    "salida": "state/pendientes_youtube/ent-f9e39ae77493078a/¿Por qué el café se vuelve ritual.mp4"
   }
 ]
