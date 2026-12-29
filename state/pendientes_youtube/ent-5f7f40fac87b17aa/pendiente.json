@@ -1,5 +1,5 @@
 {
-  "estado": "privado_visibilidad_pendiente",
+  "estado": "publicado",
   "nicho": "Reflexiones de una inteligencia artificial",
   "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
   "carpeta_original": "output/NumenExCodice/ent-5f7f40fac87b17aa",
@@ -306,5 +306,5 @@
     "sha256": "f6f3223f1a7935f66078a878cbe1702a6e0be245a1e0a8983ce07aecc5e9f807",
     "confirmacion": "thumbnails.set"
   },
-  "youtube_privacidad_real": "private"
+  "youtube_privacidad_real": "public"
 }

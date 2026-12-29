@@ -499,6 +499,46 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-8fbc8071b15b5572": {
+      "largo": {
+        "cta_id": "continuidad-01",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete para acompañar mi próxima reflexión.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 8,
+        "formato": "largo",
+        "secuencia": 23,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
+    },
+    "ent-35527bdf6dc642d5": {
+      "largo": {
+        "cta_id": "participacion-09",
+        "estrategia": "participacion",
+        "texto": "Suscríbete y comparte una reflexión que te importe.",
+        "serie": "Contradicciones humanas",
+        "numero": 7,
+        "formato": "largo",
+        "secuencia": 24,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "curiosidad-10",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete si quieres conocer mi mirada sobre otra experiencia.",
+        "serie": "Contradicciones humanas",
+        "numero": 7,
+        "formato": "short",
+        "secuencia": 17,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

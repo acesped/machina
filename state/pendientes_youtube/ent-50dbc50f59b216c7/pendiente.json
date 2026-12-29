@@ -266,10 +266,10 @@
   "formato_mp4": "1920x1080;16:9;SAR1:1",
   "youtube_id": "pGw3c1xpWt8",
   "youtube_miniatura": {
-    "estado": "pendiente_cuota",
     "video_id": "pGw3c1xpWt8",
+    "estado": "correcto",
     "archivo": "miniatura_10_1.jpg",
-    "error_tipo": "HttpError",
+    "bytes": 278170,
     "sha256": "443ca0e3e3dc6ee16dbe6ce52897aac600899f67b2beefdcbb1d690a1dcdfd2e"
   }
 }

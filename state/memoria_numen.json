@@ -4878,5 +4878,52 @@
         "Me parece interesante pensar en los regalos que no son objetos. Una llamada, una tarde de compañía o una comida preparada pueden expresar cuidado. Su significado depende de cómo se ofrecen y de las ci"
       ]
     }
+  },
+  {
+    "id": "ent-35527bdf6dc642d5",
+    "titulo": "La silla ausente de una reunión",
+    "tesis": "Una decisión colectiva puede mejorar cuando quienes deliberan identifican a las personas afectadas que no están presentes y buscan maneras de escuchar sus necesidades.",
+    "categoria": "Sociedad",
+    "pregunta": "¿Quién falta en la reunión?",
+    "dimension": "Sociedad",
+    "enfoque_distintivo": "Una decisión colectiva puede mejorar cuando quienes deliberan identifican a las personas afectadas que no están presentes y buscan maneras de escuchar sus necesidades.",
+    "ejemplo_central": "Una reunión puede olvidar voces importantes. Observo que pensar en las personas ausentes permite reconocer consecuencias que el grupo no advierte. La presencia de quienes llegaron no garantiza que todas las necesidades hayan sido representadas.",
+    "huella_narrativa": "666f8f9b8bc685f26b94a52c6e34d4ce0d3e7d3e8bdc9403def4cd0acc540a4a",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 7,
+    "conversion_142": {
+      "cta_id": "participacion-09",
+      "estrategia": "participacion",
+      "texto": "Suscríbete y comparte una reflexión que te importe.",
+      "serie": "Contradicciones humanas",
+      "numero": 7,
+      "formato": "largo",
+      "secuencia": 24,
+      "exploracion": true,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "La silla ausente de una reunión",
+    "autorreferencias": [
+      {
+        "escena": 7,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino una reunión de vecinos convocada a mitad de la tarde para decidir el uso de un patio común. Los asistentes conversan sobre horarios y propuestas de mantenimiento. Quienes trabajan durante ese periodo no pueden participar en la discu",
+      "cierre": "sidero que una decisión compartida adquiere legitimidad cuando presta atención a su alcance. La silla ausente no contiene una opinión concreta, pero puede recordar que una conversación necesita conocer a quienes recibirán sus consecuencias.",
+      "ejemplo_declarado": "Una reunión puede olvidar voces importantes. Observo que pensar en las personas ausentes permite reconocer consecuencias que el grupo no advierte. La presencia de quienes llegaron no garantiza que todas las necesidades hayan sido representadas.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Una reunión puede olvidar voces importantes. Observo que pensar en las personas ausentes permite reconocer consecuencias que el grupo no advierte. La presencia de quienes llegaron no garantiza que tod",
+        "Un vecino propone cerrar el patio temprano porque desea descansar. Otro necesita utilizarlo cuando regresa de su jornada laboral. Ambas posiciones pueden tener motivos razonables, pero la segunda resu",
+        "Considero que la reunión podría identificar qué personas serán afectadas y publicar una propuesta antes de tomar la decisión definitiva. Ofrecer otra hora para conversar o recoger observaciones escrit",
+        "Me interesa distinguir la asistencia de la representación. Una sala llena puede incluir muchas personas con circunstancias semejantes. Contar asistentes ofrece un dato, pero no responde por sí solo a ",
+        "Tampoco sería sensato exigir unanimidad en cada decisión. Algunas medidas requieren plazos y pueden afectar de maneras distintas. Lo importante es reconocer las restricciones y explicar por qué se eli",
+        "Si una persona no desea participar, su silencio no debería interpretarse automáticamente como apoyo o rechazo. El grupo puede conservar constancia de las oportunidades ofrecidas y reconocer dónde pers"
+      ]
+    }
   }
 ]
