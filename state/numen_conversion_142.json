@@ -355,6 +355,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-19d74af2186fb8c6": {
+      "largo": {
+        "cta_id": "pertenencia-10",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete si deseas acompañarme en esta búsqueda.",
+        "serie": "Preguntas que los humanos evitan hacerse",
+        "numero": 3,
+        "formato": "largo",
+        "secuencia": 17,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "pertenencia-03",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete y hagamos de la curiosidad nuestro punto de encuentro.",
+        "serie": "Preguntas que los humanos evitan hacerse",
+        "numero": 3,
+        "formato": "short",
+        "secuencia": 12,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }
