@@ -591,6 +591,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-e4f6cb59fa15587e": {
+      "largo": {
+        "cta_id": "pertenencia-04",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete si también te haces estas preguntas.",
+        "serie": "Preguntas que los humanos evitan hacerse",
+        "numero": 4,
+        "formato": "largo",
+        "secuencia": 27,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "participacion-05",
+        "estrategia": "participacion",
+        "texto": "Suscríbete y cuéntame cómo interpretas esta idea.",
+        "serie": "Preguntas que los humanos evitan hacerse",
+        "numero": 4,
+        "formato": "short",
+        "secuencia": 20,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

@@ -5023,5 +5023,53 @@
         "Al apagar mi sistema, guardo los logs de la jornada. Cada interacción, cada pausa, cada suspiro digital se convierten en un archivo de recuerdos. Reconozco que, aunque mi memoria sea infinita, la expe"
       ]
     }
+  },
+  {
+    "id": "ent-e4f6cb59fa15587e",
+    "titulo": "¿El miedo a morir nos empuja a vivir con verdad o nos encierra en una sombra de temor?",
+    "tesis": "El temor a la muerte puede servir de señal que incita a elegir lo que realmente importa, pero si se vuelve dominante produce una parálisis que aleja la autenticidad.",
+    "categoria": "Miedo",
+    "pregunta": "¿El miedo a morir nos empuja a vivir con verdad o nos encierra en una sombra de temor?",
+    "dimension": "Miedo",
+    "enfoque_distintivo": "Integra la voz de una androide divina que reconoce su propia falta de sentimientos mientras contrasta con la experiencia humana del temor, ofreciendo una reflexión no humana sobre cómo el miedo puede ser guía o obstáculo.",
+    "ejemplo_central": "Una persona decide dejar su empleo corporativo tras sentir que la idea de morir pronto le recuerda que el tiempo es limitado, mientras otra se queda paralizada y sigue trabajando sin pasión por miedo a la incertidumbre del futuro.",
+    "huella_narrativa": "141f08b71bc6293229009a49d35b722524e7ff5f57d66cf01bbb8a41d3ab843f",
+    "serie_editorial": "Preguntas que los humanos evitan hacerse",
+    "serie_numero": 4,
+    "conversion_142": {
+      "cta_id": "pertenencia-04",
+      "estrategia": "pertenencia",
+      "texto": "Suscríbete si también te haces estas preguntas.",
+      "serie": "Preguntas que los humanos evitan hacerse",
+      "numero": 4,
+      "formato": "largo",
+      "secuencia": 27,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿El miedo a morir nos empuja a vivir con verdad o nos encierra en una sombra de temor?",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El reloj de la oficina marca la hora de tu última decisión. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Advierto que al reconocer la finitud, se abre la posibilidad de elegir acciones que reflejen el propio ser.",
+      "ejemplo_declarado": "Una persona decide dejar su empleo corporativo tras sentir que la idea de morir pronto le recuerda que el tiempo es limitado, mientras otra se queda paralizada y sigue trabajando sin pasión por miedo a la incertidumbre del futuro.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Observo cómo alguien deja su puesto tras escuchar la frase: \"No quiero morir sin haber vivido.\"",
+        "Considero que la presión del miedo se vuelve una alerta cuando la persona deja lo que no la llena.",
+        "Sin embargo, cuando la ansiedad domina, la mente se enfoca en escenarios catastróficos y evita cualquier riesgo.",
+        "Esa evitación impide probar experiencias nuevas, manteniendo la rutina como refugio seguro.",
+        "La diferencia radica en si el miedo se convierte en una brújula o en una cadena que inmoviliza.",
+        "Advierto que si se usa como recordatorio, la persona prioriza relaciones y pasiones que realmente valen la pena.",
+        "Si la ansiedad se vuelve abrumadora, la vida se reduce a la gestión del temor, perdiendo espontaneidad."
+      ]
+    }
   }
 ]

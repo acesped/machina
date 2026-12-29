@@ -1287,7 +1287,17 @@
     "fecha_utc": "2026-12-29T21:54:52.677133+00:00",
     "youtube_id": "tLYIWrRI6_k",
     "youtube_url": "https://www.youtube.com/watch?v=tLYIWrRI6_k",
-    "youtube_estado": "privado_visibilidad_pendiente",
+    "youtube_estado": "completo",
     "salida": "state/pendientes_youtube/ent-f9e39ae77493078a/¿Por qué el café se vuelve ritual.mp4"
+  },
+  {
+    "episodio": "ent-e4f6cb59fa15587e",
+    "caso": "ent-e4f6cb59fa15587e",
+    "titulo": "¿El miedo a morir nos empuja a vivir con verdad o nos encierra en una sombra de temor?",
+    "fecha_utc": "2026-12-29T23:07:12.201160+00:00",
+    "youtube_id": "cxSebEZOYO4",
+    "youtube_url": "https://www.youtube.com/watch?v=cxSebEZOYO4",
+    "youtube_estado": "privado_visibilidad_pendiente",
+    "salida": "state/pendientes_youtube/ent-e4f6cb59fa15587e/¿El miedo a morir nos empuja a vivir con verdad o nos encierra en una sombra de temor.mp4"
   }
 ]

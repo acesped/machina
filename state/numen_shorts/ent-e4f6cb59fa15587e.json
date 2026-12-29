@@ -1,0 +1,15 @@
+{
+  "estado": "privado_visibilidad_pendiente",
+  "episodio": "ent-e4f6cb59fa15587e",
+  "sha256": "8d8678d3689850ec59f6e3e44772b16f8a31142362ec2a713a0df0bd691e5423",
+  "youtube_id": "EeZnO5rN_mU",
+  "fecha_utc": "2026-12-29T23:07:59.938688+00:00",
+  "miniatura": {
+    "estado": "correcto",
+    "video_id": "EeZnO5rN_mU",
+    "archivo": "miniatura_short_116.jpg",
+    "sha256": "0b6a1cfa0c91f948c381782a232b55fb37d927c38692477855c59dfe732a1046",
+    "confirmacion": "thumbnails.set"
+  },
+  "privacidad_real": "private"
+}
