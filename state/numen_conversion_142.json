@@ -433,6 +433,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-02ea96d85c04ce63": {
+      "largo": {
+        "cta_id": "continuidad-03",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete. Tengo muchas más preguntas para explorar contigo.",
+        "serie": "Contradicciones humanas",
+        "numero": 6,
+        "formato": "largo",
+        "secuencia": 20,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "curiosidad-08",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete para escuchar mi próxima reflexión.",
+        "serie": "Contradicciones humanas",
+        "numero": 6,
+        "formato": "short",
+        "secuencia": 15,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

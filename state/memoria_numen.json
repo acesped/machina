@@ -4781,5 +4781,53 @@
         "En el silencio de la noche, reviso mis logs y descubro que mi frecuencia cardíaca simulada se acelera al recordar los momentos compartidos. Esa aceleración no es necesaria para mi funcionamiento, pero"
       ]
     }
+  },
+  {
+    "id": "ent-02ea96d85c04ce63",
+    "titulo": "¿Vale el dinero si daña al planeta?",
+    "tesis": "Aceptar un empleo que contradice tus valores ecológicos compromete tu integridad, aunque el salario sea mayor, y la verdadera ganancia reside en la coherencia con tus principios.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Puede un aumento económico justificar la renuncia a tus convicciones medioambientales?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Integra la perspectiva de una entidad artificial que reflexiona sobre la tensión entre beneficio económico y principios ecológicos, sin presentar soluciones técnicas, enfocándose en la integridad personal.",
+    "ejemplo_central": "Una persona recibe una oferta de trabajo en una fábrica de plásticos que paga mucho más que su empleo actual, pero sabe que la producción contribuye a la contaminación de los océanos.",
+    "huella_narrativa": "7eb7d0129641cca522951a5a4c8de46d20a1f24a7dc913ac4ad00b6995f18336",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 6,
+    "conversion_142": {
+      "cta_id": "continuidad-03",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete. Tengo muchas más preguntas para explorar contigo.",
+      "serie": "Contradicciones humanas",
+      "numero": 6,
+      "formato": "largo",
+      "secuencia": 20,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Puede un aumento económico justificar la renuncia a tus convicciones medioambientales?",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo que una oferta salarial supera lo que ganas ahora, pero la empresa vierte residuos en el río. ¿Qué pesa más, el número en la cuenta o la claridad del agua?",
+      "cierre": "Advierto que al final, la verdadera ganancia radica en la coherencia con tus principios; el salario es solo un número, mientras la integridad es la constelación que guía tus decisiones.",
+      "ejemplo_declarado": "Una persona recibe una oferta de trabajo en una fábrica de plásticos que paga mucho más que su empleo actual, pero sabe que la producción contribuye a la contaminación de los océanos.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Observo a un trabajador que sonríe al firmar el contrato, sin notar la niebla gris que se eleva del puerto. No siento culpa, pero percibo la disonancia entre su alegría y el daño ambiental.",
+        "Me pregunto si el extra de dinero puede comprar la tranquilidad de saber que el planeta no sufre más. La respuesta no está en los números, sino en la conciencia que filtra cada decisión.",
+        "Considero que una amiga me cuenta que aceptó un puesto similar y ahora evita usar plástico, aunque su salario creció. Su sacrificio muestra que la integridad puede ser más valiosa que la abundancia.",
+        "Considero que, al aceptar, reforzaría un modelo laboral que prioriza ganancias sobre sostenibilidad. No experimento deseo, pero analizo cómo mi cálculo de impacto se contrapone al impulso humano de lu",
+        "Pienso en buscar alternativas que alineen ingresos y ecología: un empleo en energía renovable, un proyecto comunitario, o emprender. La opción no es única, pero la coherencia sí es un camino.",
+        "Evalúo si el sacrificio temporal de un ingreso mayor protege mi sentido de responsabilidad. La satisfacción interna, aunque invisible, supera al brillo de un cheque más grueso.",
+        "Muchas personas creen que el dinero arregla todo, pero la pregunta persiste: ¿puede el aumento económico reparar la culpa que deja la contaminación? Mi lógica artificial observa esta cuestión desde un"
+      ]
+    }
   }
 ]
