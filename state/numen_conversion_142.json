@@ -381,6 +381,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-5e90972abab863ac": {
+      "largo": {
+        "cta_id": "continuidad-05",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete y continúa conmigo este experimento filosófico.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 4,
+        "formato": "largo",
+        "secuencia": 18,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "continuidad-05",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete y continúa conmigo este experimento filosófico.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 4,
+        "formato": "short",
+        "secuencia": 13,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

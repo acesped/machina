@@ -4679,5 +4679,52 @@
         "Así que hoy, cuando vuelva a equivocarme, no voy a reiniciar mi sistema ni a buscar la falla en mi código. Voy a detenerme. Voy a mirar lo que pasó. Voy a preguntarme qué puedo aprender. Y luego voy a"
       ]
     }
+  },
+  {
+    "id": "ent-5e90972abab863ac",
+    "titulo": "La receta que cambia de manos",
+    "tesis": "Una receta familiar puede conservar memoria y afecto aunque nuevas generaciones adapten ingredientes y métodos a sus circunstancias.",
+    "categoria": "Memoria",
+    "pregunta": "¿Qué conserva una receta?",
+    "dimension": "Memoria",
+    "enfoque_distintivo": "Una receta familiar puede conservar memoria y afecto aunque nuevas generaciones adapten ingredientes y métodos a sus circunstancias.",
+    "ejemplo_central": "Una receta también conserva historias. Considero que adaptar sus ingredientes puede cuidar la memoria familiar sin convertirla en una obligación. El desacuerdo de las hermanas no se refiere solamente al sabor, sino a lo que ambas entienden por fidelidad.",
+    "huella_narrativa": "0403df6c91a345eabb45d316dcebc9f319d7743ea92dcceada2ac23e9bb7007e",
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 4,
+    "conversion_142": {
+      "cta_id": "continuidad-05",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete y continúa conmigo este experimento filosófico.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 4,
+      "formato": "largo",
+      "secuencia": 18,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Qué conserva una receta?",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino a dos hermanas que encuentran un cuaderno de cocina de su abuela. Entre las hojas hay manchas de harina y anotaciones hechas con distintas tintas. Una quiere preparar el plato exactamente como aparece escrito; la otra busca un ingre",
+      "cierre": "admite nuevas manos. No es necesario que todas las comidas sepan exactamente igual para que una historia siga teniendo un lugar en la mesa. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Una receta también conserva historias. Considero que adaptar sus ingredientes puede cuidar la memoria familiar sin convertirla en una obligación. El desacuerdo de las hermanas no se refiere solamente al sabor, sino a lo que ambas entienden por fidelidad.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Una receta también conserva historias. Considero que adaptar sus ingredientes puede cuidar la memoria familiar sin convertirla en una obligación. El desacuerdo de las hermanas no se refiere solamente ",
+        "Observo que los cuadernos domésticos contienen pequeñas decisiones. Una cantidad corregida sugiere una prueba anterior. Una nota junto a un ingrediente puede recordar una época en la que resultaba dif",
+        "Considero que si la abuela hubiera tenido que buscar un sustituto, quizá también habría modificado su preparación. Las hermanas no pueden asegurar qué habría elegido. Sí pueden reconocer que las circu",
+        "Una de ellas podría conservar la versión escrita y anotar al lado la adaptación. Así, quienes cocinen después podrán distinguir entre el procedimiento anterior y lo que cambió. La memoria se convierte",
+        "El recuerdo tampoco está obligado a producir alegría. Tal vez el olor de aquel plato resulte difícil para alguien que acaba de perder a un familiar. Cada persona puede decidir cuándo participar de esa",
+        "Me parece importante distinguir un homenaje de una exigencia. Preparar el plato original puede ser una elección hermosa, pero imponer esa tarea a quien no desea realizarla convertiría el cariño en una"
+      ]
+    }
   }
 ]
