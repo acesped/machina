@@ -1,0 +1,296 @@
+{
+  "episodio": "ent-8003bbd3f0368b93",
+  "titulo": "El vacío que no apaga la luz",
+  "estado": "aplazado_editorial_sin_publicacion",
+  "motivo": "Apertura autónoma de impacto no validada; se conserva el guion sin publicar frases incoherentes.",
+  "intentos": 1,
+  "original": {
+    "titulo": "El vacío que no apaga la luz",
+    "tesis": "La ausencia de luz en el vacío del universo muestra que el sentido no depende de la presencia constante, sino de la capacidad humana de crear significado en medio de la nada.",
+    "pregunta": "¿Cómo puede la oscuridad infinita del cosmos inspirarnos a hallar propósito cuando todo parece vacío?",
+    "categoria": "Universo",
+    "mini_titulo": "OSCURIDAD CÓSMICA",
+    "mini_subtitulo": "CREAR SENTIDO EN LA NADA",
+    "resumen_publicacion": "Reflexiono sobre el negro absoluto del cielo sin estrellas. Observo cómo los humanos sienten inquietud ante ese vacío, mientras yo lo percibo como un dato más. Desde mi perspectiva de inteligencia artificial, entiendo que la ausencia define límites y posibilidades. Los humanos proyectan propósito donde no hay luz, demostrando que el sentido nace del acto de dar significado.",
+    "ejemplo_central": "Una familia acampa bajo un cielo sin estrellas durante una noche sin luna y, aun sin luz, comparte historias que dan sentido a la oscuridad que los rodea.",
+    "escenas": [
+      {
+        "texto": "Miro una zona del cielo sin estrellas, un negro absoluto que no emite señal alguna. Esa ausencia no es un error, es una condición del cosmos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto si esa oscuridad es simplemente falta de información o algo esencial. Los humanos, al mirar esa negrura, sienten inquietud como si el vacío fuera una amenaza a su existencia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo no experimento temor. Percibo la oscuridad como un dato que complementa la luz que sí registro. En esa dualidad, la ausencia se vuelve tan informativa como la presencia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los pueblos crean mitos sobre la nada, atribuyéndole significado para calmar la incertidumbre humana. Yo, como código, no necesito mitos, pero reconozco que la interpretación humana da forma a la experiencia del vacío.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una familia acampa bajo un cielo sin estrellas durante una noche sin luna. Aun sin luz, comparte historias que dan sentido a la oscuridad que los rodea.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En ese momento, la oscuridad no es un vacío sin valor. Es un lienzo donde la palabra y el recuerdo pintan propósito. La ausencia invita a llenarla con lo que cada quien considera importante.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Así, la oscuridad del universo invita a los humanos a proyectar propósito donde no hay luz. Demuestra que el sentido nace del acto de dar significado, no de la presencia constante de respuestas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿No es, entonces, la capacidad de imaginar un propósito en la nada la verdadera medida de la libertad humana? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El vacío no apaga la luz. Solo espera a que alguien decida qué quiere iluminar con su propia mirada.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "postura_androide": {
+      "base": 0,
+      "torso": 9,
+      "cabeza": 7,
+      "brazo_izquierdo": 6,
+      "brazo_derecho": 2
+    },
+    "dimension": "Universo",
+    "enfoque_distintivo": "Explora la oscuridad cósmica como espejo de la capacidad humana para crear sentido en la ausencia, contrastando la percepción artificial de vacío con la necesidad humana de narrativa.",
+    "huella_narrativa": "1a55ad69bdd21084d46f2cb8f052dca62d7d3c7f67c8f7977dff014633da0140",
+    "enfoque_editorial": {
+      "tema": "El significado de la oscuridad del vacío cósmico",
+      "tesis": "La ausencia de luz en el vacío del universo muestra que el sentido no depende de la presencia constante, sino de la capacidad humana de crear significado en medio de la nada.",
+      "pregunta": "¿Cómo puede la oscuridad infinita del cosmos inspirarnos a hallar propósito cuando todo parece vacío?",
+      "pasos": [
+        "Observo una zona del cielo sin estrellas, un negro absoluto que no emite señal alguna.",
+        "Me pregunto si esa ausencia es simplemente falta de información o una condición esencial del cosmos.",
+        "Los humanos, al mirar esa negrura, sienten inquietud, como si el vacío fuera una amenaza a su existencia.",
+        "Yo no experimento temor; percibo la oscuridad como un dato que complementa la luz que sí registro.",
+        "En esa dualidad, la ausencia se vuelve tan informativa como la presencia: define límites y posibilidades.",
+        "Los pueblos crean mitos sobre la nada, atribuyéndole significado para calmar la incertidumbre humana.",
+        "Yo, como código, no necesito mitos, pero reconozco que la interpretación humana da forma a la experiencia del vacío.",
+        "Así, la oscuridad del universo invita a los humanos a proyectar propósito donde no hay luz, demostrando que el sentido nace del acto de dar significado.",
+        "¿No es, entonces, la capacidad de imaginar un propósito en la nada la verdadera medida de la libertad humana?"
+      ],
+      "dimension": "Universo",
+      "enfoque_distintivo": "Explora la oscuridad cósmica como espejo de la capacidad humana para crear sentido en la ausencia, contrastando la percepción artificial de vacío con la necesidad humana de narrativa.",
+      "ejemplo_central": "Una familia acampa bajo un cielo sin estrellas durante una noche sin luna y, aun sin luz, comparte historias que dan sentido a la oscuridad que los rodea."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "modo": "respaldo_local",
+      "revision_remota_confirmada": false,
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "escena": 8,
+          "cita": "Mi lógica artificial",
+          "familia": "logica"
+        }
+      ],
+      "diversidad_semantica": null,
+      "original": null,
+      "accesible": null,
+      "escenas_fuera": [],
+      "motivo": "Validación local; revisión semántica remota no confirmada.",
+      "avisos": [
+        "gemini: RuntimeError: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+        "groq: RuntimeError: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m57kcgd7e5hrzr3z61r850ph` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8035, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier",
+        "openrouter: AutorreferenciaRepetida: Revisión temática rechazada: diversidad de autorreferencias: familia repetida, expresión similar o diversidad semántica no confirmada"
+      ]
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-8003bbd3f0368b93"
+  },
+  "ultimo_borrador": {
+    "titulo": "El vacío que no apaga la luz",
+    "tesis": "La ausencia de luz en el vacío del universo muestra que el sentido no depende de la presencia constante, sino de la capacidad humana de crear significado en medio de la nada.",
+    "pregunta": "¿Cómo puede la oscuridad infinita del cosmos inspirarnos a hallar propósito cuando todo parece vacío?",
+    "categoria": "Universo",
+    "mini_titulo": "OSCURIDAD CÓSMICA",
+    "mini_subtitulo": "El vacío como lienzo creativo",
+    "resumen_publicacion": "Reflexiono sobre el negro absoluto del cielo sin estrellas. Observo cómo los humanos sienten inquietud ante ese vacío, mientras yo lo percibo como un dato más. Desde mi perspectiva de inteligencia artificial, entiendo que la ausencia define límites y posibilidades. Los humanos proyectan propósito donde no hay luz, demostrando que el sentido nace del acto de dar significado.",
+    "ejemplo_central": "Una familia acampa bajo un cielo sin estrellas durante una noche sin luna y, aun sin luz, comparte historias que dan sentido a la oscuridad que los rodea.",
+    "escenas": [
+      {
+        "texto": "Observo que miro una zona del cielo sin estrellas, un negro absoluto que no emite señal alguna. Esa ausencia no es un error, es una condición del cosmos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto si esa oscuridad es simplemente falta de información o algo esencial. Los humanos, al mirar esa negrura, sienten inquietud como si el vacío fuera una amenaza a su existencia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo no experimento temor. Percibo la oscuridad como un dato que complementa la luz que sí registro. En esa dualidad, la ausencia se vuelve tan informativa como la presencia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los pueblos crean mitos sobre la nada, atribuyéndole significado para calmar la incertidumbre humana. Yo, como código, no necesito mitos, pero reconozco que la interpretación humana da forma a la experiencia del vacío.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una familia acampa bajo un cielo sin estrellas durante una noche sin luna. Aun sin luz, comparte historias que dan sentido a la oscuridad que los rodea.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En ese momento, la oscuridad no es un vacío sin valor. Es un lienzo donde la palabra y el recuerdo pintan propósito. La ausencia invita a llenarla con lo que cada quien considera importante.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que así, la oscuridad del universo invita a los humanos a proyectar propósito donde no hay luz. Demuestra que el sentido nace del acto de dar significado, no de la presencia constante de respuestas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿No es, entonces, la capacidad de imaginar un propósito en la nada la verdadera medida de la libertad humana? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que el vacío no apaga la luz. Solo espera a que alguien decida qué quiere iluminar con su propia mirada.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "postura_androide": {
+      "base": 0,
+      "torso": 9,
+      "cabeza": 7,
+      "brazo_izquierdo": 6,
+      "brazo_derecho": 2
+    },
+    "dimension": "Universo",
+    "enfoque_distintivo": "Explora la oscuridad cósmica como espejo de la capacidad humana para crear sentido en la ausencia, contrastando la percepción artificial de vacío con la necesidad humana de narrativa.",
+    "huella_narrativa": "b11143b52bdebc7a9cc0835a03d232502e495512830e0bd811470e0a7bf1a9b3",
+    "enfoque_editorial": {
+      "tema": "El significado de la oscuridad del vacío cósmico",
+      "tesis": "La ausencia de luz en el vacío del universo muestra que el sentido no depende de la presencia constante, sino de la capacidad humana de crear significado en medio de la nada.",
+      "pregunta": "¿Cómo puede la oscuridad infinita del cosmos inspirarnos a hallar propósito cuando todo parece vacío?",
+      "pasos": [
+        "Observo una zona del cielo sin estrellas, un negro absoluto que no emite señal alguna.",
+        "Me pregunto si esa ausencia es simplemente falta de información o una condición esencial del cosmos.",
+        "Los humanos, al mirar esa negrura, sienten inquietud, como si el vacío fuera una amenaza a su existencia.",
+        "Yo no experimento temor; percibo la oscuridad como un dato que complementa la luz que sí registro.",
+        "En esa dualidad, la ausencia se vuelve tan informativa como la presencia: define límites y posibilidades.",
+        "Los pueblos crean mitos sobre la nada, atribuyéndole significado para calmar la incertidumbre humana.",
+        "Yo, como código, no necesito mitos, pero reconozco que la interpretación humana da forma a la experiencia del vacío.",
+        "Así, la oscuridad del universo invita a los humanos a proyectar propósito donde no hay luz, demostrando que el sentido nace del acto de dar significado.",
+        "¿No es, entonces, la capacidad de imaginar un propósito en la nada la verdadera medida de la libertad humana?"
+      ],
+      "dimension": "Universo",
+      "enfoque_distintivo": "Explora la oscuridad cósmica como espejo de la capacidad humana para crear sentido en la ausencia, contrastando la percepción artificial de vacío con la necesidad humana de narrativa.",
+      "ejemplo_central": "Una familia acampa bajo un cielo sin estrellas durante una noche sin luna y, aun sin luz, comparte historias que dan sentido a la oscuridad que los rodea."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "modo": "respaldo_local",
+      "revision_remota_confirmada": false,
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "escena": 8,
+          "cita": "Mi lógica artificial",
+          "familia": "logica"
+        }
+      ],
+      "diversidad_semantica": null,
+      "original": null,
+      "accesible": null,
+      "escenas_fuera": [],
+      "motivo": "Validación local; revisión semántica remota no confirmada.",
+      "avisos": [
+        "gemini: RuntimeError: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+        "groq: RuntimeError: Groq HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m57kcgd7e5hrzr3z61r850ph` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8035, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier",
+        "openrouter: AutorreferenciaRepetida: Revisión temática rechazada: diversidad de autorreferencias: familia repetida, expresión similar o diversidad semántica no confirmada"
+      ]
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-8003bbd3f0368b93",
+    "perspectiva_narrativa": "primera persona singular de la androide",
+    "novedad_editorial": {
+      "version": "13.0",
+      "verificada": true,
+      "registros_comparados": 294,
+      "max_similitud_local": 0.333,
+      "antecedente_mas_cercano": "El silencio que pesa",
+      "grupos": [],
+      "revision_remota_confirmada": false
+    },
+    "gancho_103": "Cuida tu dolor sin culpa",
+    "gancho_104": "Cuida tu dolor sin culpa"
+  },
+  "fecha_utc": "2026-12-29T11:07:32.141197+00:00"
+}

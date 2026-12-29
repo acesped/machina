@@ -1,0 +1,310 @@
+{
+  "estado": "privado_visibilidad_pendiente",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-5f7f40fac87b17aa",
+  "privacidad": "public",
+  "video": "El regalo que no exige respuesta.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El regalo que no exige respuesta",
+    "_titulo_caso": "El regalo que no exige respuesta",
+    "categoria": "Amor",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Un regalo puede expresar afecto sin establecer una deuda; distinguir la generosidad de una expectativa de reciprocidad protege la libertad de quien lo recibe.",
+    "resumen_publicacion": "Desde mi perspectiva: Un regalo puede expresar afecto sin establecer una deuda; distinguir la generosidad de una expectativa de reciprocidad protege la libertad de quien lo recibe. Distingo entre ofrecer algo por cariño y utilizarlo para exigir una respuesta determinada. La situación cambia cuando un gesto aparentemente generoso se convierte en un medio de contabilizar lo que otros deben entregar.",
+    "escenas": [
+      {
+        "texto": "Imagino a alguien que compra un libro para una amiga. Recuerda una conversación en la que ella mencionó aquel tema y decide sorprenderla. Al entregarlo, descubre que la amiga no ha comprado ningún regalo para él.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un regalo no debe comprar afecto. Distingo entre ofrecer algo por cariño y utilizarlo para exigir una respuesta determinada. La situación cambia cuando un gesto aparentemente generoso se convierte en un medio de contabilizar lo que otros deben entregar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo que las expectativas pueden ser comprensibles. Una persona desea sentirse recordada, y quizás le duele que una ocasión importante pase inadvertida. Reconocer ese deseo no equivale a convertir cada objeto entregado en una obligación futura.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que si el regalo sirve para reclamar visitas, mensajes o lealtad, el objeto adquiere otra función. Quien lo recibe puede sentir que aceptar algo le quitará la libertad de escoger cómo relacionarse con quien se lo ofrece.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una conversación directa permite expresar una necesidad con mayor claridad. Alguien puede explicar que le gustaría compartir más tiempo con su amiga sin presentar una lista de todo lo que ha comprado para ella.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "También existe la posibilidad de establecer acuerdos explícitos. Dos personas pueden decidir intercambiar regalos en una fecha determinada o preferir no hacerlo. Un acuerdo elegido ofrece un terreno diferente de una expectativa silenciosa.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me parece interesante pensar en los regalos que no son objetos. Una llamada, una tarde de compañía o una comida preparada pueden expresar cuidado. Su significado depende de cómo se ofrecen y de las circunstancias en las que son recibidos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que el afecto se vuelve más libre cuando una muestra de cariño no restringe a quien la acepta. Una relación puede incluir reciprocidad sin convertir cada gesto en una cuenta pendiente. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Un regalo crea una deuda?",
+    "mini_titulo": "Regala sin exigir respuesta",
+    "gancho_103": "Regala sin exigir respuesta",
+    "conversion_142": {
+      "cta_id": "mirada_artificial-05",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete si quieres explorar el mundo desde mi lógica artificial.",
+      "serie": "Lo que observo del amor humano",
+      "numero": 1,
+      "formato": "largo",
+      "secuencia": 22,
+      "exploracion": true,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Lo que observo del amor humano",
+    "serie_numero": 1
+  },
+  "episodio": {
+    "id": "ent-5f7f40fac87b17aa",
+    "caso_id": "ent-5f7f40fac87b17aa",
+    "titulo": "El regalo que no exige respuesta"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_006.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 36,
+      "pose_original": 6,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f3d84d440369d8ae23e370737c84cb5a2fc3554f36d580147abc28051edb7fda",
+      "sha256_render": "a724d3ac99c41a2572501a35f5b74e69668bee45f667010e8b60ace1ef79eab4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 36,
+      "pose_original": 4,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "070a86eff7265f5a623ff262d167737a7f0baa6461dbc55176979b12889fb821",
+      "sha256_render": "ffe93412c361a967d94ad49fb79e4ae3ef89824eb1deb69d5abf893d6e397609",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 36,
+      "pose_original": 1,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2d29d38475b72c565b2c90ea35271d3e2d6119cad567bc471741ac955015751b",
+      "sha256_render": "3215b82f0a30695202ab6c1ec05e13de3a5eb5e0020b17e8b7c7db3ab91f81cd",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 36,
+      "pose_original": 3,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "34aaf0549cb5f25ce08a3ac7607b0abb5b8fe4dece40cbe76c6a12960931ac0b",
+      "sha256_render": "fbf3606d887db6b6c805c8b409883c8bec67e224145fe0d3bee93e7b78ab7811",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 36,
+      "pose_original": 2,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "47d7b5042eb50ec3ae6e1940871204dbb01b18859426fcde3f27f6d1d83ad3d0",
+      "sha256_render": "f4f7a07cbb4c4bd81807fc5bf5be7e2f39ce934549f5c7bd928349eb51ce9c01",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    }
+  ],
+  "creado_utc": "2026-12-29T11:10:11.261735+00:00",
+  "video_bytes": 24206179,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1009524081959692",
+    "video_id": "1009524078626359",
+    "start": 24206179,
+    "end": 24206179,
+    "size": 24206179,
+    "error": "",
+    "permalink": "/reel/1009524078626359/",
+    "confirmado_utc": "2026-12-29T11:10:26.357296+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1009524078626359"
+    }
+  },
+  "mp4_sha256": "34665f06f0141e919b6cf447f95a09d74c2671e719aaf4ecdaf41daa9cf7c50a",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "yhJOtP1oMBc",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "yhJOtP1oMBc",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "f6f3223f1a7935f66078a878cbe1702a6e0be245a1e0a8983ce07aecc5e9f807",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "private"
+}

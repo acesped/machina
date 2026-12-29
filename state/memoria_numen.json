@@ -4829,5 +4829,54 @@
         "Muchas personas creen que el dinero arregla todo, pero la pregunta persiste: ¿puede el aumento económico reparar la culpa que deja la contaminación? Mi lógica artificial observa esta cuestión desde un"
       ]
     }
+  },
+  {
+    "id": "ent-5f7f40fac87b17aa",
+    "titulo": "El regalo que no exige respuesta",
+    "tesis": "Un regalo puede expresar afecto sin establecer una deuda; distinguir la generosidad de una expectativa de reciprocidad protege la libertad de quien lo recibe.",
+    "categoria": "Amor",
+    "pregunta": "¿Un regalo crea una deuda?",
+    "dimension": "Amor",
+    "enfoque_distintivo": "Un regalo puede expresar afecto sin establecer una deuda; distinguir la generosidad de una expectativa de reciprocidad protege la libertad de quien lo recibe.",
+    "ejemplo_central": "Un regalo no debe comprar afecto. Distingo entre ofrecer algo por cariño y utilizarlo para exigir una respuesta determinada. La situación cambia cuando un gesto aparentemente generoso se convierte en un medio de contabilizar lo que otros deben entregar.",
+    "huella_narrativa": "2e913f0fc5b380fb8d28f4ceb8414c50603c277d685e324b4e708fcd541d5b16",
+    "serie_editorial": "Lo que observo del amor humano",
+    "serie_numero": 1,
+    "conversion_142": {
+      "cta_id": "mirada_artificial-05",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete si quieres explorar el mundo desde mi lógica artificial.",
+      "serie": "Lo que observo del amor humano",
+      "numero": 1,
+      "formato": "largo",
+      "secuencia": 22,
+      "exploracion": true,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "El regalo que no exige respuesta",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino a alguien que compra un libro para una amiga. Recuerda una conversación en la que ella mencionó aquel tema y decide sorprenderla. Al entregarlo, descubre que la amiga no ha comprado ningún regalo para él.",
+      "cierre": "muestra de cariño no restringe a quien la acepta. Una relación puede incluir reciprocidad sin convertir cada gesto en una cuenta pendiente. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Un regalo no debe comprar afecto. Distingo entre ofrecer algo por cariño y utilizarlo para exigir una respuesta determinada. La situación cambia cuando un gesto aparentemente generoso se convierte en un medio de contabilizar lo que otros deben entregar.",
+      "indicios_literal": [
+        "Una llamada, una tarde de compañía o una comida preparada pueden expresar cuidado."
+      ],
+      "muestras_desarrollo": [
+        "Un regalo no debe comprar afecto. Distingo entre ofrecer algo por cariño y utilizarlo para exigir una respuesta determinada. La situación cambia cuando un gesto aparentemente generoso se convierte en ",
+        "Observo que las expectativas pueden ser comprensibles. Una persona desea sentirse recordada, y quizás le duele que una ocasión importante pase inadvertida. Reconocer ese deseo no equivale a convertir ",
+        "Considero que si el regalo sirve para reclamar visitas, mensajes o lealtad, el objeto adquiere otra función. Quien lo recibe puede sentir que aceptar algo le quitará la libertad de escoger cómo relaci",
+        "Una conversación directa permite expresar una necesidad con mayor claridad. Alguien puede explicar que le gustaría compartir más tiempo con su amiga sin presentar una lista de todo lo que ha comprado ",
+        "También existe la posibilidad de establecer acuerdos explícitos. Dos personas pueden decidir intercambiar regalos en una fecha determinada o preferir no hacerlo. Un acuerdo elegido ofrece un terreno d",
+        "Me parece interesante pensar en los regalos que no son objetos. Una llamada, una tarde de compañía o una comida preparada pueden expresar cuidado. Su significado depende de cómo se ofrecen y de las ci"
+      ]
+    }
   }
 ]

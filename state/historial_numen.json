@@ -1249,5 +1249,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=pGw3c1xpWt8",
     "youtube_estado": "pendiente: miniatura: La miniatura NO se publicó: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=pGw3c1xpWt8&alt=json&uploadType=media returned \"The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.\". Details: \"[{'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'} | subtitulos: quotaExceeded: SRT diferido; ya está incrustado en MP4.",
     "salida": "output/NumenExCodice/ent-50dbc50f59b216c7/Una mesa para creencias distintas.mp4"
+  },
+  {
+    "episodio": "ent-5f7f40fac87b17aa",
+    "caso": "ent-5f7f40fac87b17aa",
+    "titulo": "El regalo que no exige respuesta",
+    "fecha_utc": "2026-12-29T11:10:14.000161+00:00",
+    "youtube_id": "yhJOtP1oMBc",
+    "youtube_url": "https://www.youtube.com/watch?v=yhJOtP1oMBc",
+    "youtube_estado": "privado_visibilidad_pendiente",
+    "salida": "state/pendientes_youtube/ent-5f7f40fac87b17aa/El regalo que no exige respuesta.mp4"
   }
 ]
