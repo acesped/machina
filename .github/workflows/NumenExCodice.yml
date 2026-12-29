@@ -1,4 +1,4 @@
-name: Deus Digitalis - YouTube y Facebook (14.22 portadas antes de publicar)
+name: Deus Digitalis - YouTube y Facebook (14.23 recuperación YouTube por cuota y portadas)
 
 'on':
   workflow_dispatch:
@@ -23,6 +23,10 @@ name: Deus Digitalis - YouTube y Facebook (14.22 portadas antes de publicar)
         description: 'Reintentar portadas pendientes y liberar únicamente los videos privados confirmados; sin generar MP4'
         type: boolean
         default: false
+      recuperar_youtube:
+        description: 'ID ent-... de largo y Short pendientes en YouTube (requiere restaurar_run_id; no toca Facebook)'
+        type: string
+        default: ''
       recuperar_miniaturas:
         description: 'ID episodio ent-... para recuperar portadas del largo, Short y Reel publicados; no genera ni sube videos'
         type: string
@@ -84,7 +88,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '=== DEUS DIGITALIS / WORKFLOW 14.22 ==='
+          echo '=== DEUS DIGITALIS / WORKFLOW 14.23 ==='
           printf 'Commit ejecutado: '; git rev-parse HEAD
           printf 'Commit que disparo workflow: %s\n' "$GITHUB_SHA"
           pwd
@@ -93,7 +97,7 @@ jobs:
           actual="$(sha256sum numenexcodice.py | awk '{print $1}')"
           echo "SHA256 script: $actual"
           if [[ "$actual" != "$NUMEN_SCRIPT_SHA256" ]]; then
-            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 14.22. Reemplazar el archivo en la rama predeterminada.'
+            echo '::error::El numenexcodice.py del repositorio no coincide con el archivo completo 14.23. Reemplazar el archivo en la rama predeterminada.'
             exit 1
           fi
           git ls-files --error-unmatch numen_nocturnos.py
@@ -102,8 +106,8 @@ jobs:
           python -m py_compile numenexcodice.py numen_nocturnos.py
           version="$(python -u numenexcodice.py --version)"
           printf '%s\n' "$version"
-          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=14.22' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
-          echo 'Identidad del script 14.22 confirmada.'
+          printf '%s\n' "$version" | grep -Fxq 'NUMEN_VERSION=14.23' || { echo '::error::Version incorrecta o punto de entrada ausente'; exit 1; }
+          echo 'Identidad del script 14.23 confirmada.'
       - name: Recuperar FFmpeg precompilado
         uses: actions/cache@v4
         with:
@@ -159,6 +163,7 @@ jobs:
         run: |
           set -euo pipefail
           python -u numenexcodice.py --diagnostico
+          python -u numenexcodice.py --self-test-recuperacion-163
           python -u numenexcodice.py --self-test-portada-162
           python -u numenexcodice.py --self-test-editorial-161
           python -u numenexcodice.py --self-test-miniaturas-160
@@ -187,7 +192,7 @@ jobs:
           from PIL import Image
           spec=importlib.util.spec_from_file_location('numen_local_test','numenexcodice.py')
           m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-          assert m.VERSION_SCRIPT=='14.22' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
+          assert m.VERSION_SCRIPT=='14.23' and m.NUMEN_ADAPTATIVO and m.FOTOGRAMAS_POR_SEGUNDO==30
           assert m.NUMEN_REFERENCIA_RUBIA==8 and len(m.NUMEN_RUBIA)==6
           assert len(m.NUMEN_POSES_103)==100
           # Reserva nueva: validar que con los nueve guiones antiguos utilizados
@@ -295,7 +300,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - name: Descargar artefacto para recuperar portada o Short
-        if: ${{ (inputs.recuperar_miniaturas != '' || inputs.recuperar_short != '') && inputs.restaurar_run_id != '' }}
+        if: ${{ (inputs.recuperar_miniaturas != '' || inputs.recuperar_short != '' || inputs.recuperar_youtube != '') && inputs.restaurar_run_id != '' }}
         uses: actions/download-artifact@v4
         with:
           run-id: ${{ inputs.restaurar_run_id }}
@@ -303,14 +308,14 @@ jobs:
           pattern: numenexcodice-${{ inputs.restaurar_run_id }}-*
           path: restauracion_miniaturas
       - name: Restaurar medios faltantes desde artefactos
-        if: ${{ !inputs.verificar_facebook && !inputs.solo_guion && !inputs.ampliar_paisajes && !inputs.recuperar_miniaturas && !inputs.recuperar_short && !inputs.solo_portadas }}
+        if: ${{ !inputs.verificar_facebook && !inputs.solo_guion && !inputs.ampliar_paisajes && !inputs.recuperar_miniaturas && !inputs.recuperar_short && !inputs.recuperar_youtube && !inputs.solo_portadas }}
         timeout-minutes: 18
         env:
           GH_TOKEN: ${{ github.token }}
           NUMEN_RESTORE_RUN_ID: ${{ inputs.restaurar_run_id }}
         run: python -u numenexcodice.py --restore-media
       - name: Recuperar portadas pendientes sin volver a publicar
-        if: ${{ !inputs.verificar_facebook && !inputs.solo_guion && !inputs.ampliar_paisajes && !inputs.solo_cola && !inputs.recuperar_miniaturas && !inputs.recuperar_short && !inputs.solo_portadas && !inputs.recuperar_facebook_id && !inputs.confirmar_ausencia_facebook }}
+        if: ${{ !inputs.verificar_facebook && !inputs.solo_guion && !inputs.ampliar_paisajes && !inputs.solo_cola && !inputs.recuperar_miniaturas && !inputs.recuperar_short && !inputs.recuperar_youtube && !inputs.solo_portadas && !inputs.recuperar_facebook_id && !inputs.confirmar_ausencia_facebook }}
         timeout-minutes: 8
         run: python -u numenexcodice.py --miniaturas-pendientes
       - name: Generar y publicar reflexion
@@ -322,6 +327,7 @@ jobs:
           FB_CONFIRMAR_AUSENCIA: ${{ inputs.confirmar_ausencia_facebook && 'true' || 'false' }}
           SOLO_VERIFICAR_FACEBOOK: ${{ inputs.verificar_facebook && 'true' || 'false' }}
           NUMEN_MINIATURAS_EPISODIO: ${{ inputs.recuperar_miniaturas }}
+          NUMEN_RECUPERAR_YOUTUBE: ${{ inputs.recuperar_youtube }}
           NUMEN_RECUPERAR_SHORT: ${{ inputs.recuperar_short }}
           NUMEN_MINIATURAS_RUN_ID: ${{ inputs.restaurar_run_id }}
           SOLO_PAISAJES: ${{ inputs.ampliar_paisajes && 'true' || 'false' }}
@@ -331,8 +337,12 @@ jobs:
           set -euo pipefail
           mkdir -p "$AERO_OUTPUT_DIR"
           log="$AERO_OUTPUT_DIR/ejecucion-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
-          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 14.22 ==='
-          if [[ "${SOLO_PORTADAS:-false}" == true ]]; then
+          echo '=== INICIO DE PRODUCCION DEUS DIGITALIS 14.23 ==='
+          if [[ -n "${NUMEN_RECUPERAR_YOUTUBE:-}" ]]; then
+            [[ "${NUMEN_MINIATURAS_RUN_ID:-}" =~ ^[0-9]+$ ]] || { echo 'Indicar restaurar_run_id original'; exit 1; }
+            [[ -z "${NUMEN_RECUPERAR_SHORT:-}${NUMEN_MINIATURAS_EPISODIO:-}" && "${SOLO_PORTADAS:-false}" != true && "$AERO_IA_DRY_RUN" != true ]] || { echo 'Ejecutar esta recuperación por separado'; exit 1; }
+            python -u numenexcodice.py --recuperar-youtube 2>&1 | tee "$log"
+          elif [[ "${SOLO_PORTADAS:-false}" == true ]]; then
             python -u numenexcodice.py --miniaturas-pendientes 2>&1 | tee "$log"
           elif [[ -n "${NUMEN_RECUPERAR_SHORT:-}" ]]; then
             [[ "${NUMEN_MINIATURAS_RUN_ID:-}" =~ ^[0-9]+$ ]] || { echo 'Indicar restaurar_run_id de la ejecución original'; exit 1; }
@@ -355,7 +365,7 @@ jobs:
               echo 'No combinar solo_cola con solo_guion'; exit 1
             fi
             python -u numenexcodice.py --publish-queue 2>&1 | tee "$log"
-            echo 'Modo cola solicitado; la version 14.22 mantiene el modo solo episodios nuevos.'
+            echo 'Modo cola solicitado; la version 14.23 mantiene el modo solo episodios nuevos.'
           else
             # Borra SOLO el informe de salida anterior, nunca estado de publicaciones.
             rm -f "$AERO_OUTPUT_DIR/EJECUCION_118.json" "$AERO_OUTPUT_DIR/ULTIMO_INFORME_EJECUCION.json"
@@ -380,9 +390,12 @@ jobs:
               error('Python no genero EJECUCION_118.json; punto de entrada incorrecto, interrupcion o error inicial.')
           j=json.loads(p.read_text(encoding='utf-8'))
           run=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
-          if j.get('version')!='14.22' or not str(j.get('run_id','')).startswith(run):
+          if j.get('version')!='14.23' or not str(j.get('run_id','')).startswith(run):
               error('Informe de otra version o ejecucion.')
           print('RESULTADO:',json.dumps({k:j.get(k) for k in ('estado','fase','episodio','video_generado','youtube_estado','facebook_estado','facebook_miniatura','short_generado','short_error','short_video','short_youtube_estado','short_youtube_id','facebook_reel_estado','facebook_reel_id','exit_code')},ensure_ascii=False),flush=True)
+          if py_rc==3 and j.get('youtube_cuota') and j.get('facebook_estado')=='publicado' and j.get('facebook_reel_estado')=='publicado':
+              print('::warning::Producción parcial: Facebook y Reel confirmados; cuota YouTube agotada. Conservar MP4 y recuperar_youtube con el ID de ejecución original.',flush=True)
+              sys.exit(3)
           if py_rc==3 and j.get('youtube_estado') in ('privado_portada_pendiente','privado_visibilidad_pendiente'):
               error('MP4 cargado en privado, portada o visibilidad pendiente. No repetir subida: reintentar solo_portadas.')
           if py_rc:
@@ -644,8 +657,8 @@ jobs:
       NUMEN_IMAGENES_POR_VIDEO: '16'
       NUMEN_BANCO_ESTRICTO_103: 'false' # catálogo objetivo 100; solo fuentes individuales nativas aptas
       NUMEN_PERMITIR_API_IMAGEN_PAGADA: 'false'
-      # Huella SHA-256 del archivo 14.22 completo entregado. No es una credencial.
-      NUMEN_SCRIPT_SHA256: '93757a0dce6223ff862418216bd0c69cc1f827aa9ae5398441a8a99ea5fc6493'
+      # Huella SHA-256 del archivo 14.23 completo entregado. No es una credencial.
+      NUMEN_SCRIPT_SHA256: '66f5a7a802e48922fb30e64cf47787288d19769a8a28556e4fd312c863609963'
       NUMEN_BANCO_NOCTURNO_SHA256: 'f303c572b795cc0b25cc3d60228a2a5509377ddad9cd2b1823a3dc13817b2b50'
       AERO_TONO_VOZ: '-6Hz'
       AERO_SUBTITULOS_ADELANTO: '0.28'
