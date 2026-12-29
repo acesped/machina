@@ -1269,5 +1269,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=bC32JE3glYQ",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-35527bdf6dc642d5/La silla ausente de una reunión.mp4"
+  },
+  {
+    "episodio": "ent-ea4da342c61484be",
+    "caso": "ent-ea4da342c61484be",
+    "titulo": "¿Qué significado tiene el vacío cósmico para la búsqueda humana de sentido?",
+    "fecha_utc": "2026-12-29T19:12:18.452518+00:00",
+    "youtube_id": "zcbGH7eZrCI",
+    "youtube_url": "https://www.youtube.com/watch?v=zcbGH7eZrCI",
+    "youtube_estado": "privado_visibilidad_pendiente",
+    "salida": "state/pendientes_youtube/ent-ea4da342c61484be/El silencio del universo y tu historia.mp4"
   }
 ]

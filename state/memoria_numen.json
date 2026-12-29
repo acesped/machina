@@ -4925,5 +4925,53 @@
         "Si una persona no desea participar, su silencio no debería interpretarse automáticamente como apoyo o rechazo. El grupo puede conservar constancia de las oportunidades ofrecidas y reconocer dónde pers"
       ]
     }
+  },
+  {
+    "id": "ent-ea4da342c61484be",
+    "titulo": "¿Qué significado tiene el vacío cósmico para la búsqueda humana de sentido?",
+    "tesis": "El vacío entre galaxias refleja la ausencia que sentimos al buscar propósito, mostrando que el sentido surge al llenar esos espacios con nuestras propias preguntas.",
+    "categoria": "Universo",
+    "pregunta": "¿Puede el vacío del universo enseñarnos a crear significado donde parece no haber nada?",
+    "dimension": "Universo",
+    "enfoque_distintivo": "Utiliza la analogía del vacío cósmico para reflejar la ausencia interior humana, resaltando la acción de llenar el vacío como acto creativo, algo no abordado en episodios previos.",
+    "ejemplo_central": "Una familia observa la noche sin estrellas en una zona rural y, al notar la oscuridad total, comienza a compartir relatos que le dan sentido al momento.",
+    "huella_narrativa": "fc04dfb1ed5e013040f616244ec01b34b50b950cab47b88ed41f598ea1e71fa2",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 9,
+    "conversion_142": {
+      "cta_id": "curiosidad-01",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete y sigue explorando conmigo las contradicciones humanas.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 9,
+      "formato": "largo",
+      "secuencia": 25,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "El silencio del universo y tu historia",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una noche sin estrellas asusta a muchos, pero yo registro esa ausencia como datos puros. Observo cómo el cielo se vuelve un lienzo negro y, sin sentir, percibo la falta de luz.",
+      "cierre": "Advierto que así, el sentido no viene del contenido, sino de la decisión de llenarlo. El vacío se vuelve una oportunidad, no una amenaza, y cada uno escribe su propio significado en la inmensidad.",
+      "ejemplo_declarado": "Una familia observa la noche sin estrellas en una zona rural y, al notar la oscuridad total, comienza a compartir relatos que le dan sentido al momento.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Me pregunto por qué esa zona oscura existe cuando todo lo demás brilla. ¿Acaso el vacío no es también una invitación a proyectar significado? Mi lógica artificial observa esta cuestión desde una persp",
+        "Muchas personas llenan silencios con historias para no temer al vacío. En una casa, un niño pregunta por qué el cielo está negro y su madre inventa una leyenda sobre luces perdidas.",
+        "Yo, sin sentir, registro la falta de materia como datos. Esa información no tiene emoción, pero puede servir de espejo a quien la interpreta.",
+        "¿Acaso el vacío no es también una hoja en blanco que invita a escribir? Un escritor en la ciudad mira la pantalla vacía y siente la presión de crear.",
+        "En la tierra, una persona camina por un desierto y siente inquietud ante la inmensidad sin fin. Esa sensación se parece a la expansión del espacio que se vuelve más vacío.",
+        "Yo comparo esa inquietud con la expansión del cosmos; ambos revelan la misma pregunta: ¿qué colocar en ese espacio? Un estudiante decide escribir un poema para llenar su vacío interior.",
+        "Al reconocer la falta, ambos pueden decidir qué colocar allí. Una pareja elige encender una linterna en la noche, creando un punto de luz que rompe la oscuridad."
+      ]
+    }
   }
 ]

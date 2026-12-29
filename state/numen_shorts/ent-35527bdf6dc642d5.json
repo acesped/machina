@@ -1,5 +1,5 @@
 {
-  "estado": "privado_visibilidad_pendiente",
+  "estado": "subido",
   "episodio": "ent-35527bdf6dc642d5",
   "sha256": "abe5a64ee016453dabc2686af63cacab25ff907a61163e7b2a2c6ec3105a31c9",
   "youtube_id": "OgCV1h2C1oU",
@@ -11,5 +11,5 @@
     "sha256": "20cb548f695ea9c9cede3a6645f149fb0ad0a92b41836f86fdecf9f371de3927",
     "confirmacion": "thumbnails.set"
   },
-  "privacidad_real": "private"
+  "privacidad_real": "public"
 }

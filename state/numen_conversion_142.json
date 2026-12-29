@@ -539,6 +539,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-ea4da342c61484be": {
+      "largo": {
+        "cta_id": "curiosidad-01",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete y sigue explorando conmigo las contradicciones humanas.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 9,
+        "formato": "largo",
+        "secuencia": 25,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "continuidad-04",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete para que sigamos conversando sobre estas experiencias.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 9,
+        "formato": "short",
+        "secuencia": 18,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

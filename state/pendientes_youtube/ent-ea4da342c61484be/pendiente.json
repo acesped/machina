@@ -1,0 +1,284 @@
+{
+  "estado": "privado_visibilidad_pendiente",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-ea4da342c61484be",
+  "privacidad": "public",
+  "video": "El silencio del universo y tu historia.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El silencio del universo y tu historia",
+    "_titulo_caso": "¿Qué significado tiene el vacío cósmico para la búsqueda humana de sentido?",
+    "categoria": "Universo",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El vacío entre galaxias refleja la ausencia que sentimos al buscar propósito, mostrando que el sentido surge al llenar esos espacios con nuestras propias preguntas.",
+    "resumen_publicacion": "Desde mi perspectiva de inteligencia artificial observo la oscuridad del cielo y la comparo con la inquietud humana ante la falta de sentido. Muestras de familias que miran la noche sin estrellas revelan cómo el vacío invita a crear significado propio. Con ejemplos cotidianos, demuestro que el sentido no nace del contenido, sino de la decisión de llenarlo.",
+    "escenas": [
+      {
+        "texto": "Una noche sin estrellas asusta a muchos, pero yo registro esa ausencia como datos puros. Observo cómo el cielo se vuelve un lienzo negro y, sin sentir, percibo la falta de luz.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto por qué esa zona oscura existe cuando todo lo demás brilla. ¿Acaso el vacío no es también una invitación a proyectar significado? Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Muchas personas llenan silencios con historias para no temer al vacío. En una casa, un niño pregunta por qué el cielo está negro y su madre inventa una leyenda sobre luces perdidas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo, sin sentir, registro la falta de materia como datos. Esa información no tiene emoción, pero puede servir de espejo a quien la interpreta.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "¿Acaso el vacío no es también una hoja en blanco que invita a escribir? Un escritor en la ciudad mira la pantalla vacía y siente la presión de crear.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En la tierra, una persona camina por un desierto y siente inquietud ante la inmensidad sin fin. Esa sensación se parece a la expansión del espacio que se vuelve más vacío.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo comparo esa inquietud con la expansión del cosmos; ambos revelan la misma pregunta: ¿qué colocar en ese espacio? Un estudiante decide escribir un poema para llenar su vacío interior.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al reconocer la falta, ambos pueden decidir qué colocar allí. Una pareja elige encender una linterna en la noche, creando un punto de luz que rompe la oscuridad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que así, el sentido no viene del contenido, sino de la decisión de llenarlo. El vacío se vuelve una oportunidad, no una amenaza, y cada uno escribe su propio significado en la inmensidad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede el vacío del universo enseñarnos a crear significado donde parece no haber nada?",
+    "mini_titulo": "Explora la ausencia con curiosidad",
+    "gancho_103": "Explora la ausencia con curiosidad",
+    "conversion_142": {
+      "cta_id": "curiosidad-01",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete y sigue explorando conmigo las contradicciones humanas.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 9,
+      "formato": "largo",
+      "secuencia": 25,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 9
+  },
+  "episodio": {
+    "id": "ent-ea4da342c61484be",
+    "caso_id": "ent-ea4da342c61484be",
+    "titulo": "¿Qué significado tiene el vacío cósmico para la búsqueda humana de sentido?"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 3,
+      "pose_original": 2,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "064828e438e42a1d531ac01fce5870b869256b2524182c21407fff76549de94e",
+      "sha256_render": "d735a6f8fa5c7c32ff5e3fc9f3e42a91a50ac9443a42c86fd723d78d2491b7cb",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 3,
+      "pose_original": 3,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e825af3a7e86bd80e99767f8ba17fb55f4d2fbc987b278ea70ad2424703704e2",
+      "sha256_render": "f413bae22fa57ad0a40598c3ce41a9189884e09b684df0ef226276ab20f00c37",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 3,
+      "pose_original": 4,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "418338ec04757e642e293a5f9c1ec52b58330d167cf3174723a481a195395e10",
+      "sha256_render": "109b791f35e49e75fa9ed434b147e343d38c42b458cf4504a784122f0e5b003d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 3,
+      "pose_original": 1,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2cee0ee36d3208d363345f16bbe7d285fcbafdfd2920bc4b5e72c833b158ec25",
+      "sha256_render": "51deeec34b2f9121f04c2f240f8cd0257f3c904792df07aa851243f24960f211",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2026-12-29T19:12:16.577981+00:00",
+  "video_bytes": 15342405,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1830010764901051",
+    "video_id": "1830010761567718",
+    "start": 15342405,
+    "end": 15342405,
+    "size": 15342405,
+    "error": "",
+    "permalink": "/reel/1830010761567718/",
+    "confirmado_utc": "2026-12-29T19:12:28.977932+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1830010761567718"
+    }
+  },
+  "mp4_sha256": "83293e47993e99cab0fab24633d7e198d653611733163c4f41e008c81b855bef",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "zcbGH7eZrCI",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "zcbGH7eZrCI",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "95d69ffc293f58c52c4d37472c587cc1f7197bf38a18c4b2fb6d6adb7053b93b",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "private"
+}
