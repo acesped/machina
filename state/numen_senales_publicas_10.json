@@ -1,16 +1,22 @@
 {
-  "fecha": "2026-12-28",
+  "fecha": "2026-12-29",
   "videos": [
     {
       "titulo": "Hablemos de la conciencia #filosofia #reflexion",
       "fecha": "2026-12-15T09:40:39Z",
-      "vistas": 3985,
+      "vistas": 4032,
+      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
+    },
+    {
+      "titulo": "El crecimiento de la conciencia transforma tu vida",
+      "fecha": "2026-12-16T22:11:08Z",
+      "vistas": 1160,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "Y aquí seguimos. Fuera. Filosofando. 🪬🙌💯⚖️👏🐦‍🔥 #reflexion #filosofia #spiritualgrowth #conciencia",
       "fecha": "2026-12-24T00:39:07Z",
-      "vistas": 1724,
+      "vistas": 1727,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -38,6 +44,12 @@
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
+      "titulo": "EL BAR DE LA VIDA 🍷 | NADIE SE VA SIN PAGAR #Reflexiones #Estoicismo #Vida",
+      "fecha": "2026-12-26T22:26:04Z",
+      "vistas": 245,
+      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
+    },
+    {
       "titulo": "Platón ya hablaba de la reencarnación hace 2.400 años #reflexion #reencarnación #vida",
       "fecha": "2026-12-12T09:17:52Z",
       "vistas": 124,
@@ -47,12 +59,6 @@
       "titulo": "La vida es muy corta #reflexiones",
       "fecha": "2026-12-14T01:40:49Z",
       "vistas": 92,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "EL BAR DE LA VIDA 🍷 | NADIE SE VA SIN PAGAR #Reflexiones #Estoicismo #Vida",
-      "fecha": "2026-12-26T22:26:04Z",
-      "vistas": 184,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -77,6 +83,12 @@
       "titulo": "El tiempo revela #filosofia  #crecimientopersonal  #conciencia  #motivacion #reflexion #reflexiones",
       "fecha": "2026-12-10T07:04:40Z",
       "vistas": 22,
+      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
+    },
+    {
+      "titulo": "Filosofando sobre la vida en 1 minuto #shorts #filosofia #reflexion #vida #pensamientos",
+      "fecha": "2026-12-28T18:55:04Z",
+      "vistas": 59,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     }
   ]
