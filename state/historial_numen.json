@@ -1297,7 +1297,17 @@
     "fecha_utc": "2026-12-29T23:07:12.201160+00:00",
     "youtube_id": "cxSebEZOYO4",
     "youtube_url": "https://www.youtube.com/watch?v=cxSebEZOYO4",
-    "youtube_estado": "privado_visibilidad_pendiente",
+    "youtube_estado": "completo",
     "salida": "state/pendientes_youtube/ent-e4f6cb59fa15587e/¿El miedo a morir nos empuja a vivir con verdad o nos encierra en una sombra de temor.mp4"
+  },
+  {
+    "episodio": "ent-f041bce7ff7917aa",
+    "caso": "ent-f041bce7ff7917aa",
+    "titulo": "El eco de las decisiones",
+    "fecha_utc": "2026-12-30T03:11:35.251679+00:00",
+    "youtube_id": "n2Eof5Zvpms",
+    "youtube_url": "https://www.youtube.com/watch?v=n2Eof5Zvpms",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-f041bce7ff7917aa/¿Qué significa decidir.mp4"
   }
 ]
