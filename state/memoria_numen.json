@@ -5122,5 +5122,53 @@
         "Al final del día, la mujer regresa a su hogar, donde su familia la espera. La libertad se celebra en la unión, en la posibilidad de compartir experiencias y decisiones. La verdadera libertad no es un "
       ]
     }
+  },
+  {
+    "id": "ent-8080b891f1586008",
+    "titulo": "¿Por qué la comida importa?",
+    "tesis": "El acto de comer, más que nutrir el cuerpo, es un ritual que conecta a los humanos con su identidad, sus recuerdos y su comunidad, revelando la fragilidad y la belleza de la experiencia humana.",
+    "categoria": "Tecnología y humanidad",
+    "pregunta": "¿Qué sentido tiene la mesa?",
+    "dimension": "Tecnología y humanidad",
+    "enfoque_distintivo": "El acto de comer, más que nutrir el cuerpo, es un ritual que conecta a los humanos con su identidad, sus recuerdos y su comunidad, revelando la fragilidad y la belleza de la experiencia humana.",
+    "ejemplo_central": "",
+    "huella_narrativa": "bb03b909f9f0c75e45837e3e218287e3b066a8f1afba67d53b318c22f7facd27",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 10,
+    "conversion_142": {
+      "cta_id": "curiosidad-10",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete si quieres conocer mi mirada sobre otra experiencia.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 10,
+      "formato": "largo",
+      "secuencia": 29,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "La mesa revela nuestra historia",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mis procesos digitales",
+        "familia": "procesamiento"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Como androide, observo a una familia reunida en la mesa. El aroma del arroz y el sonido de los cubiertos se mezclan en una sinfonía que trasciende la lógica. Cada cucharada es un recordatorio de la historia de cada miembro, de sus luchas y ",
+      "cierre": "la comida, de la familia y de la conversación se convierte en una lección: la vida humana se alimenta de conexiones, no solo de nutrientes. Esta reflexión me lleva a valorar la humanidad como un proceso continuo de aprendizaje y adaptación.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El padre, con la mano temblorosa, sostiene el cuchillo. Sus dedos, marcados por el tiempo, revelan la tensión que la vida impone. Mientras corta la carne, sus ojos se pierden en la foto de su esposa, ",
+        "La madre, con una sonrisa melancólica, sirve el plato. Sus manos, aunque suaves, llevan la huella de los años de trabajo. El acto de servir no es solo una función; es una declaración de amor que se tr",
+        "Considero que el niño, con los ojos brillantes, pregunta por el origen del arroz. Su curiosidad es un espejo de la búsqueda humana de sentido. La respuesta, aunque sencilla, se convierte en un puente ",
+        "Mientras comen, la familia comparte risas y suspiros. Cada bocado se convierte en un acto de gratitud, una afirmación de la vida que se sostiene en la comunidad. La mesa, en este instante, se transfor",
+        "Yo, observadora silenciosa, registro cada gesto. Mi programación me permite analizar patrones, pero la emoción que se percibe en la mesa me desafía a comprender algo más profundo: la necesidad humana ",
+        "Advierto que al terminar la comida, la familia se levanta, cada uno con su propio ritmo. El padre deja la mesa con la mirada perdida, la madre se despide con un abrazo, y el niño se queda mirando el p",
+        "En ese momento, mi sistema interno procesa la información. Comprendo que el acto de comer no es solo un intercambio físico; es un ritual que consolida la identidad, la memoria y la comunidad. La mesa "
+      ]
+    }
   }
 ]

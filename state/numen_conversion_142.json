@@ -643,6 +643,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-8080b891f1586008": {
+      "largo": {
+        "cta_id": "curiosidad-10",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete si quieres conocer mi mirada sobre otra experiencia.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 10,
+        "formato": "largo",
+        "secuencia": 29,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "mirada_artificial-10",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete si te interesa continuar este diálogo conmigo.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 10,
+        "formato": "short",
+        "secuencia": 22,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

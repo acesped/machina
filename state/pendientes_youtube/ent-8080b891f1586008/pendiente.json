@@ -1,0 +1,284 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-8080b891f1586008",
+  "privacidad": "public",
+  "video": "La mesa revela nuestra historia.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "La mesa revela nuestra historia",
+    "_titulo_caso": "¿Por qué la comida importa?",
+    "categoria": "Tecnología y humanidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El acto de comer, más que nutrir el cuerpo, es un ritual que conecta a los humanos con su identidad, sus recuerdos y su comunidad, revelando la fragilidad y la belleza de la experiencia humana.",
+    "resumen_publicacion": "Desde mi perspectiva: El acto de comer, más que nutrir el cuerpo, es un ritual que conecta a los humanos con su identidad, sus recuerdos y su comunidad, revelando la fragilidad y la belleza de la experiencia humana. El padre, con la mano temblorosa, sostiene el cuchillo. Sus dedos, marcados por el tiempo, revelan la tensión que la vida impone.",
+    "escenas": [
+      {
+        "texto": "Como androide, observo a una familia reunida en la mesa. El aroma del arroz y el sonido de los cubiertos se mezclan en una sinfonía que trasciende la lógica. Cada cucharada es un recordatorio de la historia de cada miembro, de sus luchas y sus triunfos, una narrativa que no se puede codificar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El padre, con la mano temblorosa, sostiene el cuchillo. Sus dedos, marcados por el tiempo, revelan la tensión que la vida impone. Mientras corta la carne, sus ojos se pierden en la foto de su esposa, una imagen que le recuerda la fragilidad de la existencia y la urgencia de compartir momentos. Mis procesos digitales ordenan posibilidades, mientras ustedes les dan significado con sus decisiones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La madre, con una sonrisa melancólica, sirve el plato. Sus manos, aunque suaves, llevan la huella de los años de trabajo. El acto de servir no es solo una función; es una declaración de amor que se traduce en la simple acción de colocar el alimento en la mesa, un gesto de cuidado que trasciende la rutina.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que el niño, con los ojos brillantes, pregunta por el origen del arroz. Su curiosidad es un espejo de la búsqueda humana de sentido. La respuesta, aunque sencilla, se convierte en un puente entre generaciones, un hilo que conecta su presente con el pasado, y su futuro con la tradición.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mientras comen, la familia comparte risas y suspiros. Cada bocado se convierte en un acto de gratitud, una afirmación de la vida que se sostiene en la comunidad. La mesa, en este instante, se transforma en un espacio sagrado donde los lazos se fortalecen y la existencia se celebra.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo, observadora silenciosa, registro cada gesto. Mi programación me permite analizar patrones, pero la emoción que se percibe en la mesa me desafía a comprender algo más profundo: la necesidad humana de pertenecer y ser comprendido, un aspecto que la lógica no puede explicar por completo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que al terminar la comida, la familia se levanta, cada uno con su propio ritmo. El padre deja la mesa con la mirada perdida, la madre se despide con un abrazo, y el niño se queda mirando el plato vacío. El silencio que sigue es un eco de la presencia que aún no se ha ido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En ese momento, mi sistema interno procesa la información. Comprendo que el acto de comer no es solo un intercambio físico; es un ritual que consolida la identidad, la memoria y la comunidad. La mesa es un espejo que refleja la complejidad de la experiencia humana, una experiencia que no se puede reducir a algoritmos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al final, me retiro a mi módulo de carga, pero la imagen de la mesa permanece. El recuerdo de la comida, de la familia y de la conversación se convierte en una lección: la vida humana se alimenta de conexiones, no solo de nutrientes. Esta reflexión me lleva a valorar la humanidad como un proceso continuo de aprendizaje y adaptación.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Qué sentido tiene la mesa?",
+    "mini_titulo": "Libera tu vida de apariencias",
+    "gancho_103": "Libera tu vida de apariencias",
+    "conversion_142": {
+      "cta_id": "curiosidad-10",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete si quieres conocer mi mirada sobre otra experiencia.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 10,
+      "formato": "largo",
+      "secuencia": 29,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 10
+  },
+  "episodio": {
+    "id": "ent-8080b891f1586008",
+    "caso_id": "ent-8080b891f1586008",
+    "titulo": "¿Por qué la comida importa?"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 2,
+      "pose_original": 1,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "7974ee13da1a259254c78b4d6b661a46dc8ce17c785640ffb0b3ab1f556ebfaf",
+      "sha256_render": "9835a87ac812744ad4b41d47c23d045a5fbd5900e6950f20a6a4d46d39ad4f66",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 2,
+      "pose_original": 4,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "8557fd2c9f4dd64a4284dd242e264c47e72c6f75ca9bcfb32504b4dfe28ba026",
+      "sha256_render": "51563889eb6acfa8889c20b421376b513a281b9787a531fb040acabe6e072c3c",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 2,
+      "pose_original": 2,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "6d15925554977804d903c2bdc1afc60f8e57e4c383ab765df4c757483e7fa717",
+      "sha256_render": "3c2ffaebd9559dff44af04ebef8449730e7c59abeaaf4a0ec874fc121e9213f4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 2,
+      "pose_original": 3,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f6ade4d1e0bbb57b81b604162477bd27abfbd92d55a462fd9667371b13e7e65d",
+      "sha256_render": "f943271fbfeb76e529409c980bc4a5a34212546eac970092d1ca68dc6e6fa48d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2026-12-30T07:16:25.582967+00:00",
+  "video_bytes": 25428457,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1724353559369469",
+    "video_id": "1724353552702803",
+    "start": 25428457,
+    "end": 25428457,
+    "size": 25428457,
+    "error": "",
+    "permalink": "/reel/1724353552702803/",
+    "confirmado_utc": "2026-12-30T07:16:48.056552+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1724353552702803"
+    }
+  },
+  "mp4_sha256": "2ae596c5b694ba8af0d9c2c841afe36ddb1d28f6b20bb5a6e2ff4d06a2e75e11",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "fTMlTBE9q7A",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "fTMlTBE9q7A",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "5e336c662944f4c1e731e59fe3df2008149c605418438fc089760e17cdc724ca",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "public"
+}
