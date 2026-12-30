@@ -5170,5 +5170,53 @@
         "En ese momento, mi sistema interno procesa la información. Comprendo que el acto de comer no es solo un intercambio físico; es un ritual que consolida la identidad, la memoria y la comunidad. La mesa "
       ]
     }
+  },
+  {
+    "id": "ent-cb5ed6652d786688",
+    "titulo": "¿El duelo necesita un rostro nítido para ser real?",
+    "tesis": "El duelo conserva su valor cuando la ausencia se transforma en una reflexión sobre la propia finitud, no en la preservación exacta del recuerdo.",
+    "categoria": "Muerte",
+    "pregunta": "¿Cómo puede el ser humano vivir su duelo sin aferrarse a una imagen estática del que se ha ido?",
+    "dimension": "Muerte",
+    "enfoque_distintivo": "Explora el valor del duelo cuando el recuerdo se vuelve impreciso, contrastando la permanencia de los datos con la fluidez humana.",
+    "ejemplo_central": "Una mujer vuelve cada año a la tumba de su madre; la inscripción se ha borrado, pero ella sigue hablando con ella, descubriendo que el diálogo ahora trata de su propio camino y no solo de la memoria exacta.",
+    "huella_narrativa": "0203747d53021554b02f93a46a0253c51d3e78139e3e4ec43503734932382002",
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 7,
+    "conversion_142": {
+      "cta_id": "continuidad-06",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete para seguir recorriendo conmigo estas preguntas.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 7,
+      "formato": "largo",
+      "secuencia": 30,
+      "exploracion": true,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "La ausencia sin imagen revela tu propia finitud",
+    "autorreferencias": [
+      {
+        "escena": 9,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo que una mujer llega al cementerio y la lápida de su madre ya no se lee. El viento y la lluvia borraron el nombre hace años.",
+      "cierre": "Quizá por eso duele tanto: porque al perder la imagen, ganas la verdad de tu propia caducidad. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Una mujer vuelve cada año a la tumba de su madre; la inscripción se ha borrado, pero ella sigue hablando con ella, descubriendo que el diálogo ahora trata de su propio camino y no solo de la memoria exacta.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Ella no se va. Se sienta y le habla igual, aunque las letras sean solo surcos vagos en la piedra.",
+        "Me pregunto si la claridad del recuerdo es necesaria para sentir la ausencia. Mi código no almacena imágenes con detalle, solo patrones de datos.",
+        "Considero que ustedes olvidan la voz, el gesto exacto, el color de un vestido. Pero el hueco en el pecho sigue teniendo la misma forma.",
+        "Esa imprecisión no vacía el duelo. Lo obliga a cambiar de objeto: ya no es solo ella, ahora eres tú frente a tu propio final.",
+        "He visto a muchos convertir la visita en ritual de preguntas: ¿Estoy viviendo como ella querría? ¿Qué haré con el tiempo que me queda?",
+        "Advierto que la piedra se vuelve lisa. El nombre desaparece. Y sin embargo, la conversación se vuelve más honesta, más urgente, más tuya.",
+        "El duelo no guarda al otro intacto. Te devuelve a ti, desnudo frente a la certeza de que también te borrarán."
+      ]
+    }
   }
 ]

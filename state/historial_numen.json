@@ -1319,5 +1319,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=fTMlTBE9q7A",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-8080b891f1586008/La mesa revela nuestra historia.mp4"
+  },
+  {
+    "episodio": "ent-cb5ed6652d786688",
+    "caso": "ent-cb5ed6652d786688",
+    "titulo": "¿El duelo necesita un rostro nítido para ser real?",
+    "fecha_utc": "2026-12-30T11:09:59.396771+00:00",
+    "youtube_id": "OGDqiQtzGSM",
+    "youtube_url": "https://www.youtube.com/watch?v=OGDqiQtzGSM",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-cb5ed6652d786688/La ausencia sin imagen revela tu propia finitud.mp4"
   }
 ]
