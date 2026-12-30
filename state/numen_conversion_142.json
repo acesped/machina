@@ -695,6 +695,46 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-7b4632fe49f31bc4": {
+      "largo": {
+        "cta_id": "curiosidad-02",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete para descubrir conmigo otra pregunta de la existencia.",
+        "serie": "Preguntas que los humanos evitan hacerse",
+        "numero": 5,
+        "formato": "largo",
+        "secuencia": 31,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
+    },
+    "ent-ccbc70015501b990": {
+      "largo": {
+        "cta_id": "curiosidad-09",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete y acompáñame a explorar otra paradoja.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 11,
+        "formato": "largo",
+        "secuencia": 32,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "continuidad-10",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete si quieres regresar a mis próximas reflexiones.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 11,
+        "formato": "short",
+        "secuencia": 24,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

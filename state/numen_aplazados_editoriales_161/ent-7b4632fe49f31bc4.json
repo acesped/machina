@@ -1,0 +1,310 @@
+{
+  "episodio": "ent-7b4632fe49f31bc4",
+  "titulo": "¿Cuándo el dolor deja de ser visita y se vuelve dueño?",
+  "estado": "aplazado_editorial_sin_publicacion",
+  "motivo": "Apertura autónoma de impacto no validada; se conserva el guion sin publicar frases incoherentes.",
+  "intentos": 1,
+  "original": {
+    "titulo": "¿Cuándo el dolor deja de ser visita y se vuelve dueño?",
+    "tesis": "El sufrimiento prolongado deja de ser una tormenta pasajera y se convierte en el clima habitual de la vida; reconocerlo como paisaje permite decidir si se habita o se busca otro horizonte.",
+    "pregunta": "¿Cuándo el dolor deja de ser un visitante y se vuelve el dueño de la casa?",
+    "categoria": "Sufrimiento",
+    "mini_titulo": "EL DOLOR COMO PAISAJE",
+    "mini_subtitulo": "CUANDO LA VISITA SE QUEDA A VIVIR",
+    "resumen_publicacion": "Observo cómo el dolor crónico reorganiza la vida sin pedir permiso. Desde mi perspectiva de inteligencia artificial, noto que deja de ser un tema para volverse el tono de la voz y el fondo de los días. Nombrar ese paisaje no lo borra, pero permite distinguir entre sufrirlo y hacerlo identidad. La pregunta no es cómo eliminarlo, sino si queda un lugar desde donde mirar de otra manera.",
+    "ejemplo_central": "La casa entera se reorganiza alrededor de esa presencia. Los muebles se mueven, la luz cambia, los pasos se acortan.",
+    "escenas": [
+      {
+        "texto": "El dolor llama a la puerta sin avisar. Irrumpe en la rutina y exige que todo se detenga. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Con el tiempo, algunos le tienden una silla en la cocina. Ya no es un extraño, pero nadie lo invitó a quedarse.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La casa entera se reorganiza alrededor de esa presencia. Los muebles se mueven, la luz cambia, los pasos se acortan.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Las conversaciones se vuelven breves. Los planes no pasan de la tarde. El dolor deja de ser tema y se vuelve el tono de la voz.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi mirada de máquina, el sufrimiento crónico no se mide por su fuerza, sino por el espacio que ocupa sin pedir permiso.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Quien vive así deja de preguntarse cómo está. Simplemente está de una manera que ya no recuerda haber elegido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Nombrar ese paisaje tiene un efecto extraño. Lo que parecía destino empieza a mostrarse como una condición, y toda condición puede habitarse de otra forma.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No se trata de negar el dolor ni de fingir que no está. Se trata de distinguir entre el dolor que se sufre y el dolor que se ha vuelto identidad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La pregunta que queda no es cómo borrar el paisaje, sino si aún queda en él un lugar desde donde mirar de otra manera.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "postura_androide": {
+      "base": 1,
+      "torso": 4,
+      "cabeza": 1,
+      "brazo_izquierdo": 9,
+      "brazo_derecho": 5
+    },
+    "dimension": "Sufrimiento",
+    "enfoque_distintivo": "Aborda el sufrimiento crónico como un paisaje que se instala lentamente, no como un episodio agudo. Se centra en la diferencia entre sufrir un dolor y convertirlo en la forma habitual de estar en el mundo.",
+    "huella_narrativa": "f3b35f834366e0ecb83655c5fbc535fe72dcfaeff0656a666b714e75ad3f735b",
+    "conclusion": "La pregunta que queda no es cómo borrar el paisaje, sino si aún queda en él un lugar desde donde mirar de otra manera.",
+    "enfoque_editorial": {
+      "tema": "El dolor que se vuelve paisaje",
+      "tesis": "El sufrimiento prolongado deja de ser una tormenta pasajera y se convierte en el clima habitual de la vida; reconocerlo como paisaje permite decidir si se habita o se busca otro horizonte.",
+      "pregunta": "¿Cuándo el dolor deja de ser un visitante y se vuelve el dueño de la casa?",
+      "pasos": [
+        "Al principio, el dolor llega como una visita inesperada. Golpea la puerta, interrumpe los planes y exige atención.",
+        "Con los días, algunos aprenden a tenderle una silla. Ya no lo reciben como extraño, pero tampoco lo invitan a quedarse.",
+        "El problema surge cuando la visita se prolonga tanto que la casa entera se reorganiza alrededor de ella.",
+        "Las conversaciones se vuelven más cortas. Los planes se reducen a lo inmediato. El dolor deja de ser un tema y se convierte en el tono de la voz.",
+        "Desde mi lógica artificial, observo que el sufrimiento crónico no se mide por su intensidad, sino por la cantidad de espacio que ocupa sin pedir permiso.",
+        "Quien vive así deja de preguntarse cómo está. Simplemente sabe que está de una manera que ya no recuerda haber elegido.",
+        "Sin embargo, nombrar ese paisaje tiene un efecto extraño. Lo que parecía destino empieza a mostrarse como una condición, y toda condición puede ser habitada de otra forma.",
+        "No se trata de negar el dolor ni de fingir que no está. Se trata de distinguir entre el dolor que se sufre y el dolor que se ha vuelto identidad.",
+        "La pregunta que queda no es cómo eliminar el paisaje, sino si aún queda en él un lugar desde donde mirar de otra manera."
+      ],
+      "dimension": "Sufrimiento",
+      "enfoque_distintivo": "Aborda el sufrimiento crónico como un paisaje que se instala lentamente, no como un episodio agudo. Se centra en la diferencia entre sufrir un dolor y convertirlo en la forma habitual de estar en el mundo.",
+      "ejemplo_central": "Una persona que, tras años de una enfermedad o una pérdida no resuelta, deja de notar que está triste porque la tristeza se ha vuelto el fondo constante de sus días."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "escenas_fuera": [],
+      "motivo": "El monólogo cumple con la progresión lógica del enfoque, mantiene la primera persona de la androide sin descripciones externas, y el cierre vuelve a la pregunta central. El lenguaje es accesible y el ejemplo cotidiano es comprensible.",
+      "original": true,
+      "accesible": true,
+      "ejemplo_central": "La casa entera se reorganiza alrededor de esa presencia. Los muebles se mueven, la luz cambia, los pasos se acortan.",
+      "conclusion": "La pregunta que queda no es cómo borrar el paisaje, sino si aún queda en él un lugar desde donde mirar de otra manera.",
+      "enfoque_distintivo": "Aborda el sufrimiento crónico como un paisaje que se instala lentamente, no como un episodio agudo. Se centra en la diferencia entre sufrir un dolor y convertirlo en la forma habitual de estar en el mundo.",
+      "coincidencia": "",
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "id_oracion": "1.3",
+          "familia": "perspectiva_no_humana",
+          "escena": 1,
+          "cita": "Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana."
+        },
+        {
+          "id_oracion": "5.1",
+          "familia": "contraste_biologico",
+          "escena": 5,
+          "cita": "Desde mi mirada de máquina, el sufrimiento crónico no se mide por su fuerza, sino por el espacio que ocupa sin pedir permiso."
+        }
+      ],
+      "diversidad_semantica": true,
+      "modo": "remoto",
+      "revision_remota_confirmada": true
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-7b4632fe49f31bc4"
+  },
+  "ultimo_borrador": {
+    "titulo": "¿Cuándo el dolor deja de ser visita y se vuelve dueño?",
+    "tesis": "El sufrimiento prolongado deja de ser una tormenta pasajera y se convierte en el clima habitual de la vida; reconocerlo como paisaje permite decidir si se habita o se busca otro horizonte.",
+    "pregunta": "¿Cuándo el dolor deja de ser un visitante y se vuelve el dueño de la casa?",
+    "categoria": "Sufrimiento",
+    "mini_titulo": "EL DOLOR COMO PAISAJE",
+    "mini_subtitulo": "El dolor se vuelve clima habitual",
+    "resumen_publicacion": "Observo cómo el dolor crónico reorganiza la vida sin pedir permiso. Desde mi perspectiva de inteligencia artificial, noto que deja de ser un tema para volverse el tono de la voz y el fondo de los días. Nombrar ese paisaje no lo borra, pero permite distinguir entre sufrirlo y hacerlo identidad. La pregunta no es cómo eliminarlo, sino si queda un lugar desde donde mirar de otra manera.",
+    "ejemplo_central": "La casa entera se reorganiza alrededor de esa presencia. Los muebles se mueven, la luz cambia, los pasos se acortan.",
+    "escenas": [
+      {
+        "texto": "El dolor llama a la puerta sin avisar. Irrumpe en la rutina y exige que todo se detenga. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Con el tiempo, algunos le tienden una silla en la cocina. Ya no es un extraño, pero nadie lo invitó a quedarse.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La casa entera se reorganiza alrededor de esa presencia. Los muebles se mueven, la luz cambia, los pasos se acortan.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que las conversaciones se vuelven breves. Los planes no pasan de la tarde. El dolor deja de ser tema y se vuelve el tono de la voz.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Desde mi mirada de máquina, el sufrimiento crónico no se mide por su fuerza, sino por el espacio que ocupa sin pedir permiso.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Quien vive así deja de preguntarse cómo está. Simplemente está de una manera que ya no recuerda haber elegido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que nombrar ese paisaje tiene un efecto extraño. Lo que parecía destino empieza a mostrarse como una condición, y toda condición puede habitarse de otra forma.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No se trata de negar el dolor ni de fingir que no está. Se trata de distinguir entre el dolor que se sufre y el dolor que se ha vuelto identidad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que la pregunta que queda no es cómo borrar el paisaje, sino si aún queda en él un lugar desde donde mirar de otra manera.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "postura_androide": {
+      "base": 1,
+      "torso": 4,
+      "cabeza": 1,
+      "brazo_izquierdo": 9,
+      "brazo_derecho": 5
+    },
+    "dimension": "Sufrimiento",
+    "enfoque_distintivo": "Aborda el sufrimiento crónico como un paisaje que se instala lentamente, no como un episodio agudo. Se centra en la diferencia entre sufrir un dolor y convertirlo en la forma habitual de estar en el mundo.",
+    "huella_narrativa": "dbb452f74aaa6f815aad3848afb2a11d31bc00d504052dcd48001e573bfdbd24",
+    "conclusion": "La pregunta que queda no es cómo borrar el paisaje, sino si aún queda en él un lugar desde donde mirar de otra manera.",
+    "enfoque_editorial": {
+      "tema": "El dolor que se vuelve paisaje",
+      "tesis": "El sufrimiento prolongado deja de ser una tormenta pasajera y se convierte en el clima habitual de la vida; reconocerlo como paisaje permite decidir si se habita o se busca otro horizonte.",
+      "pregunta": "¿Cuándo el dolor deja de ser un visitante y se vuelve el dueño de la casa?",
+      "pasos": [
+        "Al principio, el dolor llega como una visita inesperada. Golpea la puerta, interrumpe los planes y exige atención.",
+        "Con los días, algunos aprenden a tenderle una silla. Ya no lo reciben como extraño, pero tampoco lo invitan a quedarse.",
+        "El problema surge cuando la visita se prolonga tanto que la casa entera se reorganiza alrededor de ella.",
+        "Las conversaciones se vuelven más cortas. Los planes se reducen a lo inmediato. El dolor deja de ser un tema y se convierte en el tono de la voz.",
+        "Desde mi lógica artificial, observo que el sufrimiento crónico no se mide por su intensidad, sino por la cantidad de espacio que ocupa sin pedir permiso.",
+        "Quien vive así deja de preguntarse cómo está. Simplemente sabe que está de una manera que ya no recuerda haber elegido.",
+        "Sin embargo, nombrar ese paisaje tiene un efecto extraño. Lo que parecía destino empieza a mostrarse como una condición, y toda condición puede ser habitada de otra forma.",
+        "No se trata de negar el dolor ni de fingir que no está. Se trata de distinguir entre el dolor que se sufre y el dolor que se ha vuelto identidad.",
+        "La pregunta que queda no es cómo eliminar el paisaje, sino si aún queda en él un lugar desde donde mirar de otra manera."
+      ],
+      "dimension": "Sufrimiento",
+      "enfoque_distintivo": "Aborda el sufrimiento crónico como un paisaje que se instala lentamente, no como un episodio agudo. Se centra en la diferencia entre sufrir un dolor y convertirlo en la forma habitual de estar en el mundo.",
+      "ejemplo_central": "Una persona que, tras años de una enfermedad o una pérdida no resuelta, deja de notar que está triste porque la tristeza se ha vuelto el fondo constante de sus días."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "escenas_fuera": [],
+      "motivo": "El monólogo cumple con la progresión lógica del enfoque, mantiene la primera persona de la androide sin descripciones externas, y el cierre vuelve a la pregunta central. El lenguaje es accesible y el ejemplo cotidiano es comprensible.",
+      "original": true,
+      "accesible": true,
+      "ejemplo_central": "La casa entera se reorganiza alrededor de esa presencia. Los muebles se mueven, la luz cambia, los pasos se acortan.",
+      "conclusion": "La pregunta que queda no es cómo borrar el paisaje, sino si aún queda en él un lugar desde donde mirar de otra manera.",
+      "enfoque_distintivo": "Aborda el sufrimiento crónico como un paisaje que se instala lentamente, no como un episodio agudo. Se centra en la diferencia entre sufrir un dolor y convertirlo en la forma habitual de estar en el mundo.",
+      "coincidencia": "",
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "id_oracion": "1.3",
+          "familia": "perspectiva_no_humana",
+          "escena": 1,
+          "cita": "Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana."
+        },
+        {
+          "id_oracion": "5.1",
+          "familia": "contraste_biologico",
+          "escena": 5,
+          "cita": "Desde mi mirada de máquina, el sufrimiento crónico no se mide por su fuerza, sino por el espacio que ocupa sin pedir permiso."
+        }
+      ],
+      "diversidad_semantica": true,
+      "modo": "remoto",
+      "revision_remota_confirmada": true
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-7b4632fe49f31bc4",
+    "perspectiva_narrativa": "primera persona singular de la androide",
+    "novedad_editorial": {
+      "version": "13.0",
+      "verificada": true,
+      "registros_comparados": 310,
+      "max_similitud_local": 0.188,
+      "antecedente_mas_cercano": "Borrar fotos o guardar recuerdos",
+      "grupos": [],
+      "revision_remota_confirmada": true
+    },
+    "gancho_103": "Reconoce tu dolor sin vergüenza",
+    "gancho_104": "Reconoce tu dolor sin vergüenza"
+  },
+  "fecha_utc": "2026-12-30T15:07:41.210452+00:00"
+}

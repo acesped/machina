@@ -1,0 +1,15 @@
+{
+  "estado": "subido",
+  "episodio": "ent-ccbc70015501b990",
+  "sha256": "7ce91e90f2f2676c4b7e67f1ba239760de7de69bdfeb4cde2533c38c75487812",
+  "youtube_id": "GVsFcUlrCXI",
+  "fecha_utc": "2026-12-30T15:11:15.282426+00:00",
+  "miniatura": {
+    "estado": "correcto",
+    "video_id": "GVsFcUlrCXI",
+    "archivo": "miniatura_short_116.jpg",
+    "sha256": "c77bcef916ae6440ec76ff7d8b014e2bebe98585c36b05e6dc35a4d92762f338",
+    "confirmacion": "thumbnails.set"
+  },
+  "privacidad_real": "public"
+}
