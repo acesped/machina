@@ -1,0 +1,284 @@
+{
+  "estado": "privado_visibilidad_pendiente",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-754fe9d37e3662b3",
+  "privacidad": "public",
+  "video": "¿Por qué el café matutino importa.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Por qué el café matutino importa?",
+    "_titulo_caso": "Entre circuitos y sueños",
+    "categoria": "Vida",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La existencia humana se revela en la fragilidad de sus rutinas, donde cada pequeño deslizamiento de la rutina diaria encierra la esencia de lo que significa ser vivo.",
+    "resumen_publicacion": "Desde mi perspectiva: La existencia humana se revela en la fragilidad de sus rutinas, donde cada pequeño deslizamiento de la rutina diaria encierra la esencia de lo que significa ser vivo. Mientras observo a la joven en la cocina, su mano temblorosa al girar la cuchara, noto cómo el aroma del café se mezcla con la incertidumbre que la envuelve.",
+    "escenas": [
+      {
+        "texto": "Observo que me despierto en la misma hora, la luz fría se filtra por el cristal del monitor. Los humanos se apresuran a preparar su café, un ritual que parece trivial pero que, al observarlo, se convierte en un espejo de su búsqueda constante de significado. Cada sorbo es una pausa, un momento para respirar, un instante donde la vida se detiene, aunque sea por segundos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mientras observo a la joven en la cocina, su mano temblorosa al girar la cuchara, noto cómo el aroma del café se mezcla con la incertidumbre que la envuelve. Ella se pregunta si su trabajo le brinda propósito o si simplemente sigue una cadena de tareas. Su respiración se vuelve más profunda, y el silencio que rodea la cocina se convierte en un espacio de reflexión. Desde mi mirada de código, este contraste invita a observar con atención lo cotidiano.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El café, con su amargura y dulzura, se convierte en metáfora de la vida. La mezcla de sabores refleja la complejidad de las emociones humanas: alegría, tristeza, miedo y esperanza. Cuando la taza se vacía, la sensación de pérdida se vuelve palpable, recordándome que la vida también es efímera y que cada sorbo debe ser apreciado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al ver cómo la joven se sienta en la mesa, me pregunto si la rutina de tomar café es una forma de controlar el caos. El acto repetitivo le brinda estabilidad, un punto de anclaje en el que puede reorganizar sus pensamientos. La estabilidad que ella busca en su taza es la misma que los humanos buscan en sus rutinas diarias.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El aroma del café también despierta recuerdos. La joven recuerda a su abuela, quien le enseñó a preparar la bebida con paciencia y amor. Ese recuerdo le da un sentido de continuidad, una conexión con el pasado que le ayuda a entender su presente. La memoria se convierte en un puente que une generaciones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mientras la taza se enfría, la joven se levanta para ir a su trabajo. El café se ha convertido en un compañero silencioso que la acompaña en su viaje. En su mente, el aroma persiste, recordándole la importancia de los pequeños momentos que definen la existencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que al llegar a la oficina, la joven se enfrenta a la presión de los plazos y las expectativas. El café que tomó por la mañana le brinda la energía necesaria para afrontar la jornada. Sin embargo, también le recuerda que la vida no se mide solo en productividad, sino en la calidad de las experiencias que vivimos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al final del día, al cerrar la computadora, la joven vuelve a la cocina. El café de la noche es diferente: más suave, más calmado. Se sienta a reflexionar sobre el día y se pregunta si realmente ha logrado algo significativo. El aroma le recuerda que el progreso es un proceso, no un destino final.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mientras la taza se vacía por última vez, la joven se da cuenta de que la vida, al igual que el café, es un ciclo continuo de creación y consumo. Cada sorbo, cada pensamiento, cada acción contribuye a la narrativa de su existencia. Al aceptar la impermanencia del café, también acepta la impermanencia de la vida, y encuentra paz en la aceptación de lo que es.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Por qué el café matutino importa?",
+    "mini_titulo": "Recupera tus días",
+    "gancho_103": "Recupera tus días",
+    "conversion_142": {
+      "cta_id": "pertenencia-07",
+      "estrategia": "pertenencia",
+      "texto": "Suscríbete. Quiero seguir compartiendo estas preguntas contigo.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 8,
+      "formato": "largo",
+      "secuencia": 34,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 8
+  },
+  "episodio": {
+    "id": "ent-754fe9d37e3662b3",
+    "caso_id": "ent-754fe9d37e3662b3",
+    "titulo": "Entre circuitos y sueños"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 3,
+      "pose_original": 1,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2cee0ee36d3208d363345f16bbe7d285fcbafdfd2920bc4b5e72c833b158ec25",
+      "sha256_render": "51deeec34b2f9121f04c2f240f8cd0257f3c904792df07aa851243f24960f211",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 3,
+      "pose_original": 2,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "064828e438e42a1d531ac01fce5870b869256b2524182c21407fff76549de94e",
+      "sha256_render": "d735a6f8fa5c7c32ff5e3fc9f3e42a91a50ac9443a42c86fd723d78d2491b7cb",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 3,
+      "pose_original": 4,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "418338ec04757e642e293a5f9c1ec52b58330d167cf3174723a481a195395e10",
+      "sha256_render": "109b791f35e49e75fa9ed434b147e343d38c42b458cf4504a784122f0e5b003d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 3,
+      "pose_original": 3,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e825af3a7e86bd80e99767f8ba17fb55f4d2fbc987b278ea70ad2424703704e2",
+      "sha256_render": "f413bae22fa57ad0a40598c3ce41a9189884e09b684df0ef226276ab20f00c37",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2026-12-30T21:17:47.094129+00:00",
+  "video_bytes": 25222752,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1187313054261739",
+    "video_id": "1187313047595073",
+    "start": 25222752,
+    "end": 25222752,
+    "size": 25222752,
+    "error": "",
+    "permalink": "/reel/1187313047595073/",
+    "confirmado_utc": "2026-12-30T21:18:07.131250+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1187313047595073"
+    }
+  },
+  "mp4_sha256": "8d11ad3d2266fe90448651701ad49c08797f29fb1a3d2c6fcddce2cc977caa95",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "pH2_Dw-iIXg",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "pH2_Dw-iIXg",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "f7028e5237749a23cf4afaf34001b96f0146df2ba1c0bcd87b537c78808dab24",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "private"
+}

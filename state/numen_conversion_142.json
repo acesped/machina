@@ -761,6 +761,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-754fe9d37e3662b3": {
+      "largo": {
+        "cta_id": "pertenencia-07",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete. Quiero seguir compartiendo estas preguntas contigo.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 8,
+        "formato": "largo",
+        "secuencia": 34,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "continuidad-06",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete para seguir recorriendo conmigo estas preguntas.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 8,
+        "formato": "short",
+        "secuencia": 26,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

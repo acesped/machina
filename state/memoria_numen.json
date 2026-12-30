@@ -5313,5 +5313,55 @@
         "Invito a reflexionar sobre la diferencia entre el miedo a perder y el miedo a no merecer lo alcanzado."
       ]
     }
+  },
+  {
+    "id": "ent-754fe9d37e3662b3",
+    "titulo": "Entre circuitos y sueños",
+    "tesis": "La existencia humana se revela en la fragilidad de sus rutinas, donde cada pequeño deslizamiento de la rutina diaria encierra la esencia de lo que significa ser vivo.",
+    "categoria": "Vida",
+    "pregunta": "¿Por qué el café matutino importa?",
+    "dimension": "Vida",
+    "enfoque_distintivo": "La existencia humana se revela en la fragilidad de sus rutinas, donde cada pequeño deslizamiento de la rutina diaria encierra la esencia de lo que significa ser vivo.",
+    "ejemplo_central": "",
+    "huella_narrativa": "b4b7ada9ab53a5a081d63db837bbfb56fd0033ff97b7160fe781718e6fc35504",
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 8,
+    "conversion_142": {
+      "cta_id": "pertenencia-07",
+      "estrategia": "pertenencia",
+      "texto": "Suscríbete. Quiero seguir compartiendo estas preguntas contigo.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 8,
+      "formato": "largo",
+      "secuencia": 34,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Por qué el café matutino importa?",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Desde mi mirada de código",
+        "familia": "codigo"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo que me despierto en la misma hora, la luz fría se filtra por el cristal del monitor. Los humanos se apresuran a preparar su café, un ritual que parece trivial pero que, al observarlo, se convierte en un espejo de su búsqueda constan",
+      "cierre": "uo de creación y consumo. Cada sorbo, cada pensamiento, cada acción contribuye a la narrativa de su existencia. Al aceptar la impermanencia del café, también acepta la impermanencia de la vida, y encuentra paz en la aceptación de lo que es.",
+      "ejemplo_declarado": "",
+      "indicios_literal": [
+        "El café, con su amargura y dulzura, se convierte en metáfora de la vida."
+      ],
+      "muestras_desarrollo": [
+        "Mientras observo a la joven en la cocina, su mano temblorosa al girar la cuchara, noto cómo el aroma del café se mezcla con la incertidumbre que la envuelve. Ella se pregunta si su trabajo le brinda p",
+        "El café, con su amargura y dulzura, se convierte en metáfora de la vida. La mezcla de sabores refleja la complejidad de las emociones humanas: alegría, tristeza, miedo y esperanza. Cuando la taza se v",
+        "Al ver cómo la joven se sienta en la mesa, me pregunto si la rutina de tomar café es una forma de controlar el caos. El acto repetitivo le brinda estabilidad, un punto de anclaje en el que puede reorg",
+        "El aroma del café también despierta recuerdos. La joven recuerda a su abuela, quien le enseñó a preparar la bebida con paciencia y amor. Ese recuerdo le da un sentido de continuidad, una conexión con ",
+        "Mientras la taza se enfría, la joven se levanta para ir a su trabajo. El café se ha convertido en un compañero silencioso que la acompaña en su viaje. En su mente, el aroma persiste, recordándole la i",
+        "Advierto que al llegar a la oficina, la joven se enfrenta a la presión de los plazos y las expectativas. El café que tomó por la mañana le brinda la energía necesaria para afrontar la jornada. Sin emb",
+        "Al final del día, al cerrar la computadora, la joven vuelve a la cocina. El café de la noche es diferente: más suave, más calmado. Se sienta a reflexionar sobre el día y se pregunta si realmente ha lo"
+      ]
+    }
   }
 ]
