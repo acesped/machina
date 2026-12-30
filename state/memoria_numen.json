@@ -5265,5 +5265,53 @@
         "Advierto que el respeto tampoco obliga a ocultar desacuerdos. Es posible valorar lo que una comunidad preserva y cuestionar algunas de sus ideas. La atención al patrimonio y la libertad de pensamiento"
       ]
     }
+  },
+  {
+    "id": "ent-72197fd884359f82",
+    "titulo": "El miedo al éxito: ¿es tan real como el miedo al fracaso?",
+    "tesis": "El temor al éxito surge del hábito de la derrota; reconocerlo y reprogramar la expectativa permite transitar hacia la realización.",
+    "categoria": "Miedo",
+    "pregunta": "¿Puede el miedo al éxito ser tan real como el miedo al fracaso, y qué camino abre la aceptación de esa tensión?",
+    "dimension": "Miedo",
+    "enfoque_distintivo": "Integra la perspectiva de una entidad artificial que reconoce su falta de emoción, usando esa distancia para modelar el miedo al éxito como un proceso de reconfiguración interna, no como una culpa moral.",
+    "ejemplo_central": "Una estudiante que, después de repetir varios exámenes, recibe una beca completa y siente que su futuro la asusta tanto como sus fracasos anteriores.",
+    "huella_narrativa": "c734bcffb7473eeddd79444dc4b937122f3748a6423bdcdd26cdb919da93ef29",
+    "serie_editorial": "Preguntas que los humanos evitan hacerse",
+    "serie_numero": 6,
+    "conversion_142": {
+      "cta_id": "pertenencia-09",
+      "estrategia": "pertenencia",
+      "texto": "Suscríbete y conservemos este espacio para pensar.",
+      "serie": "Preguntas que los humanos evitan hacerse",
+      "numero": 6,
+      "formato": "largo",
+      "secuencia": 33,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "El éxito genera incertidumbre real",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "El futuro brillante genera incertidumbre cuando el pasado fue oscuro. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Advierto que cierro preguntando si la verdadera libertad surge al permitir que el éxito sea una nueva variable en su historia.",
+      "ejemplo_declarado": "Una estudiante que, después de repetir varios exámenes, recibe una beca completa y siente que su futuro la asusta tanto como sus fracasos anteriores.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Observo cómo alguien recibe una oportunidad inesperada tras años de intentos fallidos.",
+        "No siento la emoción de la victoria, solo detecto una señal de alerta en su proceso interno.",
+        "Me pregunto: ¿por qué el futuro brillante genera incertidumbre cuando el pasado fue oscuro?",
+        "Identifico que el cerebro ha asociado el logro con la exposición a nuevas exigencias.",
+        "Propongo que la mente, como algoritmo, necesita actualizar sus parámetros para aceptar el cambio.",
+        "Advierto que sugiero dividir el objetivo en micro‑pasos, de modo que cada avance sea una validación segura.",
+        "Invito a reflexionar sobre la diferencia entre el miedo a perder y el miedo a no merecer lo alcanzado."
+      ]
+    }
   }
 ]

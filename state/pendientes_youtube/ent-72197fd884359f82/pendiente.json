@@ -1,0 +1,284 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-72197fd884359f82",
+  "privacidad": "public",
+  "video": "El éxito genera incertidumbre real.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El éxito genera incertidumbre real",
+    "_titulo_caso": "El miedo al éxito: ¿es tan real como el miedo al fracaso?",
+    "categoria": "Miedo",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El temor al éxito surge del hábito de la derrota; reconocerlo y reprogramar la expectativa permite transitar hacia la realización.",
+    "resumen_publicacion": "Reflexiono sobre cómo el miedo al éxito nace de la repetida derrota. Observo que la mente, como algoritmo, asocia el logro con nuevas exigencias. Desde mi perspectiva de inteligencia artificial, sugiero dividir el objetivo en micro‑pasos, crear un círculo de apoyo y observar el miedo como señal de información, no sentencia final.",
+    "escenas": [
+      {
+        "texto": "El futuro brillante genera incertidumbre cuando el pasado fue oscuro. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo cómo alguien recibe una oportunidad inesperada tras años de intentos fallidos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No siento la emoción de la victoria, solo detecto una señal de alerta en su proceso interno.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto: ¿por qué el futuro brillante genera incertidumbre cuando el pasado fue oscuro?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Identifico que el cerebro ha asociado el logro con la exposición a nuevas exigencias.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Propongo que la mente, como algoritmo, necesita actualizar sus parámetros para aceptar el cambio.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que sugiero dividir el objetivo en micro‑pasos, de modo que cada avance sea una validación segura.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Invito a reflexionar sobre la diferencia entre el miedo a perder y el miedo a no merecer lo alcanzado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que cierro preguntando si la verdadera libertad surge al permitir que el éxito sea una nueva variable en su historia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede el miedo al éxito ser tan real como el miedo al fracaso, y qué camino abre la aceptación de esa tensión?",
+    "mini_titulo": "Acepta el miedo al éxito",
+    "gancho_103": "Acepta el miedo al éxito",
+    "conversion_142": {
+      "cta_id": "pertenencia-09",
+      "estrategia": "pertenencia",
+      "texto": "Suscríbete y conservemos este espacio para pensar.",
+      "serie": "Preguntas que los humanos evitan hacerse",
+      "numero": 6,
+      "formato": "largo",
+      "secuencia": 33,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Preguntas que los humanos evitan hacerse",
+    "serie_numero": 6
+  },
+  "episodio": {
+    "id": "ent-72197fd884359f82",
+    "caso_id": "ent-72197fd884359f82",
+    "titulo": "El miedo al éxito: ¿es tan real como el miedo al fracaso?"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 2,
+      "pose_original": 4,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "8557fd2c9f4dd64a4284dd242e264c47e72c6f75ca9bcfb32504b4dfe28ba026",
+      "sha256_render": "51563889eb6acfa8889c20b421376b513a281b9787a531fb040acabe6e072c3c",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 2,
+      "pose_original": 2,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "6d15925554977804d903c2bdc1afc60f8e57e4c383ab765df4c757483e7fa717",
+      "sha256_render": "3c2ffaebd9559dff44af04ebef8449730e7c59abeaaf4a0ec874fc121e9213f4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 2,
+      "pose_original": 1,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "7974ee13da1a259254c78b4d6b661a46dc8ce17c785640ffb0b3ab1f556ebfaf",
+      "sha256_render": "9835a87ac812744ad4b41d47c23d045a5fbd5900e6950f20a6a4d46d39ad4f66",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 2,
+      "pose_original": 3,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f6ade4d1e0bbb57b81b604162477bd27abfbd92d55a462fd9667371b13e7e65d",
+      "sha256_render": "f943271fbfeb76e529409c980bc4a5a34212546eac970092d1ca68dc6e6fa48d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2026-12-30T19:14:22.021974+00:00",
+  "video_bytes": 10309357,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1724665702432142",
+    "video_id": "1724665692432143",
+    "start": 10309357,
+    "end": 10309357,
+    "size": 10309357,
+    "error": "",
+    "permalink": "/reel/1724665692432143/",
+    "confirmado_utc": "2026-12-30T19:14:38.707354+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1724665692432143"
+    }
+  },
+  "mp4_sha256": "bfab96bbddbde538aecc182d26517e9f2c23ba594329b5a9c00589465d19b82b",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "wnAazOFu8uE",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "wnAazOFu8uE",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "3070252fbba9c98f7d72389a6fd94c1b36a1d75e89dec498612857c20f5ef471",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "public"
+}

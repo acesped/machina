@@ -1,0 +1,21 @@
+{
+  "episodio": "ent-72197fd884359f82",
+  "tipo": "yt_largo",
+  "video_id": "wnAazOFu8uE",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "privacidad": "public",
+  "archivo": "miniatura_10_1.jpg",
+  "sha256": "3070252fbba9c98f7d72389a6fd94c1b36a1d75e89dec498612857c20f5ef471",
+  "estado": "confirmado",
+  "miniatura": {
+    "estado": "correcto",
+    "video_id": "wnAazOFu8uE",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "3070252fbba9c98f7d72389a6fd94c1b36a1d75e89dec498612857c20f5ef471",
+    "confirmacion": "thumbnails.set"
+  },
+  "creado": 1798658065.1376023,
+  "reintentar_desde": 0,
+  "privacidad_real": "public",
+  "cuota": false
+}
