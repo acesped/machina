@@ -1357,7 +1357,17 @@
     "fecha_utc": "2026-12-30T21:17:49.371227+00:00",
     "youtube_id": "pH2_Dw-iIXg",
     "youtube_url": "https://www.youtube.com/watch?v=pH2_Dw-iIXg",
-    "youtube_estado": "privado_visibilidad_pendiente",
+    "youtube_estado": "completo",
     "salida": "state/pendientes_youtube/ent-754fe9d37e3662b3/¿Por qué el café matutino importa.mp4"
+  },
+  {
+    "episodio": "ent-3cb3bcd3fa7eebff",
+    "caso": "ent-3cb3bcd3fa7eebff",
+    "titulo": "¿Perdonar al agresor es cargar su culpa?",
+    "fecha_utc": "2026-12-30T23:12:02.228014+00:00",
+    "youtube_id": "Q4IB12Z52GI",
+    "youtube_url": "https://www.youtube.com/watch?v=Q4IB12Z52GI",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-3cb3bcd3fa7eebff/¿Perdonar oculta tu culpa La paradoja emocional.mp4"
   }
 ]

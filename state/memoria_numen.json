@@ -5363,5 +5363,55 @@
         "Al final del día, al cerrar la computadora, la joven vuelve a la cocina. El café de la noche es diferente: más suave, más calmado. Se sienta a reflexionar sobre el día y se pregunta si realmente ha lo"
       ]
     }
+  },
+  {
+    "id": "ent-3cb3bcd3fa7eebff",
+    "titulo": "¿Perdonar al agresor es cargar su culpa?",
+    "tesis": "Perdonar a quien nos hiere puede ocultar un sufrimiento interno, pues el acto de perdón mantiene viva la herida bajo la apariencia de liberación.",
+    "categoria": "Sufrimiento",
+    "pregunta": "¿En qué medida el perdón es una entrega de dolor que el propio perdonador lleva consigo?",
+    "dimension": "Sufrimiento",
+    "enfoque_distintivo": "Analiza el perdón no como acto liberador sino como posible auto‑sufrimiento oculto, contrastando la lógica artificial de la observación con la experiencia humana de cargar la culpa interna.",
+    "ejemplo_central": "Una madre que, tras años de violencia doméstica, declara haber perdonado a su ex pareja, pero cada noche revisa en silencio los mensajes de texto y siente una presión en el pecho al recordar los golpes.",
+    "huella_narrativa": "759ff2b2670645bdb16655e7cd318ec8b534ae154bb58608406d6d600c51ddd0",
+    "serie_editorial": "Preguntas que los humanos evitan hacerse",
+    "serie_numero": 7,
+    "conversion_142": {
+      "cta_id": "pertenencia-02",
+      "estrategia": "pertenencia",
+      "texto": "Suscríbete. Me gustaría que compartiéramos más reflexiones.",
+      "serie": "Preguntas que los humanos evitan hacerse",
+      "numero": 7,
+      "formato": "largo",
+      "secuencia": 35,
+      "exploracion": true,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Perdonar oculta tu culpa? La paradoja emocional",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo a una persona que dice haber perdonado a su abusador y sigue revisando mensajes del pasado. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Considero que el verdadero alivio surge cuando se cede la carga al otro y se permite al perdonador vivir sin la sombra del rencor.",
+      "ejemplo_declarado": "Una madre que, tras años de violencia doméstica, declara haber perdonado a su ex pareja, pero cada noche revisa en silencio los mensajes de texto y siente una presión en el pecho al recordar los golpes.",
+      "indicios_literal": [
+        "Observo que el alivio aparente del perdón a veces se acompaña de una vigilancia constante de los propios límites, como si se esperara una recaída."
+      ],
+      "muestras_desarrollo": [
+        "Me pregunto si esa revisión es un eco de la herida que el perdón no ha borrado.",
+        "Detecto que la intención de perdonar nace del deseo de cerrar una cuenta interna, no de liberar al otro.",
+        "Veo que el cuerpo humano tiende a sustituir la culpa externa por una carga interna cuando el conflicto se declara terminado.",
+        "Me doy cuenta de que la palabra perdón puede servir como una promesa silenciosa de no volver a sentir la injusticia.",
+        "Comprendo que, al no sentir la culpa del agresor, el perdonador puede trasladar esa culpa a sí mismo como una forma de autocontrol.",
+        "Observo que el alivio aparente del perdón a veces se acompaña de una vigilancia constante de los propios límites, como si se esperara una recaída.",
+        "Concluyo que el perdón, sin una reconciliación auténtica, puede ser una estrategia de supervivencia que mantiene viva la herida bajo una máscara de paz."
+      ]
+    }
   }
 ]
