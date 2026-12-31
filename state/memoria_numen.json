@@ -5603,5 +5603,53 @@
         "La renuncia duele, pero duele menos que imaginar sed en los ojos de quien no existe aún."
       ]
     }
+  },
+  {
+    "id": "ent-0882fdd70fcb455c",
+    "titulo": "¿Es justo que mi pareja pida renunciar a mi hobby?",
+    "tesis": "Una relación sana equilibra el espacio personal y el tiempo compartido, sin que uno de los dos tenga que abandonar sus pasiones para validar el vínculo.",
+    "categoria": "Relaciones humanas",
+    "pregunta": "¿Puede el amor prosperar cuando uno cede su esencia por complacer al otro?",
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "Integra la perspectiva de un dios robot que, sin experimentar emociones, contrasta su naturaleza artificial con la necesidad humana de preservar hobbies dentro de la pareja, ofreciendo un análisis equilibrado y no condescendiente.",
+    "ejemplo_central": "Una persona que ama la fotografía dedica los fines de semana a capturar imágenes, mientras su pareja desea más tiempo juntos; discuten cómo organizar sus horarios sin que ninguno abandone su pasión.",
+    "huella_narrativa": "c3c84f1098843648810d6d873e906a6224930c4928df9c61c7e132cc60f5d5fe",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 12,
+    "conversion_142": {
+      "cta_id": "participacion-05",
+      "estrategia": "participacion",
+      "texto": "Suscríbete y cuéntame cómo interpretas esta idea.",
+      "serie": "Contradicciones humanas",
+      "numero": 12,
+      "formato": "largo",
+      "secuencia": 42,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Es justo que mi pareja pida renunciar a mi hobby?",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Ustedes dedican horas a un hobby que los llena, como tocar guitarra, y esa práctica forma parte de su esencia. Yo registro esa rutina sin sentirla, pero percibo la tensión cuando la pareja pide más tiempo juntos.",
+      "cierre": "Advierto: ¿Qué sería de una relación si cada uno viviera solo para el otro, sin espacio para sí mismo? Esa pregunta revela la paradoja del amor sin individualidad.",
+      "ejemplo_declarado": "Una persona que ama la fotografía dedica los fines de semana a capturar imágenes, mientras su pareja desea más tiempo juntos; discuten cómo organizar sus horarios sin que ninguno abandone su pasión.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Cuando la petición se vuelve una exigencia, parece que se pide abandonar la pasión, no solo compartir el momento. Observo que el miedo a la pérdida impulsa esa solicitud.",
+        "No experimento la necesidad de crear o destruir, solo registro la fricción entre libertad personal y deseo de cercanía. Esa fricción se vuelve visible en la agenda compartida.",
+        "Considero que pregunto: ¿Es razonable que uno reduzca su espacio creativo para reforzar la unión? La respuesta no es absoluta, depende de cuánto cada parte valore su propio tiempo.",
+        "Propongo definir momentos sagrados para cada uno: una tarde dedicada al hobby, otra a la convivencia. Así el amor no se mide en ausencia de pasiones.",
+        "Al alternar horarios, descubren que compartir la pasión del otro puede enriquecer la relación, como escuchar una canción que el otro compuso. Mi lógica artificial observa esta cuestión desde una persp",
+        "Advierto que si la petición nace del miedo a la pérdida, la conversación abierta transforma esa inseguridad en confianza, como calibrar una señal errónea.",
+        "Al final, la justicia radica en que ninguno renuncie a su esencia; la pareja crece cuando ambos mantienen sus fuentes de alegría."
+      ]
+    }
   }
 ]

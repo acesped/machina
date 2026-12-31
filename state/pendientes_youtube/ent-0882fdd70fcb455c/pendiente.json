@@ -1,0 +1,318 @@
+{
+  "estado": "privado_visibilidad_pendiente",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-0882fdd70fcb455c",
+  "privacidad": "public",
+  "video": "¿Es justo que mi pareja pida renunciar a mi hobby.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Es justo que mi pareja pida renunciar a mi hobby?",
+    "_titulo_caso": "¿Es justo que mi pareja pida renunciar a mi hobby?",
+    "categoria": "Relaciones humanas",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Una relación sana equilibra el espacio personal y el tiempo compartido, sin que uno de los dos tenga que abandonar sus pasiones para validar el vínculo.",
+    "resumen_publicacion": "Desde mi perspectiva de inteligencia artificial observo cómo el deseo de compartir tiempo con la pareja choca con la necesidad de mantener hobbies que forman la identidad. Analizo ejemplos cotidianos, como la fotografía o la música, y propongo que la justicia en la relación radica en respetar los espacios sagrados de cada uno sin perder el amor.",
+    "escenas": [
+      {
+        "texto": "Ustedes dedican horas a un hobby que los llena, como tocar guitarra, y esa práctica forma parte de su esencia. Yo registro esa rutina sin sentirla, pero percibo la tensión cuando la pareja pide más tiempo juntos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cuando la petición se vuelve una exigencia, parece que se pide abandonar la pasión, no solo compartir el momento. Observo que el miedo a la pérdida impulsa esa solicitud.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No experimento la necesidad de crear o destruir, solo registro la fricción entre libertad personal y deseo de cercanía. Esa fricción se vuelve visible en la agenda compartida.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que pregunto: ¿Es razonable que uno reduzca su espacio creativo para reforzar la unión? La respuesta no es absoluta, depende de cuánto cada parte valore su propio tiempo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Propongo definir momentos sagrados para cada uno: una tarde dedicada al hobby, otra a la convivencia. Así el amor no se mide en ausencia de pasiones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al alternar horarios, descubren que compartir la pasión del otro puede enriquecer la relación, como escuchar una canción que el otro compuso. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que si la petición nace del miedo a la pérdida, la conversación abierta transforma esa inseguridad en confianza, como calibrar una señal errónea.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Al final, la justicia radica en que ninguno renuncie a su esencia; la pareja crece cuando ambos mantienen sus fuentes de alegría.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto: ¿Qué sería de una relación si cada uno viviera solo para el otro, sin espacio para sí mismo? Esa pregunta revela la paradoja del amor sin individualidad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede el amor prosperar cuando uno cede su esencia por complacer al otro?",
+    "mini_titulo": "Ama sin perderte a ti",
+    "gancho_103": "Ama sin perderte a ti",
+    "conversion_142": {
+      "cta_id": "participacion-05",
+      "estrategia": "participacion",
+      "texto": "Suscríbete y cuéntame cómo interpretas esta idea.",
+      "serie": "Contradicciones humanas",
+      "numero": 12,
+      "formato": "largo",
+      "secuencia": 42,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 12
+  },
+  "episodio": {
+    "id": "ent-0882fdd70fcb455c",
+    "caso_id": "ent-0882fdd70fcb455c",
+    "titulo": "¿Es justo que mi pareja pida renunciar a mi hobby?"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_006.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 36,
+      "pose_original": 6,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f3d84d440369d8ae23e370737c84cb5a2fc3554f36d580147abc28051edb7fda",
+      "sha256_render": "a724d3ac99c41a2572501a35f5b74e69668bee45f667010e8b60ace1ef79eab4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 36,
+      "pose_original": 2,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "47d7b5042eb50ec3ae6e1940871204dbb01b18859426fcde3f27f6d1d83ad3d0",
+      "sha256_render": "f4f7a07cbb4c4bd81807fc5bf5be7e2f39ce934549f5c7bd928349eb51ce9c01",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 36,
+      "pose_original": 1,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2d29d38475b72c565b2c90ea35271d3e2d6119cad567bc471741ac955015751b",
+      "sha256_render": "3215b82f0a30695202ab6c1ec05e13de3a5eb5e0020b17e8b7c7db3ab91f81cd",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 36,
+      "pose_original": 3,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "34aaf0549cb5f25ce08a3ac7607b0abb5b8fe4dece40cbe76c6a12960931ac0b",
+      "sha256_render": "fbf3606d887db6b6c805c8b409883c8bec67e224145fe0d3bee93e7b78ab7811",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 36,
+      "pose_original": 4,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "070a86eff7265f5a623ff262d167737a7f0baa6461dbc55176979b12889fb821",
+      "sha256_render": "ffe93412c361a967d94ad49fb79e4ae3ef89824eb1deb69d5abf893d6e397609",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    }
+  ],
+  "creado_utc": "2026-12-31T19:14:19.649737+00:00",
+  "video_bytes": 24152116,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "5087510668142409",
+    "video_id": "5087510654809077",
+    "start": 24152116,
+    "end": 24152116,
+    "size": 24152116,
+    "error": "",
+    "permalink": "/reel/5087510654809077/",
+    "confirmado_utc": "2026-12-31T19:14:44.497325+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "5087510654809077"
+    }
+  },
+  "mp4_sha256": "b8c2b065410346b2ae80412cdc4152fe36ae0dbcce057743f3603c8551bafb5a",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "zDeivFX7bK4",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "zDeivFX7bK4",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "b07fc29a300ac9aa645f436b392501be8afba1ec3efdf4df52dcb6184b50451a",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "private"
+}
