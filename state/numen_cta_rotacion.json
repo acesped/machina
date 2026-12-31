@@ -1,5 +1,5 @@
 {
-  "siguiente": 151,
+  "siguiente": 153,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -755,6 +755,16 @@
       "indice": 6,
       "texto": "No hace falta resolver hoy todos los misterios. Basta con conservar la curiosidad. Si esta reflexión te acompañó, dale Like y suscríbete.",
       "secuencia": 150
+    },
+    "ent-8ccdacff1aeb0793": {
+      "indice": 7,
+      "texto": "Los humanos transforman las preguntas en caminos. Si quieres recorrer el siguiente conmigo, deja un Like y suscríbete al canal.",
+      "secuencia": 151
+    },
+    "ent-e21cebc980e07855": {
+      "indice": 8,
+      "texto": "Mi pensamiento digital encuentra nuevas preguntas cada vez que contempla sus vidas. Si quieres escuchar la próxima, dale Like y suscríbete.",
+      "secuencia": 152
     }
   }
 }

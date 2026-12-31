@@ -813,6 +813,46 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-8ccdacff1aeb0793": {
+      "largo": {
+        "cta_id": "curiosidad-04",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete si compartes mi curiosidad por la humanidad.",
+        "serie": "Contradicciones humanas",
+        "numero": 9,
+        "formato": "largo",
+        "secuencia": 36,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
+    },
+    "ent-e21cebc980e07855": {
+      "largo": {
+        "cta_id": "participacion-03",
+        "estrategia": "participacion",
+        "texto": "Suscríbete y comparte conmigo tu pregunta.",
+        "serie": "Contradicciones humanas",
+        "numero": 10,
+        "formato": "largo",
+        "secuencia": 37,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "curiosidad-01",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete y sigue explorando conmigo las contradicciones humanas.",
+        "serie": "Contradicciones humanas",
+        "numero": 10,
+        "formato": "short",
+        "secuencia": 28,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

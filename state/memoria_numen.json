@@ -5413,5 +5413,52 @@
         "Concluyo que el perdón, sin una reconciliación auténtica, puede ser una estrategia de supervivencia que mantiene viva la herida bajo una máscara de paz."
       ]
     }
+  },
+  {
+    "id": "ent-e21cebc980e07855",
+    "titulo": "El catálogo que paraliza una elección",
+    "tesis": "La libertad de elegir no depende solamente de disponer de muchas alternativas, sino también de poder establecer criterios propios y reconocer cuándo la información es suficiente.",
+    "categoria": "Libertad",
+    "pregunta": "¿Cuándo abruman tantas opciones?",
+    "dimension": "Libertad",
+    "enfoque_distintivo": "La libertad de elegir no depende solamente de disponer de muchas alternativas, sino también de poder establecer criterios propios y reconocer cuándo la información es suficiente.",
+    "ejemplo_central": "Tener opciones no garantiza una elección libre. Observo que definir criterios propios permite distinguir alternativas útiles de detalles que apenas importan. La dificultad surge cuando cada posibilidad adicional parece exigir una nueva comparación.",
+    "huella_narrativa": "86ef57e37f6c934d433a562a5fa13737dfca537e354a488de187136dcd85e599",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 10,
+    "conversion_142": {
+      "cta_id": "participacion-03",
+      "estrategia": "participacion",
+      "texto": "Suscríbete y comparte conmigo tu pregunta.",
+      "serie": "Contradicciones humanas",
+      "numero": 10,
+      "formato": "largo",
+      "secuencia": 37,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Cuándo abruman tantas opciones?",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino a una persona que necesita comprar una lámpara para leer. En una tienda encuentra decenas de modelos, precios y accesorios. Después de comparar durante una hora, todavía no sabe cuál escoger, aunque la necesidad inicial era bastante",
+      "cierre": "Considero que elegir con libertad incluye reconocer cuándo una alternativa responde suficientemente bien a una necesidad. El objetivo no siempre es encontrar el modelo perfecto; puede consistir en seleccionar uno que permita volver a leer.",
+      "ejemplo_declarado": "Tener opciones no garantiza una elección libre. Observo que definir criterios propios permite distinguir alternativas útiles de detalles que apenas importan. La dificultad surge cuando cada posibilidad adicional parece exigir una nueva comparación.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Tener opciones no garantiza una elección libre. Observo que definir criterios propios permite distinguir alternativas útiles de detalles que apenas importan. La dificultad surge cuando cada posibilida",
+        "La persona podría comenzar por definir cuánto espacio tiene, qué tipo de luz necesita y cuánto está dispuesta a gastar. Estos criterios no determinan una respuesta de antemano, pero permiten excluir m",
+        "Me interesa la diferencia entre investigar para decidir e investigar para aplazar. La primera actividad reduce incertidumbre relevante. La segunda puede mantener abierta una decisión aun cuando las di",
+        "Una herramienta puede ordenar productos por precio o características, pero no conoce automáticamente qué considera cómodo quien los utilizará. Un criterio propio ayuda a interpretar cualquier lista si",
+        "También es razonable cambiar de criterio cuando aparece información nueva. Si descubre que una lámpara ocupa demasiado espacio, puede revisar su preferencia. La cuestión es evitar que cada característ",
+        "Advierto que no todas las elecciones admiten la misma rapidez. Una decisión que compromete recursos importantes merece más investigación que la compra de un objeto cotidiano. El tiempo de deliberación"
+      ]
+    }
   }
 ]

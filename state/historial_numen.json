@@ -1369,5 +1369,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=Q4IB12Z52GI",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-3cb3bcd3fa7eebff/¿Perdonar oculta tu culpa La paradoja emocional.mp4"
+  },
+  {
+    "episodio": "ent-e21cebc980e07855",
+    "caso": "ent-e21cebc980e07855",
+    "titulo": "El catálogo que paraliza una elección",
+    "fecha_utc": "2026-12-31T03:09:55.664219+00:00",
+    "youtube_id": "9H2DZVRgh1I",
+    "youtube_url": "https://www.youtube.com/watch?v=9H2DZVRgh1I",
+    "youtube_estado": "privado_visibilidad_pendiente",
+    "salida": "state/pendientes_youtube/ent-e21cebc980e07855/¿Cuándo abruman tantas opciones.mp4"
   }
 ]

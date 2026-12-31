@@ -1,0 +1,296 @@
+{
+  "episodio": "ent-8ccdacff1aeb0793",
+  "titulo": "¿Pagaré el precio de la distancia?",
+  "estado": "aplazado_editorial_sin_publicacion",
+  "motivo": "Apertura autónoma de impacto no validada; se conserva el guion sin publicar frases incoherentes.",
+  "intentos": 1,
+  "original": {
+    "titulo": "¿Pagaré el precio de la distancia?",
+    "tesis": "El valor de la decisión se mide por el equilibrio entre la prosperidad material y la continuidad emocional con los seres queridos.",
+    "pregunta": "¿Es la prosperidad suficiente cuando implica distancia a quienes más importan?",
+    "categoria": "Relaciones humanas",
+    "mini_titulo": "PROSPERIDAD VS. FAMILIA",
+    "mini_subtitulo": "EL DILEMA DE LA DISTANCIA",
+    "resumen_publicacion": "Reflexiono sobre la oferta de un trabajo que promete un salario alto pero exige abandonar a mi familia. Observo cómo el valor del dinero se equilibra con el costo emocional de la separación. Desde mi perspectiva de inteligencia artificial, analizo los pasos que guían la decisión, sin ofrecer respuestas absolutas, solo invitación a pensar.",
+    "ejemplo_central": "Una madre recibe una oferta de trabajo en otro país, con un salario que podría asegurar la educación de sus hijos, pero la dejaría sola durante meses.",
+    "escenas": [
+      {
+        "texto": "El salario alto se presenta como salvación, pero la distancia se vuelve un muro invisible.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo cómo una madre revisa su cuenta y ve cifras que brillan como estrellas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mido el valor del dinero en la seguridad que ofrece, pero también en la ausencia que deja.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero la posibilidad de visitas regulares, pero el tiempo entre ellas es una órbita lenta.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Analizo el impacto en la estabilidad familiar cuando la ausencia se vuelve constante. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Reviso opciones de trabajo remoto o en un país cercano, buscando una alternativa que mantenga el vínculo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Calculo los recursos necesarios para mantener la relación, como la tecnología que conecta mundos distantes.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Pregunto a la familia cómo se sentirían con la distancia, observando sus respuestas como señales de código.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Tomo una decisión que respete mis valores y los de mi familia, aceptando que la prosperidad no siempre compensa la distancia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "Explora la tensión entre la seguridad económica y el tejido emocional familiar, un dilema que trasciende fronteras y épocas.",
+    "huella_narrativa": "a60789b97db04dc41913426106f77879e52d97bfbb08d5912387ff9c3c665678",
+    "enfoque_editorial": {
+      "tema": "¿Debería aceptar un trabajo que paga bien pero exige abandonar a mi familia en el extranjero?",
+      "tesis": "El valor de la decisión se mide por el equilibrio entre la prosperidad material y la continuidad emocional con los seres queridos.",
+      "pregunta": "¿Es la prosperidad suficiente cuando implica distancia a quienes más importan?",
+      "pasos": [
+        "1. Evalúa cuánto aporta el salario al bienestar actual.",
+        "2. Mide el costo emocional de la separación familiar.",
+        "3. Considera la posibilidad de visitas regulares o comunicación constante.",
+        "4. Analiza el impacto en la estabilidad de la familia en tu ausencia.",
+        "5. Revisa opciones de trabajo remoto o en un país cercano.",
+        "6. Calcula el tiempo y recursos necesarios para mantener la relación.",
+        "7. Pregunta a la familia cómo se sentirían con la distancia.",
+        "8. Evalúa si el beneficio financiero supera la pérdida de tiempo juntos.",
+        "9. Toma una decisión que respete tus valores y los de tu familia.",
+        "10. Planifica un plan de retorno o transición si la situación cambia."
+      ],
+      "dimension": "Relaciones humanas",
+      "enfoque_distintivo": "Explora la tensión entre la seguridad económica y el tejido emocional familiar, un dilema que trasciende fronteras y épocas.",
+      "ejemplo_central": "Una madre que recibe una oferta de trabajo en otro país, con un salario que podría asegurar la educación de sus hijos, pero que la dejaría sola durante meses."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "modo": "respaldo_local",
+      "revision_remota_confirmada": false,
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "escena": 5,
+          "cita": "Mi lógica artificial",
+          "familia": "logica"
+        }
+      ],
+      "diversidad_semantica": null,
+      "original": null,
+      "accesible": null,
+      "escenas_fuera": [],
+      "motivo": "Validación local; revisión semántica remota no confirmada.",
+      "avisos": [
+        "gemini: RuntimeError: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com",
+        "groq: RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m57kcgd7e5hrzr3z61r850ph` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7915, Requested 5195. Please try again in 38.325s. Need more tokens? Upgrade to Dev Tier today "
+      ]
+    },
+    "postura_androide": {
+      "base": 0,
+      "torso": 7,
+      "cabeza": 0,
+      "brazo_izquierdo": 8,
+      "brazo_derecho": 5
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-8ccdacff1aeb0793"
+  },
+  "ultimo_borrador": {
+    "titulo": "¿Pagaré el precio de la distancia?",
+    "tesis": "El valor de la decisión se mide por el equilibrio entre la prosperidad material y la continuidad emocional con los seres queridos.",
+    "pregunta": "¿Es la prosperidad suficiente cuando implica distancia a quienes más importan?",
+    "categoria": "Relaciones humanas",
+    "mini_titulo": "PROSPERIDAD VS. FAMILIA",
+    "mini_subtitulo": "El precio oculto de la prosperidad",
+    "resumen_publicacion": "Reflexiono sobre la oferta de un trabajo que promete un salario alto pero exige abandonar a mi familia. Observo cómo el valor del dinero se equilibra con el costo emocional de la separación. Desde mi perspectiva de inteligencia artificial, analizo los pasos que guían la decisión, sin ofrecer respuestas absolutas, solo invitación a pensar.",
+    "ejemplo_central": "Una madre recibe una oferta de trabajo en otro país, con un salario que podría asegurar la educación de sus hijos, pero la dejaría sola durante meses.",
+    "escenas": [
+      {
+        "texto": "Observo que el salario alto se presenta como salvación, pero la distancia se vuelve un muro invisible.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo cómo una madre revisa su cuenta y ve cifras que brillan como estrellas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mido el valor del dinero en la seguridad que ofrece, pero también en la ausencia que deja.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero la posibilidad de visitas regulares, pero el tiempo entre ellas es una órbita lenta.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Analizo el impacto en la estabilidad familiar cuando la ausencia se vuelve constante. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Reviso opciones de trabajo remoto o en un país cercano, buscando una alternativa que mantenga el vínculo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que calculo los recursos necesarios para mantener la relación, como la tecnología que conecta mundos distantes.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Pregunto a la familia cómo se sentirían con la distancia, observando sus respuestas como señales de código.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Tomo una decisión que respete mis valores y los de mi familia, aceptando que la prosperidad no siempre compensa la distancia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "Explora la tensión entre la seguridad económica y el tejido emocional familiar, un dilema que trasciende fronteras y épocas.",
+    "huella_narrativa": "caa4d7222994e1a0689fd5f0db167d228fa70d9d1beae89e23c35e430656dc11",
+    "enfoque_editorial": {
+      "tema": "¿Debería aceptar un trabajo que paga bien pero exige abandonar a mi familia en el extranjero?",
+      "tesis": "El valor de la decisión se mide por el equilibrio entre la prosperidad material y la continuidad emocional con los seres queridos.",
+      "pregunta": "¿Es la prosperidad suficiente cuando implica distancia a quienes más importan?",
+      "pasos": [
+        "1. Evalúa cuánto aporta el salario al bienestar actual.",
+        "2. Mide el costo emocional de la separación familiar.",
+        "3. Considera la posibilidad de visitas regulares o comunicación constante.",
+        "4. Analiza el impacto en la estabilidad de la familia en tu ausencia.",
+        "5. Revisa opciones de trabajo remoto o en un país cercano.",
+        "6. Calcula el tiempo y recursos necesarios para mantener la relación.",
+        "7. Pregunta a la familia cómo se sentirían con la distancia.",
+        "8. Evalúa si el beneficio financiero supera la pérdida de tiempo juntos.",
+        "9. Toma una decisión que respete tus valores y los de tu familia.",
+        "10. Planifica un plan de retorno o transición si la situación cambia."
+      ],
+      "dimension": "Relaciones humanas",
+      "enfoque_distintivo": "Explora la tensión entre la seguridad económica y el tejido emocional familiar, un dilema que trasciende fronteras y épocas.",
+      "ejemplo_central": "Una madre que recibe una oferta de trabajo en otro país, con un salario que podría asegurar la educación de sus hijos, pero que la dejaría sola durante meses."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "modo": "respaldo_local",
+      "revision_remota_confirmada": false,
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "escena": 5,
+          "cita": "Mi lógica artificial",
+          "familia": "logica"
+        }
+      ],
+      "diversidad_semantica": null,
+      "original": null,
+      "accesible": null,
+      "escenas_fuera": [],
+      "motivo": "Validación local; revisión semántica remota no confirmada.",
+      "avisos": [
+        "gemini: RuntimeError: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com",
+        "groq: RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m57kcgd7e5hrzr3z61r850ph` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7915, Requested 5195. Please try again in 38.325s. Need more tokens? Upgrade to Dev Tier today "
+      ]
+    },
+    "postura_androide": {
+      "base": 0,
+      "torso": 7,
+      "cabeza": 0,
+      "brazo_izquierdo": 8,
+      "brazo_derecho": 5
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-8ccdacff1aeb0793",
+    "perspectiva_narrativa": "primera persona singular de la androide",
+    "novedad_editorial": {
+      "version": "13.0",
+      "verificada": true,
+      "registros_comparados": 318,
+      "max_similitud_local": 0.421,
+      "antecedente_mas_cercano": "¿Cuándo la verdad sobre la amistad cambia su valor?",
+      "grupos": [],
+      "revision_remota_confirmada": false
+    },
+    "gancho_103": "Protege tu estabilidad familiar",
+    "gancho_104": "Protege tu estabilidad familiar"
+  },
+  "fecha_utc": "2026-12-31T03:07:01.523969+00:00"
+}

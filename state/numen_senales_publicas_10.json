@@ -1,16 +1,22 @@
 {
-  "fecha": "2026-12-30",
+  "fecha": "2026-12-31",
   "videos": [
     {
       "titulo": "Hablemos de la conciencia #filosofia #reflexion",
       "fecha": "2026-12-15T09:40:39Z",
-      "vistas": 4158,
+      "vistas": 4224,
+      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
+    },
+    {
+      "titulo": "El que ve demasiado",
+      "fecha": "2026-12-23T16:49:48Z",
+      "vistas": 1686,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "Y aquí seguimos. Fuera. Filosofando. 🪬🙌💯⚖️👏🐦‍🔥 #reflexion #filosofia #spiritualgrowth #conciencia",
       "fecha": "2026-12-24T00:39:07Z",
-      "vistas": 1728,
+      "vistas": 1735,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -20,21 +26,15 @@
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
-      "titulo": "Entre el miedo y la libertad. #laotramirada #albertcamus #sisifo #filosofia #reflexion",
-      "fecha": "2026-12-10T02:34:04Z",
-      "vistas": 226,
+      "titulo": "💀 LA MUERTE LE PREGUNTÓ A LA VIDA: ¿POR QUÉ TODOS TE AMAN Y A MÍ ME ODIAN?",
+      "fecha": "2026-12-28T10:51:48Z",
+      "vistas": 278,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "Reflexión filosófica de hoy #filosofía #feyrazón #animales #conciencia",
       "fecha": "2026-12-18T00:05:16Z",
       "vistas": 224,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "EL BAR DE LA VIDA 🍷 | NADIE SE VA SIN PAGAR #Reflexiones #Estoicismo #Vida",
-      "fecha": "2026-12-26T22:26:04Z",
-      "vistas": 257,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -46,6 +46,12 @@
     {
       "titulo": "Platón ya hablaba de la reencarnación hace 2.400 años #reflexion #reencarnación #vida",
       "fecha": "2026-12-12T09:17:52Z",
+      "vistas": 124,
+      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
+    },
+    {
+      "titulo": "¿Ser culto significa ser inteligente?#cultura #conocimiento #inteligencia #conciencia #despertar",
+      "fecha": "2026-12-26T22:16:51Z",
       "vistas": 124,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
@@ -74,12 +80,6 @@
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
-      "titulo": "Filosofando sobre la vida en 1 minuto #shorts #filosofia #reflexion #vida #pensamientos",
-      "fecha": "2026-12-28T18:55:04Z",
-      "vistas": 59,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
       "titulo": "El tiempo revela #filosofia  #crecimientopersonal  #conciencia  #motivacion #reflexion #reflexiones",
       "fecha": "2026-12-10T07:04:40Z",
       "vistas": 22,
@@ -88,7 +88,7 @@
     {
       "titulo": "¿Y si ya viviste esta vida? El misterio del eterno retorno.",
       "fecha": "2026-12-28T19:36:54Z",
-      "vistas": 24,
+      "vistas": 25,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     }
   ]
