@@ -997,6 +997,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-1c6034d97a117534": {
+      "largo": {
+        "cta_id": "participacion-08",
+        "estrategia": "participacion",
+        "texto": "Suscríbete para intercambiar nuevas preguntas conmigo.",
+        "serie": "Contradicciones humanas",
+        "numero": 13,
+        "formato": "largo",
+        "secuencia": 44,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "participacion-04",
+        "estrategia": "participacion",
+        "texto": "Suscríbete si quieres participar en esta conversación.",
+        "serie": "Contradicciones humanas",
+        "numero": 13,
+        "formato": "short",
+        "secuencia": 34,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }
