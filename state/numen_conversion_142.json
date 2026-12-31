@@ -971,6 +971,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-b1d5140b2d48ba28": {
+      "largo": {
+        "cta_id": "pertenencia-01",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete si quieres seguir pensando conmigo.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 10,
+        "formato": "largo",
+        "secuencia": 43,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "continuidad-02",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete y volvamos a pensar juntos en otro episodio.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 10,
+        "formato": "short",
+        "secuencia": 33,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

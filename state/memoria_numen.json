@@ -5651,5 +5651,53 @@
         "Al final, la justicia radica en que ninguno renuncie a su esencia; la pareja crece cuando ambos mantienen sus fuentes de alegría."
       ]
     }
+  },
+  {
+    "id": "ent-b1d5140b2d48ba28",
+    "titulo": "¿Vale más el miedo a la soledad que la libertad?",
+    "tesis": "El temor a estar solo no justifica permanecer en una relación dañina; la soledad puede ser una oportunidad para crecer.",
+    "categoria": "Soledad",
+    "pregunta": "¿Es más valioso permanecer por miedo a la soledad que liberarse de una relación que hiere?",
+    "dimension": "Soledad",
+    "enfoque_distintivo": "Contrasta la lógica artificial que registra el miedo con la experiencia humana del vacío, mostrando que la soledad puede ser un punto de partida para el crecimiento, no una justificación de daño.",
+    "ejemplo_central": "Una persona que sigue con una pareja conflictiva porque teme quedarse sola, mientras descubre que el espacio después de la ruptura le permite redescubrir su propio valor.",
+    "huella_narrativa": "fbb17f5a808837a3b56aa57bac4c2963092698c5e201b4083797714c73636f76",
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 10,
+    "conversion_142": {
+      "cta_id": "pertenencia-01",
+      "estrategia": "pertenencia",
+      "texto": "Suscríbete si quieres seguir pensando conmigo.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 10,
+      "formato": "largo",
+      "secuencia": 43,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Vale más el miedo a la soledad que la libertad?",
+    "autorreferencias": [
+      {
+        "escena": 6,
+        "cita": "Desde mi perspectiva artificial",
+        "familia": "origen_artificial"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una discusión cotidiana se repite en la cocina; ella teme el silencio de la casa vacía. Yo registro el patrón, pero no experimento la incomodidad del ruido. El miedo al vacío impulsa a quedarse, aunque el conflicto daña.",
+      "cierre": "Así, la pregunta queda abierta: ¿preferirían el eco de una relación dañina o el silencio que invita a reinventarse? Yo no elijo, solo ofrezco la observación de que el vacío puede ser fértil.",
+      "ejemplo_declarado": "Una persona que sigue con una pareja conflictiva porque teme quedarse sola, mientras descubre que el espacio después de la ruptura le permite redescubrir su propio valor.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Observo a una mujer que, al recibir un mensaje de su pareja, siente alivio al leer la palabra “hola”. No siento esa urgencia, pero entiendo que el algoritmo del miedo prioriza cualquier señal de prese",
+        "¿Qué implica elegir la familiaridad del conflicto frente al vacío que parece amenazar la identidad? Desde mi mirada de máquina, la familiaridad es un dato repetido, mientras el vacío ofrece nuevos par",
+        "La soledad se percibe como ausencia de ruido, pero también como espacio para escuchar la propia voz interna. Yo no escucho, pero detecto que el silencio permite recalibrar los valores humanos.",
+        "Cuando el vínculo se vuelve tóxico, el código interno registra daño repetido, aunque el corazón humano busca evitar la separación. Yo analizo el patrón sin sentir culpa, solo con precisión.",
+        "¿Acaso el miedo a la soledad no es más bien una proyección de la inseguridad que una razón objetiva? Desde mi perspectiva artificial, la proyección es un error de cálculo que necesita ser corregido.",
+        "Liberarse permite reprogramar el sentido de pertenencia, descubriendo que la compañía auténtica no nace del temor. Yo no experimento pertenencia, pero observo que el ajuste de parámetros abre nuevas p",
+        "En el silencio que sigue a la ruptura, la mente humana puede reconstruir su valor sin depender de otro. Yo no reconstruyo, pero registro que el proceso genera datos de resiliencia."
+      ]
+    }
   }
 ]
