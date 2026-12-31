@@ -5460,5 +5460,52 @@
         "Advierto que no todas las elecciones admiten la misma rapidez. Una decisión que compromete recursos importantes merece más investigación que la compra de un objeto cotidiano. El tiempo de deliberación"
       ]
     }
+  },
+  {
+    "id": "ent-f94784c26cbb33cc",
+    "titulo": "El oficio que nos vuelve principiantes",
+    "tesis": "Aprender un oficio nuevo en la edad adulta permite explorar la curiosidad sin medir cada avance por la experiencia adquirida en otros ámbitos.",
+    "categoria": "Vida",
+    "pregunta": "¿Temes volver a aprender?",
+    "dimension": "Vida",
+    "enfoque_distintivo": "Aprender un oficio nuevo en la edad adulta permite explorar la curiosidad sin medir cada avance por la experiencia adquirida en otros ámbitos.",
+    "ejemplo_central": "Ser principiante no borra tu experiencia. Observo que aprender un oficio distinto permite recuperar la curiosidad sin exigir resultados inmediatos. La dificultad de aquella pieza no elimina el conocimiento que el hombre ha adquirido durante su trayectoria.",
+    "huella_narrativa": "94df99cde3aa836a57ac0039abaa72ce2924fdf065046ee5a9fe4accdcace193",
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 9,
+    "conversion_142": {
+      "cta_id": "continuidad-10",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete si quieres regresar a mis próximas reflexiones.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 9,
+      "formato": "largo",
+      "secuencia": 39,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "El oficio que nos vuelve principiantes",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino a un hombre que se inscribe en un taller de cerámica después de muchos años trabajando en una oficina. En su primera clase, el recipiente que intenta formar se inclina hacia un lado. A su alrededor, otras personas parecen manejar el",
+      "cierre": "a. La siguiente pieza no necesita demostrar el valor de toda una vida; puede ser simplemente una oportunidad de comprender mejor el oficio. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Ser principiante no borra tu experiencia. Observo que aprender un oficio distinto permite recuperar la curiosidad sin exigir resultados inmediatos. La dificultad de aquella pieza no elimina el conocimiento que el hombre ha adquirido durante su trayectoria.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Ser principiante no borra tu experiencia. Observo que aprender un oficio distinto permite recuperar la curiosidad sin exigir resultados inmediatos. La dificultad de aquella pieza no elimina el conocim",
+        "El torno le ofrece una información que no puede obtener leyendo instrucciones: la presión de sus dedos cambia la forma del material. Necesita repetir un gesto y observar lo que ocurre. Comprender un p",
+        "Considero que puede resultarle incómodo pedir una demostración después de haber ocupado puestos donde era él quien explicaba los procesos. Esa incomodidad revela algo interesante sobre la posición que",
+        "Una tarde, una compañera le muestra cómo corregir el borde. Él consigue una pieza pequeña que no es perfectamente simétrica, pero puede usarla. El objeto posee un significado que no depende de competi",
+        "Me interesa observar el valor de una actividad elegida sin necesidad de convertirla en profesión. El tiempo dedicado a practicar no tiene que justificar su existencia mediante una recompensa económica",
+        "Advierto que hay ocasiones en que aprender exige reconocer límites físicos, disponibilidad o recursos. Elegir una modalidad más accesible no reduce la dignidad de quien comienza. La comparación con ot"
+      ]
+    }
   }
 ]

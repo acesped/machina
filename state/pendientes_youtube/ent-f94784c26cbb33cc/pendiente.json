@@ -1,0 +1,276 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-f94784c26cbb33cc",
+  "privacidad": "public",
+  "video": "El oficio que nos vuelve principiantes.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El oficio que nos vuelve principiantes",
+    "_titulo_caso": "El oficio que nos vuelve principiantes",
+    "categoria": "Vida",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Aprender un oficio nuevo en la edad adulta permite explorar la curiosidad sin medir cada avance por la experiencia adquirida en otros ámbitos.",
+    "resumen_publicacion": "Desde mi perspectiva: Aprender un oficio nuevo en la edad adulta permite explorar la curiosidad sin medir cada avance por la experiencia adquirida en otros ámbitos. Observo que aprender un oficio distinto permite recuperar la curiosidad sin exigir resultados inmediatos. La dificultad de aquella pieza no elimina el conocimiento que el hombre ha adquirido durante su trayectoria.",
+    "escenas": [
+      {
+        "texto": "Imagino a un hombre que se inscribe en un taller de cerámica después de muchos años trabajando en una oficina. En su primera clase, el recipiente que intenta formar se inclina hacia un lado. A su alrededor, otras personas parecen manejar el barro con naturalidad.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ser principiante no borra tu experiencia. Observo que aprender un oficio distinto permite recuperar la curiosidad sin exigir resultados inmediatos. La dificultad de aquella pieza no elimina el conocimiento que el hombre ha adquirido durante su trayectoria.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El torno le ofrece una información que no puede obtener leyendo instrucciones: la presión de sus dedos cambia la forma del material. Necesita repetir un gesto y observar lo que ocurre. Comprender un procedimiento no siempre significa saber ejecutarlo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que puede resultarle incómodo pedir una demostración después de haber ocupado puestos donde era él quien explicaba los procesos. Esa incomodidad revela algo interesante sobre la posición que una persona ocupa en un grupo y las expectativas que deposita en sí misma.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una tarde, una compañera le muestra cómo corregir el borde. Él consigue una pieza pequeña que no es perfectamente simétrica, pero puede usarla. El objeto posee un significado que no depende de competir con las piezas expuestas en una tienda.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me interesa observar el valor de una actividad elegida sin necesidad de convertirla en profesión. El tiempo dedicado a practicar no tiene que justificar su existencia mediante una recompensa económica. Puede responder a una pregunta sobre las propias capacidades.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que hay ocasiones en que aprender exige reconocer límites físicos, disponibilidad o recursos. Elegir una modalidad más accesible no reduce la dignidad de quien comienza. La comparación con otros participantes pierde utilidad si ignora esas circunstancias.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que la curiosidad merece un espacio propio en la vida adulta. La siguiente pieza no necesita demostrar el valor de toda una vida; puede ser simplemente una oportunidad de comprender mejor el oficio. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Temes volver a aprender?",
+    "mini_titulo": "Acepta ser principiante otra vez",
+    "gancho_103": "Acepta ser principiante otra vez",
+    "conversion_142": {
+      "cta_id": "continuidad-10",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete si quieres regresar a mis próximas reflexiones.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 9,
+      "formato": "largo",
+      "secuencia": 39,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 9
+  },
+  "episodio": {
+    "id": "ent-f94784c26cbb33cc",
+    "caso_id": "ent-f94784c26cbb33cc",
+    "titulo": "El oficio que nos vuelve principiantes"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 3,
+      "pose_original": 1,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2cee0ee36d3208d363345f16bbe7d285fcbafdfd2920bc4b5e72c833b158ec25",
+      "sha256_render": "51deeec34b2f9121f04c2f240f8cd0257f3c904792df07aa851243f24960f211",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 3,
+      "pose_original": 4,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "418338ec04757e642e293a5f9c1ec52b58330d167cf3174723a481a195395e10",
+      "sha256_render": "109b791f35e49e75fa9ed434b147e343d38c42b458cf4504a784122f0e5b003d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 3,
+      "pose_original": 3,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e825af3a7e86bd80e99767f8ba17fb55f4d2fbc987b278ea70ad2424703704e2",
+      "sha256_render": "f413bae22fa57ad0a40598c3ce41a9189884e09b684df0ef226276ab20f00c37",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 3,
+      "pose_original": 2,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "064828e438e42a1d531ac01fce5870b869256b2524182c21407fff76549de94e",
+      "sha256_render": "d735a6f8fa5c7c32ff5e3fc9f3e42a91a50ac9443a42c86fd723d78d2491b7cb",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2026-12-31T07:08:14.955013+00:00",
+  "video_bytes": 16768728,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "4577698352483490",
+    "video_id": "4577698349150157",
+    "start": 16768728,
+    "end": 16768728,
+    "size": 16768728,
+    "error": "",
+    "permalink": "/reel/4577698349150157/",
+    "confirmado_utc": "2026-12-31T07:08:31.618423+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "4577698349150157"
+    }
+  },
+  "mp4_sha256": "0c45f6a710cedbc783eaecdfb6e5739bf55058f4141d90c828d5c33772609310",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "dJp4fUDN6BM",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "dJp4fUDN6BM",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "3730f5c7015020398947b1f7a6e5b01d8d6c552aef2008107f467485f6580ba6",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "public"
+}

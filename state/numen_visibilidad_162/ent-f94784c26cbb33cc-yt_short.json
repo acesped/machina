@@ -1,0 +1,21 @@
+{
+  "episodio": "ent-f94784c26cbb33cc",
+  "tipo": "yt_short",
+  "video_id": "e46aDjacoLA",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "privacidad": "public",
+  "archivo": "miniatura_short_116.jpg",
+  "sha256": "0bfaccfa2fd78acea7586cf39ad47d8e4182f78e1b8c66f3cf5b3481ffe50ee2",
+  "estado": "confirmado",
+  "miniatura": {
+    "estado": "correcto",
+    "video_id": "e46aDjacoLA",
+    "archivo": "miniatura_short_116.jpg",
+    "sha256": "0bfaccfa2fd78acea7586cf39ad47d8e4182f78e1b8c66f3cf5b3481ffe50ee2",
+    "confirmacion": "thumbnails.set"
+  },
+  "creado": 1798700937.6755943,
+  "reintentar_desde": 0,
+  "privacidad_real": "public",
+  "cuota": false
+}

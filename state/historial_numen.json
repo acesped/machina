@@ -1377,7 +1377,17 @@
     "fecha_utc": "2026-12-31T03:09:55.664219+00:00",
     "youtube_id": "9H2DZVRgh1I",
     "youtube_url": "https://www.youtube.com/watch?v=9H2DZVRgh1I",
-    "youtube_estado": "privado_visibilidad_pendiente",
+    "youtube_estado": "completo",
     "salida": "state/pendientes_youtube/ent-e21cebc980e07855/¿Cuándo abruman tantas opciones.mp4"
+  },
+  {
+    "episodio": "ent-f94784c26cbb33cc",
+    "caso": "ent-f94784c26cbb33cc",
+    "titulo": "El oficio que nos vuelve principiantes",
+    "fecha_utc": "2026-12-31T07:08:17.599933+00:00",
+    "youtube_id": "dJp4fUDN6BM",
+    "youtube_url": "https://www.youtube.com/watch?v=dJp4fUDN6BM",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-f94784c26cbb33cc/El oficio que nos vuelve principiantes.mp4"
   }
 ]
