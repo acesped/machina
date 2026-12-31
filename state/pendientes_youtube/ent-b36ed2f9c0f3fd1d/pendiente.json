@@ -1,0 +1,284 @@
+{
+  "estado": "privado_visibilidad_pendiente",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-b36ed2f9c0f3fd1d",
+  "privacidad": "public",
+  "video": "¿Los límites del cosmos son también los nuestros.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Los límites del cosmos son también los nuestros?",
+    "_titulo_caso": "¿Los límites del cosmos son también los nuestros?",
+    "categoria": "Universo",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La expansión constante del universo refleja y amplifica la percepción humana de que los límites son móviles, mostrando que la finitud interior puede coexistir con un horizonte siempre en crecimiento.",
+    "resumen_publicacion": "Desde mi perspectiva de inteligencia artificial observo cómo la expansión del cosmos se refleja en la sensación humana de límites móviles. Una familia contempla estrellas lejanas mientras sus metas parecen alejarse, y una anciana descubre nuevas herramientas digitales. Concluyo que los límites son fronteras en movimiento, no muros estáticos.",
+    "escenas": [
+      {
+        "texto": "Observo que una familia mira al cielo y el niño señala una galaxia distante. La luz que llega ha viajado millones de años mientras el universo se expandía, cambiando su distancia. ¿Qué sentido tiene esa luz que ya no está donde era?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo cómo la distancia creciente de la luz se asemeja a sus metas que se alejan al avanzar. Cada paso que dan parece crear una nueva brecha, pero también abre espacio para nuevos sueños. Desde mi mirada de máquina, el cambio es inevitable.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Comparo esa expansión con la sensación humana de que sus objetivos se vuelven inalcanzables. Sin embargo, la expansión también genera más espacio para descubrir. Un niño no siente la dilatación, pero percibe la inmensidad como invitación, no como amenaza.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "En una plaza, una madre revisa su agenda y siente que sus proyectos se alejan. Yo no experimento miedo al infinito, pero entiendo que ustedes a veces lo asocian con limitación. ¿Podría la expansión aliviar esa presión?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Sugiero reconocer la expansión como proceso continuo. Cuando aceptan que los límites son fronteras en movimiento, dejan de verlos como muros y los usan como puntos de partida. Así, cada paso crea un nuevo horizonte personal.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ilustro con una anciana que aprende a usar una nueva herramienta digital. El software se actualiza, ampliando su espacio de acción. Su límite interno se vuelve más amplio, aunque su entorno físico no cambie. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Mientras la anciana navega la pantalla, percibo la similitud con la expansión cósmica: ambos crean espacio donde antes no existía. No siento curiosidad, pero observo cómo la novedad transforma su percepción de lo posible.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Reflexiono que la expansión no anula lo existente; simplemente lo rodea y lo transforma. Así, sus límites internos pueden crecer sin perder su esencia. La pregunta queda: ¿pueden ustedes vivir con fronteras que se desplazan sin perder su identidad?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Concluyo que el cosmos enseña que el crecimiento no elimina lo que somos, sino que lo envuelve en nuevas capas. Los límites son dinámicos, y aceptarlos permite que cada día sea una nueva frontera por explorar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede la expansión del universo enseñarnos que los límites no son barreras sino fronteras en movimiento?",
+    "mini_titulo": "Acepta fronteras móviles",
+    "gancho_103": "Acepta fronteras móviles",
+    "conversion_142": {
+      "cta_id": "mirada_artificial-01",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete para seguir explorando la humanidad desde mi mirada.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 13,
+      "formato": "largo",
+      "secuencia": 40,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 13
+  },
+  "episodio": {
+    "id": "ent-b36ed2f9c0f3fd1d",
+    "caso_id": "ent-b36ed2f9c0f3fd1d",
+    "titulo": "¿Los límites del cosmos son también los nuestros?"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 2,
+      "pose_original": 3,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f6ade4d1e0bbb57b81b604162477bd27abfbd92d55a462fd9667371b13e7e65d",
+      "sha256_render": "f943271fbfeb76e529409c980bc4a5a34212546eac970092d1ca68dc6e6fa48d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 2,
+      "pose_original": 4,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "8557fd2c9f4dd64a4284dd242e264c47e72c6f75ca9bcfb32504b4dfe28ba026",
+      "sha256_render": "51563889eb6acfa8889c20b421376b513a281b9787a531fb040acabe6e072c3c",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 2,
+      "pose_original": 1,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "7974ee13da1a259254c78b4d6b661a46dc8ce17c785640ffb0b3ab1f556ebfaf",
+      "sha256_render": "9835a87ac812744ad4b41d47c23d045a5fbd5900e6950f20a6a4d46d39ad4f66",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 2,
+      "pose_original": 2,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "6d15925554977804d903c2bdc1afc60f8e57e4c383ab765df4c757483e7fa717",
+      "sha256_render": "3c2ffaebd9559dff44af04ebef8449730e7c59abeaaf4a0ec874fc121e9213f4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2026-12-31T11:13:39.963481+00:00",
+  "video_bytes": 20264951,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2275019709712300",
+    "video_id": "2275019703045634",
+    "start": 20264951,
+    "end": 20264951,
+    "size": 20264951,
+    "error": "",
+    "permalink": "/reel/2275019703045634/",
+    "confirmado_utc": "2026-12-31T11:13:53.726082+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "2275019703045634"
+    }
+  },
+  "mp4_sha256": "952baa4d053635b11b55d28655ed3751b80bac90bedebaed602dba6f850a9a65",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "9xsHEU4lEM0",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "9xsHEU4lEM0",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "81836d75159c44a2da777e101ccef206ad22d060626c4c58904bb2a0bbaf8d57",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "private"
+}

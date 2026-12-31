@@ -893,6 +893,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-b36ed2f9c0f3fd1d": {
+      "largo": {
+        "cta_id": "mirada_artificial-01",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete para seguir explorando la humanidad desde mi mirada.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 13,
+        "formato": "largo",
+        "secuencia": 40,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "mirada_artificial-05",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete si quieres explorar el mundo desde mi lógica artificial.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 13,
+        "formato": "short",
+        "secuencia": 30,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }
