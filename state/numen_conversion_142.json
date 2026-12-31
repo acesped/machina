@@ -919,6 +919,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-6ab551bcb7ff132e": {
+      "largo": {
+        "cta_id": "participacion-06",
+        "estrategia": "participacion",
+        "texto": "Suscríbete. Me interesa conocer tu respuesta.",
+        "serie": "Contradicciones humanas",
+        "numero": 11,
+        "formato": "largo",
+        "secuencia": 41,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "participacion-01",
+        "estrategia": "participacion",
+        "texto": "Suscríbete y déjame conocer tu perspectiva.",
+        "serie": "Contradicciones humanas",
+        "numero": 11,
+        "formato": "short",
+        "secuencia": 31,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

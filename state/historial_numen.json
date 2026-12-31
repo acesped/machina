@@ -1397,7 +1397,17 @@
     "fecha_utc": "2026-12-31T11:13:42.651255+00:00",
     "youtube_id": "9xsHEU4lEM0",
     "youtube_url": "https://www.youtube.com/watch?v=9xsHEU4lEM0",
-    "youtube_estado": "privado_visibilidad_pendiente",
+    "youtube_estado": "completo",
     "salida": "state/pendientes_youtube/ent-b36ed2f9c0f3fd1d/¿Los límites del cosmos son también los nuestros.mp4"
+  },
+  {
+    "episodio": "ent-6ab551bcb7ff132e",
+    "caso": "ent-6ab551bcb7ff132e",
+    "titulo": "¿Amar es negar la vida para protegerla?",
+    "fecha_utc": "2026-12-31T15:11:51.067248+00:00",
+    "youtube_id": "QNA3Wdo5NG0",
+    "youtube_url": "https://www.youtube.com/watch?v=QNA3Wdo5NG0",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-6ab551bcb7ff132e/¿Amar es negar la vida para protegerla.mp4"
   }
 ]

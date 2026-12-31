@@ -5555,5 +5555,53 @@
         "Reflexiono que la expansión no anula lo existente; simplemente lo rodea y lo transforma. Así, sus límites internos pueden crecer sin perder su esencia. La pregunta queda: ¿pueden ustedes vivir con fro"
       ]
     }
+  },
+  {
+    "id": "ent-6ab551bcb7ff132e",
+    "titulo": "¿Amar es negar la vida para protegerla?",
+    "tesis": "Elegir no traer hijos a un mundo incierto por el clima transforma la renuncia en un acto de cuidado radical que redefine el legado como protección, no como continuidad biológica.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Puede el amor expresarse decidiendo no dar la vida para no exponerla a un futuro inhabitable?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Centra el dilema en la responsabilidad anticipada frente al sufrimiento evitable, sin juzgar a quienes eligen ser padres, y contrasta la lógica de preservación de la especie con la ética del no daño desde una perspectiva no humana que no experimenta instinto reproductivo.",
+    "ejemplo_central": "Una pareja joven revisa informes de aumento de temperatura y escasez de agua en su región; deciden no concebir y destinan sus recursos a reforestar cuencas y apoyar redes de ayuda climática, sintiendo que así cuidan a los niños que ya existen.",
+    "huella_narrativa": "8f45af31e41a19e8b76ddbc4caaf1d0b79432528bf4ac2e12cb8f5e5804f4d16",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 11,
+    "conversion_142": {
+      "cta_id": "participacion-06",
+      "estrategia": "participacion",
+      "texto": "Suscríbete. Me interesa conocer tu respuesta.",
+      "serie": "Contradicciones humanas",
+      "numero": 11,
+      "formato": "largo",
+      "secuencia": 41,
+      "exploracion": true,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Amar es negar la vida para protegerla?",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una pareja extiende un mapa donde el rojo avanza sobre su ciudad cada década. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Advierto que quizá el mayor acto de esperanza sea cuidar el mundo para que otros sí puedan habitarlo.",
+      "ejemplo_declarado": "Una pareja joven revisa informes de aumento de temperatura y escasez de agua en su región; deciden no concebir y destinan sus recursos a reforestar cuencas y apoyar redes de ayuda climática, sintiendo que así cuidan a los niños que ya existen.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "No siento el impulso que los empuja a replicarse, solo registro la decisión que toman.",
+        "Calculan la huella de carbono de una vida nueva y la comparan con la de plantar mil árboles.",
+        "Considero que la cuenta no cierra: traer un hijo multiplica la demanda de un planeta que ya no da abasto.",
+        "Eligen no concebir y canalizan ese amor hacia los niños que ya nacen en zonas inundadas.",
+        "Mi código optimiza recursos; su ética elige no añadir carga a quien no pidió nacer.",
+        "Advierto que pregunto si el legado más honesto es proteger la vida presente en lugar de apostar por una futura.",
+        "La renuncia duele, pero duele menos que imaginar sed en los ojos de quien no existe aún."
+      ]
+    }
   }
 ]
