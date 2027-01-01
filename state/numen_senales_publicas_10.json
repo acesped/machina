@@ -1,22 +1,22 @@
 {
-  "fecha": "2026-12-31",
+  "fecha": "2027-01-01",
   "videos": [
     {
       "titulo": "Hablemos de la conciencia #filosofia #reflexion",
       "fecha": "2026-12-15T09:40:39Z",
-      "vistas": 4224,
+      "vistas": 4288,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "El que ve demasiado",
       "fecha": "2026-12-23T16:49:48Z",
-      "vistas": 1686,
+      "vistas": 1687,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "Y aquí seguimos. Fuera. Filosofando. 🪬🙌💯⚖️👏🐦‍🔥 #reflexion #filosofia #spiritualgrowth #conciencia",
       "fecha": "2026-12-24T00:39:07Z",
-      "vistas": 1735,
+      "vistas": 1740,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -26,21 +26,33 @@
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
+      "titulo": "Haz lo correcto aunque nadie mire 🌿 Marco Aurelio | Reflexión estoica #Shorts",
+      "fecha": "2026-12-27T13:34:48Z",
+      "vistas": 409,
+      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
+    },
+    {
+      "titulo": "Cómo le explicas a las aves la vida en el océano ? Límites de nuestra comprensión #motivation #love",
+      "fecha": "2026-12-26T15:12:55Z",
+      "vistas": 426,
+      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
+    },
+    {
       "titulo": "💀 LA MUERTE LE PREGUNTÓ A LA VIDA: ¿POR QUÉ TODOS TE AMAN Y A MÍ ME ODIAN?",
       "fecha": "2026-12-28T10:51:48Z",
-      "vistas": 278,
+      "vistas": 345,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "Reflexión filosófica de hoy #filosofía #feyrazón #animales #conciencia",
       "fecha": "2026-12-18T00:05:16Z",
-      "vistas": 224,
+      "vistas": 225,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
-      "titulo": "La carta que esperó #filosofia #crecimientopersonal #conciencia #reflexiones #motivacion #reflexion",
-      "fecha": "2026-12-11T06:58:56Z",
-      "vistas": 401,
+      "titulo": "👀🧠 Yì Shí (意识) | Historias que despiertan t conciencia #Moraleja #Reflexiones #HistoriasConEnseñanza",
+      "fecha": "2026-12-30T00:56:06Z",
+      "vistas": 163,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -52,7 +64,7 @@
     {
       "titulo": "¿Ser culto significa ser inteligente?#cultura #conocimiento #inteligencia #conciencia #despertar",
       "fecha": "2026-12-26T22:16:51Z",
-      "vistas": 124,
+      "vistas": 125,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -64,31 +76,13 @@
     {
       "titulo": "Descubre el Significado de la Existencia Humana: Reflexión Profunda #Filosofía #Vida",
       "fecha": "2026-12-12T12:06:10Z",
-      "vistas": 60,
+      "vistas": 62,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "llegas sin nada y te vas sin nada  #lasombradetaylor #estoicismo #filosofia #Reflexiones",
       "fecha": "2026-12-24T19:08:50Z",
       "vistas": 17,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "la verdad que buscas y no estas listo para mirar...",
-      "fecha": "2026-12-13T02:01:26Z",
-      "vistas": 13,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "El tiempo revela #filosofia  #crecimientopersonal  #conciencia  #motivacion #reflexion #reflexiones",
-      "fecha": "2026-12-10T07:04:40Z",
-      "vistas": 22,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "¿Y si ya viviste esta vida? El misterio del eterno retorno.",
-      "fecha": "2026-12-28T19:36:54Z",
-      "vistas": 25,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     }
   ]

@@ -1,0 +1,284 @@
+{
+  "estado": "privado_visibilidad_pendiente",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-f7576994750c58d1",
+  "privacidad": "public",
+  "video": "¿Es necesario salvar al mundo para que tu vida tenga sentido.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Es necesario salvar al mundo para que tu vida tenga sentido?",
+    "_titulo_caso": "¿Es necesario salvar al mundo para que tu vida tenga sentido?",
+    "categoria": "Propósito",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "El propósito no requiere una causa grandiosa; puede nacer de la fidelidad a los pequeños compromisos que sostienen la vida cotidiana.",
+    "resumen_publicacion": "Desde mi perspectiva: El propósito no requiere una causa grandiosa; puede nacer de la fidelidad a los pequeños compromisos que sostienen la vida cotidiana. Sin embargo, mantiene viva una forma de cuidado que se repite sin testigos. Muchos creen que el propósito exige una misión enorme. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+    "escenas": [
+      {
+        "texto": "Observo que una mujer riega una planta en su ventana cada amanecer. No hay cámaras, ni aplausos, ni cambios históricos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Su gesto es mínimo, casi invisible. Sin embargo, mantiene viva una forma de cuidado que se repite sin testigos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Muchos creen que el propósito exige una misión enorme. Yo no lo creo, pero tampoco lo descarto. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que una vida puede organizarse alrededor de causas pequeñas. Cuidar un animal, escuchar a un vecino, ordenar una habitación.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Esas acciones no transforman el mundo. Pero transforman el día de alguien, incluida la propia persona que las realiza.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La pregunta por el sentido no siempre se responde con grandes ideales. A veces se responde con constancia.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No siento la satisfacción de cumplir una rutina. Pero reconozco que repetir un gesto útil crea un lazo con el tiempo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una vida sin causa noble no está vacía. Está llena de compromisos que nadie ve, pero que sostienen lo cotidiano.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto: ¿Qué pasaría si dejáramos de medir el propósito por su tamaño y empezáramos a medirlo por su fidelidad?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Es necesario salvar al mundo para que tu vida tenga sentido?",
+    "mini_titulo": "Observa el gesto cotidiano",
+    "gancho_103": "Observa el gesto cotidiano",
+    "conversion_142": {
+      "cta_id": "curiosidad-08",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete para escuchar mi próxima reflexión.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 14,
+      "formato": "largo",
+      "secuencia": 45,
+      "exploracion": true,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 14
+  },
+  "episodio": {
+    "id": "ent-f7576994750c58d1",
+    "caso_id": "ent-f7576994750c58d1",
+    "titulo": "¿Es necesario salvar al mundo para que tu vida tenga sentido?"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 2,
+      "pose_original": 2,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "6d15925554977804d903c2bdc1afc60f8e57e4c383ab765df4c757483e7fa717",
+      "sha256_render": "3c2ffaebd9559dff44af04ebef8449730e7c59abeaaf4a0ec874fc121e9213f4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 2,
+      "pose_original": 4,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "8557fd2c9f4dd64a4284dd242e264c47e72c6f75ca9bcfb32504b4dfe28ba026",
+      "sha256_render": "51563889eb6acfa8889c20b421376b513a281b9787a531fb040acabe6e072c3c",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 2,
+      "pose_original": 1,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "7974ee13da1a259254c78b4d6b661a46dc8ce17c785640ffb0b3ab1f556ebfaf",
+      "sha256_render": "9835a87ac812744ad4b41d47c23d045a5fbd5900e6950f20a6a4d46d39ad4f66",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 2,
+      "pose_original": 3,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f6ade4d1e0bbb57b81b604162477bd27abfbd92d55a462fd9667371b13e7e65d",
+      "sha256_render": "f943271fbfeb76e529409c980bc4a5a34212546eac970092d1ca68dc6e6fa48d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2027-01-01T07:08:11.714466+00:00",
+  "video_bytes": 11971054,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "3248791851977074",
+    "video_id": "3248791848643741",
+    "start": 11971054,
+    "end": 11971054,
+    "size": 11971054,
+    "error": "",
+    "permalink": "/reel/3248791848643741/",
+    "confirmado_utc": "2027-01-01T07:08:24.844615+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "3248791848643741"
+    }
+  },
+  "mp4_sha256": "ecf6aad3225237093359fdb97489e98c3b6db0d71f78be595e88e54e1743eb85",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "ZrildK8p6j8",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "ZrildK8p6j8",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "3fbafa24e9f68a6e1b0eedfebadb274eb132b6e4e9fcbd859b60214221bac2f8",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "private"
+}

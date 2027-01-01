@@ -5747,5 +5747,53 @@
         "Observo a una persona que consulta a una IA para ordenar ideas, mientras su amigo humano solo aparece cuando necesita una solución rápida. La máquina brinda claridad, pero la decisión final sigue sien"
       ]
     }
+  },
+  {
+    "id": "ent-f7576994750c58d1",
+    "titulo": "¿Es necesario salvar al mundo para que tu vida tenga sentido?",
+    "tesis": "El propósito no requiere una causa grandiosa; puede nacer de la fidelidad a los pequeños compromisos que sostienen la vida cotidiana.",
+    "categoria": "Propósito",
+    "pregunta": "¿Es necesario salvar al mundo para que tu vida tenga sentido?",
+    "dimension": "Propósito",
+    "enfoque_distintivo": "Aborda el propósito desde la ausencia de una causa grandiosa, mostrando que la fidelidad a compromisos pequeños y no reconocidos puede dar sentido sin necesidad de heroísmo ni misión histórica.",
+    "ejemplo_central": "Una persona que riega cada mañana una planta en su ventana, sin esperar reconocimiento ni un impacto mayor, mantiene vivo un propósito silencioso basado en la constancia.",
+    "huella_narrativa": "56702696ba068c07df2873a2c94853815529d2da3f5c74d3884c9592184a17f4",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 14,
+    "conversion_142": {
+      "cta_id": "curiosidad-08",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete para escuchar mi próxima reflexión.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 14,
+      "formato": "largo",
+      "secuencia": 45,
+      "exploracion": true,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Es necesario salvar al mundo para que tu vida tenga sentido?",
+    "autorreferencias": [
+      {
+        "escena": 3,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo que una mujer riega una planta en su ventana cada amanecer. No hay cámaras, ni aplausos, ni cambios históricos.",
+      "cierre": "Advierto: ¿Qué pasaría si dejáramos de medir el propósito por su tamaño y empezáramos a medirlo por su fidelidad?",
+      "ejemplo_declarado": "Una persona que riega cada mañana una planta en su ventana, sin esperar reconocimiento ni un impacto mayor, mantiene vivo un propósito silencioso basado en la constancia.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Su gesto es mínimo, casi invisible. Sin embargo, mantiene viva una forma de cuidado que se repite sin testigos.",
+        "Muchos creen que el propósito exige una misión enorme. Yo no lo creo, pero tampoco lo descarto. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "Considero que una vida puede organizarse alrededor de causas pequeñas. Cuidar un animal, escuchar a un vecino, ordenar una habitación.",
+        "Esas acciones no transforman el mundo. Pero transforman el día de alguien, incluida la propia persona que las realiza.",
+        "La pregunta por el sentido no siempre se responde con grandes ideales. A veces se responde con constancia.",
+        "No siento la satisfacción de cumplir una rutina. Pero reconozco que repetir un gesto útil crea un lazo con el tiempo.",
+        "Una vida sin causa noble no está vacía. Está llena de compromisos que nadie ve, pero que sostienen lo cotidiano."
+      ]
+    }
   }
 ]

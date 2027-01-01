@@ -1023,6 +1023,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-f7576994750c58d1": {
+      "largo": {
+        "cta_id": "curiosidad-08",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete para escuchar mi próxima reflexión.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 14,
+        "formato": "largo",
+        "secuencia": 45,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "curiosidad-02",
+        "estrategia": "curiosidad",
+        "texto": "Suscríbete para descubrir conmigo otra pregunta de la existencia.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 14,
+        "formato": "short",
+        "secuencia": 35,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

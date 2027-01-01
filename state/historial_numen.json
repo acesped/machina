@@ -1437,7 +1437,17 @@
     "fecha_utc": "2027-01-01T03:07:48.874756+00:00",
     "youtube_id": "j98tplfHpeE",
     "youtube_url": "https://www.youtube.com/watch?v=j98tplfHpeE",
-    "youtube_estado": "privado_visibilidad_pendiente",
+    "youtube_estado": "completo",
     "salida": "state/pendientes_youtube/ent-1c6034d97a117534/¿Es la amistad verdadera cuando solo aparece en momentos de necesidad.mp4"
+  },
+  {
+    "episodio": "ent-f7576994750c58d1",
+    "caso": "ent-f7576994750c58d1",
+    "titulo": "¿Es necesario salvar al mundo para que tu vida tenga sentido?",
+    "fecha_utc": "2027-01-01T07:08:13.566986+00:00",
+    "youtube_id": "ZrildK8p6j8",
+    "youtube_url": "https://www.youtube.com/watch?v=ZrildK8p6j8",
+    "youtube_estado": "privado_visibilidad_pendiente",
+    "salida": "state/pendientes_youtube/ent-f7576994750c58d1/¿Es necesario salvar al mundo para que tu vida tenga sentido.mp4"
   }
 ]
