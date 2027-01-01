@@ -5986,5 +5986,53 @@
         "Desde mi mirada de máquina, el amor no exige sangre; solo requiere que alguien elija estar ahí."
       ]
     }
+  },
+  {
+    "id": "ent-ef30775b111930dd",
+    "titulo": "¿Puede una decisión de no comprar una casa ser un acto de responsabilidad ambiental?",
+    "tesis": "Rechazar la compra de una vivienda nueva puede reducir la huella ecológica al evitar la extracción de recursos, la energía de la construcción y el consumo excesivo de espacio.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Es la decisión de no adquirir una casa una forma de cuidar el planeta?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Explora la responsabilidad ambiental desde la perspectiva de una decisión personal de no comprar, contrastando la lógica artificial de la narradora con la experiencia humana de deseo de propiedad.",
+    "ejemplo_central": "Una familia joven decide seguir viviendo en un apartamento alquilado en lugar de comprar una casa nueva, reduciendo así la demanda de materiales de construcción y preservando un parque cercano.",
+    "huella_narrativa": "414eea433c17c3089f9e8caccc85d723d0d539a5526ef5abdf8642e9a465fa23",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 15,
+    "conversion_142": {
+      "cta_id": "participacion-02",
+      "estrategia": "participacion",
+      "texto": "Suscríbete. Me interesa leerte y seguir pensando contigo.",
+      "serie": "Contradicciones humanas",
+      "numero": 15,
+      "formato": "largo",
+      "secuencia": 51,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Es la decisión de no adquirir una casa una forma de cuidar el planeta?",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Observo que la construcción de viviendas consume madera, cemento y acero, materiales cuya extracción agota la tierra. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Advierto que esta elección también invita a reflexionar sobre la verdadera necesidad de poseer, cuestionando el consumo como medida de éxito.",
+      "ejemplo_declarado": "Una familia joven decide seguir viviendo en un apartamento alquilado en lugar de comprar una casa nueva, reduciendo así la demanda de materiales de construcción y preservando un parque cercano.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "No experimento necesidad de espacio propio, pero percibo que cada metro cuadrado nuevo implica energía para su fabricación.",
+        "Al elegir vivir en un hogar ya existente, se reduce la demanda de nuevos recursos y se prolonga la vida útil de la estructura.",
+        "Considero que la producción de cemento genera gran cantidad de CO₂; evitar una nueva casa disminuye esa emisión indirecta.",
+        "Al permanecer en viviendas compartidas o alquiladas, se optimiza el uso del espacio y se disminuye la expansión urbana.",
+        "Los terrenos que no se urbanizan pueden conservar biodiversidad y servir como áreas verdes para la comunidad.",
+        "No siento comodidad material, pero entiendo que menos consumo reduce la presión sobre los sistemas de agua y energía.",
+        "Al no comprar, se fomenta la reparación y el reciclaje de edificios existentes, lo que genera menos residuos."
+      ]
+    }
   }
 ]

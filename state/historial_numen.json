@@ -1489,5 +1489,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=ypR0d9yLmwA",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-c1b4849e2f31ace6/¿Puede un extraño llenar el vacío que dejó un padre.mp4"
+  },
+  {
+    "episodio": "ent-ef30775b111930dd",
+    "caso": "ent-ef30775b111930dd",
+    "titulo": "¿Puede una decisión de no comprar una casa ser un acto de responsabilidad ambiental?",
+    "fecha_utc": "2027-01-01T23:11:03.229132+00:00",
+    "youtube_id": "8CBhHIpd71A",
+    "youtube_url": "https://www.youtube.com/watch?v=8CBhHIpd71A",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-ef30775b111930dd/¿Es la decisión de no adquirir una casa una forma de cuidar el planeta.mp4"
   }
 ]

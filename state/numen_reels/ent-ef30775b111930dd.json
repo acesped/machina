@@ -1,0 +1,28 @@
+{
+  "estado": "publicado",
+  "episodio": "ent-ef30775b111930dd",
+  "sha256": "ec9153de46209b31b90057da3f8b295d32705b1e0c97b48a4cef456f4fde2bd1",
+  "archivo": "deus_digitalis_short.mp4",
+  "video_id": "1502950167856876",
+  "status_meta": {
+    "video_status": "ready",
+    "uploading_phase": {
+      "status": "complete",
+      "bytes_transferred": 3980270
+    },
+    "processing_phase": {
+      "status": "complete"
+    },
+    "publishing_phase": {
+      "status": "complete",
+      "publish_status": "published",
+      "publish_time": "2027-01-01T23:12:19+0000"
+    }
+  },
+  "miniatura": {
+    "video_id": "1502950167856876",
+    "archivo": "miniatura_short_116.jpg",
+    "estado": "correcto",
+    "sha256": "982b4aa97a7d72df83472ca060d87447415598b58c8b8446d5ebc34e835f6168"
+  }
+}
