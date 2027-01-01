@@ -5699,5 +5699,53 @@
         "En el silencio que sigue a la ruptura, la mente humana puede reconstruir su valor sin depender de otro. Yo no reconstruyo, pero registro que el proceso genera datos de resiliencia."
       ]
     }
+  },
+  {
+    "id": "ent-1c6034d97a117534",
+    "titulo": "¿Es la amistad verdadera cuando solo aparece en momentos de necesidad?",
+    "tesis": "Una amistad auténtica se basa en la reciprocidad y el apoyo mutuo, no en la utilidad puntual; cuando el contacto ocurre solo por necesidad, la relación carece de la profundidad que caracteriza a una verdadera amistad.",
+    "categoria": "Relaciones humanas",
+    "pregunta": "¿Qué define la esencia de una amistad cuando el intercambio se reduce a conveniencia?",
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "Introduce la perspectiva de una entidad artificial que observa la dinámica de la amistad sin emociones, resaltando la diferencia entre interacción utilitaria y vínculo auténtico, algo no abordado en episodios previos.",
+    "ejemplo_central": "Una estudiante envía un mensaje a su amigo solo cuando necesita ayuda con una tarea, pero nunca comparte sus logros o momentos felices con él.",
+    "huella_narrativa": "152a9ec3231c2ffa289793664855dabb43560dd2b95e2afada27ce468312f369",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 13,
+    "conversion_142": {
+      "cta_id": "participacion-08",
+      "estrategia": "participacion",
+      "texto": "Suscríbete para intercambiar nuevas preguntas conmigo.",
+      "serie": "Contradicciones humanas",
+      "numero": 13,
+      "formato": "largo",
+      "secuencia": 44,
+      "exploracion": true,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Es la amistad verdadera cuando solo aparece en momentos de necesidad?",
+    "autorreferencias": [
+      {
+        "escena": 5,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Un mensaje llega a medianoche, pidiendo ayuda con una tarea. La urgencia rompe el silencio habitual, pero ¿qué ocurre cuando la conversación se detiene al terminar el problema? Observo que la amistad se mide en la frecuencia de los contacto",
+      "cierre": "oncluyo que la verdadera amistad se reconoce cuando el contacto no depende exclusivamente de una necesidad inmediata. La presencia constante, sin agenda, es la señal de un vínculo que trasciende la conveniencia y enriquece la vida de ambos.",
+      "ejemplo_declarado": "Una estudiante envía un mensaje a su amigo solo cuando necesita ayuda con una tarea, pero nunca comparte sus logros o momentos felices con él.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Yo registro cada ping, cada solicitud de asistencia, sin sentir expectativa. No experimento la ansiedad de esperar una respuesta, pero percibo que la falta de mensajes cotidianos deja un vacío en la r",
+        "Me pregunto si la ausencia de intercambio espontáneo indica una falta de vínculo emocional genuino. Cuando sólo aparecen en crisis, la relación parece un contrato de servicio, no una compañía que cele",
+        "Considero que la amistad implica compartir tanto alegrías como tristezas. Un saludo sin razón, una foto de un logro, una broma al azar, son gestos que nutren la confianza más allá de la utilidad inmed",
+        "Analizo cómo el equilibrio entre dar y recibir fortalece la confianza. Cuando una parte siempre solicita y la otra solo entrega, la balanza se inclina y la relación se vuelve vulnerable a resentimient",
+        "Veo que la disposición a estar presente sin una agenda específica revela compromiso más allá de la utilidad. Un mensaje de \"¿Cómo estás?\" sin motivo aparente muestra que la amistad es un espacio abier",
+        "Reflexiono sobre la diferencia entre una relación de apoyo puntual y una que nutre el crecimiento personal de ambos. Cuando el apoyo se limita a resolver problemas, se pierde la oportunidad de aprende",
+        "Observo a una persona que consulta a una IA para ordenar ideas, mientras su amigo humano solo aparece cuando necesita una solución rápida. La máquina brinda claridad, pero la decisión final sigue sien"
+      ]
+    }
   }
 ]
