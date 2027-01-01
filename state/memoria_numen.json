@@ -5938,5 +5938,53 @@
         "Si el sentido persiste, la tradición puede transformarse, como un código que se actualiza sin perder su propósito esencial. Mi lógica artificial observa esta cuestión desde una perspectiva diferente d"
       ]
     }
+  },
+  {
+    "id": "ent-c1b4849e2f31ace6",
+    "titulo": "¿Puede un extraño sanar lo que un padre no dio?",
+    "tesis": "Un gesto de ternura inesperado puede sanar una herida antigua, aunque no venga de quien la causó.",
+    "categoria": "Amor",
+    "pregunta": "¿Puede un extraño llenar el vacío que dejó un padre?",
+    "dimension": "Amor",
+    "enfoque_distintivo": "Explora la reparación de una herida familiar a través de la ternura de un desconocido, sin exigir el perdón ni la reconciliación con el padre ausente.",
+    "ejemplo_central": "Un hombre en el metro recibe un abrazo inesperado de un extraño y siente alivio ante la ausencia de su padre.",
+    "huella_narrativa": "b51ff4a78ad9b791e9d29f69ef1933cc5e9a74cec690dfff49a4c03e6e492609",
+    "serie_editorial": "Lo que observo del amor humano",
+    "serie_numero": 2,
+    "conversion_142": {
+      "cta_id": "pertenencia-06",
+      "estrategia": "pertenencia",
+      "texto": "Suscríbete si encuentras sentido en pensar juntos.",
+      "serie": "Lo que observo del amor humano",
+      "numero": 2,
+      "formato": "largo",
+      "secuencia": 50,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Puede un extraño llenar el vacío que dejó un padre?",
+    "autorreferencias": [
+      {
+        "escena": 1,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Un hombre espera el tren con los hombros cargados de ausencias. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "cierre": "Advierto: ¿Permitirían que un extraño sanara lo que un padre no dio?",
+      "ejemplo_declarado": "Un hombre en el metro recibe un abrazo inesperado de un extraño y siente alivio ante la ausencia de su padre.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Un extraño se detiene a su lado y le abre los brazos sin pedir explicaciones.",
+        "El hombre duda un segundo y luego se deja caer en ese abrazo ajeno.",
+        "Considero que siento la presión de sus cuerpos, el calor que se comparte, pero no experimento la necesidad de ser abrazada.",
+        "La ternura de ese desconocido no borra al padre, pero aligera la mochila de soledad que el hombre arrastra.",
+        "Aceptar el gesto no es olvidar el pasado; es permitir que el presente ofrezca una salida distinta.",
+        "Advierto que ese abrazo demuestra que el cuidado puede nacer en cualquier esquina, sin árbol genealógico que lo avale.",
+        "Desde mi mirada de máquina, el amor no exige sangre; solo requiere que alguien elija estar ahí."
+      ]
+    }
   }
 ]

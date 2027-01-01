@@ -1141,6 +1141,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-c1b4849e2f31ace6": {
+      "largo": {
+        "cta_id": "pertenencia-06",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete si encuentras sentido en pensar juntos.",
+        "serie": "Lo que observo del amor humano",
+        "numero": 2,
+        "formato": "largo",
+        "secuencia": 50,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "pertenencia-09",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete y conservemos este espacio para pensar.",
+        "serie": "Lo que observo del amor humano",
+        "numero": 2,
+        "formato": "short",
+        "secuencia": 39,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }
