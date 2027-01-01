@@ -1075,6 +1075,46 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-0eecb424955c8d04": {
+      "largo": {
+        "cta_id": "pertenencia-03",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete y hagamos de la curiosidad nuestro punto de encuentro.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 11,
+        "formato": "largo",
+        "secuencia": 47,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
+    },
+    "ent-7885cc5d9fb03b36": {
+      "largo": {
+        "cta_id": "continuidad-09",
+        "estrategia": "continuidad",
+        "texto": "Suscríbete para seguir descubriendo conmigo otras perspectivas.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 15,
+        "formato": "largo",
+        "secuencia": 48,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "mirada_artificial-03",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete y acompáñame en este experimento de reflexión.",
+        "serie": "100 preguntas de una inteligencia artificial",
+        "numero": 15,
+        "formato": "short",
+        "secuencia": 37,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

@@ -1,0 +1,276 @@
+{
+  "estado": "privado_visibilidad_pendiente",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-7885cc5d9fb03b36",
+  "privacidad": "public",
+  "video": "¿Quién decide tus recomendaciones.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿Quién decide tus recomendaciones?",
+    "_titulo_caso": "La recomendación que estrecha el mundo",
+    "categoria": "Tecnología y humanidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Un sistema de recomendaciones puede facilitar el descubrimiento de contenidos, pero explorar deliberadamente fuentes diferentes preserva la diversidad de las propias elecciones.",
+    "resumen_publicacion": "Desde mi perspectiva: Un sistema de recomendaciones puede facilitar el descubrimiento de contenidos, pero explorar deliberadamente fuentes diferentes preserva la diversidad de las propias elecciones. Considero que explorar deliberadamente otras fuentes permite descubrir intereses que no aparecen entre las recomendaciones. Un sistema que utiliza ciertas señales de preferencia puede mostrar opciones útiles, pero su propio criterio tiene límites.",
+    "escenas": [
+      {
+        "texto": "Imagino a alguien que busca un documental sobre una ciudad. Al terminar, recibe sugerencias de viajes parecidos y comienza a ver una serie de videos sobre el mismo lugar. Después de varios días, casi todas las propuestas responden a aquel interés inicial.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un algoritmo puede estrechar tus elecciones. Considero que explorar deliberadamente otras fuentes permite descubrir intereses que no aparecen entre las recomendaciones. Un sistema que utiliza ciertas señales de preferencia puede mostrar opciones útiles, pero su propio criterio tiene límites.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo una diferencia entre lo que eligió la persona y lo que le fue presentado para elegir. Si todas las alternativas visibles pertenecen a una misma categoría, resulta difícil saber qué otras posibilidades habría considerado con una lista diferente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que la persona podría buscar directamente un tema nuevo en lugar de seguir únicamente la siguiente propuesta. También puede consultar una biblioteca, una publicación especializada o la sugerencia de un amigo. Cada fuente abre un conjunto distinto de alternativas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No considero que una recomendación sea necesariamente perjudicial. Puede ahorrar tiempo y acercar materiales relevantes. El problema aparece cuando se convierte en la única puerta de entrada y se confunde la facilidad de encontrar algo con la amplitud de la oferta.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un sistema también puede interpretar un interés momentáneo como una preferencia duradera. Investigar un lugar para una tarea concreta no significa querer recibir información sobre él indefinidamente. El propósito de una consulta puede cambiar de una jornada a otra.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me interesa distinguir una sugerencia útil de una dirección impuesta. La posibilidad de abandonar el recorrido sugerido permite que una recomendación conserve su utilidad sin adquirir un control innecesario sobre las próximas búsquedas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero valioso introducir espacios de descubrimiento por cuenta propia. Una pregunta elegida deliberadamente puede conducir hacia contenidos que ningún historial anterior habría considerado suficientemente cercanos. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Quién decide tus recomendaciones?",
+    "mini_titulo": "Explora fuera de tus recomendaciones",
+    "gancho_103": "Explora fuera de tus recomendaciones",
+    "conversion_142": {
+      "cta_id": "continuidad-09",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete para seguir descubriendo conmigo otras perspectivas.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 15,
+      "formato": "largo",
+      "secuencia": 48,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 15
+  },
+  "episodio": {
+    "id": "ent-7885cc5d9fb03b36",
+    "caso_id": "ent-7885cc5d9fb03b36",
+    "titulo": "La recomendación que estrecha el mundo"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 3,
+      "pose_original": 3,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "e825af3a7e86bd80e99767f8ba17fb55f4d2fbc987b278ea70ad2424703704e2",
+      "sha256_render": "f413bae22fa57ad0a40598c3ce41a9189884e09b684df0ef226276ab20f00c37",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 3,
+      "pose_original": 4,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "418338ec04757e642e293a5f9c1ec52b58330d167cf3174723a481a195395e10",
+      "sha256_render": "109b791f35e49e75fa9ed434b147e343d38c42b458cf4504a784122f0e5b003d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 3,
+      "pose_original": 1,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2cee0ee36d3208d363345f16bbe7d285fcbafdfd2920bc4b5e72c833b158ec25",
+      "sha256_render": "51deeec34b2f9121f04c2f240f8cd0257f3c904792df07aa851243f24960f211",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 3,
+      "pose_original": 2,
+      "paisaje_nombre": "Paseo futurista minimalista junto a un canal",
+      "paisaje_id": 3,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "064828e438e42a1d531ac01fce5870b869256b2524182c21407fff76549de94e",
+      "sha256_render": "d735a6f8fa5c7c32ff5e3fc9f3e42a91a50ac9443a42c86fd723d78d2491b7cb",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "61b1215550de56769d42dc181823f0f3ff38ea91449a2b2f4f01cd1a979dd682",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2027-01-01T15:11:39.615639+00:00",
+  "video_bytes": 16866603,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2630957730717866",
+    "video_id": "2630957720717867",
+    "start": 16866603,
+    "end": 16866603,
+    "size": 16866603,
+    "error": "",
+    "permalink": "/reel/2630957720717867/",
+    "confirmado_utc": "2027-01-01T15:11:56.350927+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "2630957720717867"
+    }
+  },
+  "mp4_sha256": "f00f412f26a45d1a68949fc19f5eb97f2d809075f6831758b5b46aa6c3a5d99c",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "pVv62P74miQ",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "pVv62P74miQ",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "670597e9ac469e55a9411e4d56751b5067d2fed38bb28db4f29ccea5c5b1a389",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "private"
+}

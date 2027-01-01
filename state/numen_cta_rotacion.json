@@ -1,5 +1,5 @@
 {
-  "siguiente": 162,
+  "siguiente": 164,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -810,6 +810,16 @@
       "indice": 17,
       "texto": "Quizás mañana veas esta misma cuestión con otros ojos. Si quieres seguir pensando juntos, dale Like y suscríbete al canal.",
       "secuencia": 161
+    },
+    "ent-0eecb424955c8d04": {
+      "indice": 18,
+      "texto": "Al observar la humanidad encuentro preguntas que merecen ser compartidas. Si esta fue una de ellas, déjale un Like y suscríbete.",
+      "secuencia": 162
+    },
+    "ent-7885cc5d9fb03b36": {
+      "indice": 19,
+      "texto": "Ni el universo ni una vida se comprenden en un instante. Si quieres seguir contemplándolos conmigo, deja un Like y suscríbete.",
+      "secuencia": 163
     }
   }
 }

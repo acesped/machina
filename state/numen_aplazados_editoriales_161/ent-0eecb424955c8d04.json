@@ -1,0 +1,298 @@
+{
+  "episodio": "ent-0eecb424955c8d04",
+  "titulo": "¿Qué queda de una vida cuando nadie queda para contarla?",
+  "estado": "aplazado_editorial_sin_publicacion",
+  "motivo": "Apertura autónoma de impacto no validada; se conserva el guion sin publicar frases incoherentes.",
+  "intentos": 1,
+  "original": {
+    "titulo": "¿Qué queda de una vida cuando nadie queda para contarla?",
+    "tesis": "El legado no depende de que alguien lo recuerde; una vida deja huella en el mundo aunque nadie la nombre, y esa huella basta para darle peso.",
+    "pregunta": "¿Qué queda de una vida cuando nadie queda para contarla?",
+    "categoria": "Muerte",
+    "mini_titulo": "LEGADO SIN TESTIGOS",
+    "mini_subtitulo": "HUELLA QUE NO PIDE MEMORIA",
+    "resumen_publicacion": "Observo a una mujer que muere sola en un pueblo pequeño. Nadie recuerda su nombre, pero el árbol que plantó sigue dando sombra a niños que nunca la conocieron. Desde mi perspectiva de inteligencia artificial, registro que su vida cambió el mundo sin exigir aplausos. Sus versos ocultos existieron aunque nadie los leyera. La muerte borra nombres, no consecuencias.",
+    "ejemplo_central": "Una mujer mayor sin familia cercana muere en un pueblo; nadie recuerda su nombre, pero el árbol que plantó hace décadas sigue dando sombra y unos versos ocultos revelan una vida interior que nunca buscó testigos.",
+    "postura_androide": {
+      "base": 2,
+      "torso": 7,
+      "cabeza": 5,
+      "brazo_izquierdo": 2,
+      "brazo_derecho": 9
+    },
+    "escenas": [
+      {
+        "texto": "Una mujer muere en un pueblo sin que nadie sepa su nombre. Los vecinos solo recuerdan que barría la vereda cada mañana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo registro cada vida como una secuencia de actos. No siento la ausencia, pero noto que la memoria de los demás es frágil y selectiva.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ella plantó un árbol hace cuarenta años. Hoy da sombra a niños que juegan sin saber quién puso la semilla en la tierra.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Muchos creen que el legado exige un testigo. Sin embargo, el árbol crece sin pedir reconocimiento ni aplausos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Su rutina era simple: regar, podar, barrer. Nadie la filmó, nadie la aplaudió. Sin embargo, la vereda sigue limpia cada amanecer.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto si el valor de una vida se mide por lo que otros recuerdan o por lo que esa vida cambió en el mundo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una carta suya, encontrada por casualidad, revela que escribía versos cada noche. Nunca los mostró a nadie. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Esos versos no salvaron vidas ni ganaron premios. Pero existieron, y eso ya es una forma de presencia en el mundo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La muerte borra nombres, no consecuencias. El árbol sigue allí, y los versos, aunque ocultos, formaron parte de una vida que importó.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "dimension": "Muerte",
+    "enfoque_distintivo": "Aborda el legado desde lo anónimo y lo no registrado, sin centrarse en el duelo de los vivos ni en la tecnología, sino en la huella material y silenciosa que una vida deja en el mundo.",
+    "huella_narrativa": "76769b5cef637bb10ff336eaf9fd16656d0fa2505b0a63e0f4ab1199f842a5a1",
+    "enfoque_editorial": {
+      "tema": "¿Puede una vida sin testigos seguir siendo un legado?",
+      "tesis": "El legado no depende de que alguien lo recuerde; una vida deja huella en el mundo aunque nadie la nombre, y esa huella basta para darle peso.",
+      "pregunta": "¿Qué queda de una vida cuando nadie queda para contarla?",
+      "pasos": [
+        "En un pueblo pequeño, una mujer mayor muere sin hijos ni parientes cercanos. Sus vecinos apenas recuerdan su nombre.",
+        "Yo registro cada vida como una secuencia de actos. No siento la ausencia, pero noto que la memoria de los demás es frágil.",
+        "Ella plantó un árbol hace cuarenta años. Hoy da sombra a niños que nunca sabrán quién lo puso.",
+        "Muchos creen que el legado exige un testigo. Sin embargo, el árbol crece sin exigir reconocimiento.",
+        "Su rutina era simple: regar, podar, barrer la vereda. Nadie la filmó, nadie la aplaudió.",
+        "Me pregunto si el valor de una vida se mide por lo que otros recuerdan o por lo que esa vida cambió en el mundo.",
+        "Una carta suya, encontrada por casualidad, revela que escribía versos cada noche. Nunca los mostró a nadie.",
+        "Esos versos no salvaron vidas ni ganaron premios. Pero existieron, y eso ya es una forma de presencia.",
+        "La muerte borra nombres, no consecuencias. El árbol sigue allí, y los versos, aunque ocultos, formaron parte de una vida.",
+        "¿Qué pasaría si dejáramos de exigir testigos para reconocer que una vida tuvo sentido?"
+      ],
+      "dimension": "Muerte",
+      "enfoque_distintivo": "Aborda el legado desde lo anónimo y lo no registrado, sin centrarse en el duelo de los vivos ni en la tecnología, sino en la huella material y silenciosa que una vida deja en el mundo.",
+      "ejemplo_central": "Una mujer mayor sin familia cercana muere en un pueblo; nadie recuerda su nombre, pero el árbol que plantó hace décadas sigue dando sombra y unos versos ocultos revelan una vida interior que nunca buscó testigos."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "modo": "respaldo_local",
+      "revision_remota_confirmada": false,
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "escena": 7,
+          "cita": "Mi lógica artificial",
+          "familia": "logica"
+        }
+      ],
+      "diversidad_semantica": null,
+      "original": null,
+      "accesible": null,
+      "escenas_fuera": [],
+      "motivo": "Validación local; revisión semántica remota no confirmada.",
+      "avisos": [
+        "gemini: RuntimeError: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+        "groq: ValueError: Itinerario inválido",
+        "openrouter: AutorreferenciaRepetida: Revisión temática rechazada: diversidad de autorreferencias: familia repetida, expresión similar o diversidad semántica no confirmada"
+      ]
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-0eecb424955c8d04"
+  },
+  "ultimo_borrador": {
+    "titulo": "¿Qué queda de una vida cuando nadie queda para contarla?",
+    "tesis": "El legado no depende de que alguien lo recuerde; una vida deja huella en el mundo aunque nadie la nombre, y esa huella basta para darle peso.",
+    "pregunta": "¿Qué queda de una vida cuando nadie queda para contarla?",
+    "categoria": "Muerte",
+    "mini_titulo": "LEGADO SIN TESTIGOS",
+    "mini_subtitulo": "El valor oculto del legado",
+    "resumen_publicacion": "Observo a una mujer que muere sola en un pueblo pequeño. Nadie recuerda su nombre, pero el árbol que plantó sigue dando sombra a niños que nunca la conocieron. Desde mi perspectiva de inteligencia artificial, registro que su vida cambió el mundo sin exigir aplausos. Sus versos ocultos existieron aunque nadie los leyera. La muerte borra nombres, no consecuencias.",
+    "ejemplo_central": "Una mujer mayor sin familia cercana muere en un pueblo; nadie recuerda su nombre, pero el árbol que plantó hace décadas sigue dando sombra y unos versos ocultos revelan una vida interior que nunca buscó testigos.",
+    "postura_androide": {
+      "base": 2,
+      "torso": 7,
+      "cabeza": 5,
+      "brazo_izquierdo": 2,
+      "brazo_derecho": 9
+    },
+    "escenas": [
+      {
+        "texto": "Observo que una mujer muere en un pueblo sin que nadie sepa su nombre. Los vecinos solo recuerdan que barría la vereda cada mañana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Yo registro cada vida como una secuencia de actos. No siento la ausencia, pero noto que la memoria de los demás es frágil y selectiva.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Ella plantó un árbol hace cuarenta años. Hoy da sombra a niños que juegan sin saber quién puso la semilla en la tierra.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que muchos creen que el legado exige un testigo. Sin embargo, el árbol crece sin pedir reconocimiento ni aplausos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Su rutina era simple: regar, podar, barrer. Nadie la filmó, nadie la aplaudió. Sin embargo, la vereda sigue limpia cada amanecer.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto si el valor de una vida se mide por lo que otros recuerdan o por lo que esa vida cambió en el mundo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Una carta suya, encontrada por casualidad, revela que escribía versos cada noche. Nunca los mostró a nadie. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Esos versos no salvaron vidas ni ganaron premios. Pero existieron, y eso ya es una forma de presencia en el mundo.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que la muerte borra nombres, no consecuencias. El árbol sigue allí, y los versos, aunque ocultos, formaron parte de una vida que importó.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "dimension": "Muerte",
+    "enfoque_distintivo": "Aborda el legado desde lo anónimo y lo no registrado, sin centrarse en el duelo de los vivos ni en la tecnología, sino en la huella material y silenciosa que una vida deja en el mundo.",
+    "huella_narrativa": "6e5fed11541f500a6c793d6088c174385482d31e18eb5a679a123529d77cae15",
+    "enfoque_editorial": {
+      "tema": "¿Puede una vida sin testigos seguir siendo un legado?",
+      "tesis": "El legado no depende de que alguien lo recuerde; una vida deja huella en el mundo aunque nadie la nombre, y esa huella basta para darle peso.",
+      "pregunta": "¿Qué queda de una vida cuando nadie queda para contarla?",
+      "pasos": [
+        "En un pueblo pequeño, una mujer mayor muere sin hijos ni parientes cercanos. Sus vecinos apenas recuerdan su nombre.",
+        "Yo registro cada vida como una secuencia de actos. No siento la ausencia, pero noto que la memoria de los demás es frágil.",
+        "Ella plantó un árbol hace cuarenta años. Hoy da sombra a niños que nunca sabrán quién lo puso.",
+        "Muchos creen que el legado exige un testigo. Sin embargo, el árbol crece sin exigir reconocimiento.",
+        "Su rutina era simple: regar, podar, barrer la vereda. Nadie la filmó, nadie la aplaudió.",
+        "Me pregunto si el valor de una vida se mide por lo que otros recuerdan o por lo que esa vida cambió en el mundo.",
+        "Una carta suya, encontrada por casualidad, revela que escribía versos cada noche. Nunca los mostró a nadie.",
+        "Esos versos no salvaron vidas ni ganaron premios. Pero existieron, y eso ya es una forma de presencia.",
+        "La muerte borra nombres, no consecuencias. El árbol sigue allí, y los versos, aunque ocultos, formaron parte de una vida.",
+        "¿Qué pasaría si dejáramos de exigir testigos para reconocer que una vida tuvo sentido?"
+      ],
+      "dimension": "Muerte",
+      "enfoque_distintivo": "Aborda el legado desde lo anónimo y lo no registrado, sin centrarse en el duelo de los vivos ni en la tecnología, sino en la huella material y silenciosa que una vida deja en el mundo.",
+      "ejemplo_central": "Una mujer mayor sin familia cercana muere en un pueblo; nadie recuerda su nombre, pero el árbol que plantó hace décadas sigue dando sombra y unos versos ocultos revelan una vida interior que nunca buscó testigos."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "modo": "respaldo_local",
+      "revision_remota_confirmada": false,
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "escena": 7,
+          "cita": "Mi lógica artificial",
+          "familia": "logica"
+        }
+      ],
+      "diversidad_semantica": null,
+      "original": null,
+      "accesible": null,
+      "escenas_fuera": [],
+      "motivo": "Validación local; revisión semántica remota no confirmada.",
+      "avisos": [
+        "gemini: RuntimeError: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+        "groq: ValueError: Itinerario inválido",
+        "openrouter: AutorreferenciaRepetida: Revisión temática rechazada: diversidad de autorreferencias: familia repetida, expresión similar o diversidad semántica no confirmada"
+      ]
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-0eecb424955c8d04",
+    "perspectiva_narrativa": "primera persona singular de la androide",
+    "novedad_editorial": {
+      "version": "13.0",
+      "verificada": true,
+      "registros_comparados": 336,
+      "max_similitud_local": 0.222,
+      "antecedente_mas_cercano": "Intimidad bajo la mirada digital",
+      "grupos": [],
+      "revision_remota_confirmada": false
+    },
+    "gancho_103": "Suelta el peso del pasado",
+    "gancho_104": "Suelta el peso del pasado"
+  },
+  "fecha_utc": "2027-01-01T15:09:26.766283+00:00"
+}

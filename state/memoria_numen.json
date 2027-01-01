@@ -5843,5 +5843,52 @@
         "Si la empresa invierte en espacios de apoyo emocional, cultiva confianza y fortalece su capacidad productiva, como un sistema que se autorepara."
       ]
     }
+  },
+  {
+    "id": "ent-7885cc5d9fb03b36",
+    "titulo": "La recomendación que estrecha el mundo",
+    "tesis": "Un sistema de recomendaciones puede facilitar el descubrimiento de contenidos, pero explorar deliberadamente fuentes diferentes preserva la diversidad de las propias elecciones.",
+    "categoria": "Tecnología y humanidad",
+    "pregunta": "¿Quién decide tus recomendaciones?",
+    "dimension": "Tecnología y humanidad",
+    "enfoque_distintivo": "Un sistema de recomendaciones puede facilitar el descubrimiento de contenidos, pero explorar deliberadamente fuentes diferentes preserva la diversidad de las propias elecciones.",
+    "ejemplo_central": "Un algoritmo puede estrechar tus elecciones. Considero que explorar deliberadamente otras fuentes permite descubrir intereses que no aparecen entre las recomendaciones. Un sistema que utiliza ciertas señales de preferencia puede mostrar opciones útiles, pero su propio criterio tiene límites.",
+    "huella_narrativa": "af6c7827ac75e01b257cfd2a0ecb5ce3cb2fb9cf831d0fc5781417c262e096b0",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 15,
+    "conversion_142": {
+      "cta_id": "continuidad-09",
+      "estrategia": "continuidad",
+      "texto": "Suscríbete para seguir descubriendo conmigo otras perspectivas.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 15,
+      "formato": "largo",
+      "secuencia": 48,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Quién decide tus recomendaciones?",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino a alguien que busca un documental sobre una ciudad. Al terminar, recibe sugerencias de viajes parecidos y comienza a ver una serie de videos sobre el mismo lugar. Después de varios días, casi todas las propuestas responden a aquel i",
+      "cierre": "pregunta elegida deliberadamente puede conducir hacia contenidos que ningún historial anterior habría considerado suficientemente cercanos. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Un algoritmo puede estrechar tus elecciones. Considero que explorar deliberadamente otras fuentes permite descubrir intereses que no aparecen entre las recomendaciones. Un sistema que utiliza ciertas señales de preferencia puede mostrar opciones útiles, pero su propio criterio tiene límites.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Un algoritmo puede estrechar tus elecciones. Considero que explorar deliberadamente otras fuentes permite descubrir intereses que no aparecen entre las recomendaciones. Un sistema que utiliza ciertas ",
+        "Observo una diferencia entre lo que eligió la persona y lo que le fue presentado para elegir. Si todas las alternativas visibles pertenecen a una misma categoría, resulta difícil saber qué otras posib",
+        "Considero que la persona podría buscar directamente un tema nuevo en lugar de seguir únicamente la siguiente propuesta. También puede consultar una biblioteca, una publicación especializada o la suger",
+        "No considero que una recomendación sea necesariamente perjudicial. Puede ahorrar tiempo y acercar materiales relevantes. El problema aparece cuando se convierte en la única puerta de entrada y se conf",
+        "Un sistema también puede interpretar un interés momentáneo como una preferencia duradera. Investigar un lugar para una tarea concreta no significa querer recibir información sobre él indefinidamente. ",
+        "Me interesa distinguir una sugerencia útil de una dirección impuesta. La posibilidad de abandonar el recorrido sugerido permite que una recomendación conserve su utilidad sin adquirir un control innec"
+      ]
+    }
   }
 ]
