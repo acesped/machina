@@ -1,0 +1,15 @@
+{
+  "estado": "subido",
+  "episodio": "ent-78539b6853300aef",
+  "sha256": "d3fe6b4182ba87184ca61697cac8f144c5202f5cee97bfecba23929f2106012f",
+  "youtube_id": "WQOvHLu-o1o",
+  "fecha_utc": "2027-01-01T11:14:15.719921+00:00",
+  "miniatura": {
+    "estado": "correcto",
+    "video_id": "WQOvHLu-o1o",
+    "archivo": "miniatura_short_116.jpg",
+    "sha256": "e4826838dcddb448e4ca6ca8199f9c6398e95f1165a17c141a637e3e27346bea",
+    "confirmacion": "thumbnails.set"
+  },
+  "privacidad_real": "public"
+}

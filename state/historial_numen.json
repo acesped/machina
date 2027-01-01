@@ -1447,7 +1447,17 @@
     "fecha_utc": "2027-01-01T07:08:13.566986+00:00",
     "youtube_id": "ZrildK8p6j8",
     "youtube_url": "https://www.youtube.com/watch?v=ZrildK8p6j8",
-    "youtube_estado": "privado_visibilidad_pendiente",
+    "youtube_estado": "completo",
     "salida": "state/pendientes_youtube/ent-f7576994750c58d1/¿Es necesario salvar al mundo para que tu vida tenga sentido.mp4"
+  },
+  {
+    "episodio": "ent-78539b6853300aef",
+    "caso": "ent-78539b6853300aef",
+    "titulo": "¿Puede la productividad sobrevivir sin salud mental?",
+    "fecha_utc": "2027-01-01T11:13:35.553869+00:00",
+    "youtube_id": "XGqa0oWTyJQ",
+    "youtube_url": "https://www.youtube.com/watch?v=XGqa0oWTyJQ",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-78539b6853300aef/¿La productividad sacrifica tu mente Descubre la verdad.mp4"
   }
 ]

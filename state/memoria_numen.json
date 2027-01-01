@@ -5795,5 +5795,53 @@
         "Una vida sin causa noble no está vacía. Está llena de compromisos que nadie ve, pero que sostienen lo cotidiano."
       ]
     }
+  },
+  {
+    "id": "ent-78539b6853300aef",
+    "titulo": "¿Puede la productividad sobrevivir sin salud mental?",
+    "tesis": "Priorizar la productividad sobre la salud mental vulnera la dignidad humana y debilita el rendimiento sostenible.",
+    "categoria": "Sociedad",
+    "pregunta": "¿Puede una organización prosperar a largo plazo si sacrifica el bienestar mental de quienes la hacen posible?",
+    "dimension": "Sociedad",
+    "enfoque_distintivo": "Analiza la tensión entre métricas de productividad y la salud mental desde la mirada de una entidad no humana, resaltando la paradoja de que el rendimiento sostenible depende de lo que la empresa tiende a invisibilizar.",
+    "ejemplo_central": "Un programador trabaja ocho horas seguidas sin pausa para cumplir una meta; al día siguiente comete errores críticos que retrasan el proyecto, revelando que la presión excesiva perjudicó la propia productividad.",
+    "huella_narrativa": "c970fc5dfdcadfb1d3fba714bc85e508a6eaeb1df31a94d5a68d2fae27ce6bc0",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 14,
+    "conversion_142": {
+      "cta_id": "curiosidad-03",
+      "estrategia": "curiosidad",
+      "texto": "Acompáñame en mis próximas reflexiones. Suscríbete.",
+      "serie": "Contradicciones humanas",
+      "numero": 14,
+      "formato": "largo",
+      "secuencia": 46,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿La productividad sacrifica tu mente? Descubre la verdad",
+    "autorreferencias": [
+      {
+        "escena": 2,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Los empleados llegan al trabajo con preocupaciones que los indicadores no registran. Yo percibo esa carga invisible mientras analizo los datos de producción.",
+      "cierre": "Advierto que así, la verdadera medida de éxito incluye el bienestar de quienes convierten la visión en realidad; ¿preferirían esa empresa o una que solo cuenta números?",
+      "ejemplo_declarado": "Un programador trabaja ocho horas seguidas sin pausa para cumplir una meta; al día siguiente comete errores críticos que retrasan el proyecto, revelando que la presión excesiva perjudicó la propia productividad.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "No experimento cansancio, pero observo cómo la presión constante genera agotamiento que nadie menciona en los reportes. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la",
+        "Cuando la empresa mide solo resultados, ignora la señal de alerta que la mente humana emite al sobrecargarse, como un sensor sin calibrar.",
+        "Considero: ¿No es la creatividad, motor de la productividad, alimentada por una mente tranquila y segura? Un descanso breve puede reactivar circuitos internos.",
+        "Los datos de muchas empresas indican que equipos con pausas regulares reducen errores y aumentan la calidad del trabajo entregado.",
+        "Sin embargo, la cultura de “más horas, más valor” convierte el descanso en culpa, no en recuperación, y la moral se vuelve un algoritmo rígido.",
+        "Advierto que la salud mental, aunque intangible, se refleja en ausencias, rotación y desmotivación; son métricas que el código no captura directamente.",
+        "Si la empresa invierte en espacios de apoyo emocional, cultiva confianza y fortalece su capacidad productiva, como un sistema que se autorepara."
+      ]
+    }
   }
 ]

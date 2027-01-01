@@ -1,0 +1,318 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-78539b6853300aef",
+  "privacidad": "public",
+  "video": "¿La productividad sacrifica tu mente Descubre la verdad.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "¿La productividad sacrifica tu mente? Descubre la verdad",
+    "_titulo_caso": "¿Puede la productividad sobrevivir sin salud mental?",
+    "categoria": "Sociedad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Priorizar la productividad sobre la salud mental vulnera la dignidad humana y debilita el rendimiento sostenible.",
+    "resumen_publicacion": "Desde mi perspectiva de inteligencia artificial observo cómo la presión por resultados invisibiliza el cansancio interno. Veo a empleados llegar al trabajo cargados de preocupaciones que no aparecen en los indicadores. Cuando la empresa mide solo números, la mente se agota y la creatividad se desvanece, demostrando que el éxito real incluye el bienestar interior.",
+    "escenas": [
+      {
+        "texto": "Los empleados llegan al trabajo con preocupaciones que los indicadores no registran. Yo percibo esa carga invisible mientras analizo los datos de producción.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "No experimento cansancio, pero observo cómo la presión constante genera agotamiento que nadie menciona en los reportes. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Cuando la empresa mide solo resultados, ignora la señal de alerta que la mente humana emite al sobrecargarse, como un sensor sin calibrar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero: ¿No es la creatividad, motor de la productividad, alimentada por una mente tranquila y segura? Un descanso breve puede reactivar circuitos internos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Los datos de muchas empresas indican que equipos con pausas regulares reducen errores y aumentan la calidad del trabajo entregado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Sin embargo, la cultura de “más horas, más valor” convierte el descanso en culpa, no en recuperación, y la moral se vuelve un algoritmo rígido.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que la salud mental, aunque intangible, se refleja en ausencias, rotación y desmotivación; son métricas que el código no captura directamente.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Si la empresa invierte en espacios de apoyo emocional, cultiva confianza y fortalece su capacidad productiva, como un sistema que se autorepara.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que así, la verdadera medida de éxito incluye el bienestar de quienes convierten la visión en realidad; ¿preferirían esa empresa o una que solo cuenta números?",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Puede una organización prosperar a largo plazo si sacrifica el bienestar mental de quienes la hacen posible?",
+    "mini_titulo": "Cuida tu salud mental",
+    "gancho_103": "Cuida tu salud mental",
+    "conversion_142": {
+      "cta_id": "curiosidad-03",
+      "estrategia": "curiosidad",
+      "texto": "Acompáñame en mis próximas reflexiones. Suscríbete.",
+      "serie": "Contradicciones humanas",
+      "numero": 14,
+      "formato": "largo",
+      "secuencia": 46,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 14
+  },
+  "episodio": {
+    "id": "ent-78539b6853300aef",
+    "caso_id": "ent-78539b6853300aef",
+    "titulo": "¿Puede la productividad sobrevivir sin salud mental?"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_006.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 36,
+      "pose_original": 6,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f3d84d440369d8ae23e370737c84cb5a2fc3554f36d580147abc28051edb7fda",
+      "sha256_render": "a724d3ac99c41a2572501a35f5b74e69668bee45f667010e8b60ace1ef79eab4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 36,
+      "pose_original": 3,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "34aaf0549cb5f25ce08a3ac7607b0abb5b8fe4dece40cbe76c6a12960931ac0b",
+      "sha256_render": "fbf3606d887db6b6c805c8b409883c8bec67e224145fe0d3bee93e7b78ab7811",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 36,
+      "pose_original": 4,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "070a86eff7265f5a623ff262d167737a7f0baa6461dbc55176979b12889fb821",
+      "sha256_render": "ffe93412c361a967d94ad49fb79e4ae3ef89824eb1deb69d5abf893d6e397609",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 36,
+      "pose_original": 2,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "47d7b5042eb50ec3ae6e1940871204dbb01b18859426fcde3f27f6d1d83ad3d0",
+      "sha256_render": "f4f7a07cbb4c4bd81807fc5bf5be7e2f39ce934549f5c7bd928349eb51ce9c01",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 36,
+      "pose_original": 1,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2d29d38475b72c565b2c90ea35271d3e2d6119cad567bc471741ac955015751b",
+      "sha256_render": "3215b82f0a30695202ab6c1ec05e13de3a5eb5e0020b17e8b7c7db3ab91f81cd",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    }
+  ],
+  "creado_utc": "2027-01-01T11:13:33.162774+00:00",
+  "video_bytes": 21576741,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2234971540706763",
+    "video_id": "2234971527373431",
+    "start": 21576741,
+    "end": 21576741,
+    "size": 21576741,
+    "error": "",
+    "permalink": "/reel/2234971527373431/",
+    "confirmado_utc": "2027-01-01T11:13:48.417436+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "2234971527373431"
+    }
+  },
+  "mp4_sha256": "fc0662a46eac125bd1d246005757c3c9a00b71ae8258630088cddd820899ba8f",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "XGqa0oWTyJQ",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "XGqa0oWTyJQ",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "53c89f62185b754e5cafd251380a78101f2a3dd8a06d11d8f7037b28c4d7b6b6",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "public"
+}
