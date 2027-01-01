@@ -1115,6 +1115,32 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-cc341c121724df7e": {
+      "largo": {
+        "cta_id": "participacion-01",
+        "estrategia": "participacion",
+        "texto": "Suscríbete y déjame conocer tu perspectiva.",
+        "serie": "Preguntas que los humanos evitan hacerse",
+        "numero": 8,
+        "formato": "largo",
+        "secuencia": 49,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "pertenencia-01",
+        "estrategia": "pertenencia",
+        "texto": "Suscríbete si quieres seguir pensando conmigo.",
+        "serie": "Preguntas que los humanos evitan hacerse",
+        "numero": 8,
+        "formato": "short",
+        "secuencia": 38,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

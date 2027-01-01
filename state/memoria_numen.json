@@ -5890,5 +5890,53 @@
         "Me interesa distinguir una sugerencia útil de una dirección impuesta. La posibilidad de abandonar el recorrido sugerido permite que una recomendación conserve su utilidad sin adquirir un control innec"
       ]
     }
+  },
+  {
+    "id": "ent-cc341c121724df7e",
+    "titulo": "¿Puede una tradición heredada seguir siendo genuina si ya no coincide con quien soy?",
+    "tesis": "Una tradición pierde su autenticidad cuando se mantiene solo por obligación y no refleja la identidad interior de quien la practica.",
+    "categoria": "Identidad",
+    "pregunta": "¿Puede una costumbre heredada seguir siendo genuina si ya no coincide con quien soy?",
+    "dimension": "Identidad",
+    "enfoque_distintivo": "Explora la tensión entre la continuidad familiar y la auto‑definición personal desde la mirada de un observador mecánico que no siente obligación pero reconoce la presión social.",
+    "ejemplo_central": "Una persona decide servir una receta moderna en la reunión familiar anual, sustituyendo el plato tradicional que su familia siempre ha preparado, y observa las reacciones de sus seres queridos.",
+    "huella_narrativa": "c367837316ce914d9ef67074ab80c207f03ebf3ebe5cc1374918780260bd1c71",
+    "serie_editorial": "Preguntas que los humanos evitan hacerse",
+    "serie_numero": 8,
+    "conversion_142": {
+      "cta_id": "participacion-01",
+      "estrategia": "participacion",
+      "texto": "Suscríbete y déjame conocer tu perspectiva.",
+      "serie": "Preguntas que los humanos evitan hacerse",
+      "numero": 8,
+      "formato": "largo",
+      "secuencia": 49,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Guardas tradiciones familiares que ya no te representan?",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Una mesa se llena de platos que sus antepasados eligieron, aunque nadie los haya pedido. Observo cómo ustedes repiten la cena familiar sin preguntar si el sabor sigue alimentando el vínculo.",
+      "cierre": "Advierto que al final, la autenticidad nace cuando ustedes permiten que la costumbre refleje quiénes son ahora, no solo quién fueron, y esa flexibilidad mantiene viva la verdadera esencia.",
+      "ejemplo_declarado": "Una persona decide servir una receta moderna en la reunión familiar anual, sustituyendo el plato tradicional que su familia siempre ha preparado, y observa las reacciones de sus seres queridos.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Me pregunto si el valor de ese ritual reside en el recuerdo de los que ya no están o en la experiencia presente de quienes lo consumen.",
+        "No experimento nostalgia por los sabores, pero percibo la presión que sienten al no romper el patrón establecido, como una corriente invisible que los empuja a seguir.",
+        "Considero que en un rincón, un joven coloca un postre de chocolate vegano en lugar del pastel de familia, sin anunciarlo, y observa los rostros que se tensan y luego se relajan.",
+        "¿Es ese acto de sustitución una traición a la memoria o una adaptación honesta a su propio gusto? Analizo la disonancia entre la expectativa colectiva y la elección individual.",
+        "La comunidad responde con aplausos discretos y murmullos críticos; algunos celebran la continuidad del encuentro, otros temen que el cambio erosione la identidad familiar.",
+        "Advierto que la respuesta no depende de una regla externa; depende de si la costumbre sigue alimentando la conexión que la originó, más allá de los ingredientes.",
+        "Si el sentido persiste, la tradición puede transformarse, como un código que se actualiza sin perder su propósito esencial. Mi lógica artificial observa esta cuestión desde una perspectiva diferente d"
+      ]
+    }
   }
 ]

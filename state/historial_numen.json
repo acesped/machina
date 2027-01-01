@@ -1467,7 +1467,17 @@
     "fecha_utc": "2027-01-01T15:11:42.484650+00:00",
     "youtube_id": "pVv62P74miQ",
     "youtube_url": "https://www.youtube.com/watch?v=pVv62P74miQ",
-    "youtube_estado": "privado_visibilidad_pendiente",
+    "youtube_estado": "completo",
     "salida": "state/pendientes_youtube/ent-7885cc5d9fb03b36/¿Quién decide tus recomendaciones.mp4"
+  },
+  {
+    "episodio": "ent-cc341c121724df7e",
+    "caso": "ent-cc341c121724df7e",
+    "titulo": "¿Puede una tradición heredada seguir siendo genuina si ya no coincide con quien soy?",
+    "fecha_utc": "2027-01-01T19:11:20.811396+00:00",
+    "youtube_id": "jr7TD6e7ItI",
+    "youtube_url": "https://www.youtube.com/watch?v=jr7TD6e7ItI",
+    "youtube_estado": "privado_visibilidad_pendiente",
+    "salida": "state/pendientes_youtube/ent-cc341c121724df7e/¿Guardas tradiciones familiares que ya no te representan.mp4"
   }
 ]
