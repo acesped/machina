@@ -1,5 +1,5 @@
 {
-  "estado": "privado_portada_pendiente",
+  "estado": "privado_visibilidad_pendiente",
   "nicho": "Reflexiones de una inteligencia artificial",
   "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
   "carpeta_original": "output/NumenExCodice/ent-65da201e7a4db260",
@@ -274,9 +274,11 @@
   "formato_mp4": "1920x1080;16:9;SAR1:1",
   "youtube_id": "u_-BN85sZms",
   "youtube_miniatura": {
-    "estado": "no_confirmada",
+    "estado": "correcto",
     "video_id": "u_-BN85sZms",
-    "archivo": "miniatura_10_1.jpg"
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "c1ea43779699e1ed227e57400ba83cbb63046f96c2876c95cfff0b42b87875d3",
+    "confirmacion": "thumbnails.set"
   },
   "youtube_privacidad_real": "private"
 }

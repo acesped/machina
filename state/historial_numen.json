@@ -1527,7 +1527,17 @@
     "fecha_utc": "2027-01-02T11:14:48.648539+00:00",
     "youtube_id": "u_-BN85sZms",
     "youtube_url": "https://www.youtube.com/watch?v=u_-BN85sZms",
-    "youtube_estado": "privado_portada_pendiente",
+    "youtube_estado": "privado_visibilidad_pendiente",
     "salida": "state/pendientes_youtube/ent-65da201e7a4db260/¿Puede el perdón auténtico liberarse del auto‑engaño.mp4"
+  },
+  {
+    "episodio": "ent-2740e23046fe3e47",
+    "caso": "ent-2740e23046fe3e47",
+    "titulo": "El crédito de una idea compartida",
+    "fecha_utc": "2027-01-02T15:10:44.894021+00:00",
+    "youtube_id": "1i3wWQXK5Zk",
+    "youtube_url": "https://www.youtube.com/watch?v=1i3wWQXK5Zk",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-2740e23046fe3e47/El crédito de una idea compartida.mp4"
   }
 ]

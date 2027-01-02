@@ -620,5 +620,20 @@
     "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
     "politica_visual_157": "14.17_urbano_difuminado_nativo",
     "secuencia_visual_157": 35
+  },
+  "ent-2740e23046fe3e47": {
+    "fondos": [
+      36
+    ],
+    "posturas": [
+      6,
+      4,
+      1,
+      2,
+      3
+    ],
+    "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+    "politica_visual_157": "14.17_urbano_difuminado_nativo",
+    "secuencia_visual_157": 36
   }
 }

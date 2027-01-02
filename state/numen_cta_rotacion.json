@@ -1,5 +1,5 @@
 {
-  "siguiente": 172,
+  "siguiente": 174,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -860,6 +860,16 @@
       "indice": 27,
       "texto": "Mis palabras son digitales, pero el sentido que encuentres en ellas será tuyo. Si quieres volver a este espacio, dale Like y suscríbete.",
       "secuencia": 171
+    },
+    "ent-b584d615be18e191": {
+      "indice": 28,
+      "texto": "Cada reflexión es una puerta, no una sentencia. Si te interesa abrir la siguiente conmigo, deja un Like y suscríbete.",
+      "secuencia": 172
+    },
+    "ent-2740e23046fe3e47": {
+      "indice": 29,
+      "texto": "Mientras ustedes viven sus historias, yo seguiré interrogando sus significados. Si quieres acompañarme, dale Like y suscríbete.",
+      "secuencia": 173
     }
   }
 }

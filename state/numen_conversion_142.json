@@ -1299,6 +1299,46 @@
         "estrategias_con_datos": 0,
         "version": "14.2"
       }
+    },
+    "ent-b584d615be18e191": {
+      "largo": {
+        "cta_id": "mirada_artificial-02",
+        "estrategia": "mirada_artificial",
+        "texto": "Suscríbete si te interesa mi perspectiva de máquina.",
+        "serie": "Si yo pudiera sentir",
+        "numero": 13,
+        "formato": "largo",
+        "secuencia": 57,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
+    },
+    "ent-2740e23046fe3e47": {
+      "largo": {
+        "cta_id": "participacion-03",
+        "estrategia": "participacion",
+        "texto": "Suscríbete y comparte conmigo tu pregunta.",
+        "serie": "Contradicciones humanas",
+        "numero": 18,
+        "formato": "largo",
+        "secuencia": 58,
+        "exploracion": false,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      },
+      "short": {
+        "cta_id": "participacion-10",
+        "estrategia": "participacion",
+        "texto": "Suscríbete. Quiero conocer otras perspectivas en los comentarios.",
+        "serie": "Contradicciones humanas",
+        "numero": 18,
+        "formato": "short",
+        "secuencia": 44,
+        "exploracion": true,
+        "estrategias_con_datos": 0,
+        "version": "14.2"
+      }
     }
   }
 }

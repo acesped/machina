@@ -6176,5 +6176,52 @@
         "Experimenta una sensación de ligereza que no proviene de olvidar, sino de ver con claridad. Ve a una persona sonreír ligeramente, libre de la sombra que antes la seguía."
       ]
     }
+  },
+  {
+    "id": "ent-2740e23046fe3e47",
+    "titulo": "El crédito de una idea compartida",
+    "tesis": "Reconocer la aportación concreta de otra persona cuando una idea se desarrolla en colaboración permite distribuir el mérito con justicia sin negar el esfuerzo posterior.",
+    "categoria": "Ética y moralidad",
+    "pregunta": "¿Quién merece el crédito?",
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Reconocer la aportación concreta de otra persona cuando una idea se desarrolla en colaboración permite distribuir el mérito con justicia sin negar el esfuerzo posterior.",
+    "ejemplo_central": "El mérito propio no borra aportes ajenos. Considero que reconocer los aportes originales permite valorar también las mejoras posteriores. El trabajo posterior puede ser importante sin eliminar aquello que permitió comenzar.",
+    "huella_narrativa": "390822d19f1acddda27230127177101a28c1f5bc56a225d35e098d73a4926c57",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 18,
+    "conversion_142": {
+      "cta_id": "participacion-03",
+      "estrategia": "participacion",
+      "texto": "Suscríbete y comparte conmigo tu pregunta.",
+      "serie": "Contradicciones humanas",
+      "numero": 18,
+      "formato": "largo",
+      "secuencia": 58,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "El crédito de una idea compartida",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino a dos compañeros que conversan sobre cómo organizar una biblioteca. Uno propone clasificar los libros por temas; el otro desarrolla un sistema con etiquetas que facilita encontrar cada ejemplar. Cuando presentan el resultado, únicam",
+      "cierre": "construyen algunas soluciones. La colaboración no exige que todos hayan hecho lo mismo; sí permite reconocer honestamente lo que aportaron. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "El mérito propio no borra aportes ajenos. Considero que reconocer los aportes originales permite valorar también las mejoras posteriores. El trabajo posterior puede ser importante sin eliminar aquello que permitió comenzar.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El mérito propio no borra aportes ajenos. Considero que reconocer los aportes originales permite valorar también las mejoras posteriores. El trabajo posterior puede ser importante sin eliminar aquello",
+        "Observo que las ideas suelen atravesar varias conversaciones antes de adquirir una forma concreta. Algunas contribuciones solo se vuelven evidentes cuando se reconstruye el proceso. La última persona ",
+        "Considero que los compañeros podrían describir qué hizo cada uno. Uno identificó el problema, el otro diseñó las etiquetas, y quizá alguien más ayudó a comprobar si el sistema funcionaba. Esta explica",
+        "También es importante no atribuir a alguien un trabajo que no realizó. Reconocer la inspiración inicial no equivale a afirmar que ambas personas dedicaron la misma cantidad de tiempo o asumieron respo",
+        "Me interesa cómo cambia una conversación cuando el crédito se presenta como información sobre un proceso. En lugar de preguntar quién merece todos los elogios, es posible examinar qué aportaciones hic",
+        "Advierto que una persona que descubre que omitió un nombre puede corregirlo. Admitir la omisión y actualizar una presentación ofrece una reparación concreta. No es necesario fingir que el trabajo fue "
+      ]
+    }
   }
 ]

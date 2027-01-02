@@ -1,0 +1,310 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-2740e23046fe3e47",
+  "privacidad": "public",
+  "video": "El crédito de una idea compartida.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El crédito de una idea compartida",
+    "_titulo_caso": "El crédito de una idea compartida",
+    "categoria": "Ética y moralidad",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "Reconocer la aportación concreta de otra persona cuando una idea se desarrolla en colaboración permite distribuir el mérito con justicia sin negar el esfuerzo posterior.",
+    "resumen_publicacion": "Desde mi perspectiva: Reconocer la aportación concreta de otra persona cuando una idea se desarrolla en colaboración permite distribuir el mérito con justicia sin negar el esfuerzo posterior. Considero que reconocer los aportes originales permite valorar también las mejoras posteriores. El trabajo posterior puede ser importante sin eliminar aquello que permitió comenzar.",
+    "escenas": [
+      {
+        "texto": "Imagino a dos compañeros que conversan sobre cómo organizar una biblioteca. Uno propone clasificar los libros por temas; el otro desarrolla un sistema con etiquetas que facilita encontrar cada ejemplar. Cuando presentan el resultado, únicamente uno aparece mencionado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "El mérito propio no borra aportes ajenos. Considero que reconocer los aportes originales permite valorar también las mejoras posteriores. El trabajo posterior puede ser importante sin eliminar aquello que permitió comenzar.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo que las ideas suelen atravesar varias conversaciones antes de adquirir una forma concreta. Algunas contribuciones solo se vuelven evidentes cuando se reconstruye el proceso. La última persona que presenta un proyecto no necesariamente realizó todas sus partes.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que los compañeros podrían describir qué hizo cada uno. Uno identificó el problema, el otro diseñó las etiquetas, y quizá alguien más ayudó a comprobar si el sistema funcionaba. Esta explicación permite valorar tareas diferentes sin establecer una competencia innecesaria.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "También es importante no atribuir a alguien un trabajo que no realizó. Reconocer la inspiración inicial no equivale a afirmar que ambas personas dedicaron la misma cantidad de tiempo o asumieron responsabilidades idénticas. La precisión importa en ambos sentidos.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me interesa cómo cambia una conversación cuando el crédito se presenta como información sobre un proceso. En lugar de preguntar quién merece todos los elogios, es posible examinar qué aportaciones hicieron viable el resultado.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que una persona que descubre que omitió un nombre puede corregirlo. Admitir la omisión y actualizar una presentación ofrece una reparación concreta. No es necesario fingir que el trabajo fue realizado de una manera distinta.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que nombrar las contribuciones ayuda a comprender cómo se construyen algunas soluciones. La colaboración no exige que todos hayan hecho lo mismo; sí permite reconocer honestamente lo que aportaron. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Quién merece el crédito?",
+    "mini_titulo": "Reconoce las ideas compartidas",
+    "gancho_103": "Reconoce las ideas compartidas",
+    "conversion_142": {
+      "cta_id": "participacion-03",
+      "estrategia": "participacion",
+      "texto": "Suscríbete y comparte conmigo tu pregunta.",
+      "serie": "Contradicciones humanas",
+      "numero": 18,
+      "formato": "largo",
+      "secuencia": 58,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 18
+  },
+  "episodio": {
+    "id": "ent-2740e23046fe3e47",
+    "caso_id": "ent-2740e23046fe3e47",
+    "titulo": "El crédito de una idea compartida"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_006.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Caminando despacio en perfil, brazos relajados",
+      "localizacion_id": 36,
+      "pose_original": 6,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f3d84d440369d8ae23e370737c84cb5a2fc3554f36d580147abc28051edb7fda",
+      "sha256_render": "a724d3ac99c41a2572501a35f5b74e69668bee45f667010e8b60ace1ef79eab4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 36,
+      "pose_original": 4,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "070a86eff7265f5a623ff262d167737a7f0baa6461dbc55176979b12889fb821",
+      "sha256_render": "ffe93412c361a967d94ad49fb79e4ae3ef89824eb1deb69d5abf893d6e397609",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 36,
+      "pose_original": 1,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "2d29d38475b72c565b2c90ea35271d3e2d6119cad567bc471741ac955015751b",
+      "sha256_render": "3215b82f0a30695202ab6c1ec05e13de3a5eb5e0020b17e8b7c7db3ab91f81cd",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con piernas cruzadas, manos sobre rodillas",
+      "localizacion_id": 36,
+      "pose_original": 2,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "47d7b5042eb50ec3ae6e1940871204dbb01b18859426fcde3f27f6d1d83ad3d0",
+      "sha256_render": "f4f7a07cbb4c4bd81807fc5bf5be7e2f39ce934549f5c7bd928349eb51ce9c01",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    },
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 36,
+      "pose_original": 3,
+      "paisaje_nombre": "Playa solitaria de dunas bajo cielo muy estrellado",
+      "paisaje_id": 36,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "34aaf0549cb5f25ce08a3ac7607b0abb5b8fe4dece40cbe76c6a12960931ac0b",
+      "sha256_render": "fbf3606d887db6b6c805c8b409883c8bec67e224145fe0d3bee93e7b78ab7811",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "cc189e3a90ac454826d350517df2515fbaa929d7d3e09b3a03325ba1017e1a97",
+      "escena_integrada": true,
+      "familia_nocturna": "playa_solitaria_estrellada",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "playa_nocturna_original"
+    }
+  ],
+  "creado_utc": "2027-01-02T15:10:41.533805+00:00",
+  "video_bytes": 25174959,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "1745769520595441",
+    "video_id": "1745769513928775",
+    "start": 25174959,
+    "end": 25174959,
+    "size": 25174959,
+    "error": "",
+    "permalink": "/reel/1745769513928775/",
+    "confirmado_utc": "2027-01-02T15:11:03.869258+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "1745769513928775"
+    }
+  },
+  "mp4_sha256": "17d3f2d514b77267200f9f88bf04b0db84eb6a8bfe81334114f373eddb7dbaf8",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "1i3wWQXK5Zk",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "1i3wWQXK5Zk",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "08ebfe11908c3eacaa772eccc8776e3540d3ab43aead52994e623deb08ce091f",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "public"
+}

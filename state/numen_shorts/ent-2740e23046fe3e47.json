@@ -1,0 +1,15 @@
+{
+  "estado": "subido",
+  "episodio": "ent-2740e23046fe3e47",
+  "sha256": "355579c79ae9e4f21d4c0c7af80cf50242f87eeb4a270ef847422429ab821576",
+  "youtube_id": "pkQ1Gm8sYsk",
+  "fecha_utc": "2027-01-02T15:11:34.843273+00:00",
+  "miniatura": {
+    "estado": "correcto",
+    "video_id": "pkQ1Gm8sYsk",
+    "archivo": "miniatura_short_116.jpg",
+    "sha256": "b67a3400adada9b1abe069b34cd22d74e53a7bf69778931cd8efdcd5e3fa4c3e",
+    "confirmacion": "thumbnails.set"
+  },
+  "privacidad_real": "public"
+}
