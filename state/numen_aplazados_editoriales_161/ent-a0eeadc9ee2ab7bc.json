@@ -3,7 +3,7 @@
   "titulo": "¿Puede la vida ser plena sin brújula fija?",
   "estado": "aplazado_editorial_sin_publicacion",
   "motivo": "No hay una acción breve y coherente para portada larga; se conservó el guion aprobado.",
-  "intentos": 1,
+  "intentos": 2,
   "original": {
     "titulo": "¿Puede la vida ser plena sin brújula fija?",
     "tesis": "La plenitud no depende de un propósito único, sino de encontrar significado en cada acción y relación",
@@ -290,5 +290,5 @@
       "revision_remota_confirmada": false
     }
   },
-  "fecha_utc": "2027-01-02T19:07:31.028232+00:00"
+  "fecha_utc": "2027-01-02T19:58:52.037967+00:00"
 }
