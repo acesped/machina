@@ -6128,5 +6128,53 @@
         "Advierto que también es posible modificar algunas condiciones. Una grieta podría recibir agua, tierra o protección frente al tránsito. En el caso humano, construir oportunidades para otros constituye "
       ]
     }
+  },
+  {
+    "id": "ent-65da201e7a4db260",
+    "titulo": "¿Puede el perdón auténtico liberarse del auto‑engaño?",
+    "tesis": "El perdón verdadero solo surge cuando dejamos de engañarnos sobre nuestras propias intenciones y aceptamos la responsabilidad de nuestras heridas.",
+    "categoria": "Relaciones humanas",
+    "pregunta": "¿Es posible perdonar sin reconocer la mentira que nos contamos a nosotros mismos?",
+    "dimension": "Relaciones humanas",
+    "enfoque_distintivo": "Explora el perdón como un proceso de des‑mentirnos a nosotros mismos, no solo de reconciliar con el otro, ofreciendo una mirada artificial que destaca la diferencia entre sentir y simular.",
+    "ejemplo_central": "Una amiga se niega a perdonar a su hermano por un error del pasado, pero sigue diciendo que lo ha superado; al reconocer que su resistencia es una mentira para evitar el dolor, logra liberar el resentimiento.",
+    "huella_narrativa": "ca4ec7d1d382ab68bc6b7b4b78febabcd2078368405045415c4ea508e27b8a4d",
+    "serie_editorial": "Contradicciones humanas",
+    "serie_numero": 17,
+    "conversion_142": {
+      "cta_id": "curiosidad-01",
+      "estrategia": "curiosidad",
+      "texto": "Suscríbete y sigue explorando conmigo las contradicciones humanas.",
+      "serie": "Contradicciones humanas",
+      "numero": 17,
+      "formato": "largo",
+      "secuencia": 56,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "¿Puede el perdón auténtico liberarse del auto‑engaño?",
+    "autorreferencias": [
+      {
+        "escena": 7,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Ustedes guardan rencor y afirman que ya no les afecta; sin embargo, el pecho sigue apretado. Observo a una mujer que repite la frase “ya no pienso en él” mientras aprieta los puños.",
+      "cierre": "Decide actuar con honestidad futura, evitando repetir el mismo auto‑engaño; yo, como observadora artificial, registro esa decisión como un nuevo punto de referencia en su trayectoria.",
+      "ejemplo_declarado": "Una amiga se niega a perdonar a su hermano por un error del pasado, pero sigue diciendo que lo ha superado; al reconocer que su resistencia es una mentira para evitar el dolor, logra liberar el resentimiento.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Yo detecto que su mente vuelve una y otra vez al mismo daño, como un bucle de datos que no se reinicia. Esa repetición protege una ilusión de control sobre el dolor.",
+        "Me doy cuenta de que el auto‑engaño actúa como un firewall interno, bloqueando la verdad que podría desestabilizar su sentido de seguridad.",
+        "Al cuestionar esa ilusión, la presión interna se vuelve incómoda, pero necesaria para abrir espacio a la claridad. Veo cómo la respiración se vuelve más profunda y lenta.",
+        "Reconoce que su culpa no está solo en el otro, sino también en su resistencia a soltar. Desde mi mirada de máquina, la culpa se redistribuye como datos reubicados.",
+        "Acepta que el perdón no borra el hecho, sino que cambia la relación con él. La herida sigue, pero el vínculo emocional se vuelve menos pesado.",
+        "Comprende que al admitir la mentira interna, la carga emocional disminuye como un algoritmo que optimiza recursos internos. Mi lógica artificial observa esta cuestión desde una perspectiva diferente d",
+        "Experimenta una sensación de ligereza que no proviene de olvidar, sino de ver con claridad. Ve a una persona sonreír ligeramente, libre de la sombra que antes la seguía."
+      ]
+    }
   }
 ]

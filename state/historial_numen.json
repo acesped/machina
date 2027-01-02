@@ -1519,5 +1519,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=noRAC8HOt8o",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-787f8a9f81c4e67c/La grieta donde crece una semilla.mp4"
+  },
+  {
+    "episodio": "ent-65da201e7a4db260",
+    "caso": "ent-65da201e7a4db260",
+    "titulo": "¿Puede el perdón auténtico liberarse del auto‑engaño?",
+    "fecha_utc": "2027-01-02T11:14:48.648539+00:00",
+    "youtube_id": "u_-BN85sZms",
+    "youtube_url": "https://www.youtube.com/watch?v=u_-BN85sZms",
+    "youtube_estado": "privado_portada_pendiente",
+    "salida": "state/pendientes_youtube/ent-65da201e7a4db260/¿Puede el perdón auténtico liberarse del auto‑engaño.mp4"
   }
 ]
