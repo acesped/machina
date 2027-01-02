@@ -1,0 +1,276 @@
+{
+  "estado": "publicado",
+  "nicho": "Reflexiones de una inteligencia artificial",
+  "canal_id": "UCi4tudsRQNAH9XekPYm_CJQ",
+  "carpeta_original": "output/NumenExCodice/ent-bf07b2ff0dae748b",
+  "privacidad": "public",
+  "video": "El mapa que no contiene olores.mp4",
+  "miniatura": "miniatura_10_1.jpg",
+  "srt": "subtitulos.srt",
+  "caso": {
+    "titulo": "El mapa que no contiene olores",
+    "_titulo_caso": "El mapa que no contiene olores",
+    "categoria": "Conciencia",
+    "estado": "Reflexión filosófica de personaje artificial",
+    "tesis": "La información visual sobre un lugar no recoge todas las dimensiones de una experiencia sensorial; recorrerlo personalmente puede revelar aspectos que ningún plano representa.",
+    "resumen_publicacion": "Desde mi perspectiva: La información visual sobre un lugar no recoge todas las dimensiones de una experiencia sensorial; recorrerlo personalmente puede revelar aspectos que ningún plano representa. Considero que recorrer un lugar revela detalles que su representación visual no puede entregar. La información disponible facilitó el desplazamiento, pero no anticipó la experiencia de encontrarse allí.",
+    "escenas": [
+      {
+        "texto": "Imagino a una persona que llega a una ciudad siguiendo un mapa. Sabe dónde está la estación, cuál es la ruta más corta y qué calles debe cruzar. Al salir, percibe el aroma de una panadería que no figura en ninguna indicación.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Un mapa no contiene todos los sentidos. Considero que recorrer un lugar revela detalles que su representación visual no puede entregar. La información disponible facilitó el desplazamiento, pero no anticipó la experiencia de encontrarse allí.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo que una representación necesariamente selecciona. Un plano útil para caminar puede omitir los desniveles, el ruido o la dificultad de atravesar una esquina. Cada herramienta destaca ciertos rasgos y deja otros fuera.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que la misma ruta podría ser interpretada de manera diferente por una persona que utiliza silla de ruedas o por quien encuentra desorientador un espacio ruidoso. El recorrido registrado no basta para comprender todas las condiciones de una visita.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "La viajera descubre un banco situado bajo un árbol. El plano no lo mencionaba porque su propósito era indicar calles. Aquel banco le ofrece un lugar desde el que observa el movimiento de la plaza, algo que no había previsto.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me interesa la diferencia entre describir un recorrido y experimentarlo. Puedo organizar información sobre las características de un lugar; la respiración de quien sube una pendiente y su percepción de la temperatura pertenecen a una experiencia distinta.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que esta distinción también puede aplicarse cuando alguien explica dónde vive. Una dirección proporciona coordenadas. Una historia sobre el vecino que presta herramientas o el camino hacia una escuela añade relaciones que no se reducen a esas coordenadas.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero importante recordar el propósito de cada representación. Un buen mapa ayuda a llegar a un destino; la atención durante el recorrido puede revelar información que no fue incluida en su diseño. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "pregunta": "¿Qué no contiene un mapa?",
+    "mini_titulo": "Explora más allá del mapa",
+    "gancho_103": "Explora más allá del mapa",
+    "conversion_142": {
+      "cta_id": "mirada_artificial-05",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete si quieres explorar el mundo desde mi lógica artificial.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 12,
+      "formato": "largo",
+      "secuencia": 53,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 12
+  },
+  "episodio": {
+    "id": "ent-bf07b2ff0dae748b",
+    "caso_id": "ent-bf07b2ff0dae748b",
+    "titulo": "El mapa que no contiene olores"
+  },
+  "fuentes": [],
+  "creditos": [
+    {
+      "archivo": "cuerpo_115_003.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Sentada con rodillas flexionadas, mirada hacia abajo",
+      "localizacion_id": 2,
+      "pose_original": 3,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "f6ade4d1e0bbb57b81b604162477bd27abfbd92d55a462fd9667371b13e7e65d",
+      "sha256_render": "f943271fbfeb76e529409c980bc4a5a34212546eac970092d1ca68dc6e6fa48d",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_004.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie de frente, mano sobre el pecho, mirada hacia arriba",
+      "localizacion_id": 2,
+      "pose_original": 4,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "8557fd2c9f4dd64a4284dd242e264c47e72c6f75ca9bcfb32504b4dfe28ba026",
+      "sha256_render": "51563889eb6acfa8889c20b421376b513a281b9787a531fb040acabe6e072c3c",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_002.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "Arrodillada con manos en muslos y mirada serena",
+      "localizacion_id": 2,
+      "pose_original": 2,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "6d15925554977804d903c2bdc1afc60f8e57e4c383ab765df4c757483e7fa717",
+      "sha256_render": "3c2ffaebd9559dff44af04ebef8449730e7c59abeaaf4a0ec874fc121e9213f4",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    },
+    {
+      "archivo": "cuerpo_115_001.jpg",
+      "titulo": "Deus Digitalis: androide rubia de cuerpo completo en escena nocturna integrada",
+      "pagina": "",
+      "url_original": "",
+      "licencia": "Arte propio o autorizado para Deus Digitalis",
+      "licencia_url": "",
+      "autor": "Deus Digitalis / arte IA original",
+      "tipo_recurso": "escena_fotorealista_ia",
+      "consulta_origen": "banco largo 115",
+      "atribucion": "Generación IA integrada, personaje y entorno en una imagen",
+      "identidad_visual_149": true,
+      "postura_descripcion": "De pie en actitud reflexiva, manos juntas",
+      "localizacion_id": 2,
+      "pose_original": 1,
+      "paisaje_nombre": "Terraza urbana futurista sobria con horizonte de cristal",
+      "paisaje_id": 2,
+      "sin_cosmos_revisado": true,
+      "resolucion_nativa": [
+        1672,
+        941
+      ],
+      "sha256_nativo": "7974ee13da1a259254c78b4d6b661a46dc8ce17c785640ffb0b3ab1f556ebfaf",
+      "sha256_render": "9835a87ac812744ad4b41d47c23d045a5fbd5900e6950f20a6a4d46d39ad4f66",
+      "paisaje_nocturno": true,
+      "grupo_integrado_sha256": "ac0bd936867e8e129b528b3b3e553b1eba7fb8af5f203bebfd693c7f01b07fc6",
+      "escena_integrada": true,
+      "familia_nocturna": "ciudad_futurista",
+      "revision_paisaje": "14.5_noches_calidas",
+      "acabado_visual_152": "14.5_original",
+      "desenfoque_adicional": false,
+      "politica_visual_157": "14.17_urbano_difuminado_nativo",
+      "perfil_fondo_157": "ciudad_difuminada_nativa"
+    }
+  ],
+  "creado_utc": "2027-01-02T03:09:16.978551+00:00",
+  "video_bytes": 16527168,
+  "facebook": {
+    "estado": "publicado",
+    "page_id": "1977015905919254",
+    "session_id": "2295371244358741",
+    "video_id": "2295371234358742",
+    "start": 16527168,
+    "end": 16527168,
+    "size": 16527168,
+    "error": "",
+    "permalink": "/reel/2295371234358742/",
+    "confirmado_utc": "2027-01-02T03:09:38.265038+00:00",
+    "visibilidad_externa_verificada": false,
+    "miniatura": {
+      "estado": "correcto",
+      "archivo": "miniatura_10_1.jpg",
+      "video_id": "2295371234358742"
+    }
+  },
+  "mp4_sha256": "7734a084deeb74ad62a322acd92ccbc5731de66a586661ae7f8ca8435bdaf865",
+  "formato_mp4": "1920x1080;16:9;SAR1:1",
+  "youtube_id": "3nMb_OkzX2o",
+  "youtube_miniatura": {
+    "estado": "correcto",
+    "video_id": "3nMb_OkzX2o",
+    "archivo": "miniatura_10_1.jpg",
+    "sha256": "6967dc9b34b00a4d6c2eea8dd2c19b3c8fe91acad7089cb96cb01a402cd88279",
+    "confirmacion": "thumbnails.set"
+  },
+  "youtube_privacidad_real": "public"
+}

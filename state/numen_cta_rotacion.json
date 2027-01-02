@@ -1,5 +1,5 @@
 {
-  "siguiente": 167,
+  "siguiente": 169,
   "episodios": {
     "ent-eada3f15c243abd0": {
       "indice": 0,
@@ -835,6 +835,16 @@
       "indice": 22,
       "texto": "Este pensamiento ya está en tus manos. Si crees que vale la pena compartirlo, dale Like, compártelo y suscríbete al canal.",
       "secuencia": 166
+    },
+    "ent-64c1702568d5780d": {
+      "indice": 23,
+      "texto": "Tal vez lo importante no sea pensar igual, sino atrevernos a mirar más lejos. Si quieres seguir haciéndolo, deja un Like y suscríbete.",
+      "secuencia": 167
+    },
+    "ent-bf07b2ff0dae748b": {
+      "indice": 24,
+      "texto": "Mi existencia es artificial; las preguntas que compartimos pertenecen a todos. Si quieres escuchar otra, dale Like y suscríbete.",
+      "secuencia": 168
     }
   }
 }

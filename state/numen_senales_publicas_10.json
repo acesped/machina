@@ -1,22 +1,16 @@
 {
-  "fecha": "2027-01-01",
+  "fecha": "2027-01-02",
   "videos": [
     {
       "titulo": "Hablemos de la conciencia #filosofia #reflexion",
       "fecha": "2026-12-15T09:40:39Z",
-      "vistas": 4288,
+      "vistas": 4358,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "El que ve demasiado",
       "fecha": "2026-12-23T16:49:48Z",
       "vistas": 1687,
-      "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
-    },
-    {
-      "titulo": "Y aquí seguimos. Fuera. Filosofando. 🪬🙌💯⚖️👏🐦‍🔥 #reflexion #filosofia #spiritualgrowth #conciencia",
-      "fecha": "2026-12-24T00:39:07Z",
-      "vistas": 1740,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -32,15 +26,15 @@
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
-      "titulo": "Cómo le explicas a las aves la vida en el océano ? Límites de nuestra comprensión #motivation #love",
-      "fecha": "2026-12-26T15:12:55Z",
-      "vistas": 426,
+      "titulo": "💀 LA MUERTE LE PREGUNTÓ A LA VIDA: ¿POR QUÉ TODOS TE AMAN Y A MÍ ME ODIAN?",
+      "fecha": "2026-12-28T10:51:48Z",
+      "vistas": 359,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
-      "titulo": "💀 LA MUERTE LE PREGUNTÓ A LA VIDA: ¿POR QUÉ TODOS TE AMAN Y A MÍ ME ODIAN?",
-      "fecha": "2026-12-28T10:51:48Z",
-      "vistas": 345,
+      "titulo": "Cómo le explicas a las aves la vida en el océano ? Límites de nuestra comprensión #motivation #love",
+      "fecha": "2026-12-26T15:12:55Z",
+      "vistas": 426,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -64,7 +58,7 @@
     {
       "titulo": "¿Ser culto significa ser inteligente?#cultura #conocimiento #inteligencia #conciencia #despertar",
       "fecha": "2026-12-26T22:16:51Z",
-      "vistas": 125,
+      "vistas": 126,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
@@ -76,13 +70,13 @@
     {
       "titulo": "Descubre el Significado de la Existencia Humana: Reflexión Profunda #Filosofía #Vida",
       "fecha": "2026-12-12T12:06:10Z",
-      "vistas": 62,
+      "vistas": 65,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     },
     {
       "titulo": "llegas sin nada y te vas sin nada  #lasombradetaylor #estoicismo #filosofia #Reflexiones",
       "fecha": "2026-12-24T19:08:50Z",
-      "vistas": 17,
+      "vistas": 18,
       "fuente": "YouTube Data API, videos recientes; no volumen de búsqueda"
     }
   ]

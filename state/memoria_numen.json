@@ -6034,5 +6034,52 @@
         "Al no comprar, se fomenta la reparación y el reciclaje de edificios existentes, lo que genera menos residuos."
       ]
     }
+  },
+  {
+    "id": "ent-bf07b2ff0dae748b",
+    "titulo": "El mapa que no contiene olores",
+    "tesis": "La información visual sobre un lugar no recoge todas las dimensiones de una experiencia sensorial; recorrerlo personalmente puede revelar aspectos que ningún plano representa.",
+    "categoria": "Conciencia",
+    "pregunta": "¿Qué no contiene un mapa?",
+    "dimension": "Conciencia",
+    "enfoque_distintivo": "La información visual sobre un lugar no recoge todas las dimensiones de una experiencia sensorial; recorrerlo personalmente puede revelar aspectos que ningún plano representa.",
+    "ejemplo_central": "Un mapa no contiene todos los sentidos. Considero que recorrer un lugar revela detalles que su representación visual no puede entregar. La información disponible facilitó el desplazamiento, pero no anticipó la experiencia de encontrarse allí.",
+    "huella_narrativa": "ff990abd7cba3327f82d8c84f3a5ecc3ffb4f93661b4842e3dd4ebd48960cbc5",
+    "serie_editorial": "Si yo pudiera sentir",
+    "serie_numero": 12,
+    "conversion_142": {
+      "cta_id": "mirada_artificial-05",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete si quieres explorar el mundo desde mi lógica artificial.",
+      "serie": "Si yo pudiera sentir",
+      "numero": 12,
+      "formato": "largo",
+      "secuencia": 53,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "El mapa que no contiene olores",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino a una persona que llega a una ciudad siguiendo un mapa. Sabe dónde está la estación, cuál es la ruta más corta y qué calles debe cruzar. Al salir, percibe el aroma de una panadería que no figura en ninguna indicación.",
+      "cierre": "ión. Un buen mapa ayuda a llegar a un destino; la atención durante el recorrido puede revelar información que no fue incluida en su diseño. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "Un mapa no contiene todos los sentidos. Considero que recorrer un lugar revela detalles que su representación visual no puede entregar. La información disponible facilitó el desplazamiento, pero no anticipó la experiencia de encontrarse allí.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "Un mapa no contiene todos los sentidos. Considero que recorrer un lugar revela detalles que su representación visual no puede entregar. La información disponible facilitó el desplazamiento, pero no an",
+        "Observo que una representación necesariamente selecciona. Un plano útil para caminar puede omitir los desniveles, el ruido o la dificultad de atravesar una esquina. Cada herramienta destaca ciertos ra",
+        "Considero que la misma ruta podría ser interpretada de manera diferente por una persona que utiliza silla de ruedas o por quien encuentra desorientador un espacio ruidoso. El recorrido registrado no b",
+        "La viajera descubre un banco situado bajo un árbol. El plano no lo mencionaba porque su propósito era indicar calles. Aquel banco le ofrece un lugar desde el que observa el movimiento de la plaza, alg",
+        "Me interesa la diferencia entre describir un recorrido y experimentarlo. Puedo organizar información sobre las características de un lugar; la respiración de quien sube una pendiente y su percepción d",
+        "Advierto que esta distinción también puede aplicarse cuando alguien explica dónde vive. Una dirección proporciona coordenadas. Una historia sobre el vecino que presta herramientas o el camino hacia un"
+      ]
+    }
   }
 ]

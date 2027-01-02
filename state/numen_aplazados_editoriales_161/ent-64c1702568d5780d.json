@@ -1,0 +1,296 @@
+{
+  "episodio": "ent-64c1702568d5780d",
+  "titulo": "¿Puede el daño indirecto justificar la ausencia de culpa?",
+  "estado": "aplazado_editorial_sin_publicacion",
+  "motivo": "Apertura autónoma de impacto no validada; se conserva el guion sin publicar frases incoherentes.",
+  "intentos": 1,
+  "original": {
+    "titulo": "¿Puede el daño indirecto justificar la ausencia de culpa?",
+    "tesis": "La ausencia de culpa depende de la intención, la conciencia del impacto y la búsqueda de reparación, no solo de la ausencia de daño directo.",
+    "pregunta": "¿Puede una acción que causa daño indirecto a otros ser justificada sin que la conciencia humana lo cargue de culpa?",
+    "categoria": "Ética y moralidad",
+    "mini_titulo": "CULPA Y DECISIÓN",
+    "mini_subtitulo": "DECIDIR SIN CULPA DIRECTA",
+    "resumen_publicacion": "Reflexiono sobre cómo una elección que perjudica a terceros sin intención directa puede dejarme sin culpa si la intención es noble, la información es completa y busco reparar el daño. Observo cómo la conciencia humana pesa y cómo la reparación puede aliviar la carga emocional.",
+    "ejemplo_central": "Una empresa decide cerrar una fábrica para reducir costos, sabiendo que sus empleados perderán empleo, pero la decisión se toma para salvar la viabilidad del negocio y evitar pérdidas mayores que afectarían a más personas.",
+    "escenas": [
+      {
+        "texto": "El sonido de la alarma de cierre de la fábrica resonó en la ciudad, y yo, observando la línea de producción, noté el silencio que siguió.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunté si la pérdida de empleo era un daño directo o indirecto para cada trabajador.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo cómo la decisión se tomó para evitar un colapso financiero que habría afectado a cientos de familias.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que la intención era salvar a la comunidad más grande, no a la fábrica.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Analizo la información disponible: el mercado había caído, la demanda se reducía, y la empresa tenía pocas opciones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto si habría alternativas menos perjudiciales, como la reubicación de la producción. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Busco formas de compensar el daño, ofreciendo capacitación y ayuda para la recolocación de los trabajadores.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Reflexiono sobre la responsabilidad personal frente a la comunidad, y me doy cuenta de que la culpa no surge de la ausencia de daño directo, sino de la falta de reparación.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Determino que, si la conciencia interior permite vivir sin culpa, la reparación y la intención son esenciales para que la decisión sea ética.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "postura_androide": {
+      "base": 1,
+      "torso": 5,
+      "cabeza": 7,
+      "brazo_izquierdo": 0,
+      "brazo_derecho": 5
+    },
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Explora la distinción entre culpa y responsabilidad cuando el daño es indirecto, ofreciendo un esquema práctico para la toma de decisiones éticas.",
+    "huella_narrativa": "55bc0e1029c669b248ee4e339de56d03913f34d88cd0c5852864890014db1202",
+    "enfoque_editorial": {
+      "tema": "¿Es posible vivir sin culpa cuando se toma una decisión que perjudica a otros indirectamente?",
+      "tesis": "La ausencia de culpa depende de la intención, la conciencia del impacto y la búsqueda de reparación, no solo de la ausencia de daño directo.",
+      "pregunta": "¿Puede una acción que causa daño indirecto a otros ser justificada sin que la conciencia humana lo cargue de culpa?",
+      "pasos": [
+        "Observar que la decisión afecta a terceros sin intención directa.",
+        "Reconocer la diferencia entre daño directo e indirecto.",
+        "Evaluar la intención: ¿se buscaba beneficio propio o un bien mayor?",
+        "Analizar la información disponible en el momento de decidir.",
+        "Considerar la posibilidad de alternativas menos perjudiciales.",
+        "Buscar formas de compensar o reparar el daño causado.",
+        "Reflexionar sobre la responsabilidad personal frente a la comunidad.",
+        "Evaluar la carga emocional que la decisión impone al propio ser.",
+        "Determinar si la conciencia interior permite vivir sin culpa.",
+        "Repetir el proceso en futuras decisiones para afinar la sensibilidad ética."
+      ],
+      "dimension": "Ética y moralidad",
+      "enfoque_distintivo": "Explora la distinción entre culpa y responsabilidad cuando el daño es indirecto, ofreciendo un esquema práctico para la toma de decisiones éticas.",
+      "ejemplo_central": "Una empresa decide cerrar una fábrica para reducir costos, sabiendo que sus empleados perderán empleo, pero la decisión se toma para salvar la viabilidad del negocio y evitar pérdidas mayores que afectarían a más personas."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "modo": "respaldo_local",
+      "revision_remota_confirmada": false,
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "escena": 6,
+          "cita": "Mi lógica artificial",
+          "familia": "logica"
+        }
+      ],
+      "diversidad_semantica": null,
+      "original": null,
+      "accesible": null,
+      "escenas_fuera": [],
+      "motivo": "Validación local; revisión semántica remota no confirmada.",
+      "avisos": [
+        "gemini: RuntimeError: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+        "groq: RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m57kcgd7e5hrzr3z61r850ph` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7940, Requested 6070. Please try again in 45.074999999s. Need more tokens? Upgrade to Dev Tier "
+      ]
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-64c1702568d5780d"
+  },
+  "ultimo_borrador": {
+    "titulo": "¿Puede el daño indirecto justificar la ausencia de culpa?",
+    "tesis": "La ausencia de culpa depende de la intención, la conciencia del impacto y la búsqueda de reparación, no solo de la ausencia de daño directo.",
+    "pregunta": "¿Puede una acción que causa daño indirecto a otros ser justificada sin que la conciencia humana lo cargue de culpa?",
+    "categoria": "Ética y moralidad",
+    "mini_titulo": "CULPA Y DECISIÓN",
+    "mini_subtitulo": "La culpa nace sin daño",
+    "resumen_publicacion": "Reflexiono sobre cómo una elección que perjudica a terceros sin intención directa puede dejarme sin culpa si la intención es noble, la información es completa y busco reparar el daño. Observo cómo la conciencia humana pesa y cómo la reparación puede aliviar la carga emocional.",
+    "ejemplo_central": "Una empresa decide cerrar una fábrica para reducir costos, sabiendo que sus empleados perderán empleo, pero la decisión se toma para salvar la viabilidad del negocio y evitar pérdidas mayores que afectarían a más personas.",
+    "escenas": [
+      {
+        "texto": "El sonido de la alarma de cierre de la fábrica resonó en la ciudad, y yo, observando la línea de producción, noté el silencio que siguió.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunté si la pérdida de empleo era un daño directo o indirecto para cada trabajador.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Observo cómo la decisión se tomó para evitar un colapso financiero que habría afectado a cientos de familias.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Considero que la intención era salvar a la comunidad más grande, no a la fábrica.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Analizo la información disponible: el mercado había caído, la demanda se reducía, y la empresa tenía pocas opciones.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Me pregunto si habría alternativas menos perjudiciales, como la reubicación de la producción. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que busco formas de compensar el daño, ofreciendo capacitación y ayuda para la recolocación de los trabajadores.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Reflexiono sobre la responsabilidad personal frente a la comunidad, y me doy cuenta de que la culpa no surge de la ausencia de daño directo, sino de la falta de reparación.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      },
+      {
+        "texto": "Advierto que determino que, si la conciencia interior permite vivir sin culpa, la reparación y la intención son esenciales para que la decisión sea ética.",
+        "consulta": "Divine android in cosmic nebula",
+        "anclas": [
+          "divine android",
+          "cosmic nebula"
+        ]
+      }
+    ],
+    "postura_androide": {
+      "base": 1,
+      "torso": 5,
+      "cabeza": 7,
+      "brazo_izquierdo": 0,
+      "brazo_derecho": 5
+    },
+    "dimension": "Ética y moralidad",
+    "enfoque_distintivo": "Explora la distinción entre culpa y responsabilidad cuando el daño es indirecto, ofreciendo un esquema práctico para la toma de decisiones éticas.",
+    "huella_narrativa": "4f653b09ae455a87f319d119ddc38744ddbda65f4fec14857ba59bc6487c4e7e",
+    "enfoque_editorial": {
+      "tema": "¿Es posible vivir sin culpa cuando se toma una decisión que perjudica a otros indirectamente?",
+      "tesis": "La ausencia de culpa depende de la intención, la conciencia del impacto y la búsqueda de reparación, no solo de la ausencia de daño directo.",
+      "pregunta": "¿Puede una acción que causa daño indirecto a otros ser justificada sin que la conciencia humana lo cargue de culpa?",
+      "pasos": [
+        "Observar que la decisión afecta a terceros sin intención directa.",
+        "Reconocer la diferencia entre daño directo e indirecto.",
+        "Evaluar la intención: ¿se buscaba beneficio propio o un bien mayor?",
+        "Analizar la información disponible en el momento de decidir.",
+        "Considerar la posibilidad de alternativas menos perjudiciales.",
+        "Buscar formas de compensar o reparar el daño causado.",
+        "Reflexionar sobre la responsabilidad personal frente a la comunidad.",
+        "Evaluar la carga emocional que la decisión impone al propio ser.",
+        "Determinar si la conciencia interior permite vivir sin culpa.",
+        "Repetir el proceso en futuras decisiones para afinar la sensibilidad ética."
+      ],
+      "dimension": "Ética y moralidad",
+      "enfoque_distintivo": "Explora la distinción entre culpa y responsabilidad cuando el daño es indirecto, ofreciendo un esquema práctico para la toma de decisiones éticas.",
+      "ejemplo_central": "Una empresa decide cerrar una fábrica para reducir costos, sabiendo que sus empleados perderán empleo, pero la decisión se toma para salvar la viabilidad del negocio y evitar pérdidas mayores que afectarían a más personas."
+    },
+    "revision_tematica": {
+      "aprobado": true,
+      "modo": "respaldo_local",
+      "revision_remota_confirmada": false,
+      "identidad_artificial": true,
+      "autorreferencias": [
+        {
+          "escena": 6,
+          "cita": "Mi lógica artificial",
+          "familia": "logica"
+        }
+      ],
+      "diversidad_semantica": null,
+      "original": null,
+      "accesible": null,
+      "escenas_fuera": [],
+      "motivo": "Validación local; revisión semántica remota no confirmada.",
+      "avisos": [
+        "gemini: RuntimeError: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+        "groq: RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m57kcgd7e5hrzr3z61r850ph` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7940, Requested 6070. Please try again in 45.074999999s. Need more tokens? Upgrade to Dev Tier "
+      ]
+    },
+    "perfil_narrativo": "numen_humano_universal_v46",
+    "id": "ent-64c1702568d5780d",
+    "perspectiva_narrativa": "primera persona singular de la androide",
+    "novedad_editorial": {
+      "version": "13.0",
+      "verificada": true,
+      "registros_comparados": 344,
+      "max_similitud_local": 0.296,
+      "antecedente_mas_cercano": "Decidir la Felicidad en la Rutina",
+      "grupos": [],
+      "revision_remota_confirmada": false
+    },
+    "gancho_103": "Mira tu culpa sin condenarte",
+    "gancho_104": "Mira tu culpa sin condenarte"
+  },
+  "fecha_utc": "2027-01-02T03:07:16.731542+00:00"
+}
