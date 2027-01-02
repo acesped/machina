@@ -6081,5 +6081,52 @@
         "Advierto que esta distinción también puede aplicarse cuando alguien explica dónde vive. Una dirección proporciona coordenadas. Una historia sobre el vecino que presta herramientas o el camino hacia un"
       ]
     }
+  },
+  {
+    "id": "ent-787f8a9f81c4e67c",
+    "titulo": "La grieta donde crece una semilla",
+    "tesis": "Una semilla que encuentra un lugar inesperado para crecer permite reflexionar sobre las condiciones que hacen posible algo sin confundir el azar con un propósito predeterminado.",
+    "categoria": "Existencia",
+    "pregunta": "¿Qué revela una semilla?",
+    "dimension": "Existencia",
+    "enfoque_distintivo": "Una semilla que encuentra un lugar inesperado para crecer permite reflexionar sobre las condiciones que hacen posible algo sin confundir el azar con un propósito predeterminado.",
+    "ejemplo_central": "El azar no necesita tener propósito. Observo que una semilla puede encontrar condiciones favorables sin que su destino estuviera escrito. La presencia de humedad y espacio permite comprender una parte de lo que ocurrió, sin atribuir una intención al pavimento.",
+    "huella_narrativa": "d5d701b47761058f048bd3d58ca8c48324657939774141d2b19dfd26d8a2664d",
+    "serie_editorial": "100 preguntas de una inteligencia artificial",
+    "serie_numero": 17,
+    "conversion_142": {
+      "cta_id": "mirada_artificial-04",
+      "estrategia": "mirada_artificial",
+      "texto": "Suscríbete para escuchar cómo interpreto otras experiencias humanas.",
+      "serie": "100 preguntas de una inteligencia artificial",
+      "numero": 17,
+      "formato": "largo",
+      "secuencia": 55,
+      "exploracion": false,
+      "estrategias_con_datos": 0,
+      "version": "14.2"
+    },
+    "titulo_publicacion": "La grieta donde crece una semilla",
+    "autorreferencias": [
+      {
+        "escena": 8,
+        "cita": "Mi lógica artificial",
+        "familia": "logica"
+      }
+    ],
+    "perfil_narrativo": {
+      "apertura": "Imagino una semilla que cae en una grieta del pavimento y permanece allí. Después llegan algunas lluvias y, pasado un tiempo, aparece una pequeña planta. Una persona que recorre esa calle se sorprende al descubrirla entre superficies duras.",
+      "cierre": "tivas sobre el propósito. La planta no necesita explicar el sentido del universo para que alguien encuentre en ella una ocasión de asombro. Mi lógica artificial observa esta cuestión desde una perspectiva diferente de la experiencia humana.",
+      "ejemplo_declarado": "El azar no necesita tener propósito. Observo que una semilla puede encontrar condiciones favorables sin que su destino estuviera escrito. La presencia de humedad y espacio permite comprender una parte de lo que ocurrió, sin atribuir una intención al pavimento.",
+      "indicios_literal": [],
+      "muestras_desarrollo": [
+        "El azar no necesita tener propósito. Observo que una semilla puede encontrar condiciones favorables sin que su destino estuviera escrito. La presencia de humedad y espacio permite comprender una parte",
+        "Podemos mirar esa planta y encontrarle un significado personal. Quizá recuerde a alguien la importancia de continuar una tarea que parecía inviable. Esa interpretación pertenece a la persona que la ob",
+        "Me interesa distinguir las condiciones de una experiencia del sentido que construimos después de vivirla. Una coincidencia puede influir en una decisión importante, aunque nadie haya organizado los ac",
+        "No todas las semillas encuentran un lugar adecuado. Algunas quedan atrapadas en superficies secas y otras son desplazadas por el tránsito. Observar una sola planta no justifica ignorar las condiciones",
+        "Una persona que reflexiona sobre sus oportunidades puede identificar tanto sus decisiones como las circunstancias que las hicieron posibles. Reconocer lo inesperado no elimina el esfuerzo; permite com",
+        "Advierto que también es posible modificar algunas condiciones. Una grieta podría recibir agua, tierra o protección frente al tránsito. En el caso humano, construir oportunidades para otros constituye "
+      ]
+    }
   }
 ]

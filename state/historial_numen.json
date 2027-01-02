@@ -1509,5 +1509,15 @@
     "youtube_url": "https://www.youtube.com/watch?v=3nMb_OkzX2o",
     "youtube_estado": "completo",
     "salida": "output/NumenExCodice/ent-bf07b2ff0dae748b/El mapa que no contiene olores.mp4"
+  },
+  {
+    "episodio": "ent-787f8a9f81c4e67c",
+    "caso": "ent-787f8a9f81c4e67c",
+    "titulo": "La grieta donde crece una semilla",
+    "fecha_utc": "2027-01-02T07:07:50.258768+00:00",
+    "youtube_id": "noRAC8HOt8o",
+    "youtube_url": "https://www.youtube.com/watch?v=noRAC8HOt8o",
+    "youtube_estado": "completo",
+    "salida": "output/NumenExCodice/ent-787f8a9f81c4e67c/La grieta donde crece una semilla.mp4"
   }
 ]
